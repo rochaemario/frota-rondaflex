@@ -1449,7 +1449,7 @@ textarea.os-in{resize:none;line-height:1.4}.os-in:focus{border-color:var(--accen
 .os-lock{padding:12px 14px;border-radius:14px;background:#eef1f5;font-size:15px}.os-lock small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
 .os-pc{padding:10px 12px 10px 14px;border-radius:14px;background:var(--surface);box-shadow:0 1px 2px rgba(15,27,51,.05),0 2px 8px rgba(15,27,51,.05);display:flex;align-items:center;gap:10px;border:0;width:100%;text-align:left;font:inherit;color:inherit}
 .os-pc.sc{background:#fff6e3;box-shadow:inset 0 0 0 1px #ebcb84}.os-pc.cfp{cursor:pointer;box-shadow:inset 0 0 0 2px #e0a100}
-.os-pc .t{flex:1;display:flex;flex-direction:column;gap:2px;font-size:15px;font-weight:600;min-width:0}.os-pc .t small{font-size:12px;font-weight:600;color:#1b6236}.os-pc.sc .t small{color:#7a5300}
+.os-pc .t{flex:1;display:flex;flex-direction:column;gap:2px;font-size:15px;font-weight:600;min-width:0}.os-pc .t small.os-pck{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.os-pc .t small{font-size:12px;font-weight:600;color:#1b6236}.os-pc.sc .t small{color:#7a5300}
 .os-qb{width:44px;height:44px;border-radius:12px;border:1px solid #cdd5e1;background:var(--bg);font:600 20px var(--body);color:#0f1b33;flex-shrink:0;cursor:pointer}
 .os-qn{font-size:17px;font-weight:700;min-width:24px;text-align:center}.os-qty{display:flex;align-items:center;gap:12px}
 .os-ft{width:48px;height:48px;border-radius:10px;background:#e8d5aa;color:#6b4e12;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}.os-ft img{width:100%;height:100%;object-fit:cover}
@@ -1652,9 +1652,9 @@ textarea.os-in{resize:none;line-height:1.4}.os-in:focus{border-color:var(--accen
 .mc-bt .mc-nv{width:100%;height:44px;justify-content:center;background:var(--surface);border:1px solid #cdd5e1;box-shadow:none;border-radius:14px;color:var(--accent)}.mc-bt .mc-es{justify-content:center}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.__APPV='v437'</script>
-<script src="config.js?v=0f5021a2f6"></script>
-<script src="shim.js?v=0f5021a2f6"></script>
+<script>window.__APPV='v438'</script>
+<script src="config.js?v=6490966fdf"></script>
+<script src="shim.js?v=6490966fdf"></script>
 </head>
 <body>
 
@@ -7703,6 +7703,11 @@ function osBindVinc(sh,d,redraw){const r=sh.querySelector('[data-vrm]');if(r)r.o
   if(q&&l){q.oninput=()=>{d.__vq=q.value;l.innerHTML=osVincLista(osVincItens(d,q.value));bd()};bd()}}
 
 /* ---------- pecas e fotos (usado no formulario e no adendo) ---------- */
+/* item 55: origem + codigo da peca (Editar OS): "Do estoque · <codigo almoxarifado> · <referencia>", "Do plano · <codigo>", "Sem cadastro" */
+function osPcOrig(p){if(p.k==='sc')return 'Sem cadastro';const st=p.id?stById(p.id):null;
+  if(p.k==='pl'){const c=st?(stAlm(st)||(stCod(st)!=='—'?stCod(st):'')):(p.cod||'');return 'Do plano'+(c?' · '+c:'')}
+  let c=st?stAlm(st):'',r=st?refSt(st):'';if(!st)c=p.cod||'';if(r&&nzB(r)===nzB(c))r='';if(!c){c=r;r=''}
+  return 'Do estoque'+[c,r].filter(Boolean).map(x=>' · '+x).join('')}
 function osPecasHTML(arr,opt){opt=opt||{};return `${arr.map((p,i)=>`<div class="os-pc${p.k==='sc'?' sc':''}">${p.k==='sc'?(p.foto?`<span class="os-ft">${imgTag(p.foto)}</span>`:'<span class="os-ft">SEM FOTO</span>'):''}<div class="t">${esc(p.nome)}<small>${p.k==='sc'?'Sem cadastro':p.k==='pl'?'Do plano'+(p.cod?' · '+esc(p.cod):''):'Do estoque · '+esc(p.cod||'')}</small>${p.k==='est'?eqvAv(stById(p.id)):''}${opt.prev&&p.k!=='sc'?`<button type="button" class="os-sw" data-psub="${i}">Trocar por outro</button>`:''}</div>
     <button type="button" class="os-qb" data-pq="${i}:-1" aria-label="Diminuir">−</button><span class="os-qn">${nf(p.qtd,2)}</span><button type="button" class="os-qb" data-pq="${i}:1" aria-label="Aumentar">+</button></div>`).join('')}
   <div class="os-g2">${opt.prev?'<button type="button" class="os-ad" data-pprev>+ Adicionar item</button>':'<button type="button" class="os-ad" data-pest>+ Do estoque</button>'}<button type="button" class="os-ad am" data-psc>+ Sem cadastro</button></div>`}
@@ -7976,7 +7981,7 @@ function formOSEdit(id){const v=osById(id),u=osEu();nav('ose:'+id,()=>formOSEdit
    <label class="os-f"><span>O que aconteceu</span><textarea class="os-in" id="ed-aconteceu" rows="2">${esc(d.aconteceu??v.aconteceu)}</textarea></label>
    <label class="os-f"><span>O que foi feito</span><textarea class="os-in" id="ed-feito" rows="2">${esc(d.feito??v.feito)}</textarea></label>
    <div class="os-f"><span>Equipamento</span><div class="os-g2"><button type="button" class="os-op${(d.estado??v.estado)==='operando'?' on':''}" data-es="operando">Liberado</button><button type="button" class="os-op${(d.estado??v.estado)==='parado'?' onr':''}" data-es="parado">Parado</button></div></div>
-   <div class="os-f"><span>Pecas</span>${atuais.map(p=>`<div class="os-pc${p.k==='sc'?' sc':''}"><span class="t">${esc(p.nome)} · ${nf(p.qtd,2)}<small>${p.k==='sc'?'Sem cadastro':'Do estoque'}${v.conf[p.pk]?' · ja conferida':''}</small></span>${v.conf[p.pk]?'':`<button type="button" class="os-qb" data-rpk="${esc(p.pk)}" aria-label="Tirar">×</button>`}</div>`).join('')}${osPecasHTML(d.pecas)}</div>
+   <div class="os-f"><span>Pecas</span>${atuais.map(p=>`<div class="os-pc${p.k==='sc'?' sc':''}"><span class="t">${esc(p.nome)} · ${nf(p.qtd,2)}<small class="os-pck">${esc(osPcOrig(p))}${v.conf[p.pk]?' · ja conferida':''}</small></span>${v.conf[p.pk]?'':`<button type="button" class="os-qb" data-rpk="${esc(p.pk)}" aria-label="Tirar">×</button>`}</div>`).join('')}${osPecasHTML(d.pecas)}</div>
    <div class="os-f"><span>Fotos</span>${fts.length?`<div class="os-fts">${fts.map(f=>`<button type="button" data-rft="${esc(f)}" aria-label="Tirar foto">${imgTag(f)}</button>`).join('')}</div><small class="os-mut">Toque numa foto para tirar.</small>`:''}${osFotosHTML(d.fotos)}</div></form>`,
   foot:`<button class="btn pri" form="oed">Salvar</button>`,
   mount:sh=>{const ler=()=>{['data','hor','aconteceu','feito'].forEach(c=>{d[c]=sh.querySelector('#ed-'+c).value})};

@@ -8288,10 +8288,6 @@ function abrirCopia(){
       sy.textContent='Sincronizado';sy.className='sync on';if(!sheetOpen)render();else refreshSheet()},
     err=>{sy.textContent='Sem sincronia';sy.className='sync off';console.error(err)});
   db.doc('config/equivalencias').onSnapshot(d=>{S.equiv=(d.exists&&d.data().pares)||[];if(!sheetOpen)render();else refreshSheet()},err=>console.error(err));
-  /* correcao pedida em 24/10: RE-04 veio zerada de fabrica e ainda nao tem preventiva -> conta do zero */
-  const fixRE04=()=>{try{if(localStorage.getItem('frota.fixRE04'))return}catch(e){}if(!(S.loaded.e&&S.loaded.t)){setTimeout(fixRE04,2000);return}
-    const e=eqById('RE-04');if(e&&!e.novo0&&semPrev(e)){const upd={novo0:true,itens:(e.itens||[]).map(i=>i.reprog?i:{...i,ultimaH:'',ultimaData:'',proxH:''})};db.doc('equipamentos/RE-04').update(upd).catch(()=>{})}
-    try{localStorage.setItem('frota.fixRE04','1')}catch(e){}};setTimeout(fixRE04,2500);
   db.doc('config/listas').onSnapshot(d=>{applyCfg(d.exists?d.data():null);S.loaded.c=1;if(!sheetOpen)render();else refreshSheet()},err=>{S.loaded.c=1;console.error(err)});
   $('#fab').hidden=ehMec();
   if(OS_ON){const osRd=()=>{_osC.os=null;if(!sheetOpen)render();else{const k=(NAV[NAV.length-1]||{}).key||'';if(/^(osl|os:)/.test(k)&&!document.querySelector('#sheet form')){const t=NAV[NAV.length-1];const b=$('#sheet .sh-body'),y=b?b.scrollTop:0;t.fn();const nb=$('#sheet .sh-body');if(nb)nb.scrollTop=y}}};

@@ -1650,11 +1650,13 @@ textarea.os-in{resize:none;line-height:1.4}.os-in:focus{border-color:var(--accen
 .chk.pick .s{display:block;min-width:0;max-width:100%}.chk.pick .s .pill{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
 .seg button{padding-left:4px;padding-right:4px;line-height:1.15}
 .mc-bt .mc-nv{width:100%;height:44px;justify-content:center;background:var(--surface);border:1px solid #cdd5e1;box-shadow:none;border-radius:14px;color:var(--accent)}.mc-bt .mc-es{justify-content:center}
+/* item 56 */
+.far-vp{color:var(--muted);font-weight:400;font-size:12.5px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.__APPV='v439'</script>
-<script src="config.js?v=cb8650311b"></script>
-<script src="shim.js?v=cb8650311b"></script>
+<script>window.__APPV='v440'</script>
+<script src="config.js?v=5a1c0e4008"></script>
+<script src="shim.js?v=5a1c0e4008"></script>
 </head>
 <body>
 
@@ -3406,9 +3408,9 @@ function farRel(){
 function farRelDados(P){
   const eqSet=P.eqT==='esc'?new Set(P.eqs):null,okE=e=>e&&(!eqSet||eqSet.has(e.id)),pr=rgPerDe(P);
   const nm=e=>[e.desc||e.tipo,[e.marca,e.modelo].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
-  const L=S.trocas.filter(t=>t.tipo==='filtro_ar'&&(P.fsub==='todos'||t.sub===P.fsub)&&(t.data||'')>=pr.de&&(t.data||'')<=pr.ate&&okE(eqById(t.equipId))).sort((a,b)=>(b.data||'').localeCompare(a.data||'')||byCode(eqById(a.equipId),eqById(b.equipId)));
+  const L=farTodas().filter(t=>(P.fsub==='todos'||t.sub===P.fsub)&&(t.data||'')>=pr.de&&(t.data||'')<=pr.ate&&okE(eqById(t.equipId))).sort((a,b)=>(b.data||'').localeCompare(a.data||'')||byCode(eqById(a.equipId),eqById(b.equipId)));
   const rows=[];L.forEach(t=>{const e=eqById(t.equipId)||{};
-    rows.push({c:[fdate(t.data),e.codigo||'—',nm(e),t.sub==='Ar condicionado'?'Ar cond.':t.sub||'—',t.servico||'Troca',nf(t.horimetro,1)],b:[1]});
+    rows.push({c:[fdate(t.data),e.codigo||'—',nm(e),t.sub==='Ar condicionado'?'Ar cond.':t.sub||'—',t.via?'Via preventiva':t.servico||'Troca',nf(t.horimetro,1)],b:[1]});
     if(P.itens)itensInforme(t).filter(i=>Number(i.qtd)>0).forEach(i=>rows.push({c:[`${nf(i.qtd,2)} ${i.un||''} · ${i.desc||itNome(i)||'Item'}${i.espec?' · '+i.espec:''}`],k:'s',sp:true}))});
   const blocks=[{t:'Filtros de ar',cols:[{t:'DATA',w:56},{t:'TAG',w:56},{t:'EQUIPAMENTO',w:0},{t:'FILTRO',w:62},{t:'SERVICO',w:70},{t:'HORIMETRO',w:62,al:'r'}],rows,vazio:'Nenhum filtro de ar no periodo e filtro escolhidos.'}];
   const K=[['Registros',nf(L.length)],['Equipamentos',nf(new Set(L.map(t=>t.equipId)).size)],['Motor',nf(L.filter(t=>t.sub==='Motor').length)],['Ar condicionado',nf(L.filter(t=>t.sub==='Ar condicionado').length)]];
@@ -4121,10 +4123,10 @@ const pvSec=(k,t,n,body)=>{const o=!!S.pv[k];return `<div class="pvs"><button ty
 const diasAtras=d=>{if(!d)return'';const n=Math.round((new Date(today()+'T12:00')-new Date(d+'T12:00'))/864e5);return n<=0?'hoje':n===1?'ha 1 dia':`ha ${n} dias`};
 /* Manutencoes › Filtros de ar: so os filtros de ar (troca por avaliacao, sem cronograma); historico com a ultima troca de cada equipamento */
 function vFar(){
-  const last={};S.trocas.forEach(t=>{if(t.tipo!=='filtro_ar')return;const c=last[t.equipId];if(!c||(t.data||'')>(c.data||'')||((t.data||'')===(c.data||'')&&t.horimetro>c.horimetro))last[t.equipId]=t});
+  const last={};farTodas().forEach(t=>{const c=last[t.equipId];if(!c||(t.data||'')>(c.data||'')||((t.data||'')===(c.data||'')&&t.horimetro>c.horimetro))last[t.equipId]=t});
   const hist=Object.values(last).filter(t=>eqById(t.equipId)).sort((a,b)=>(b.data||'').localeCompare(a.data||'')||byCode(eqById(a.equipId),eqById(b.equipId)));
   const row=t=>{const e=eqById(t.equipId);
-    return `<button class="tq" data-farh="${esc(t.equipId)}"><span class="tq-c">${esc(e.codigo)}</span><span class="tq-m">${esc(t.sub==='Ar condicionado'?'Ar cond.':t.sub||'')}</span><span class="hz-l">${fdate(t.data)}</span>${I.chev}</button>`};
+    return `<button class="tq" data-farh="${esc(t.equipId)}"><span class="tq-c">${esc(e.codigo)}</span><span class="tq-m">${esc(t.sub==='Ar condicionado'?'Ar cond.':t.sub||'')}${t.via?'<span class="far-vp"> · via preventiva</span>':''}</span><span class="hz-l">${fdate(t.data)}</span>${I.chev}</button>`};
   return `<div class="tb" style="justify-content:center"><button class="btn dark sm" data-a="new-far">${AIR_IC}<span>Registrar filtro de ar</span></button><button class="btn sm" data-a="rel-far">${RG_IC}<span>Relatorio</span></button></div>`+
   `<section class="tsec pvs"><h3 class="tsec-h"><span>Historico</span><em>${hist.length}</em></h3><p class="pv-note">Ultima troca de cada equipamento. Toque para ver todas.</p>${hist.length?`<div class="tsec-l">${hist.map(row).join('')}</div>`:'<div class="empty"><b>Nenhum filtro de ar registrado</b>As trocas lancadas aparecem aqui.</div>'}</section>`;
 }
@@ -5581,7 +5583,23 @@ function formFiltroAr(eqId,sub,osId){
 /* mesmo item mesmo com prefixo diferente na referencia (11110175 = VOE11110175) */
 /* filtro de ar (motor/cabine/ar condicionado) e trocado quando avaliado, nao por intervalo: nunca entra no plano de preventiva.
    Reconhecido pelo nome; o filtro do ar respiro fica fora desta regra (continua na preventiva). */
-const ehFiltroAr=n=>{const s=String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return !/respiro/.test(s)&&/filtro (de |do |da )?ar\b|ar condicionado/.test(s)};
+/* item 56: tambem "A/C" e "cabine"; sempre com "filtro" no nome (Mario, 01/12: correia do ar condicionado nao entra); tipo: ar condicionado / A/C / cabine = Ar condicionado, senao Motor */
+const farN=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const ehFiltroAr=n=>{const s=farN(n);return /filtro/.test(s)&&!/respiro/.test(s)&&/filtro (de |do |da )?ar\b|ar condicionado|(^|[^a-z0-9])a\/c([^a-z0-9]|$)|cabine/.test(s)};
+const farSub=n=>/ar condicionado|(^|[^a-z0-9])a\/c([^a-z0-9]|$)|cabine/.test(farN(n))?'Ar condicionado':'Motor';
+const farPlIt=i=>!!i&&!i.virt&&ehFiltroAr(itNome(i)+' '+(i.desc||''));
+const farSubIt=i=>farSub(itNome(i)+' '+(i.desc||''));
+/* item 56: filtro de ar que saiu numa preventiva conta como troca de filtro de ar (so leitura; nada e regravado).
+   Reconhece pelo nome (item do estoque, senao nome da peca) ou por ser item de filtro de ar do plano (ou equivalente dele). */
+function farPrevSub(e,j){const st=j.estoqueId&&stById(j.estoqueId),nm=st?st.desc:(j.desc||'');if(ehFiltroAr(nm))return farSub(nm);
+  const pl=((e&&e.itens)||[]).filter(farPlIt),p=(j.pid&&pl.find(i=>i.pid===j.pid))||(st&&pl.find(i=>itEqvSt(i,st)));return p?farSubIt(p):''}
+function farViaPrev(eqId){const real=new Set(S.trocas.filter(t=>t.tipo==='filtro_ar').map(t=>[t.equipId,t.sub,t.data,Number(t.horimetro)].join('|'))),out=[];
+  S.trocas.forEach(t=>{if(['filtro_ar','reprog','hmtroca','informada'].includes(t.tipo)||(eqId&&t.equipId!==eqId))return;const e=eqById(t.equipId),g={};
+    (t.itens||[]).forEach(j=>{const sb=farPrevSub(e,j);if(sb)(g[sb]=g[sb]||[]).push(j)});
+    Object.keys(g).forEach(sb=>{if(real.has([t.equipId,sb,t.data,Number(t.horimetro)].join('|')))return;
+      out.push({id:'pv:'+t.id+':'+sb,via:t.id,tipo:'filtro_ar',sub:sb,servico:'Troca',equipId:t.equipId,data:t.data,horimetro:t.horimetro,...(t.hmConv!=null?{hmConv:t.hmConv}:{}),ajuste:!!t.ajuste,resp:t.resp||'',itens:g[sb],ts:t.ts})})});
+  return out}
+const farTodas=eqId=>[...S.trocas.filter(t=>t.tipo==='filtro_ar'&&(!eqId||t.equipId===eqId)),...farViaPrev(eqId)];
 const codeEq=(a,b)=>{const A=nzCod(a),B=nzCod(b);if(!A||!B)return false;return A===B||(Math.min(A.length,B.length)>=6&&(A.endsWith(B)||B.endsWith(A)))};
 const stCodes=s=>[stCod(s),s.codigo,s.ref].filter(Boolean);
 const itMatchSt=(it,s)=>!!(it&&s)&&(it.estoqueId===s.id||[it.espec,itCod(it)].some(c=>c&&stCodes(s).some(x=>codeEq(c,x))));
@@ -5688,7 +5706,7 @@ function formTroca(eqId,osId){
       let h=np.map(p=>`<div class="cc-r bad"><span class="main"><b>${esc(p.nome)} · ${nf(p.qtd,2)}</b><small>Nao e preventiva · retire pelo Editar OS</small></span><button type="button" class="btn sm" data-cced>Editar OS</button></div>`).join('');
       its.forEach(i=>{const c=on.get(i.pid),P=esc(i.pid),K='p:'+i.pid;
         if(c){const man=!!c.dataset.man,st=c.dataset.sid&&stById(c.dataset.sid),same=!st||itMatchSt(i,st),cd=cdOf(i.pid),pc=itCodPl(i),jaEq=!!(pc&&cd&&(nzCod(pc)===nzCod(cd)||eqvDec(pc,cd)==='eq'||(st&&eqvGrupo(st).some(x=>itMatchSt(i,x))))),rf=st?refSt(st):cd||refIt(i);
-          h+=`<div class="cc-r ok${man?' man':''}"${man?` data-ccop="${P}" role="button" tabindex="0"`:mk(K)}><span class="main"><b>✓ ${esc(itNome(i))}</b><small>${refH(rf)} · ${man?'trocado por este':same?'mesmo item':'equivalente'}${man?'':cr(K)}</small>${lg(K)}</span>${man||pksL(K).length?I.chev:''}</div>`;
+          h+=`<div class="cc-r ok${man?' man':''}"${man?` data-ccop="${P}" role="button" tabindex="0"`:mk(K)}><span class="main"><b>✓ ${esc(itNome(i))}</b><small>${refH(rf)} · ${man?'trocado por este':farPlIt(i)?'filtro de ar':same?'mesmo item':'equivalente'}${man?'':cr(K)}</small>${lg(K)}</span>${man||pksL(K).length?I.chev:''}</div>`;
           if(man&&ccOpen===i.pid)h+=`<div class="cc-x">${jaEq||!pc||!cd?'':`<button type="button" class="btn sm" data-cceq="${P}">Gravar como equivalente</button>`}<button type="button" class="btn sm" data-ccun="${P}">Desfazer ligacao</button></div>`;
           if(!man)h+=acts(K)}
         else{h+=`<div class="cc-r pen"><span class="main"><b>${esc(itNome(i))}</b><small>${refH(refIt(i))} · Pendente · mantem a programacao</small></span>${sobra.length?`<button type="button" class="btn sm" data-cctp="${P}">Trocado por...</button>`:''}</div>`;
@@ -5812,6 +5830,9 @@ function formTroca(eqId,osId){
         const lig=it.estoqueId||c.dataset.sid||(S.estoque.find(s=>!isKit(s)&&itMatchSt({...it,estoqueId:'',espec:cd||it.espec},s))||{}).id||'';
         return {...it,estoqueId:lig,usado:q===''?0:Number(q),espec:cd||it.espec||'',ivEsc:ivI?ivVal(ivI.value):undefined,man:!!c.dataset.man}});
       const avul=extras.map(x=>({pid:isKit(x.s)||x.kit||ehFiltroAr(x.s.desc)?'':novoPid(),desc:x.s.desc,espec:stCod(x.s),usado:Number(x.q)||0,un:isKit(x.s)?'kit':x.s.un||'un',estoqueId:x.s.id,tipo:x.s.tipo||'',ivEsc:isKit(x.s)||x.kit||ehFiltroAr(x.s.desc)?undefined:ivVal(x.iv??((e.ivEnc||{})[x.s.id]??''))}));
+      /* item 56: item adicionado (fora das linhas do plano) que e o mesmo ou equivalente de um filtro de ar do plano liga a esse item (nao vira item novo no plano) */
+      {const us=new Set(picked.map(p=>p.pid));avul.forEach(a=>{if(!a.estoqueId)return;const st=stById(a.estoqueId);if(!st||isKit(st))return;
+        const pl=(e.itens||[]).filter(i=>farPlIt(i)&&!us.has(i.pid)),p=pl.find(i=>itMatchSt(i,st))||pl.find(i=>itEqvSt(i,st));if(p){a.pid=p.pid;a.far=1;us.add(p.pid)}})}
       if(dupC()){dupStop(dupB);return}
       if(!picked.length&&!avul.length){toast('Marque pelo menos um item.');return}
       const h0=Number(hm.value),dt=sh.querySelector('#t-dt').value;
@@ -5864,12 +5885,14 @@ function formTroca(eqId,osId){
         /* peca diferente da do plano (marcada como "Diferentes") nao cumpre o item: ele continua pendente */
         const cumpre=new Set(picked.filter(p=>{if(p.man)return true;const pc=(e.itens.find(i=>i.pid===p.pid)||{}).espec;return !pc||!p.espec||nzCod(pc)===nzCod(p.espec)||eqvDec(pc,p.espec)!=='dif'}).map(p=>p.pid));
         const ivOf={};picked.forEach(p=>{if(p.ivEsc!==undefined)ivOf[p.pid]=p.ivEsc});
-        const upd={itens:e.itens.map(i=>{if(ids.has(i.pid)&&cumpre.has(i.pid)){const v=ivOf[i.pid];return v===undefined?{...i,ultimaH:h,ultimaData:dt,proxH:proxV,reprog:''}:{...i,ultimaH:h,ultimaData:dt,proxH:ivProx(v,h,proxV),reprog:'',ivSel:v,ivDef:true}}return rpM[i.pid]?rpApply(i,rpM[i.pid]):i})};
+        const farIds=new Set(avul.filter(a=>a.far).map(a=>a.pid));
+        /* item 56: filtro de ar do plano anda igual ao registro de Filtro de ar (proxima pela avaliacao/intervalo do item) */
+        const upd={itens:e.itens.map(i=>{if(farIds.has(i.pid)||(ids.has(i.pid)&&cumpre.has(i.pid)&&farPlIt(i)))return {...i,ultimaH:h,ultimaData:dt,proxH:'',reprog:''};if(ids.has(i.pid)&&cumpre.has(i.pid)){const v=ivOf[i.pid];return v===undefined?{...i,ultimaH:h,ultimaData:dt,proxH:proxV,reprog:''}:{...i,ultimaH:h,ultimaData:dt,proxH:ivProx(v,h,proxV),reprog:'',ivSel:v,ivDef:true}}return rpM[i.pid]?rpApply(i,rpM[i.pid]):i})};
         /* itens adicionados (fora do plano, exceto kits) passam a seguir o proprio intervalo no plano do equipamento */
-        avul.filter(a=>a.pid).forEach(a=>{const v=a.ivEsc;const base=proxV;
+        avul.filter(a=>a.pid&&!a.far).forEach(a=>{const v=a.ivEsc;const base=proxV;
           upd.itens.push({pid:a.pid,desc:a.desc,espec:a.espec,estoqueId:a.estoqueId,qtd:a.usado,un:a.un,tipo:a.tipo||'outro',intervalo:'',ultimaH:h,ultimaData:dt,proxH:ivProx(v,h,base),reprog:'',ivSel:v,ivDef:true})});
         /* oleo aplicado com a mesma referencia de outro oleo do plano: o novo substitui o anterior (sai do plano) */
-        {const apl=new Set([...[...ids].filter(p=>cumpre.has(p)),...avul.filter(a=>a.pid).map(a=>a.pid)]);
+        {const apl=new Set([...[...ids].filter(p=>cumpre.has(p)),...avul.filter(a=>a.pid&&!a.far).map(a=>a.pid)]);
           const novos=upd.itens.filter(i=>apl.has(i.pid)&&ehOleo(i)),refs=new Map(novos.map(i=>[oleoRef(i),i]).filter(x=>x[0]));
           if(refs.size){const fora=upd.itens.filter(i=>!apl.has(i.pid)&&ehOleo(i)&&refs.has(oleoRef(i)));
             fora.forEach(o=>{const n=refs.get(oleoRef(o));if(n&&(n.ivSel===''||n.ivSel==null)&&o.ivSel!==''&&o.ivSel!=null){n.ivSel=o.ivSel;n.ivDef=true}});
@@ -5910,7 +5933,8 @@ async function trExcluir(t){const e=eqById(t.equipId);
     const outras=S.trocas.filter(x=>x.id!==t.id&&x.equipId===e.id&&x.tipo!=='hmtroca'&&x.tipo!=='reprog').sort((a,b)=>(b.data||'').localeCompare(a.data||'')||(b.ts||0)-(a.ts||0));
     let mud=false;const its=(e.itens||[]).map(i=>{const liga=pids.has(i.pid)||(t.tipo==='filtro_ar'&&ehFiltroAr(itNome(i)+' '+(i.desc||'')));
       if(!liga||i.ultimaH===''||i.ultimaH==null||Number(i.ultimaH)!==Number(effO))return i;
-      const ant=outras.find(x=>(x.data||'')<=(t.data||'')&&(pids.has(i.pid)?(x.itens||[]).some(j=>j.pid===i.pid):trGrp(x)===grp));
+      const fs=farPlIt(i)?farSubIt(i):'';/* item 56 */
+      const ant=outras.find(x=>(x.data||'')<=(t.data||'')&&((x.itens||[]).some(j=>j.pid&&j.pid===i.pid)||(pids.has(i.pid)?!!fs&&x.tipo==='filtro_ar'&&x.sub===fs:trGrp(x)===grp)));
       mud=true;if(!ant)return {...i,ultimaH:'',ultimaData:'',proxH:''};const h2=Number(ant.hmConv??ant.horimetro);return {...i,ultimaH:h2,ultimaData:ant.data||'',proxH:ivProx(i.ivSel,h2,'')}});
     if(mud)await S.db.doc('equipamentos/'+e.id).update({itens:its})}
   if(!t.ajuste)for(const[sid,q]of Object.entries(pecasUsadas(t))){const x=stById(sid);if(!x||!(q>0))continue;const saldo=Math.round(((Number(x.qtd)||0)+q)*10)/10;
@@ -6377,9 +6401,9 @@ function openHistEq(eqId,modo){
   nav('hq:'+eqId+(modo?':'+modo:''),()=>openHistEq(eqId,modo));
   const e=eqById(eqId);if(!e){goBack();return}
   /* modo: 'ar' so filtros de ar; 'prev' tudo menos filtros de ar; sem modo, tudo */
-  const ts=S.trocas.filter(x=>x.equipId===eqId&&(modo==='ar'?x.tipo==='filtro_ar':modo==='prev'?x.tipo!=='filtro_ar':true)).sort((a,b)=>(b.data||'').localeCompare(a.data||'')||(Number(b.horimetro)||0)-(Number(a.horimetro)||0));
+  const ts=(modo==='ar'?farTodas(eqId):S.trocas.filter(x=>x.equipId===eqId&&(modo==='prev'?x.tipo!=='filtro_ar':true))).sort((a,b)=>(b.data||'').localeCompare(a.data||'')||(Number(b.horimetro)||0)-(Number(a.horimetro)||0));
   openSheet({title:esc(e.codigo),sub:modo==='ar'?'Filtros de ar trocados':'Preventivas realizadas',
-  body:ts.length?`<div class="tsec-l">${ts.map(t=>`<button class="tq" data-tr="${esc(t.id)}"><span class="tq-c" style="min-width:auto">${fdate(t.data)}</span>${t.tipo==='informada'?INFS:t.tipo==='filtro_ar'?ARB(t):t.ajuste?AJS:''}<span class="tq-m">${t.tipo==='informada'?'informada':t.tipo==='filtro_ar'?'':t.tipo==='reprog'?'reprogramacao':t.tipo==='hmtroca'?'troca de horimetro':''}</span><span class="hh-hm num">${nf(t.horimetro,2)} h</span>${I.chev}</button>`).join('')}</div>`:'<div class="empty">Nenhuma preventiva registrada.</div>',
+  body:ts.length?`<div class="tsec-l">${ts.map(t=>`<button class="tq" data-tr="${esc(t.via||t.id)}"><span class="tq-c" style="min-width:auto">${fdate(t.data)}</span>${t.tipo==='informada'?INFS:t.tipo==='filtro_ar'?ARB(t):t.ajuste?AJS:''}<span class="tq-m">${t.tipo==='informada'?'informada':t.via?'<span class="far-vp">via preventiva</span>':t.tipo==='filtro_ar'?'':t.tipo==='reprog'?'reprogramacao':t.tipo==='hmtroca'?'troca de horimetro':''}</span><span class="hh-hm num">${nf(t.horimetro,2)} h</span>${I.chev}</button>`).join('')}</div>`:'<div class="empty">Nenhuma preventiva registrada.</div>',
   mount:sh=>{sh.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>openTroca(b.dataset.tr));sh.querySelectorAll('[data-osv]').forEach(b=>b.onclick=()=>openOS(b.dataset.osv))}});
 }
 function openTroca(id){

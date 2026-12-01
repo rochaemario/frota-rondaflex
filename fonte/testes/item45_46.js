@@ -44,11 +44,11 @@ const shot=(p,n)=>p.screenshot({path:`${OUT}/${n}.png`});
 let p=await abre(ADM);
 // ---------------- item 46
 await p.evaluate(()=>{const T=__T();T.S.focus='manut';T.render()});await W(p,500);
-const pac=await p.evaluate(()=>{const h=[...document.querySelectorAll('.tsec-h')].find(x=>/Planos a completar/.test(x.innerText));if(!h)return null;const sec=h.closest('section');return {t:h.innerText.replace(/\s+/g,' '),rows:[...sec.querySelectorAll('[data-sif]')].map(r=>r.innerText.replace(/\s+/g,' ').trim())}});
+const pac=await p.evaluate(()=>{const h=document.querySelector('[data-pvt="si"]');if(!h)return null;h.click();const sec=document.querySelector('[data-pvp="si"]');return {t:'Planos a completar '+h.innerText.replace(/\s+/g,' ').replace(/^\D+/,''),rows:[...sec.querySelectorAll('[data-sif]')].map(r=>r.innerText.replace(/\s+/g,' ').trim())}});
 R('46 secao "Planos a completar · N"',pac&&pac.t,!!pac&&/Planos a completar 4/.test(pac.t));
 R('46 linhas em ordem pela TAG, motivos',pac&&pac.rows,!!pac&&JSON.stringify(pac.rows)===JSON.stringify(['CB-01 Sem plano','MN-02 2 itens sem intervalo','PC-01 2 itens sem intervalo','TE-01 1 item usa a ficha']));
 R('46 sem "Sem intervalo na ficha"',await p.evaluate(()=>!/Sem intervalo na ficha/.test(document.querySelector('#app').innerText)));
-await p.evaluate(()=>{const h=[...document.querySelectorAll('.tsec-h')].find(x=>/Planos a completar/.test(x.innerText));h.scrollIntoView({block:'start'})});await shot(p,'46_lista');
+await p.evaluate(()=>{document.querySelector('.seg.pvt').scrollIntoView({block:'start'})});await shot(p,'46_lista');
 await ck(p,'[data-sif="TE-01"]');await W(p,700);
 R('46 toque abre o plano (Editar equipamento, parte Preventivas)',await p.evaluate(()=>{const x=document.querySelector('#sheet #fe-prev'),b=document.querySelector('#sheet .sh-body');if(!x||!b)return false;const d=x.getBoundingClientRect().top-b.getBoundingClientRect().top;return /Editar equipamento/.test(document.querySelector('#sheet .sh-tt').innerText)&&d>=-2&&d<40}));
 await shot(p,'46_plano');

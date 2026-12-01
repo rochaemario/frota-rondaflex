@@ -19,7 +19,7 @@ const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:
 await ctx.route('http://app.test/**',r=>r.fulfill({contentType:'text/html',body:page({uid:'adm',papel:'admin',nome:'Mario'})}));await p.goto('http://app.test/');await p.waitForTimeout(1600);
 const W=ms=>p.waitForTimeout(ms||400);const shot=n=>p.screenshot({path:`${OUT}/${n}.png`});
 await p.evaluate(()=>{const T=__T();T.S.focus='manut';T.render()});await W(500);
-const cron=await p.evaluate(()=>{const h=[...document.querySelectorAll('.tsec-h')].find(x=>/Cronograma/.test(x.innerText));return [...h.closest('section').querySelectorAll('[data-cron]')].map(r=>({t:r.innerText.replace(/\s+/g,' ').trim(),c:r.querySelector('.pill').className}))});
+const cron=await p.evaluate(()=>{const h=document.querySelector('[data-pvp="cron"]');return [...h.querySelectorAll('[data-cron]')].map(r=>({t:r.innerText.replace(/\s+/g,' ').trim(),c:r.querySelector('.pill').className}))});
 R('cronograma: ordem e textos',cron.map(x=>x.t));
 R('sem leitura no topo (CB-02, CB-09) e depois vencida TE-01',null,JSON.stringify(cron.map(x=>x.t.split(' ')[0]))===JSON.stringify(['CB-02','CB-09','TE-01','PC-02']));
 R('pilula "Sem leitura" vermelha',null,cron[0].t==='CB-02 Sem leitura'&&cron[1].t==='CB-09 Sem leitura'&&/bad/.test(cron[0].c)&&/bad/.test(cron[1].c));

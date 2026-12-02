@@ -5773,9 +5773,11 @@ function formTroca(eqId,osId){
       formTroca.draft={...d,chk,ex,sid,man,src:SRC,cor:COR};sh._restore();
       extras.forEach(x=>{const m=ivM.get(x.s.id);if(m){x.iv=m[0];x.ivOk=m[1]}});drawX();if(bd)bd.scrollTop=y};
     box.addEventListener('change',()=>{vis();drawPlan();drawX()});
-    sh.addEventListener('click',ev=>{const h=ev.target.closest('[data-trh]');if(!h||ev.target.closest('input,select,button:not([data-trh])'))return;const r=h.closest('.tr-i'),b=r.querySelector('.tr-b'),o=b.hidden;b.hidden=!o;r.classList.toggle('op',o);h.setAttribute('aria-expanded',o);
+    /* item 60: ouvintes no corpo desta janela (nao no #sheet, que e o mesmo em todas as janelas e ficava com o ouvinte depois de fechar) */
+    const shB=sh.querySelector('.sh-body')||sh;
+    shB.addEventListener('click',ev=>{const h=ev.target.closest('[data-trh]');if(!h||ev.target.closest('input,select,button:not([data-trh])'))return;const r=h.closest('.tr-i'),b=r.querySelector('.tr-b'),o=b.hidden;b.hidden=!o;r.classList.toggle('op',o);h.setAttribute('aria-expanded',o);
       const xr=r.dataset.xrow;if(xr!=null){const x=extras[Number(xr)];if(x){o?xOpen.add(x.s.id):xOpen.delete(x.s.id)}}});
-    sh.addEventListener('keydown',ev=>{const h=ev.target.closest&&ev.target.closest('[data-trh]');if(h&&ev.target===h&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();h.click()}});
+    shB.addEventListener('keydown',ev=>{const h=ev.target.closest&&ev.target.closest('[data-trh]');if(h&&ev.target===h&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();h.click()}});
     const addPeca=st=>{const e2=eqById(sel.value);if(!e2){toast('Escolha o equipamento antes.');return}if(!st)return;
       if(isKit(st)){addKit(st);return}
       const ja=jaOnde(st);if(ja){/* item 59: soma 1 na linha que ja existe */

@@ -124,7 +124,7 @@ R('45 editar: linhas com referencia',await txt(p,'#et-l'),/Filtro hidraulico H12
 await ck(p,'#et-l .et-h[data-k="0"]');await W(p,200);R('45 editar: botao Trocar item (admin)',await txt(p,'#et-l .et-a'),/Trocar item/.test(await txt(p,'#et-l .et-a')));
 await ck(p,'#et-l [data-md="tk"]');await W(p,250);R('45 editar: pendentes do plano com referencia',await txt(p,'#et-l .et-b'),/Pendentes do plano Filtro de oleo LF3349/i.test(await txt(p,'#et-l .et-b')));
 await ck(p,'#et-l [data-tkp="p1"]');await W(p,300);const cf=await txt(p,'#et-tkc');
-R('45 editar: confirmacao explica estoque, plano e OS',cf,/Filtro hidraulico volta ao estoque \(\+1 un\)/.test(cf)&&/Filtro de oleo sai do estoque/.test(cf)&&/Filtro de oleo anda para 3\.880 h/.test(cf)&&/Filtro hidraulico fica sem troca anterior/.test(cf)&&/OS 0097 passa a mostrar Filtro de oleo/.test(cf)&&/Manter no plano Tirar do plano/.test(cf));
+R('45 editar: confirmacao explica estoque, plano e OS',cf,/Filtro hidraulico volta ao estoque \(\+1 un\)/.test(cf)&&/Filtro de oleo sai do estoque/.test(cf)&&/O plano da TE-02 vai mudar:/.test(cf)&&/Filtro de oleo passa a contar a troca de 20\/11: ultima troca 3\.500 h \(01\/09\) → 3\.880 h \(20\/11\)/.test(cf)&&/Filtro hidraulico: ultima troca 3\.880 h \(20\/11\) → sem troca anterior/.test(cf)&&/OS 0097 passa a mostrar Filtro de oleo/.test(cf)&&/Manter no plano Tirar do plano/.test(cf));
 await p.evaluate(()=>document.querySelector('#et-tkc').scrollIntoView({block:'center'}));await shot(p,'45_editar_conf');
 const s3=Object.fromEntries((await col(p,'estoque')).map(x=>[x.id,x.qtd]));
 await ck(p,'#et-tkc [data-tkgo="1"]');await W(p,1600);

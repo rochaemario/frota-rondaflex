@@ -1656,9 +1656,9 @@ textarea.os-in{resize:none;line-height:1.4}.os-in:focus{border-color:var(--accen
 .far-vp{color:var(--muted);font-weight:400;font-size:12.5px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.__APPV='v441'</script>
-<script src="config.js?v=6bff7dd76c"></script>
-<script src="shim.js?v=6bff7dd76c"></script>
+<script>window.__APPV='v442'</script>
+<script src="config.js?v=b3860f14ef"></script>
+<script src="shim.js?v=b3860f14ef"></script>
 </head>
 <body>
 
@@ -5625,6 +5625,21 @@ const PREV_T=['filtro','oleo','Aditivo','Graxa','Fluido'];
 const ehPrevSt=s=>!!s&&(isKit(s)||PREV_T.includes(s.tipo));
 const itEqvSt=(it,s)=>itMatchSt(it,s)||(!!s&&eqvGrupo(s).some(x=>itMatchSt(it,x)));
 const itCodPl=it=>it.espec||itCod(it)||(it.estoqueId&&stById(it.estoqueId)?stCod(stById(it.estoqueId)):'');
+/* item 58: peca x item do plano. 'ok' = mesmo item ou equivalente cadastrado (anda sem aviso); 'tp' = item do plano sem estoque e peca do mesmo tipo (so com confirmacao); 'dif' = outro item (nao mexe no plano) */
+const plTp=i=>{const k=stOfIt(i);if(k&&k.tipo)return k.tipo;if(i&&i.tipo&&i.tipo!=='outro')return i.tipo;const n=_na(itNome(i)+' '+((i&&i.desc)||''));return /OLEO/.test(n)?'oleo':/FILTRO|ELEMENTO/.test(n)?'filtro':/GRAXA/.test(n)?'Graxa':/FLUIDO/.test(n)?'Fluido':/ADITIVO/.test(n)?'Aditivo':''};
+const plCmp=(i,s)=>{if(!i||!s||isKit(s))return 'dif';if(itEqvSt(i,s))return 'ok';if(!stOfIt(i)&&s.tipo&&plTp(i)===s.tipo)return 'tp';return 'dif'};
+/* codigo digitado (fora do estoque) */
+const plCmpCod=(i,c)=>{if(!i||!c)return 'dif';const pc=itCodPl(i);if(pc&&(nzCod(pc)===nzCod(c)||eqvDec(pc,c)==='eq'))return 'ok';return stOfIt(i)?'dif':'tp'};
+const plDm=d=>d?fdate(d).slice(0,5):'—';
+const plUlt=i=>i.ultimaH===''||i.ultimaH==null?'sem troca':`${nf(i.ultimaH,2)} h (${plDm(i.ultimaData)})`;
+/* aviso amarelo antes de mudar o plano; L = linhas (texto ja escapado); so o admin confirma (os outros: Cancelar ou a opcao sem mudar o plano) */
+function plMudAsk(box,tag,L,ok,opt){opt=opt||{};const adm=trDelPode();
+  box.innerHTML=`<div class="eqv-ask plm-w"><b>O plano da ${esc(tag)} vai mudar:</b><ul class="tk-l plm-l">${L.map(z=>`<li>${z}</li>`).join('')}</ul>${adm?'':'<p class="note" style="margin:0">So o administrador confirma mudancas no plano.</p>'}
+    <div class="eqv-f"><button type="button" class="btn" data-plx>Cancelar</button>${adm?'<button type="button" class="btn pri" data-plok>Confirmar</button>':opt.sem?`<button type="button" class="btn pri" data-plsem>${esc(opt.sem)}</button>`:''}</div></div>`;
+  box.scrollIntoView({block:'center',behavior:'smooth'});
+  box.querySelector('[data-plx]').onclick=()=>{box.innerHTML='';opt.cancel&&opt.cancel()};
+  const o=box.querySelector('[data-plok]');if(o)o.onclick=()=>{box.innerHTML='';ok(true)};
+  const s2=box.querySelector('[data-plsem]');if(s2)s2.onclick=()=>{box.innerHTML='';ok(false)}}
 /* item 45: referencia do item (sem referencia: codigo almoxarifado); item do plano sem ligacao com o estoque: "Sem referencia" em cinza */
 const refSt=s=>s?(s.ref||s.codigo||s.alm||''):'';
 const refH=r=>r?`<span class="num">${esc(r)}</span>`:'<span class="cc-sr">Sem referencia</span>';
@@ -5668,7 +5683,7 @@ function formTroca(eqId,osId){
       box.innerHTML=its.length?its.map(row).join('')+'<div class="empty" id="t-none">Nenhum item no lancamento. Adicione pelo kit, pelos itens do plano ou pela busca.</div>':`<div class="empty"><b>Sem oleos e filtros no plano</b>Monte o plano pelo + › Editar cadastro › Equipamento para registrar trocas.</div>`;
       box.querySelectorAll('[data-ivp]').forEach(i=>{i.onclick=ev=>ev.stopPropagation()});
       box.querySelectorAll('[data-cd]').forEach(i=>{i.oninput=()=>{const p=i.dataset.cd,cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(p)}"]`),v=box.querySelector(`[data-cdv="${CSS.escape(p)}"]`);if(v)v.textContent=i.value.trim().toUpperCase();if(cb&&!cb.checked){cb.checked=true;box.dispatchEvent(new Event('change'))}}});
-      box.querySelectorAll('[data-trm]').forEach(b=>b.onclick=()=>{const p=b.dataset.trm,cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(p)}"]`);if(cb)cb.checked=false;const r=b.closest('.tr-i');r.classList.remove('op');r.querySelector('.tr-b').hidden=true;r.querySelector('[data-trh]').setAttribute('aria-expanded','false');box.dispatchEvent(new Event('change'));toast('Retirado do lancamento')});
+      box.querySelectorAll('[data-trm]').forEach(b=>b.onclick=()=>{const p=b.dataset.trm,cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(p)}"]`);if(cb){cb.checked=false;delete cb.dataset.man;delete cb.dataset.sid}const r=b.closest('.tr-i');r.classList.remove('op');r.querySelector('.tr-b').hidden=true;r.querySelector('[data-trh]').setAttribute('aria-expanded','false');box.dispatchEvent(new Event('change'));toast('Retirado do lancamento')});
       extras.length=0;drawX();
       /* kits que servem neste equipamento */
       const kb=sh.querySelector('#t-kits'),ks=vOS?[]:eqCompat(e).kits.slice();kb.hidden=!ks.length;
@@ -5779,7 +5794,9 @@ function formTroca(eqId,osId){
     const addPeca=st=>{const e2=eqById(sel.value);if(!e2){toast('Escolha o equipamento antes.');return}if(!st)return;
       if(isKit(st)){addKit(st);return}
       if(jaTem(st)){toast(`${st.desc} ja esta no lancamento`);return}
-      const it=(e2.itens||[]).find(i=>itMatchSt(i,st));
+      const chk0=pid=>{const c=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(pid)}"]`);return !!c&&c.checked};
+      let it=(e2.itens||[]).find(i=>itMatchSt(i,st))||(e2.itens||[]).find(i=>!i.virt&&!chk0(i.pid)&&itEqvSt(i,st));/* item 58: equivalente cadastrado vai para a linha do item do plano */
+      if(!it&&!vOS){const tp=(e2.itens||[]).filter(i=>!i.virt&&!chk0(i.pid)&&plCmp(i,st)==='tp');if(tp.length===1){it=tp[0];const cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(it.pid)}"]`);if(cb)cb.dataset.man='1'}}/* item do plano sem estoque: peca do mesmo tipo (confirma ao registrar) */
       if(it){const cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(it.pid)}"]`),cdI=box.querySelector(`[data-cd="${CSS.escape(it.pid)}"]`);
         if(cb)cb.dataset.sid=st.id;if(cdI){cdI.value=stCod(st);cdI.dispatchEvent(new Event('input'))}if(cb&&!cb.checked){cb.checked=true;box.dispatchEvent(new Event('change'))}
         const r=box.querySelector(`[data-row="${CSS.escape(it.pid)}"]`);r&&r.scrollIntoView({block:'center',behavior:'smooth'});toast(`${itNome(it)} adicionado`);return}
@@ -5844,7 +5861,7 @@ function formTroca(eqId,osId){
       if(vOS&&osNaoPrev(vOS,e).length){toast('Retire pelo Editar OS o que nao e preventiva');const c=sh.querySelector('#t-conc');c&&c.scrollIntoView({block:'start',behavior:'smooth'});return}
       if(vOS&&extras.some(x=>!isKit(x.s)&&!x.kit&&ehPrevSt(x.s)&&!ehFiltroAr(x.s.desc)&&!x.ivOk)){toast('Escolha o intervalo dos itens novos no plano');const c=sh.querySelector('#t-conc');c&&c.scrollIntoView({block:'start',behavior:'smooth'});return}
       const picked=[...box.querySelectorAll('input[type=checkbox]:checked')].map(c=>{const it=e.itens.find(i=>i.pid===c.dataset.pid);const q=box.querySelector(`[data-q="${CSS.escape(it.pid)}"]`).value;const cd=box.querySelector(`[data-cd="${CSS.escape(it.pid)}"]`).value.trim().toUpperCase();const ivI=box.querySelector(`[data-ivp="${CSS.escape(it.pid)}"]`);/* item do plano sem ligacao com o estoque: liga pelo codigo (mesmo item mesmo com prefixo diferente) para dar baixa */
-        const lig=it.estoqueId||c.dataset.sid||(S.estoque.find(s=>!isKit(s)&&itMatchSt({...it,estoqueId:'',espec:cd||it.espec},s))||{}).id||'';
+        const lig=c.dataset.sid||it.estoqueId||(S.estoque.find(s=>!isKit(s)&&itMatchSt({...it,estoqueId:'',espec:cd||it.espec},s))||{}).id||'';
         return {...it,estoqueId:lig,usado:q===''?0:Number(q),espec:cd||it.espec||'',ivEsc:ivI?ivVal(ivI.value):undefined,man:!!c.dataset.man}});
       const avul=extras.map(x=>({pid:isKit(x.s)||x.kit||ehFiltroAr(x.s.desc)?'':novoPid(),desc:x.s.desc,espec:stCod(x.s),usado:Number(x.q)||0,un:isKit(x.s)?'kit':x.s.un||'un',estoqueId:x.s.id,tipo:x.s.tipo||'',ivEsc:isKit(x.s)||x.kit||ehFiltroAr(x.s.desc)?undefined:ivVal(x.iv??((e.ivEnc||{})[x.s.id]??''))}));
       /* item 56: item adicionado (fora das linhas do plano) que e o mesmo ou equivalente de um filtro de ar do plano liga a esse item (nao vira item novo no plano) */
@@ -5859,7 +5876,7 @@ function formTroca(eqId,osId){
       if(proxV!==''&&proxV<=h){toast('A proxima precisa ser maior que o horimetro atual.');return}
       /* codigo diferente do usado na preventiva anterior: pergunta se sao equivalentes antes de registrar */
       const lastCod=pid=>{const pc=(e.itens.find(i=>i.pid===pid)||{}).espec;if(pc)return pc;const t=S.trocas.filter(t=>t.equipId===e.id&&t.tipo!=='filtro_ar'&&t.tipo!=='reprog'&&t.tipo!=='hmtroca'&&(t.itens||[]).some(i=>i.pid===pid&&i.espec)).sort((a,b)=>(b.data||'').localeCompare(a.data||''))[0];return t?t.itens.find(i=>i.pid===pid).espec:(e.itens.find(i=>i.pid===pid)||{}).espec||''};
-      const pend=picked.map(p=>({p,a:lastCod(p.pid),b:p.espec})).filter(x=>x.a&&x.b&&nzCod(x.a)!==nzCod(x.b)&&!eqvDec(x.a,x.b));
+      const pend=picked.map(p=>({p,a:lastCod(p.pid),b:p.espec})).filter(x=>x.a&&x.b&&nzCod(x.a)!==nzCod(x.b)&&!eqvDec(x.a,x.b)&&!x.p.man&&!(x.p.estoqueId&&stById(x.p.estoqueId)&&plCmp(e.itens.find(i=>i.pid===x.p.pid),stById(x.p.estoqueId))==='ok'&&nzCod(x.b)===nzCod(stCod(stById(x.p.estoqueId)))));
       if(pend.length&&!ev.eqvOk&&!vOS){const bx=sh.querySelector('#t-eqv'),dec={};
         bx.innerHTML=`<div class="eqv-ask"><b>Confirme antes de registrar</b><p class="note" style="margin:0">O codigo usado e diferente do codigo do plano. Para efeito de preventiva, eles se equivalem? Se sim, o item fica cumprido; se nao, continua pendente.</p>${pend.map((x,i)=>`<div class="eqv" data-i="${i}"><div class="eqv-h"><b>${esc(itNome(x.p))}</b></div>
           <div class="eqv-c"><div><small>no plano</small><span class="num">${esc(x.a)}</span></div><span class="eqv-ar">→</span><div><small>agora</small><span class="num">${esc(x.b)}</span></div></div>
@@ -5889,6 +5906,19 @@ function formTroca(eqId,osId){
         const go=rp=>{bx.innerHTML='';sh.querySelector('#ft').onsubmit({preventDefault(){},eqvOk:true,rpOk:true,rp})};
         bx.querySelector('[data-skip]').onclick=()=>go([]);goB.onclick=()=>go(read());
         return}
+      /* item 58: peca diferente ligada a item do plano, item novo no plano e oleo que sai do plano pedem confirmacao (so admin); sem confirmar, nada no plano muda */
+      const plDif=new Set(picked.filter(p=>{if(!p.man)return false;const P=e.itens.find(i=>i.pid===p.pid),x=p.estoqueId&&stById(p.estoqueId);return !x||plCmp(P,x)!=='ok'}).map(p=>p.pid));
+      const cum0=p=>{if(p.man)return true;const pc=(e.itens.find(i=>i.pid===p.pid)||{}).espec;return !pc||!p.espec||nzCod(pc)===nzCod(p.espec)||eqvDec(pc,p.espec)!=='dif'};
+      const oleoFora=()=>{const apl=new Set([...picked.filter(cum0).map(p=>p.pid),...avul.filter(a=>a.pid&&!a.far).map(a=>a.pid)]);
+        const nv=[...e.itens.filter(i=>apl.has(i.pid)),...avul.filter(a=>a.pid&&!a.far).map(a=>({desc:a.desc,espec:a.espec,estoqueId:a.estoqueId,tipo:a.tipo}))].filter(ehOleo),refs=new Map(nv.map(i=>[oleoRef(i),i]).filter(x=>x[0]));
+        return refs.size?e.itens.filter(i=>!apl.has(i.pid)&&ehOleo(i)&&refs.has(oleoRef(i))).map(o=>[o,refs.get(oleoRef(o))]):[]};
+      if(!ev.plOk){const Lp=[];
+        picked.filter(p=>plDif.has(p.pid)).forEach(p=>{const P=e.itens.find(i=>i.pid===p.pid),x=p.estoqueId&&stById(p.estoqueId);Lp.push(`<b>${esc(itNome(P))}</b> passa a contar a troca de ${plDm(dt)} com ${esc(x?x.desc:p.espec)}: ultima troca ${plUlt(P)} → ${nf(h,2)} h (${plDm(dt)})`)});
+        avul.filter(a=>a.pid&&!a.far).forEach(a=>{const v=a.ivEsc,px=ivProx(v,h,proxV);Lp.push(`<b>${esc(a.desc)}</b> entra no plano: ultima troca ${nf(h,2)} h (${plDm(dt)}), proxima ${px===''?(v==='aval'?'quando avaliado':'pelo intervalo do equipamento'):nf(px,2)+' h'}`)});
+        oleoFora().forEach(([o,n])=>Lp.push(`<b>${esc(itNome(o))}</b> sai do plano (no lugar: ${esc(itNome(n))})`));
+        if(Lp.length){plMudAsk(sh.querySelector('#t-eqv'),e.codigo,Lp,ok=>sh.querySelector('#ft').onsubmit({preventDefault(){},eqvOk:true,rpOk:true,rp:ev.rp,plOk:true,plSem:!ok}),{sem:'Registrar sem mudar o plano'});return}}
+      const plSem=!!ev.plSem;
+      if(plSem){picked.forEach(p=>{if(plDif.has(p.pid))p.pid=''});avul.forEach(a=>{if(!a.far)a.pid=''})}
       const rp=ev.rp||[],rpM={};rp.forEach(r=>rpM[r.pid]=r);
       const ok=await safe(async()=>{
         /* kit montado: todos os itens dele no lancamento e ha kit pronto no estoque */
@@ -5909,7 +5939,7 @@ function formTroca(eqId,osId){
         avul.filter(a=>a.pid&&!a.far).forEach(a=>{const v=a.ivEsc;const base=proxV;
           upd.itens.push({pid:a.pid,desc:a.desc,espec:a.espec,estoqueId:a.estoqueId,qtd:a.usado,un:a.un,tipo:a.tipo||'outro',intervalo:'',ultimaH:h,ultimaData:dt,proxH:ivProx(v,h,base),reprog:'',ivSel:v,ivDef:true})});
         /* oleo aplicado com a mesma referencia de outro oleo do plano: o novo substitui o anterior (sai do plano) */
-        {const apl=new Set([...[...ids].filter(p=>cumpre.has(p)),...avul.filter(a=>a.pid&&!a.far).map(a=>a.pid)]);
+        if(!plSem){const apl=new Set([...[...ids].filter(p=>cumpre.has(p)),...avul.filter(a=>a.pid&&!a.far).map(a=>a.pid)]);
           const novos=upd.itens.filter(i=>apl.has(i.pid)&&ehOleo(i)),refs=new Map(novos.map(i=>[oleoRef(i),i]).filter(x=>x[0]));
           if(refs.size){const fora=upd.itens.filter(i=>!apl.has(i.pid)&&ehOleo(i)&&refs.has(oleoRef(i)));
             fora.forEach(o=>{const n=refs.get(oleoRef(o));if(n&&(n.ivSel===''||n.ivSel==null)&&o.ivSel!==''&&o.ivSel!=null){n.ivSel=o.ivSel;n.ivDef=true}});
@@ -5983,19 +6013,44 @@ function formEditTroca(id){
         await S.db.doc('trocas/'+id).update({ajuste:vira})},vira?'Marcada como ajuste':'Ajuste desmarcado');if(ok){const t0=Date.now();while(Date.now()-t0<2000&&!!(S.trocas.find(x=>x.id===id)||{}).ajuste!==vira)await new Promise(r=>setTimeout(r,100));if(sh.isConnected){NAV.pop();formEditTroca(id)}}}};
     f.addEventListener('input',()=>cf.innerHTML='');
     /* pecas: linhas fechadas; um toque abre Editar (quantidade) ou Substituir (outra peca) */
-    const cur=its.map(i=>({espec:i.espec||(i.estoqueId&&stById(i.estoqueId)?stCod(stById(i.estoqueId)):''),qtd:i.qtd??0,sid:i.estoqueId||''}));
+    const cur=its.map(i=>({espec:i.espec||(i.estoqueId&&stById(i.estoqueId)?stCod(stById(i.estoqueId)):''),qtd:i.qtd??0,sid:i.estoqueId||'',lig:''}));
     let aberto=-1,modo='';const L=sh.querySelector('#et-l'),tirados=new Set();
     const codTx=k=>{const c=cur[k],x=c.sid&&stById(c.sid);return x?stCod(x):c.espec||'—'};
+    /* item 58: o plano so fica com a peca do mesmo item ou equivalente; o resto sai do plano (com confirmacao ao salvar) */
+    const plE=()=>(eqById(e.id)||e).itens||[],plOf=pid=>pid&&plE().find(j=>j.pid===pid);
+    const sbx=k=>codTx(k)!==cur0[k];
+    const cmpK=(k,P)=>{const c=cur[k],x=c.sid&&stById(c.sid);return x?plCmp(P,x):plCmpCod(P,c.espec)};
+    const efPid=k=>{const i=its[k],c=cur[k];if(c.lig)return c.lig==='-'?'':c.lig;if(i.pid&&cur.some((c2,m)=>m!==k&&c2.lig===i.pid))return '';if(!i.pid||!sbx(k))return i.pid||'';const P=plOf(i.pid);if(!P)return i.pid;return cmpK(k,P)==='dif'?'':i.pid};
+    /* linha ja gravada com peca que nao e o item do plano dela (ex.: oleo na linha do filtro) */
+    const mmK=k=>{const i=its[k],c=cur[k],x=c.sid&&stById(c.sid),P=i.pid&&plOf(i.pid);return !!(P&&x&&!isKit(x)&&!sbx(k)&&plCmp(P,x)==='dif')};
+    const lgCand=k=>{const c=cur[k],x=c.sid&&stById(c.sid);if(ar||(x&&isKit(x)))return [];const us=new Set(its.map((_,m)=>m===k||(mmK(m)&&!cur[m].lig)?'':efPid(m)).filter(Boolean));
+      return plE().filter(j=>!j.virt&&!us.has(j.pid)&&(x?plCmp(j,x)!=='dif':plCmpCod(j,c.espec)==='ok')).sort((a,b)=>_an(itNome(a),itNome(b)))};
+    const plCalc=()=>{const effO=t.hmConv??t.horimetro,eff=Number(effO),pids0=new Set((t.itens||[]).map(i=>i.pid).filter(Boolean)),pidsN=new Set(its.map((_,k)=>efPid(k)).filter(Boolean)),Lx=[],volta=[],anda=[];
+      [...pids0].filter(p=>!pidsN.has(p)).forEach(pid=>{const pi=plOf(pid);if(!pi||Number(pi.ultimaH)!==eff)return;
+        const ant=S.trocas.filter(x=>x.id!==id&&x.equipId===e.id&&x.tipo!=='hmtroca'&&x.tipo!=='reprog'&&(x.data||'')<=(t.data||'')&&(x.itens||[]).some(i=>i.pid===pid)).sort((a,b)=>(b.data||'').localeCompare(a.data||'')||(b.ts||0)-(a.ts||0))[0];
+        volta.push({pid,pi,ant});Lx.push(`<b>${esc(itNome(pi))}</b>: ultima troca ${plUlt(pi)} → ${ant?`${nf(ant.hmConv??ant.horimetro,2)} h (${plDm(ant.data)})`:'sem troca anterior'}`)});
+      its.forEach((i,k)=>{const c=cur[k];
+        if(c.lig&&c.lig!=='-'){const P=plOf(c.lig);if(!P)return;
+          if(P.ultimaH===''||P.ultimaH==null||(P.ultimaData||'')<(t.data||'')||((P.ultimaData||'')===(t.data||'')&&Number(P.ultimaH)<eff)){anda.push(P.pid);Lx.push(`<b>${esc(itNome(P))}</b> passa a contar a troca de ${plDm(t.data)}: ultima troca ${plUlt(P)} → ${nf(effO,2)} h (${plDm(t.data)})`)}
+          else Lx.push(`<b>${esc(itNome(P))}</b> fica ligado a esta troca; ultima troca continua ${plUlt(P)}`);return}
+        if(i.pid&&sbx(k)&&efPid(k)===i.pid){const P=plOf(i.pid),x=c.sid&&stById(c.sid);if(P&&cmpK(k,P)==='tp')Lx.push(`<b>${esc(itNome(P))}</b> continua contando a troca de ${plDm(t.data)} com ${esc(x?x.desc:c.espec)}`)}});
+      return {L:Lx,volta,anda}};
     const draw=()=>{if(!L)return;L.innerHTML=its.map((i,k)=>{const c=cur[k],x=c.sid&&stById(c.sid),op=aberto===k,ch=codTx(k)!==cur0[k],qch=Number(c.qtd)!==Number(i.qtd||0);
-      return `<div class="et-i${op?' op':''}"><button type="button" class="et-h" data-k="${k}" aria-expanded="${op}"><span class="et-n"><b>${esc(itNome(i))}</b><small>${refH(x?refSt(x):c.espec)}${x?'':' · fora do estoque'}${ch?` <em>substituiu ${esc(cur0[k])}</em>`:''}${i.novo?' <em>adicionado</em>':''}</small></span><span class="et-q num${qch?' mud':''}">${nf(c.qtd,2)} ${esc(i.un||'')}</span>${I.chev}</button>
+      const nm=(ch||c.lig)&&x?x.desc:itNome(i),un=(ch||c.lig)&&x?(isKit(x)?'kit':x.un||'un'):i.un||'',ep=efPid(k),lgP=c.lig&&plOf(c.lig),mm=mmK(k);
+      const pm=lgP?` <em>liga ao plano: ${esc(itNome(lgP))}</em>`:i.pid&&!ep?' <em>sai do plano</em>':mm?` <em>nao confere com o plano: ${esc(itNome(plOf(i.pid)))}</em>`:!ep&&!(x&&isKit(x))?' <em>fora do plano</em>':'';
+      return `<div class="et-i${op?' op':''}"><button type="button" class="et-h" data-k="${k}" aria-expanded="${op}"><span class="et-n"><b>${esc(nm)}</b><small>${refH(x?refSt(x):c.espec)}${x?'':' · fora do estoque'}${ch?` <em>substituiu ${esc(cur0[k])}</em>`:''}${i.novo?' <em>adicionado</em>':''}${pm}</small></span><span class="et-q num${qch?' mud':''}">${nf(c.qtd,2)} ${esc(un)}</span>${I.chev}</button>
       ${!op?'':modo==='ed'?`<div class="et-b"><label class="f">Quantidade usada<div class="et-qw"><input type="number" step="0.1" min="0" inputmode="decimal" id="et-qv" value="${esc(c.qtd)}"><span class="u">${esc(i.un||'')}</span><button type="button" class="btn pri" id="et-ok">Pronto</button></div></label><p class="note" style="margin:0">0 = nao usou do estoque.</p></div>`
        :modo==='sb'?`<div class="et-b"><div class="sug-w"><label class="f">Peca aplicada no lugar<input id="et-sq" autocomplete="off" autocapitalize="characters" placeholder="Codigo, referencia ou descricao" style="font-family:var(--mono)"></label><div class="sug" id="et-sh"></div></div>${CAM_OK?rdBtn('et-cam'):''}<button type="button" class="btn" id="et-x">Cancelar</button></div>`
        :modo==='rm'?`<div class="et-b"><p class="note" style="margin:0">Remover <b>${esc(itNome(i))}</b> desta preventiva?</p><div class="et-a" style="display:flex;gap:8px"><button type="button" class="btn" data-md="">Cancelar</button><button type="button" class="btn pri" data-rmok>Remover</button></div></div>`
        :modo==='kv'?`<div class="et-b">${kitLista(x,c.qtd||1)}<button type="button" class="btn" data-md="">Fechar lista</button></div>`
        :modo==='tk'?`<div class="et-b">${tkHTML(i)}</div>`
-       :`<div class="et-b et-a"><button type="button" class="btn" data-md="ed">Editar</button>${i.novo?'':'<button type="button" class="btn" data-md="sb">Substituir</button>'}<button type="button" class="btn" data-md="rm">Remover</button>${x&&isKit(x)?'<button type="button" class="btn" data-md="kv">Ver itens</button>':''}${tkPode(i,x)?'<button type="button" class="btn" data-md="tk">Trocar item</button>':''}</div>`}</div>`}).join('');
+       :modo==='lg'?`<div class="et-b"><div class="ti-g">Ligar ao plano</div><div class="list">${lgCand(k).map(j=>`<button type="button" class="kt-r" data-lgp="${esc(j.pid)}"><span class="kt-n"><b>${esc(itNome(j))}</b><small>${refH(refIt(j))} · ultima troca ${plUlt(j)}</small></span></button>`).join('')}</div><button type="button" class="btn" data-md="">Cancelar</button></div>`
+       :`<div class="et-b et-a"><button type="button" class="btn" data-md="ed">Editar</button>${i.novo?'':'<button type="button" class="btn" data-md="sb">Substituir</button>'}<button type="button" class="btn" data-md="rm">Remover</button>${x&&isKit(x)?'<button type="button" class="btn" data-md="kv">Ver itens</button>':''}${tkPode(i,x)?'<button type="button" class="btn" data-md="tk">Trocar item</button>':''}${!trDelPode()?'':c.lig?`<button type="button" class="btn" data-lgx>${c.lig==='-'?'Manter no plano':'Desligar do plano'}</button>`:`${(!ep||mm)&&lgCand(k).length?'<button type="button" class="btn" data-md="lg">Ligar ao plano</button>':''}${mm?'<button type="button" class="btn" data-lgt>Tirar do plano</button>':''}`}</div>`}</div>`}).join('');
       L.querySelectorAll('.et-h').forEach(b=>b.onclick=()=>{const k=Number(b.dataset.k);aberto=aberto===k?-1:k;modo='';tkSel=null;tkTs='';draw()});
       L.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{modo=b.dataset.md;tkSel=null;tkTs='';draw();const fi=L.querySelector('#et-qv,#et-sq');fi&&setTimeout(()=>fi.focus(),40)});
+      L.querySelectorAll('[data-lgp]').forEach(b=>b.onclick=()=>{cur[aberto].lig=b.dataset.lgp;aberto=-1;modo='';draw();cf.innerHTML=''});
+      L.querySelectorAll('[data-lgt]').forEach(b=>b.onclick=()=>{cur[aberto].lig='-';aberto=-1;modo='';draw();cf.innerHTML=''});
+      L.querySelectorAll('[data-lgx]').forEach(b=>b.onclick=()=>{cur[aberto].lig='';aberto=-1;modo='';draw();cf.innerHTML=''});
       const rmB=L.querySelector('[data-rmok]');if(rmB)rmB.onclick=()=>{const k2=aberto,r=its[k2];if(!r.novo&&r.pid)tirados.add(r.pid);its.splice(k2,1);cur.splice(k2,1);cur0.splice(k2,1);aberto=-1;modo='';draw();cf.innerHTML='';toast(`${itNome(r)} removido`)};
       const k=aberto;if(k<0)return;
       if(modo==='tk')tkBind(k);
@@ -6003,7 +6058,7 @@ function formEditTroca(id){
         L.querySelector('#et-ok').onclick=ok;qv.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();ok()}}}
       const sq=L.querySelector('#et-sq');if(sq){const sh2=L.querySelector('#et-sh');
         const ivE=L.querySelector('#et-iv');if(ivE)ivE.onchange=()=>{cur[k].iv=ivVal(ivE.value)};
-        const pick=(x,cod)=>{cur[k].sid=x?x.id:'';cur[k].espec=x?stCod(x):cod;if(ivE)cur[k].iv=ivVal(ivE.value);aberto=-1;draw();cf.innerHTML=''};
+        const pick=(x,cod)=>{cur[k].sid=x?x.id:'';cur[k].espec=x?stCod(x):cod;cur[k].lig='';if(ivE)cur[k].iv=ivVal(ivE.value);aberto=-1;draw();cf.innerHTML=''};
         sq.oninput=()=>{const k2=nzB(sq.value);if(!k2){sh2.innerHTML='';return}
           const score=x=>bScSt(x,sq.value);
           const m=S.estoque.filter(x=>!isKit(x)).map(x=>[score(x),x]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||byCode(a[1],b[1])).slice(0,5).map(a=>a[1]),v=sq.value.trim().toUpperCase();
@@ -6030,11 +6085,12 @@ function formEditTroca(id){
       return r};
     const tkConf=i=>{const {n,nP}=tkSel,x0=i.estoqueId&&stById(i.estoqueId),x1=n.estoqueId&&stById(n.estoqueId),r=tkPlano(i,n,nP),q0=Number(i.qtd)||0,q=Number(n.qtd)||0,v=t.os&&osById(t.os);
       const L2=[];if(!t.ajuste){if(x0&&q0>0)L2.push(`<b>${esc(x0.desc)}</b> volta ao estoque (+${nf(q0,2)} ${esc(stUn(x0))})`);if(x1&&q>0)L2.push(`<b>${esc(x1.desc)}</b> sai do estoque (−${nf(q,2)} ${esc(stUn(x1))})`)}
-      if(r.anda)L2.push(`Plano: <b>${esc(itNome(r.anda))}</b> anda para ${nf(t.hmConv??t.horimetro,2)} h`);
-      if(r.volta)L2.push(`Plano: <b>${esc(itNome(r.volta))}</b> ${r.ant?`volta para a troca de ${fdate(r.ant.data)}`:'fica sem troca anterior'}`);
+      const PLl=[];/* item 58: mesmo formato do aviso de mudanca no plano */
+      if(r.volta)PLl.push(`<b>${esc(itNome(r.volta))}</b>: ultima troca ${plUlt(r.volta)} → ${r.ant?`${nf(r.ant.hmConv??r.ant.horimetro,2)} h (${plDm(r.ant.data)})`:'sem troca anterior'}`);
+      if(r.anda)PLl.push(`<b>${esc(itNome(r.anda))}</b> passa a contar a troca de ${plDm(t.data)}: ultima troca ${plUlt(r.anda)} → ${nf(t.hmConv??t.horimetro,2)} h (${plDm(t.data)})`);
       if(v)L2.push(`${osNum(v)} passa a mostrar <b>${esc(n.desc)}</b>`);
       return `<div class="eqv-ask" style="margin:0"><b>Trocar ${esc(itNome(i))} por ${esc(n.desc)}?</b><p class="note" style="margin:0">${refH(x0?refSt(x0):i.espec)} → ${refH(x1?refSt(x1):n.espec)} · ${nf(q,2)} ${esc(n.un||'')}</p>
-        ${L2.length?`<ul class="tk-l">${L2.map(z=>`<li>${z}</li>`).join('')}</ul>`:''}<p class="note" style="margin:6px 0 0">Alteracoes nao salvas nesta tela serao descartadas.</p>
+        ${PLl.length?`<b>O plano da ${esc(e.codigo)} vai mudar:</b><ul class="tk-l plm-l">${PLl.map(z=>`<li>${z}</li>`).join('')}</ul>`:''}${L2.length?`<ul class="tk-l">${L2.map(z=>`<li>${z}</li>`).join('')}</ul>`:''}<p class="note" style="margin:6px 0 0">Alteracoes nao salvas nesta tela serao descartadas.</p>
         ${r.volta&&!r.ant?`<p class="note" style="margin:6px 0 0">Sem troca anterior de ${esc(itNome(r.volta))}: manter no plano ou tirar?</p><div class="eqv-f tk-f"><button type="button" class="btn" data-tkx>Cancelar</button><button type="button" class="btn" data-tkgo="0">Manter no plano</button><button type="button" class="btn pri" data-tkgo="1">Tirar do plano</button></div>`
           :`<div class="eqv-f"><button type="button" class="btn" data-tkx>Cancelar</button><button type="button" class="btn pri" data-tkgo="0">Trocar</button></div>`}</div>`};
     const tkApply=async(i,tiraPl)=>{const {n,nP}=tkSel;
@@ -6063,7 +6119,7 @@ function formEditTroca(id){
           const m=S.estoque.filter(x=>!isKit(x)&&ehPrevSt(x)&&x.id!==i.estoqueId).map(x=>[bScSt(x,tsq.value),x]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||byCode(a[1],b[1])).slice(0,6).map(a=>a[1]);
           tsr.innerHTML=m.length?`<div class="tsec-l">${m.map(x=>esRow(x,{attr:`data-tks="${esc(x.id)}"`})).join('')}</div>`:'<div class="eqs-v">Nenhum item encontrado no estoque.</div>';
           tsr.querySelectorAll('[data-tks]').forEach(b=>b.onclick=()=>{const x=stById(b.dataset.tks);if(!x)return;const pids=new Set((t.itens||[]).map(j=>j.pid).filter(Boolean));
-            const P=((eqById(e.id)||e).itens||[]).find(j=>!j.virt&&(!pids.has(j.pid)||j.pid===i.pid)&&itMatchSt(j,x)&&(ar?ehFiltroAr(itNome(j)+' '+(j.desc||'')):!ehFiltroAr(itNome(j)+' '+(j.desc||''))));
+            const P=((eqById(e.id)||e).itens||[]).find(j=>!j.virt&&(!pids.has(j.pid)||j.pid===i.pid)&&plCmp(j,x)==='ok'&&(ar?ehFiltroAr(itNome(j)+' '+(j.desc||'')):!ehFiltroAr(itNome(j)+' '+(j.desc||''))));
             esc2({pid:!ar&&P?P.pid:'',desc:x.desc,espec:stCod(x),un:x.un||'un',estoqueId:x.id},P?P.pid:'')})};
         tsq.oninput=run;tsq.onkeydown=ev=>{if(ev.key==='Enter')ev.preventDefault()};run()}
       L.querySelectorAll('[data-tkx]').forEach(b=>b.onclick=()=>{tkSel=null;draw()});
@@ -6103,14 +6159,13 @@ function formEditTroca(id){
       const dt=V.data,h0=Number(V.hm);
       if(!dt||isNaN(h0)||h0<0){toast('Confira a data e o horimetro.');return}
       if(dupC()){dupStop(dupB);return}
-      const novos=its.map((i,k)=>{const {novo,...r}=i;return {...r,qtd:cur[k].qtd,espec:cur[k].espec,estoqueId:cur[k].sid}});
+      const novos=its.map((i,k)=>{const {novo,...r}=i,c=cur[k],x=c.sid&&stById(c.sid);return {...r,pid:efPid(k),...((sbx(k)||c.lig)&&x?{desc:x.desc,un:isKit(x)?'kit':x.un||'un'}:{}),qtd:c.qtd,espec:c.espec,estoqueId:c.sid}});
+      const PL=plCalc();
       const A=pecasUsadas(t),B=pecasUsadas(t,novos),mais={},menos={};
       new Set([...Object.keys(A),...Object.keys(B)]).forEach(k=>{const d=Math.round(((B[k]||0)-(A[k]||0))*10)/10;if(d>0)mais[k]=d;else if(d<0)menos[k]=-d});
       /* itens removidos do registro: se este registro era a ultima troca deles, o plano volta para a troca anterior */
-      const effO=t.hmConv??t.horimetro,naoMais=new Set(novos.map(i=>i.pid).filter(Boolean));
-      const volta=[...tirados].filter(pid=>!naoMais.has(pid)).map(pid=>{const pi=(e.itens||[]).find(i=>i.pid===pid);if(!pi||Number(pi.ultimaH)!==Number(effO))return null;
-        const ant=S.trocas.filter(x=>x.id!==id&&x.equipId===e.id&&x.tipo!=='hmtroca'&&x.tipo!=='reprog'&&(x.data||'')<=(t.data||'')&&(x.itens||[]).some(i=>i.pid===pid)).sort((a,b)=>(b.data||'').localeCompare(a.data||'')||(b.ts||0)-(a.ts||0))[0];
-        return {pid,pi,ant}}).filter(Boolean);
+      /* item 58: tambem a linha substituida por outro item (sai do plano) */
+      const volta=PL.volta;
       const sem=volta.filter(v=>!v.ant);
       const go=async(dev,bx,tiraPl)=>{
         const ok=await safe(async()=>{let planIts=null;
@@ -6129,7 +6184,10 @@ function formEditTroca(id){
           if(volta.length){const vm=new Map(volta.map(v=>[v.pid,v]));
             const its4=(planIts||(eqById(e.id)||e).itens||[]).filter(i=>!(tiraPl&&vm.has(i.pid)&&!vm.get(i.pid).ant)).map(i=>{const v=vm.get(i.pid);if(!v)return i;
               if(!v.ant)return {...i,ultimaH:'',ultimaData:'',proxH:''};const h2=Number(v.ant.hmConv??v.ant.horimetro);return {...i,ultimaH:h2,ultimaData:v.ant.data||'',proxH:ivProx(i.ivSel,h2,'')}});
-            await S.db.doc('equipamentos/'+e.id).update({itens:its4})}
+            await S.db.doc('equipamentos/'+e.id).update({itens:its4});planIts=its4}
+          /* item 58: linha ligada ao plano pelo admin: o item passa a contar esta troca */
+          if(PL.anda.length){const an=new Set(PL.anda);const its5=(planIts||(eqById(e.id)||e).itens||[]).map(i=>an.has(i.pid)?{...i,ultimaH:effNew,ultimaData:dt,proxH:farPlIt(i)?'':ivProx(i.ivSel,effNew,''),reprog:''}:i);
+            await S.db.doc('equipamentos/'+e.id).update({itens:its5});planIts=its5}
           if(bx)for(const[sid,q]of Object.entries(mais)){const x=stById(sid);await logBaixa(sid,q,today(),e.id);await S.db.doc('estoque/'+sid).update({qtd:Math.round(((Number(x.qtd)||0)-q)*10)/10})}
           if(dev)for(const[sid,q]of Object.entries(menos)){const x=stById(sid);const saldo=Math.round(((Number(x.qtd)||0)+q)*10)/10;
             await S.db.doc('estoque/'+sid).update({qtd:saldo});try{await S.db.collection('movs').add({estoqueId:sid,tipo:'entrada',qtd:q,data:today(),obs:'Preventiva editada',equipId:e.id,origem:'estorno',saldo,ts:Date.now()})}catch(er){console.error(er)}}
@@ -6146,8 +6204,9 @@ function formEditTroca(id){
           <div class="eqv-f"><button type="button" class="btn" data-n>Manter no plano</button><button type="button" class="btn pri" data-y>Tirar do plano</button></div></div>`;
         cf.scrollIntoView({block:'start',behavior:'smooth'});cf.querySelector('[data-n]').onclick=()=>go(dev,bx,false);cf.querySelector('[data-y]').onclick=()=>go(dev,bx,true)};
       const passo2=dev=>Object.keys(mais).length?ask('Dar baixa no estoque?','Pecas aplicadas no lugar:',mais,'Nao dar baixa','Dar baixa',bx=>passo3(dev,bx)):passo3(dev,false);
-      if(Object.keys(menos).length)ask('Devolver ao estoque?','Pecas retiradas do registro:',menos,'Nao devolver','Devolver',passo2);
-      else passo2(false)}}});
+      const passo1=()=>{if(Object.keys(menos).length)ask('Devolver ao estoque?','Pecas retiradas do registro:',menos,'Nao devolver','Devolver',passo2);
+        else passo2(false)};
+      if(PL.L.length)plMudAsk(cf,e.codigo,PL.L,ok=>{if(ok)passo1()});else passo1()}}});
 }
 /* equipamento: digita TAG, tipo, modelo ou placa e escolhe nas sugestoes (a lista fica escondida por tras) */
 function eqSearch(sel){if(sel.dataset.eqsOn)return;sel.dataset.eqsOn=1;

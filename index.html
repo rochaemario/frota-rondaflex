@@ -1656,11 +1656,32 @@ textarea.os-in{resize:none;line-height:1.4}.os-in:focus{border-color:var(--accen
 .seg.pvt{display:flex;margin:0 0 10px}.seg.pvt button{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}.seg.pvt .pvt-n{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--muted)}.seg.pvt .pvt-n.bad{color:var(--bad)}
 /* item 56 */
 .far-vp{color:var(--muted);font-weight:400;font-size:12.5px}
+
+/* item 61: marca, E de equivalentes e painel abaixo da linha */
+.e61-e{position:relative;display:inline-grid;place-items:center;flex:none;width:14px;height:14px;border-radius:50%;background:var(--accent);color:#fff;font:700 9px/14px Arial,sans-serif;margin:0 2px 0 8px;vertical-align:-1px;cursor:pointer}
+.e61-e::after{content:"";position:absolute;inset:-12px}
+.e61-e.on{box-shadow:0 0 0 3px #c9d4f5}
+.e61-nw{white-space:nowrap}
+.es-c.e61-mc{display:flex;align-items:center;gap:6px;min-width:0}
+.e61-mk{flex:0 0 auto;min-width:0;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--accent-soft);color:var(--accent);font:600 11px/16px Arial,sans-serif;letter-spacing:0;border-radius:5px;padding:0 6px}
+.e61-ct{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.e61-p{background:#f4f7fd;padding:10px 14px 12px;box-shadow:inset 0 1px 0 var(--line)}
+.e61-p+.es-r,.e61-p+.e61-os>.es-r{box-shadow:inset 0 1px 0 var(--line)}
+.es-r[hidden]+.e61-p{display:none}
+.e61-m{font-size:13.5px;line-height:1.35;color:var(--fg)}.e61-m b{font-weight:600}
+button.e61-bt{display:inline-flex;align-items:center;margin-top:8px;min-height:32px;padding:0 14px;border:1.5px solid var(--accent);border-radius:99px;background:none;color:var(--accent);font-weight:600;font-size:13.5px;cursor:pointer}
+button.e61-r{display:flex;align-items:center;gap:10px;width:100%;min-height:0;padding:8px 0;background:none;border:0;border-radius:0;text-align:left;cursor:pointer;box-shadow:inset 0 1px 0 #e3e8f2}
+button.e61-r:first-child{box-shadow:none;padding-top:2px}button.e61-r:last-child{padding-bottom:0}
+.e61-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.e61-rn{font-size:13.5px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.e61-rq{flex:none;font-family:var(--mono);font-weight:700;font-size:13px;white-space:nowrap}.e61-rq.ok{color:var(--ok)}.e61-rq.bad{color:var(--bad)}
+.e61-ch{flex:none;color:var(--faint);font-size:17px;line-height:1}
+.e61-os{border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:0 1px 2px rgba(15,27,51,.05),0 2px 8px rgba(15,27,51,.05)}.e61-os>.es-r{background:var(--surface)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.__APPV='v444'</script>
-<script src="config.js?v=b7f8b02154"></script>
-<script src="shim.js?v=b7f8b02154"></script>
+<script>window.__APPV='v445'</script>
+<script src="config.js?v=0ca4032f6e"></script>
+<script src="shim.js?v=0ca4032f6e"></script>
 </head>
 <body>
 
@@ -4180,10 +4201,53 @@ function pvtBind(root){const sg=root.querySelector('.seg.pvt');if(!sg)return;pvt
 function itRow({it,st}){const v=Math.abs(Number(st.rest)||0),cod=itCod(it);
   return `<div class="es-r st"><span class="es-b wide ${st.cls}"><b>${nf(v)}<i>h</i></b></span><span class="es-t"><span class="es-n">${esc(itNome(it))}</span>${cod?`<span class="es-c">${esc(cod)}</span>`:''}</span></div>`}
 /* PADRAO DE LISTA DE ITENS (vale para todo o app): saldo em destaque a esquerda, nome e codigo ao lado */
-function esRow(s,o={}){const c=stockCls(s),k=isKit(s),q=stQtd(s),btn=o.tag!=='div';
+function esRow0(s,o={}){const c=stockCls(s),k=isKit(s),q=stQtd(s),btn=o.tag!=='div';
   const sub=o.sub!=null?o.sub:`${esc(k?stCod(s):stCodTx(s))} · min ${nf(s.minimo,2)}${k?` · ${kitComps(s).length} itens`:''}${s.inativo?' · inativo':''}`;
   return `<${btn?'button type="button"':'div'} class="es-r${o.hl?' hl':''}${btn?'':' st'}${o.cls2?' '+o.cls2:''}" ${o.attr||''}><span class="es-b ${o.cls||c}"><b>${nf(o.q!=null?o.q:q,2)}</b><small>${esc(o.un||(k?(q===1?'kit':'kits'):(s.un||'un')))}</small></span>
     <span class="es-t"><span class="es-n">${nomeMH(s.desc)}</span><span class="es-c">${sub}</span>${o.noEqv?'':eqvAv(s)}</span>${o.end||''}</${btn?'button':'div'}>`}
+/* item 61: linha do item com etiqueta da marca, "codigo almoxarifado · referencia" (sem o minimo) e "E" de equivalentes.
+   Mini app (ehMec) continua com a linha antiga (esRow0). */
+const e61Mk=s=>s&&!isKit(s)&&String(s.marca||'').trim()?`<span class="e61-mk">${esc(String(s.marca).trim())}</span>`:'';
+const e61Cod=s=>{let c=stAlm(s),r=refSt(s);if(r&&nzB(r)===nzB(c))r='';if(!c){c=r;r=''}return esc([c,r].filter(Boolean).join(' · ')||'—')};
+const e61Sub=(s,tx)=>{const mk=e61Mk(s);return mk?`<span class="es-c e61-mc">${mk}<span class="e61-ct">${tx}</span></span>`:`<span class="es-c">${tx}</span>`};
+const E61='<span class="e61-e" data-e61e role="button" aria-label="Equivalentes" aria-expanded="false">E</span>';
+/* nome com o E no fim, preso a ultima palavra (nunca fica sozinho na linha) */
+function e61Nome(s){if(/^\s*mangueira\s+hidraulica\s/i.test(s.desc||''))return nomeMH(s.desc)+E61;const t=String(s.desc||'').trim(),i=t.lastIndexOf(' ');
+  if(i<0||t.length-i>18)return `<span class="e61-pre">${esc(t)}</span>${E61}`;
+  return `<span class="e61-pre">${esc(t.slice(0,i+1))}</span><span class="e61-nw">${esc(t.slice(i+1))}${E61}</span>`}
+function esRow(s,o={}){if(ehMec())return esRow0(s,o);const c=stockCls(s),k=isKit(s),q=stQtd(s),btn=o.tag!=='div',g=!o.noEqv&&!k?eqvGrupo(s):[];
+  const tx=o.sub!=null?o.sub:`${esc(k?stCod(s):'')}${k?'':e61Cod(s)}${k?` · ${kitComps(s).length} itens`:''}${s.inativo?' · inativo':''}`;
+  return `<${btn?'button type="button"':'div'} class="es-r${o.hl?' hl':''}${btn?'':' st'}${o.cls2?' '+o.cls2:''}"${g.length?` data-e61r="${esc(s.id)}"`:''} ${o.attr||''}><span class="es-b ${o.cls||c}"><b>${nf(o.q!=null?o.q:q,2)}</b><small>${esc(o.un||(k?(q===1?'kit':'kits'):(s.un||'un')))}</small></span>
+    <span class="es-t"><span class="es-n${g.length?' e61-n':''}">${g.length?e61Nome(s):nomeMH(s.desc)}</span>${e61Sub(s,tx)}</span>${o.end||''}</${btn?'button':'div'}>`}
+/* painel logo abaixo da linha: 1o toque no E = resumo; "Ver equivalentes" = lista (toque = mesmo efeito de tocar na linha, com o equivalente) */
+function e61Panel(s,ver){const g=eqvGrupo(s).slice().sort((a,b)=>_an(a.desc||'',b.desc||'')||byCode(a,b)),n=g.length;
+  if(!ver){const U={};g.forEach(x=>{const u=x.un||'un';U[u]=(U[u]||0)+Math.max(0,stQtd(x))});const tot=Object.keys(U).map(u=>`${nf(U[u],2)} ${esc(u)}`).join(' + ')||`0 ${esc(s.un||'un')}`;
+    return `<div class="e61-p" data-e61o="${esc(s.id)}"><div class="e61-m">Possui <b>${n} equivalente${n===1?'':'s'}</b> · ${tot} em estoque</div><button type="button" class="e61-bt" data-e61v>Ver equivalentes ›</button></div>`}
+  return `<div class="e61-p ver" data-e61o="${esc(s.id)}">${g.map(x=>{const q=stQtd(x);return `<button type="button" class="e61-r" data-e61i="${esc(x.id)}"><span class="e61-rt"><span class="e61-rn">${esc(x.desc)}</span>${e61Sub(x,e61Cod(x))}</span><span class="e61-rq ${q>0?'ok':'bad'}">${nf(q,2)} ${esc(x.un||'un')}</span><span class="e61-ch">›</span></button>`}).join('')}</div>`}
+const e61Host=r=>{const p=r.parentElement;return p&&p.tagName==='BUTTON'?p:r};
+/* toque num equivalente: a linha faz o que ja fazia, com o equivalente no lugar do item (mesmo atributo, trocado so durante o toque); sem acao na linha, abre a ficha */
+function e61Usa(host,de,para){const els=[host,...host.querySelectorAll('[data-e61r]')],sw=[];
+  els.forEach(el=>[...el.attributes].forEach(a=>{if(a.name!=='data-e61r'&&a.value===de)sw.push([el,a.name])}));
+  if(!sw.length||!(host.onclick||sw.some(([el])=>el.onclick))){formMov(para);return}
+  const alvo=(sw.find(([el])=>el.onclick)||[host])[0];sw.forEach(([el,n])=>el.setAttribute(n,para));
+  try{alvo.click()}finally{sw.forEach(([el,n])=>el.setAttribute(n,de))}}
+document.addEventListener('click',ev=>{const t=ev.target;if(!t||!t.closest)return;const e=t.closest('[data-e61e]'),v=e?null:t.closest('[data-e61v]'),r=e||v?null:t.closest('[data-e61i]');
+  if(!e&&!v&&!r)return;ev.preventDefault();ev.stopPropagation();
+  if(e){const row=e.closest('[data-e61r]');if(!row)return;const host=e61Host(row),nx=host.nextElementSibling;
+    if(nx&&nx.classList.contains('e61-p')){nx.remove();e.classList.remove('on');e.setAttribute('aria-expanded','false');return}
+    const s=stById(row.dataset.e61r);if(!s)return;host.insertAdjacentHTML('afterend',e61Panel(s,false));e.classList.add('on');e.setAttribute('aria-expanded','true');return}
+  const p=t.closest('.e61-p');if(!p)return;
+  if(v){const s=stById(p.dataset.e61o);if(s)p.outerHTML=e61Panel(s,true);return}
+  e61Usa(p.previousElementSibling,p.dataset.e61o,r.dataset.e61i)},true);
+/* nome com E que passa de 2 linhas: corta palavras do fim (com reticencias) para o E continuar a vista */
+function e61Fit(){document.querySelectorAll('.e61-n:not([data-ef])').forEach(n=>{if(!n.offsetParent)return;const e=n.querySelector('.e61-e');if(!e)return;n.dataset.ef='1';
+  const fora=()=>{const N=n.getBoundingClientRect(),E=e.getBoundingClientRect();return E.bottom>N.bottom+0.5||E.right>N.right+0.5};if(!fora())return;
+  const pre=n.querySelector('.e61-pre'),nw=n.querySelector('.e61-nw');if(!pre)return;const t0=nw&&nw.firstChild&&nw.firstChild.nodeType===3?nw.firstChild:null;
+  n.dataset.eo=pre.textContent;n.dataset.ew=t0?t0.nodeValue:'';const S0=(pre.textContent+(t0?t0.nodeValue:'')).replace(/\s+/g,' ').trim();
+  /* maior comeco do nome que cabe em 2 linhas com "…" e o E; o pedaco final vai preso ao E (nunca o E sozinho na linha) */
+  const put=L=>{const s=S0.slice(0,L).trimEnd()+'…';if(t0){const k=s.lastIndexOf(' ');pre.textContent=k<0?'':s.slice(0,k+1);t0.nodeValue=k<0?s:s.slice(k+1)}else pre.textContent=s};
+  let lo=1,hi=S0.length-1,best=1;while(lo<=hi){const m=(lo+hi)>>1;put(m);if(fora())hi=m-1;else{best=m;lo=m+1}}put(best)})}
+window.__e61Fit=e61Fit;
 /* busca do estoque: texto de cada item (codigo, referencia, marca, aplicacao, categoria e TAGs dos equipamentos onde serve) */
 const _esIx={};function esEqIx(){if(_esIx.a===S.estoque&&_esIx.b===S.eqCtl)return _esIx.m;const m={};
   S.eqCtl.forEach(e=>{const c=eqCompat(e);[...c.kits,...c.its].forEach(x=>{(m[x.id]=m[x.id]||new Set()).add(e.codigo)})});_esIx.a=S.estoque;_esIx.b=S.eqCtl;_esIx.m=m;return m}
@@ -7713,7 +7777,7 @@ function osPickPrev(d,cb){const e=eqById(d.eq)||{},noL=new Set(d.pecas.map(p=>p.
   const lst=q=>{const k=nzM(q||''),P=plan.filter(i=>!k||nzM([itNome(i),i.desc,i.espec,itCod(i)].join(' ')).includes(k)||bTodas(q,[itNome(i),i.desc,i.espec,itCod(i)]));
     const Sx=k?S.estoque.filter(s=>!isKit(s)&&!s.inativo&&!P.some(i=>itMatchSt(i,s))&&(nzM([s.desc,s.alm,s.codigo,s.ref,s.marca].join(' ')).includes(k)||bTodas(q,[s.desc,s.alm,s.codigo,s.ref,s.marca]))).sort(byCode).slice(0,40):[];
     const h=(P.length?`<div class="os-lb3">Demais itens do plano</div>${P.map(i=>{const s=itemStatus(e,i);return `<button type="button" class="os-lk" data-ppi="${esc(i.pid)}"><span class="os-st"><b>${esc(itNome(i))}</b><small>${esc([itCod(i)||i.espec||'',s.label].filter(Boolean).join(' · '))}</small></span></button>`}).join('')}`:'')
-      +(Sx.length?`<div class="os-lb3">No estoque</div>${Sx.map(s=>`<button type="button" class="os-lk" data-st="${esc(s.id)}"><span class="os-st"><b>${esc(s.desc)}</b><small>${esc(stCod(s))} · saldo ${nf(stQtd(s),2)} ${esc(s.un||'')}</small>${eqvAv(s)}</span></button>`).join('')}`:'');
+      +(Sx.length?`<div class="os-lb3">No estoque</div>${Sx.map(s=>ehMec()?`<button type="button" class="os-lk" data-st="${esc(s.id)}"><span class="os-st"><b>${esc(s.desc)}</b><small>${esc(stCod(s))} · saldo ${nf(stQtd(s),2)} ${esc(s.un||'')}</small>${eqvAv(s)}</span></button>`:`<div class="e61-os">${esRow(s,{attr:`data-st="${esc(s.id)}"`})}</div>`).join('')}`:'');
     return h||`<div class="os-vz">${k?'Nada encontrado. Use "Sem cadastro".':'Todos os itens do plano ja estao na lista. Digite para buscar no estoque.'}</div>`};
   osModal(`<h2>Adicionar item</h2><input class="os-in os-busca" id="pp-q" type="search" placeholder="Nome, codigo ou referencia" autocomplete="off">${CAM_OK?`<button type="button" class="os-dash" id="pp-cam">${I.cam||''}Ler pela camera</button>`:''}<div class="os-ls" id="pp-l">${lst('')}</div><button type="button" class="os-op" data-x>Cancelar</button>`,(o,close)=>{
     const q=o.querySelector('#pp-q'),l=o.querySelector('#pp-l');
@@ -7935,7 +7999,7 @@ function osrRestaura(){const r=osrLe();if(!r||!r.d||!r.tipo){osrPronto=true;retu
   const t0=Date.now(),ti=setInterval(()=>{if((S.osL1&&S.osL2)||Date.now()-t0>10000){clearInterval(ti);if(S.osL1&&S.osL2)segue();else osrPronto=true}},150);
   return !!r.aberto}
 function osPickEst(cb){const lst=q=>{const k=nzM(q||''),L=bOrdSt(S.estoque.filter(s=>!isKit(s)&&(!k||nzM([s.desc,s.alm,s.codigo,s.ref,s.marca].join(' ')).includes(k)||bTodas(q,[s.desc,s.alm,s.codigo,s.ref,s.marca]))).sort(byCode),q||'').slice(0,60);
-    return L.length?L.map(s=>`<button type="button" class="os-lk" data-st="${esc(s.id)}"><span class="os-st"><b>${esc(s.desc)}</b><small>${esc(stCod(s))} · saldo ${nf(stQtd(s),2)} ${esc(s.un||'')}</small>${eqvAv(s)}</span></button>`).join(''):'<div class="os-vz">Nenhum item com esse nome. Use "Sem cadastro".</div>'};
+    return L.length?L.map(s=>ehMec()?`<button type="button" class="os-lk" data-st="${esc(s.id)}"><span class="os-st"><b>${esc(s.desc)}</b><small>${esc(stCod(s))} · saldo ${nf(stQtd(s),2)} ${esc(s.un||'')}</small>${eqvAv(s)}</span></button>`:`<div class="e61-os">${esRow(s,{attr:`data-st="${esc(s.id)}"`})}</div>`).join(''):'<div class="os-vz">Nenhum item com esse nome. Use "Sem cadastro".</div>'};
   osModal(`<h2>Peca do estoque</h2><input class="os-in os-busca" id="pe-q" type="search" placeholder="Digite o nome ou codigo" autocomplete="off">${CAM_OK?`<button type="button" class="os-dash" id="pe-cam">${I.cam||''}Ler pela camera</button>`:''}<div class="os-ls" id="pe-l">${lst('')}</div><button type="button" class="os-op" data-x>Cancelar</button>`,(o,close)=>{
     const q=o.querySelector('#pe-q'),l=o.querySelector('#pe-l'),bd=()=>l.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{close();cb(stById(b.dataset.st))});q.oninput=()=>{l.innerHTML=lst(q.value);bd()};bd();o.querySelector('[data-x]').onclick=close;setTimeout(()=>q.focus(),60);
     const cm=o.querySelector('#pe-cam');if(cm)cm.onclick=()=>rdOpen({mode:'item',use:v=>{if(v.item&&!isKit(v.item)){close();cb(v.item)}else toast('Item nao encontrado no estoque')}})})}
@@ -8492,9 +8556,9 @@ function fitBox(el){const els=[el,...el.querySelectorAll('*')].filter(x=>!(x ins
   const base=els.map(x=>parseFloat(getComputedStyle(x).fontSize)||14);el.dataset.fit='1';
   for(const k of [.92,.85,.78,.72]){els.forEach((x,i)=>{x.style.fontSize=(base[i]*k).toFixed(1)+'px'});if(!fitOver(el))return}
   const w=el.getBoundingClientRect().width;el.style.minWidth=Math.ceil(w)+'px';el.style.width='auto';el.style.flex='0 0 auto';el.style.paddingLeft=el.style.paddingRight='6px';el.style.textOverflow='clip';el.style.overflow='visible'}
-let fitT=0;function fitAll(){fitT=0;const l=[...document.querySelectorAll(FIT_SEL)].filter(x=>!x.dataset.fit&&x.offsetParent);const ov=l.filter(fitOver);ov.forEach(fitBox)}
+let fitT=0;function fitAll(){fitT=0;window.__e61Fit&&window.__e61Fit();const l=[...document.querySelectorAll(FIT_SEL)].filter(x=>!x.dataset.fit&&x.offsetParent);const ov=l.filter(fitOver);ov.forEach(fitBox)}
 new MutationObserver(()=>{if(!fitT)fitT=requestAnimationFrame(fitAll)}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','aria-expanded','class']});
-addEventListener('resize',()=>{document.querySelectorAll('[data-fit]').forEach(x=>{delete x.dataset.fit;['fontSize','minWidth','width','flex','paddingLeft','paddingRight','textOverflow','overflow'].forEach(p=>x.style[p]='');x.querySelectorAll('*').forEach(c=>{if(!(c instanceof SVGElement))c.style.fontSize=''})});if(!fitT)fitT=requestAnimationFrame(fitAll)});
+addEventListener('resize',()=>{document.querySelectorAll('.e61-n[data-ef]').forEach(n=>{const p=n.querySelector('.e61-pre'),w=n.querySelector('.e61-nw');if(p&&n.dataset.eo!=null)p.textContent=n.dataset.eo;if(w&&w.firstChild&&w.firstChild.nodeType===3&&n.dataset.ew)w.firstChild.nodeValue=n.dataset.ew;delete n.dataset.ef;delete n.dataset.eo;delete n.dataset.ew});document.querySelectorAll('[data-fit]').forEach(x=>{delete x.dataset.fit;['fontSize','minWidth','width','flex','paddingLeft','paddingRight','textOverflow','overflow'].forEach(p=>x.style[p]='');x.querySelectorAll('*').forEach(c=>{if(!(c instanceof SVGElement))c.style.fontSize=''})});if(!fitT)fitT=requestAnimationFrame(fitAll)});
 </script>
 
 </body>

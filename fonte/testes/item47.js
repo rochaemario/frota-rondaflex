@@ -52,7 +52,7 @@ await shot(p,'A2_trava');
 await ck(p,'.scg-r');await W(p,300);
 R('A tocar abre ali mesmo (sem janela por cima)',await p.evaluate(()=>!document.querySelector('.os-scr')&&!!document.querySelector('#t-sc .scg-x')));
 R('A busca preenchida com o nome da OS',await p.evaluate(()=>document.querySelector('.scg-q').value),await p.evaluate(()=>document.querySelector('.scg-q').value)==='Filtro de oleo motor');
-const res=await txt(p,'.scg-res');R('A resultado: codigo, descricao, referencia e saldo',res,/5 un Filtro de oleo motor FIL-0001 · LF3349/.test(res));
+const res=await txt(p,'.scg-res');R('A resultado: codigo, descricao, referencia e saldo',res,/5 un Filtro de oleo motor (Fleet )?FIL-0001 · LF3349/.test(res));
 R('A botao "+ Cadastrar item novo" e sem "deixar sem cadastro"',await txt(p,'.scg-x'),/\+ Cadastrar item novo/.test(await txt(p,'.scg-x'))&&!/deixar/i.test(await txt(p,'.scg-x')));
 await shot(p,'A3_aberto');
 const y0=await st();
@@ -123,7 +123,7 @@ await ck(p,'[data-pk="o98:0"]');await W(p,400);await ck(p,'#cf-ok');await W(p,15
 ct=await txt(p,'#os-sc');R('C so sobrou sem cadastro: aviso e a tela vai ate elas',[ct,await toast(p)],/Ligue ou cadastre a peca sem cadastro/.test(ct)&&/Ligue ou cadastre a peca sem cadastro/.test(await toast(p)));
 R('C OS continua em pecas a conferir',await p.evaluate(()=>__T().osById('o98').pecas.filter(x=>!__T().osById('o98').conf[x.pk]).length),await p.evaluate(()=>__T().osById('o98').pecas.filter(x=>!__T().osById('o98').conf[x.pk]).length)===1);
 await ck(p,'#os-sc .scg-r');await W(p,300);
-R('C busca preenchida e acha a mangueira (saldo 0)',await txt(p,'#os-sc .scg-res'),/0 un Mangueira hidraulica 1\/2 MAN-0007/.test(await txt(p,'#os-sc .scg-res')));
+R('C busca preenchida e acha a mangueira (saldo 0)',await txt(p,'#os-sc .scg-res'),/0 un Mangueira hidraulica 1\/2 (Parker )?MAN-0007/.test(await txt(p,'#os-sc .scg-res')));
 await ck(p,'[data-scgl="MAN1"]');await W(p,1200);
 const row=await p.evaluate(()=>{const b=document.querySelector('[data-pk="o98:1"]');return b?b.innerText.replace(/\s+/g,' ').trim():''});
 R('C ligada a item com saldo zero: aviso amarelo, nao trava',row,/Mangueira hidraulica 1\/2 MAN-0007 ✓ ligado · na OS: Mangueira hidraulica 1\/2 Saldo zero · insuficiente conferir/.test(row));

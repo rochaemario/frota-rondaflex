@@ -28,6 +28,16 @@ def versao_app():
             return 'v%d' % (max(ns) + 1)
     sys.exit('Sem numero de versao: rode com FROTA_V=vNNN ou FROTA_REPO=<pasta do repositorio>')
 
+TESTE_FIM_HTML = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Frota TESTE descontinuado</title>
+<style>body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f4f6fb;color:#0f1b33;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}a{display:inline-block;margin-top:16px;background:#0033a0;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:14px}</style></head>
+<body><div><h2>App de teste descontinuado</h2><p>Use o app oficial.</p><a href="../">Abrir o app oficial</a></div>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>{if(r.scope.endsWith('/teste/'))r.unregister()}));if(window.caches)caches.keys().then(ks=>ks.forEach(k=>{if(k.startsWith('frota-teste-'))caches.delete(k)}));</script></body></html>
+"""
+TESTE_FIM_SW = """// /teste descontinuado: limpa o cache do app de teste, se desliga e leva ao aviso
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('frota-teste-')).map(k=>caches.delete(k)))).then(()=>self.registration.unregister()).then(()=>self.clients.matchAll({type:'window'})).then(cs=>cs.forEach(c=>c.navigate(c.url))))});
+"""
+
 def main():
     app = open(SRC, encoding='utf-8').read()
     cut = app.index('</style>') + len('</style>')
@@ -89,18 +99,11 @@ def main():
         shutil.copy(os.path.join(ROOT, 'src', 'leitor.html'), DIST)
     if os.path.isdir(os.path.join(ROOT, 'src', 'lib')):
         shutil.copytree(os.path.join(ROOT, 'src', 'lib'), os.path.join(DIST, 'lib'))
-    # versao de teste (/teste): mesmo app, dados com prefixo teste/, cache e banco do aparelho separados
+    # /teste descontinuado em 03/12/2026 (v450): so fica um aviso que limpa o app de teste do aparelho e leva ao oficial.
+    # Copia do teste: ramo teste-arquivado. Dados teste/ continuam no Supabase.
     T = os.path.join(DIST, 'teste'); os.makedirs(T, exist_ok=True)
-    open(os.path.join(T, 'index.html'), 'w', encoding='utf-8').write(page.replace('<title>', '<title>TESTE · ', 1) if '<title>' in page else page)
-    shutil.copy(os.path.join(DIST, 'shim.js'), T)
-    shutil.copytree(os.path.join(ROOT, 'src', 'icons'), os.path.join(T, 'icons'))
-    cfg = open(os.path.join(DIST, 'config.js'), encoding='utf-8').read()
-    open(os.path.join(T, 'config.js'), 'w', encoding='utf-8').write(cfg + "\nwindow.__frotaNS='teste/';\n")
-    mt = dict(man); mt['name'] = 'Frota TESTE'; mt['short_name'] = 'Frota TESTE'
-    json.dump(mt, open(os.path.join(T, 'manifest.webmanifest'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    open(os.path.join(T, 'sw.js'), 'w', encoding='utf-8').write(open(os.path.join(ROOT, 'src', 'sw.js'), encoding='utf-8').read().replace('__VER__', ver).replace('__PFX__', 'teste-'))
-    if os.path.exists(os.path.join(ROOT, 'src', 'leitor.html')):
-        shutil.copy(os.path.join(ROOT, 'src', 'leitor.html'), T)
+    open(os.path.join(T, 'index.html'), 'w', encoding='utf-8').write(TESTE_FIM_HTML)
+    open(os.path.join(T, 'sw.js'), 'w', encoding='utf-8').write(TESTE_FIM_SW)
     print('ok', ver, len(page))
 
 if __name__ == '__main__':

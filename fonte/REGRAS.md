@@ -23,12 +23,8 @@ O app publicado na raiz do repositorio e SEMPRE gerado a partir daqui; nunca edi
 Cada versao publicada tem um ramo `versao-vNNN` no repositorio, com a fonte junto.
 Para voltar: pegar `fonte/` desse ramo, restaurar e publicar como nova versao.
 
-## Teste x oficial
-- O app teste (/teste) usa os mesmos dados com prefixo teste/. Tudo que existe so no teste fica so no teste.
-- "Atualizar copia" (teste) nunca apaga o que so existe no teste: mostra esses registros e deixa escolher Manter ou Levar para o oficial.
-- "Levar para o oficial" precisa do script fonte/pwa/teste_levar.sql rodado no Supabase (desfazer: teste_levar_desfazer.sql).
-- Etiquetas do almoxarifado e mangueiras sem referencia: no app oficial desde a v402 (antes so no teste, ramo etiquetas-fonte).
-- Item 7 (13/11): "Levar para o oficial" do teste leva itens e kits (saldo zero), OS com o mesmo numero, adendos e mecanicos
-  (funcao teste_levar_tudo, script fonte/pwa/teste_os_3_levar.sql; antes rodar teste_os_1_copia_seguranca.sql e teste_os_2_conferir.sql;
-  desfazer: teste_os_3_levar_desfazer.sql). Depois de levar, o teste NAO e atualizado. Feito direto em teste/ (o teste nao tem fonte propria).
-- CUIDADO: publicar.sh sobrescreve teste/ com o oficial. Enquanto o teste tiver trabalho proprio, restaurar teste/ antes de enviar.
+## Teste (descontinuado em 03/12/2026, v450)
+- O app de teste (/teste) foi descontinuado. No site so fica um aviso que limpa o app de teste do aparelho e leva ao oficial.
+- Copia completa do teste como estava: ramo `teste-arquivado`. Os dados com prefixo teste/ continuam no Supabase (nao apagados).
+- publicar.sh nao precisa mais restaurar teste/: o build gera so o aviso.
+- O codigo de teste dentro do app (OS_TESTE, Atualizar copia, Levar para o oficial) so liga com dados teste/ e fica parado.

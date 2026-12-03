@@ -31,8 +31,8 @@ const ADM={uid:'adm',papel:'admin',nome:'Mario'},MEC={uid:'mec-1',papel:'mecanic
 let nok=0,nfa=0;const R=(k,v,ok)=>{if(ok===undefined)ok=!!v;ok?nok++:nfa++;console.log((ok?'ok   ':'FALHA ')+k.padEnd(66),typeof v==='string'?v:JSON.stringify(v))};
 // enquadramento de todas as linhas visiveis: nada passa da linha, quadro do saldo igual, E dentro do nome e alinhado ao texto, linha de baixo em 1 linha
 const geo=p=>p.evaluate(()=>[...document.querySelectorAll('.es-r')].filter(r=>r.offsetParent&&r.getBoundingClientRect().height>0).map(r=>{const R=r.getBoundingClientRect(),b=r.querySelector('.es-b').getBoundingClientRect(),n=r.querySelector('.es-n'),N=n.getBoundingClientRect(),c=r.querySelector('.es-c'),C=c.getBoundingClientRect(),e=r.querySelector('.e61-e'),mk=r.querySelector('.e61-mk');
-  let eok=true,ein=null;if(e){const E=e.getBoundingClientRect();const rg=document.createRange();rg.selectNodeContents(n);const rs=[...rg.getClientRects()].filter(x=>x.width>0&&x.right<=E.left+1&&Math.abs((x.top+x.bottom)/2-(E.top+E.bottom)/2)<9);
-    ein={l:E.left-N.left,r:N.right-E.right,t:E.top-N.top,bt:N.bottom-E.bottom,w:E.width,h:E.height};eok=E.left>=N.left-0.5&&E.right<=N.right+0.5&&E.top>=N.top-0.5&&E.bottom<=N.bottom+0.5&&Math.abs(E.width-14)<0.6&&Math.abs(E.height-14)<0.6&&rs.length>0}
+  let eok=true,ein=null;if(e){const E=e.getBoundingClientRect(),T=r.querySelector('.es-t').getBoundingClientRect();
+    ein={dr:T.right-E.right,dt:E.top-N.top,w:E.width,h:E.height};eok=Math.abs(T.right-E.right)<0.6&&E.top-N.top>=0&&E.top-N.top<=4&&Math.abs(E.width-14)<0.6&&Math.abs(E.height-14)<0.6&&E.left>=N.right-0.5}
   const lh=parseFloat(getComputedStyle(n).lineHeight)||18;
   return {t:n.innerText.replace(/\n/g,' ').slice(0,40),over:r.scrollWidth>r.clientWidth+1||R.right>innerWidth+0.5,bw:Math.round(b.width),bh:Math.round(b.height),lines:Math.round(N.height/lh),sub1:C.height<20,subOver:c.scrollWidth>c.clientWidth+1&&!(getComputedStyle(c).textOverflow==='ellipsis'),
     mk:mk?mk.innerText:'',mkOk:!mk||(mk.getBoundingClientRect().right<=C.right+0.5&&mk.getBoundingClientRect().height<=17),e:!!e,eok,ein,txt:c.innerText,ov:r.getBoundingClientRect().left<0}}));
@@ -40,7 +40,7 @@ const verif=(t,G,minE)=>{R(t+': nenhuma linha passa da tela/da linha',G.filter(g
   R(t+': quadro do saldo sempre do mesmo tamanho',[...new Set(G.map(g=>g.bw+'x'+g.bh))],new Set(G.map(g=>g.bw+'x'+g.bh)).size===1);
   R(t+': nome em ate 2 linhas',G.filter(g=>g.lines>2).map(g=>g.t),!G.some(g=>g.lines>2));
   R(t+': marca/codigo em 1 linha',G.filter(g=>!g.sub1||g.subOver||!g.mkOk).map(g=>g.t),!G.some(g=>!g.sub1||g.subOver||!g.mkOk));
-  R(t+': E dentro do nome, 14 px (igual ao Ajuste), ao lado do texto',G.filter(g=>g.e&&!g.eok).map(g=>[g.t,g.ein]),G.filter(g=>g.e).length>=minE&&!G.some(g=>g.e&&!g.eok));
+  R(t+': E 14 px na direita, na altura da 1a linha do nome',G.filter(g=>g.e&&!g.eok).map(g=>[g.t,g.ein]),G.filter(g=>g.e).length>=minE&&!G.some(g=>g.e&&!g.eok));
   R(t+': sem "min" e sem frase amarela',G.filter(g=>/ min /.test(g.txt)).map(g=>g.t),!G.some(g=>/ · min /.test(g.txt))&&!(G.some(g=>g.av)))};
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});const errs=[];
 for(const w of [390,360]){

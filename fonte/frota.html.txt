@@ -1650,7 +1650,7 @@ textarea.os-in{resize:none;line-height:1.4}.os-in:focus{border-color:var(--accen
 .e61-e{position:relative;display:inline-grid;place-items:center;flex:none;width:14px;height:14px;border-radius:50%;background:var(--accent);color:#fff;font:700 9px/14px Arial,sans-serif;margin:0 2px 0 8px;vertical-align:-1px;cursor:pointer}
 .e61-e::after{content:"";position:absolute;inset:-12px}
 .e61-e.on{box-shadow:0 0 0 3px #c9d4f5}
-.e61-nw{white-space:nowrap}
+.e61-l{display:flex;align-items:flex-start;gap:8px;min-width:0}.e61-l>.es-n{flex:1;min-width:0}.e61-l>.e61-e{flex:none;margin:2px 0 0;vertical-align:0}
 .es-c.e61-mc{display:flex;align-items:center;gap:6px;min-width:0}
 .e61-mk{flex:0 0 auto;min-width:0;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--accent-soft);color:var(--accent);font:600 11px/16px Arial,sans-serif;letter-spacing:0;border-radius:5px;padding:0 6px}
 .e61-ct{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -4188,20 +4188,16 @@ function esRow0(s,o={}){const c=stockCls(s),k=isKit(s),q=stQtd(s),btn=o.tag!=='d
   const sub=o.sub!=null?o.sub:`${esc(k?stCod(s):stCodTx(s))} · min ${nf(s.minimo,2)}${k?` · ${kitComps(s).length} itens`:''}${s.inativo?' · inativo':''}`;
   return `<${btn?'button type="button"':'div'} class="es-r${o.hl?' hl':''}${btn?'':' st'}${o.cls2?' '+o.cls2:''}" ${o.attr||''}><span class="es-b ${o.cls||c}"><b>${nf(o.q!=null?o.q:q,2)}</b><small>${esc(o.un||(k?(q===1?'kit':'kits'):(s.un||'un')))}</small></span>
     <span class="es-t"><span class="es-n">${nomeMH(s.desc)}</span><span class="es-c">${sub}</span>${o.noEqv?'':eqvAv(s)}</span>${o.end||''}</${btn?'button':'div'}>`}
-/* item 61: linha do item com etiqueta da marca, "codigo almoxarifado · referencia" (sem o minimo) e "E" de equivalentes.
+/* item 61: linha do item com etiqueta da marca, "codigo almoxarifado · referencia" (sem o minimo) e "E" de equivalentes na direita da 1a linha do nome (v446).
    Mini app (ehMec) continua com a linha antiga (esRow0). */
 const e61Mk=s=>s&&!isKit(s)&&String(s.marca||'').trim()?`<span class="e61-mk">${esc(String(s.marca).trim())}</span>`:'';
 const e61Cod=s=>{let c=stAlm(s),r=refSt(s);if(r&&nzB(r)===nzB(c))r='';if(!c){c=r;r=''}return esc([c,r].filter(Boolean).join(' · ')||'—')};
 const e61Sub=(s,tx)=>{const mk=e61Mk(s);return mk?`<span class="es-c e61-mc">${mk}<span class="e61-ct">${tx}</span></span>`:`<span class="es-c">${tx}</span>`};
 const E61='<span class="e61-e" data-e61e role="button" aria-label="Equivalentes" aria-expanded="false">E</span>';
-/* nome com o E no fim, preso a ultima palavra (nunca fica sozinho na linha) */
-function e61Nome(s){if(/^\s*mangueira\s+hidraulica\s/i.test(s.desc||''))return nomeMH(s.desc)+E61;const t=String(s.desc||'').trim(),i=t.lastIndexOf(' ');
-  if(i<0||t.length-i>18)return `<span class="e61-pre">${esc(t)}</span>${E61}`;
-  return `<span class="e61-pre">${esc(t.slice(0,i+1))}</span><span class="e61-nw">${esc(t.slice(i+1))}${E61}</span>`}
 function esRow(s,o={}){if(ehMec())return esRow0(s,o);const c=stockCls(s),k=isKit(s),q=stQtd(s),btn=o.tag!=='div',g=!o.noEqv&&!k?eqvGrupo(s):[];
   const tx=o.sub!=null?o.sub:`${esc(k?stCod(s):'')}${k?'':e61Cod(s)}${k?` · ${kitComps(s).length} itens`:''}${s.inativo?' · inativo':''}`;
   return `<${btn?'button type="button"':'div'} class="es-r${o.hl?' hl':''}${btn?'':' st'}${o.cls2?' '+o.cls2:''}"${g.length?` data-e61r="${esc(s.id)}"`:''} ${o.attr||''}><span class="es-b ${o.cls||c}"><b>${nf(o.q!=null?o.q:q,2)}</b><small>${esc(o.un||(k?(q===1?'kit':'kits'):(s.un||'un')))}</small></span>
-    <span class="es-t"><span class="es-n${g.length?' e61-n':''}">${g.length?e61Nome(s):nomeMH(s.desc)}</span>${e61Sub(s,tx)}</span>${o.end||''}</${btn?'button':'div'}>`}
+    <span class="es-t">${g.length?`<span class="e61-l"><span class="es-n">${nomeMH(s.desc)}</span>${E61}</span>`:`<span class="es-n">${nomeMH(s.desc)}</span>`}${e61Sub(s,tx)}</span>${o.end||''}</${btn?'button':'div'}>`}
 /* painel logo abaixo da linha: 1o toque no E = resumo; "Ver equivalentes" = lista (toque = mesmo efeito de tocar na linha, com o equivalente) */
 function e61Panel(s,ver){const g=eqvGrupo(s).slice().sort((a,b)=>_an(a.desc||'',b.desc||'')||byCode(a,b)),n=g.length;
   if(!ver){const U={};g.forEach(x=>{const u=x.un||'un';U[u]=(U[u]||0)+Math.max(0,stQtd(x))});const tot=Object.keys(U).map(u=>`${nf(U[u],2)} ${esc(u)}`).join(' + ')||`0 ${esc(s.un||'un')}`;
@@ -4222,15 +4218,6 @@ document.addEventListener('click',ev=>{const t=ev.target;if(!t||!t.closest)retur
   const p=t.closest('.e61-p');if(!p)return;
   if(v){const s=stById(p.dataset.e61o);if(s)p.outerHTML=e61Panel(s,true);return}
   e61Usa(p.previousElementSibling,p.dataset.e61o,r.dataset.e61i)},true);
-/* nome com E que passa de 2 linhas: corta palavras do fim (com reticencias) para o E continuar a vista */
-function e61Fit(){document.querySelectorAll('.e61-n:not([data-ef])').forEach(n=>{if(!n.offsetParent)return;const e=n.querySelector('.e61-e');if(!e)return;n.dataset.ef='1';
-  const fora=()=>{const N=n.getBoundingClientRect(),E=e.getBoundingClientRect();return E.bottom>N.bottom+0.5||E.right>N.right+0.5};if(!fora())return;
-  const pre=n.querySelector('.e61-pre'),nw=n.querySelector('.e61-nw');if(!pre)return;const t0=nw&&nw.firstChild&&nw.firstChild.nodeType===3?nw.firstChild:null;
-  n.dataset.eo=pre.textContent;n.dataset.ew=t0?t0.nodeValue:'';const S0=(pre.textContent+(t0?t0.nodeValue:'')).replace(/\s+/g,' ').trim();
-  /* maior comeco do nome que cabe em 2 linhas com "…" e o E; o pedaco final vai preso ao E (nunca o E sozinho na linha) */
-  const put=L=>{const s=S0.slice(0,L).trimEnd()+'…';if(t0){const k=s.lastIndexOf(' ');pre.textContent=k<0?'':s.slice(0,k+1);t0.nodeValue=k<0?s:s.slice(k+1)}else pre.textContent=s};
-  let lo=1,hi=S0.length-1,best=1;while(lo<=hi){const m=(lo+hi)>>1;put(m);if(fora())hi=m-1;else{best=m;lo=m+1}}put(best)})}
-window.__e61Fit=e61Fit;
 /* busca do estoque: texto de cada item (codigo, referencia, marca, aplicacao, categoria e TAGs dos equipamentos onde serve) */
 const _esIx={};function esEqIx(){if(_esIx.a===S.estoque&&_esIx.b===S.eqCtl)return _esIx.m;const m={};
   S.eqCtl.forEach(e=>{const c=eqCompat(e);[...c.kits,...c.its].forEach(x=>{(m[x.id]=m[x.id]||new Set()).add(e.codigo)})});_esIx.a=S.estoque;_esIx.b=S.eqCtl;_esIx.m=m;return m}
@@ -8539,7 +8526,7 @@ function fitBox(el){const els=[el,...el.querySelectorAll('*')].filter(x=>!(x ins
   const base=els.map(x=>parseFloat(getComputedStyle(x).fontSize)||14);el.dataset.fit='1';
   for(const k of [.92,.85,.78,.72]){els.forEach((x,i)=>{x.style.fontSize=(base[i]*k).toFixed(1)+'px'});if(!fitOver(el))return}
   const w=el.getBoundingClientRect().width;el.style.minWidth=Math.ceil(w)+'px';el.style.width='auto';el.style.flex='0 0 auto';el.style.paddingLeft=el.style.paddingRight='6px';el.style.textOverflow='clip';el.style.overflow='visible'}
-let fitT=0;function fitAll(){fitT=0;window.__e61Fit&&window.__e61Fit();const l=[...document.querySelectorAll(FIT_SEL)].filter(x=>!x.dataset.fit&&x.offsetParent);const ov=l.filter(fitOver);ov.forEach(fitBox)}
+let fitT=0;function fitAll(){fitT=0;const l=[...document.querySelectorAll(FIT_SEL)].filter(x=>!x.dataset.fit&&x.offsetParent);const ov=l.filter(fitOver);ov.forEach(fitBox)}
 new MutationObserver(()=>{if(!fitT)fitT=requestAnimationFrame(fitAll)}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','aria-expanded','class']});
-addEventListener('resize',()=>{document.querySelectorAll('.e61-n[data-ef]').forEach(n=>{const p=n.querySelector('.e61-pre'),w=n.querySelector('.e61-nw');if(p&&n.dataset.eo!=null)p.textContent=n.dataset.eo;if(w&&w.firstChild&&w.firstChild.nodeType===3&&n.dataset.ew)w.firstChild.nodeValue=n.dataset.ew;delete n.dataset.ef;delete n.dataset.eo;delete n.dataset.ew});document.querySelectorAll('[data-fit]').forEach(x=>{delete x.dataset.fit;['fontSize','minWidth','width','flex','paddingLeft','paddingRight','textOverflow','overflow'].forEach(p=>x.style[p]='');x.querySelectorAll('*').forEach(c=>{if(!(c instanceof SVGElement))c.style.fontSize=''})});if(!fitT)fitT=requestAnimationFrame(fitAll)});
+addEventListener('resize',()=>{document.querySelectorAll('[data-fit]').forEach(x=>{delete x.dataset.fit;['fontSize','minWidth','width','flex','paddingLeft','paddingRight','textOverflow','overflow'].forEach(p=>x.style[p]='');x.querySelectorAll('*').forEach(c=>{if(!(c instanceof SVGElement))c.style.fontSize=''})});if(!fitT)fitT=requestAnimationFrame(fitAll)});
 </script>

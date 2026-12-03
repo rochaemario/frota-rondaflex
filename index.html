@@ -1662,6 +1662,9 @@ textarea.os-in{resize:none;line-height:1.4}.os-in:focus{border-color:var(--accen
 .e61-e::after{content:"";position:absolute;inset:-12px}
 .e61-e.on{box-shadow:0 0 0 3px #c9d4f5}
 .e61-l{display:flex;align-items:flex-start;gap:8px;min-width:0}.e61-l>.es-n{flex:1;min-width:0}.e61-l>.e61-e{flex:none;margin:2px 0 0;vertical-align:0}
+/* item 63: E sempre no meio da altura da linha (bloco do nome + linha de baixo), na direita */
+:has(>.e61-l:not(.s)),.e61-l.s{position:relative;padding-right:24px}
+.e61-l>.e61-e{position:absolute;right:0;top:50%;margin:-7px 0 0}
 .es-c.e61-mc{display:flex;align-items:center;gap:6px;min-width:0}
 .e61-mk{flex:0 0 auto;min-width:0;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .e61-ct{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1686,9 +1689,9 @@ button.e61-r:first-child,div.e61-r:first-child{box-shadow:none;padding-top:2px}b
 .e61-os{border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:0 1px 2px rgba(15,27,51,.05),0 2px 8px rgba(15,27,51,.05)}.e61-os>.es-r{background:var(--surface)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.__APPV='v448'</script>
-<script src="config.js?v=14e4231bc9"></script>
-<script src="shim.js?v=14e4231bc9"></script>
+<script>window.__APPV='v449'</script>
+<script src="config.js?v=e41634e735"></script>
+<script src="shim.js?v=e41634e735"></script>
 </head>
 <body>
 
@@ -4208,10 +4211,10 @@ function pvtBind(root){const sg=root.querySelector('.seg.pvt');if(!sg)return;pvt
 function itRow({it,st}){const v=Math.abs(Number(st.rest)||0),cod=itCod(it);
   return `<div class="es-r st"><span class="es-b wide ${st.cls}"><b>${nf(v)}<i>h</i></b></span><span class="es-t"><span class="es-n">${esc(itNome(it))}</span>${cod?`<span class="es-c">${esc(cod)}</span>`:''}</span></div>`}
 /* PADRAO DE LISTA DE ITENS (vale para todo o app): saldo em destaque a esquerda, nome e codigo ao lado */
-function esRow0(s,o={}){const c=stockCls(s),k=isKit(s),q=stQtd(s),btn=o.tag!=='div';
+function esRow0(s,o={}){const c=stockCls(s),k=isKit(s),q=stQtd(s),btn=o.tag!=='div',eE=!o.noEqv&&e62Tem(s);
   const sub=o.sub!=null?o.sub:`${esc(k?stCod(s):stCodTx(s))} · min ${nf(s.minimo,2)}${k?` · ${kitComps(s).length} itens`:''}${s.inativo?' · inativo':''}`;
-  return `<${btn?'button type="button"':'div'} class="es-r${o.hl?' hl':''}${btn?'':' st'}${o.cls2?' '+o.cls2:''}" ${o.attr||''}><span class="es-b ${o.cls||c}"><b>${nf(o.q!=null?o.q:q,2)}</b><small>${esc(o.un||(k?(q===1?'kit':'kits'):(s.un||'un')))}</small></span>
-    <span class="es-t"><span class="es-n">${nomeMH(s.desc)}</span><span class="es-c">${sub}</span>${o.noEqv?'':eqvAv(s)}</span>${o.end||''}</${btn?'button':'div'}>`}
+  return `<${btn?'button type="button"':'div'} class="es-r${o.hl?' hl':''}${btn?'':' st'}${o.cls2?' '+o.cls2:''}"${eE?` data-e61r="${esc(s.id)}"`:''} ${o.attr||''}><span class="es-b ${o.cls||c}"><b>${nf(o.q!=null?o.q:q,2)}</b><small>${esc(o.un||(k?(q===1?'kit':'kits'):(s.un||'un')))}</small></span>
+    <span class="es-t">${eE?`<span class="e61-l"><span class="es-n">${nomeMH(s.desc)}</span>${E61}</span>`:`<span class="es-n">${nomeMH(s.desc)}</span>`}<span class="es-c">${sub}</span></span>${o.end||''}</${btn?'button':'div'}>`}
 /* item 61: linha do item com etiqueta da marca, "codigo almoxarifado · referencia" (sem o minimo) e "E" de equivalentes na direita da 1a linha do nome (v446).
    Mini app (ehMec) continua com a linha antiga (esRow0). */
 const e61Mk=s=>s&&!isKit(s)&&String(s.marca||'').trim()?`<span class="e61-mk">${esc(String(s.marca).trim())}</span>`:'';
@@ -4219,7 +4222,7 @@ const e61Cod=s=>{let c=stAlm(s),r=refSt(s);if(r&&nzB(r)===nzB(c))r='';if(!c){c=r
 const e61Sub=(s,tx)=>{const mk=e61Mk(s);return mk?`<span class="es-c e61-mc">${mk}<span class="e61-ct">${tx}</span></span>`:`<span class="es-c">${tx}</span>`};
 const E61='<span class="e61-e" data-e61e role="button" aria-label="Equivalentes" aria-expanded="false">E</span>';
 /* item 62: item com equivalente fora do mini app (linhas que tinham a frase amarela) e marca em texto simples */
-const e62Tem=s=>!ehMec()&&!!s&&!isKit(s)&&eqvGrupo(s).length>0;
+const e62Tem=s=>!!s&&!isKit(s)&&eqvGrupo(s).length>0;
 const e62Mk=s=>s&&!isKit(s)&&String(s.marca||'').trim()?esc(String(s.marca).trim())+' ':'';
 function esRow(s,o={}){if(ehMec())return esRow0(s,o);const c=stockCls(s),k=isKit(s),q=stQtd(s),btn=o.tag!=='div',g=!o.noEqv&&!k?eqvGrupo(s):[];
   const tx=o.sub!=null?o.sub:`${esc(k?stCod(s):'')}${k?'':e61Cod(s)}${k?` · ${kitComps(s).length} itens`:''}${s.inativo?' · inativo':''}`;
@@ -5074,7 +5077,7 @@ function itemList(e,its,empty){
 function itemRows(e,its){
   return `<div class="ilist">${its.map(({it,st:st0},i)=>{const st=stVis(e,st0),sk=it.estoqueId&&stById(it.estoqueId);return `<div class="ia"><button type="button" class="ia-h" data-ia aria-expanded="false"><span class="idot ${st.cls}"></span><span class="ia-t">${esc(itNome(it))}</span><span class="ist ${st.cls}">${st.label.toLowerCase()}</span>${I.chev}</button>
     <div class="ia-b" hidden>${(()=>{const mec=ehMec(),tx=`${esc(it.espec||'Sem especificacao')}${it.qtd!==''&&it.qtd!=null?` · ${nf(it.qtd,2)} ${esc(it.un||'')}`:''}${sk?` · estoque ${mec?esc(sk.codigo):`${e62Mk(sk)}<span class="e62-nw">${esc(sk.codigo)}</span>`}`:''}`;
-      return mec?`<div class="s">${tx}</div>${sk?eqvAv(sk):''}`:e62Tem(sk)?`<div class="s e61-l" data-e61r="${esc(sk.id)}" data-e61so><span class="e62-n">${tx}</span>${E61}</div>`:`<div class="s">${tx}</div>`})()}
+      return e62Tem(sk)?`<div class="s e61-l" data-e61r="${esc(sk.id)}" data-e61so><span class="e62-n">${tx}</span>${E61}</div>`:`<div class="s">${tx}</div>`})()}
     <div class="meter"><i style="width:${Math.round(st.pct*100)}%;background:${meterColor(st.cls)}"></i></div>
     <div class="facts"><div>Ultima troca<b>${it.ultimaH!==''&&it.ultimaH!=null?(()=>{const o=it.ultimaData?hmOrig(e.id,it.ultimaH,it.ultimaData):{v:Number(it.ultimaH),d:0};return nf(o.v,2)+' h'+(o.d?'<small class="rp-mk">relogio antigo</small>':'')})():'—'}</b>${it.ultimaData?sdate(it.ultimaData):''}</div><div>${st.cls==='bad'&&!st.sl?'Venceu em':'Proxima'}<b>${st.prox!=null?(()=>{const lt=hmTrocas(e.id).sort((a,b)=>(b.data||'').localeCompare(a.data||''))[0];
       /* vencimento que caiu antes da troca do relogio: mostra no relogio antigo */
@@ -5740,7 +5743,7 @@ function formTroca(eqId,osId){
       hm.value=e.horimetro||'';
       /* lista mostra so o que esta no lancamento; tocar na linha abre codigo usado, intervalo e retirar */
       const row=it=>{const s=itemStatus(e,it),st=it.estoqueId&&stById(it.estoqueId),on=false,P=esc(it.pid);return `<div class="tr-i" data-row="${P}"${on?'':' hidden'}><input type="checkbox" hidden data-pid="${P}"${on?' checked':''}>
-        <div class="tr-h" data-trh role="button" tabindex="0" aria-expanded="false"${e62Tem(st)?` data-e61r="${esc(st.id)}" data-e61so`:''}><div class="main">${e62Tem(st)?`<div class="e61-l"><b>${esc(itNome(it))}</b>${E61}</div>`:`<b>${esc(itNome(it))}</b>`}<div class="s"><span class="pill ${s.cls}">${s.label}</span><span class="num" data-cdv="${P}">${esc(it.espec||(st?stCod(st):''))}</span>${st?`<span>${isKit(st)?'disponivel':'saldo'} ${nf(stQtd(st),2)} ${esc(stUn(st))}</span>`:''}</div>${st&&ehMec()?eqvAv(st):''}</div>
+        <div class="tr-h" data-trh role="button" tabindex="0" aria-expanded="false"${e62Tem(st)?` data-e61r="${esc(st.id)}" data-e61so`:''}><div class="main">${e62Tem(st)?`<div class="e61-l"><b>${esc(itNome(it))}</b>${E61}</div>`:`<b>${esc(itNome(it))}</b>`}<div class="s"><span class="pill ${s.cls}">${s.label}</span><span class="num" data-cdv="${P}">${esc(it.espec||(st?stCod(st):''))}</span>${st?`<span>${isKit(st)?'disponivel':'saldo'} ${nf(stQtd(st),2)} ${esc(stUn(st))}</span>`:''}</div></div>
         <input class="q" type="number" step="0.1" inputmode="decimal" data-q="${P}" value="${esc(it.qtd??'')}" aria-label="Quantidade usada de ${esc(it.desc)}"><span class="u">${esc(it.un||'')}</span>${I.chev}</div>
         <div class="tr-b" hidden><label class="f">Codigo usado<input class="cd" data-cd="${P}" value="${esc(it.espec||'')}" placeholder="Codigo usado" autocapitalize="characters" aria-label="Codigo usado em ${esc(itNome(it))}"></label>${st&&isKit(st)?'':ivSelect(ivPad(e,it),e.intervaloPrev,`data-ivp="${P}"`)}${st&&isKit(st)?`<button type="button" class="btn" data-kv>Ver itens do kit</button><div class="kv-w" hidden>${kitLista(st,it.qtd||1)}</div>`:''}<button type="button" class="btn" data-trm="${P}">Retirar do lancamento</button></div></div>`};
       const its=e.itens||[];
@@ -7775,7 +7778,7 @@ function osPickPrev(d,cb){const e=eqById(d.eq)||{},noL=new Set(d.pecas.map(p=>p.
   const lst=q=>{const k=nzM(q||''),P=plan.filter(i=>!k||nzM([itNome(i),i.desc,i.espec,itCod(i)].join(' ')).includes(k)||bTodas(q,[itNome(i),i.desc,i.espec,itCod(i)]));
     const Sx=k?S.estoque.filter(s=>!isKit(s)&&!s.inativo&&!P.some(i=>itMatchSt(i,s))&&(nzM([s.desc,s.alm,s.codigo,s.ref,s.marca].join(' ')).includes(k)||bTodas(q,[s.desc,s.alm,s.codigo,s.ref,s.marca]))).sort(byCode).slice(0,40):[];
     const h=(P.length?`<div class="os-lb3">Demais itens do plano</div>${P.map(i=>{const s=itemStatus(e,i);return `<button type="button" class="os-lk" data-ppi="${esc(i.pid)}"><span class="os-st"><b>${esc(itNome(i))}</b><small>${esc([itCod(i)||i.espec||'',s.label].filter(Boolean).join(' · '))}</small></span></button>`}).join('')}`:'')
-      +(Sx.length?`<div class="os-lb3">No estoque</div>${Sx.map(s=>ehMec()?`<button type="button" class="os-lk" data-st="${esc(s.id)}"><span class="os-st"><b>${esc(s.desc)}</b><small>${esc(stCod(s))} · saldo ${nf(stQtd(s),2)} ${esc(s.un||'')}</small>${eqvAv(s)}</span></button>`:`<div class="e61-os">${esRow(s,{attr:`data-st="${esc(s.id)}"`})}</div>`).join('')}`:'');
+      +(Sx.length?`<div class="os-lb3">No estoque</div>${Sx.map(s=>ehMec()?`<button type="button" class="os-lk" data-st="${esc(s.id)}"${e62Tem(s)?` data-e61r="${esc(s.id)}"`:''}><span class="os-st">${e62Tem(s)?`<span class="e61-l"><b>${esc(s.desc)}</b>${E61}</span>`:`<b>${esc(s.desc)}</b>`}<small>${esc(stCod(s))} · saldo ${nf(stQtd(s),2)} ${esc(s.un||'')}</small></span></button>`:`<div class="e61-os">${esRow(s,{attr:`data-st="${esc(s.id)}"`})}</div>`).join('')}`:'');
     return h||`<div class="os-vz">${k?'Nada encontrado. Use "Sem cadastro".':'Todos os itens do plano ja estao na lista. Digite para buscar no estoque.'}</div>`};
   osModal(`<h2>Adicionar item</h2><input class="os-in os-busca" id="pp-q" type="search" placeholder="Nome, codigo ou referencia" autocomplete="off">${CAM_OK?`<button type="button" class="os-dash" id="pp-cam">${I.cam||''}Ler pela camera</button>`:''}<div class="os-ls" id="pp-l">${lst('')}</div><button type="button" class="os-op" data-x>Cancelar</button>`,(o,close)=>{
     const q=o.querySelector('#pp-q'),l=o.querySelector('#pp-l');
@@ -7889,7 +7892,7 @@ function osPcOrig(p){if(p.k==='sc')return 'Sem cadastro';const st=p.id?stById(p.
   if(p.k==='pl'){const c=st?(stAlm(st)||(stCod(st)!=='—'?stCod(st):'')):(p.cod||'');return 'Do plano'+(c?' · '+c:'')}
   let c=st?stAlm(st):'',r=st?refSt(st):'';if(!st)c=p.cod||'';if(r&&nzB(r)===nzB(c))r='';if(!c){c=r;r=''}
   return 'Do estoque'+[c,r].filter(Boolean).map(x=>' · '+x).join('')}
-function osPecasHTML(arr,opt){opt=opt||{};const mec=ehMec();return `${arr.map((p,i)=>{const sx=p.k==='est'?stById(p.id):null,eE=!mec&&e62Tem(sx);return `<div class="os-pc${p.k==='sc'?' sc':''}"${eE?` data-e61r="${esc(sx.id)}" data-e61so`:''}>${p.k==='sc'?(p.foto?`<span class="os-ft">${imgTag(p.foto)}</span>`:'<span class="os-ft">SEM FOTO</span>'):''}<div class="t">${eE?`<span class="e61-l"><span class="e62-n">${esc(p.nome)}</span>${E61}</span>`:esc(p.nome)}${!mec&&p.k==='est'&&e62Mk(sx)?`<small class="e62-sm"><span class="e62-px">Do estoque · </span><span class="e62-mk">${e62Mk(sx).trim()}</span><span class="e62-cd">${esc(p.cod||'')}</span></small>`:`<small>${p.k==='sc'?'Sem cadastro':p.k==='pl'?'Do plano'+(p.cod?' · '+esc(p.cod):''):'Do estoque · '+esc(p.cod||'')}</small>`}${p.k==='est'&&mec?eqvAv(sx):''}${opt.prev&&p.k!=='sc'?`<button type="button" class="os-sw" data-psub="${i}">Trocar por outro</button>`:''}</div>
+function osPecasHTML(arr,opt){opt=opt||{};const mec=ehMec();return `${arr.map((p,i)=>{const sx=p.k==='est'?stById(p.id):null,eE=e62Tem(sx);return `<div class="os-pc${p.k==='sc'?' sc':''}"${eE?` data-e61r="${esc(sx.id)}" data-e61so`:''}>${p.k==='sc'?(p.foto?`<span class="os-ft">${imgTag(p.foto)}</span>`:'<span class="os-ft">SEM FOTO</span>'):''}<div class="t">${eE?`<span class="e61-l"><span class="e62-n">${esc(p.nome)}</span>${E61}</span>`:esc(p.nome)}${!mec&&p.k==='est'&&e62Mk(sx)?`<small class="e62-sm"><span class="e62-px">Do estoque · </span><span class="e62-mk">${e62Mk(sx).trim()}</span><span class="e62-cd">${esc(p.cod||'')}</span></small>`:`<small>${p.k==='sc'?'Sem cadastro':p.k==='pl'?'Do plano'+(p.cod?' · '+esc(p.cod):''):'Do estoque · '+esc(p.cod||'')}</small>`}${opt.prev&&p.k!=='sc'?`<button type="button" class="os-sw" data-psub="${i}">Trocar por outro</button>`:''}</div>
     <button type="button" class="os-qb" data-pq="${i}:-1" aria-label="Diminuir">−</button><span class="os-qn">${nf(p.qtd,2)}</span><button type="button" class="os-qb" data-pq="${i}:1" aria-label="Aumentar">+</button></div>`}).join('')}
   <div class="os-g2">${opt.prev?'<button type="button" class="os-ad" data-pprev>+ Adicionar item</button>':'<button type="button" class="os-ad" data-pest>+ Do estoque</button>'}<button type="button" class="os-ad am" data-psc>+ Sem cadastro</button></div>`}
 function osFotosHTML(arr){return `${arr.length?`<div class="os-fts">${arr.map((f,i)=>`<button type="button" data-fv="${i}">${imgTag(f)}</button>`).join('')}</div>`:''}<button type="button" class="os-dash" data-fadd>${I.cam||''}Adicionar fotos</button>`}
@@ -7997,7 +8000,7 @@ function osrRestaura(){const r=osrLe();if(!r||!r.d||!r.tipo){osrPronto=true;retu
   const t0=Date.now(),ti=setInterval(()=>{if((S.osL1&&S.osL2)||Date.now()-t0>10000){clearInterval(ti);if(S.osL1&&S.osL2)segue();else osrPronto=true}},150);
   return !!r.aberto}
 function osPickEst(cb){const lst=q=>{const k=nzM(q||''),L=bOrdSt(S.estoque.filter(s=>!isKit(s)&&(!k||nzM([s.desc,s.alm,s.codigo,s.ref,s.marca].join(' ')).includes(k)||bTodas(q,[s.desc,s.alm,s.codigo,s.ref,s.marca]))).sort(byCode),q||'').slice(0,60);
-    return L.length?L.map(s=>ehMec()?`<button type="button" class="os-lk" data-st="${esc(s.id)}"><span class="os-st"><b>${esc(s.desc)}</b><small>${esc(stCod(s))} · saldo ${nf(stQtd(s),2)} ${esc(s.un||'')}</small>${eqvAv(s)}</span></button>`:`<div class="e61-os">${esRow(s,{attr:`data-st="${esc(s.id)}"`})}</div>`).join(''):'<div class="os-vz">Nenhum item com esse nome. Use "Sem cadastro".</div>'};
+    return L.length?L.map(s=>ehMec()?`<button type="button" class="os-lk" data-st="${esc(s.id)}"${e62Tem(s)?` data-e61r="${esc(s.id)}"`:''}><span class="os-st">${e62Tem(s)?`<span class="e61-l"><b>${esc(s.desc)}</b>${E61}</span>`:`<b>${esc(s.desc)}</b>`}<small>${esc(stCod(s))} · saldo ${nf(stQtd(s),2)} ${esc(s.un||'')}</small></span></button>`:`<div class="e61-os">${esRow(s,{attr:`data-st="${esc(s.id)}"`})}</div>`).join(''):'<div class="os-vz">Nenhum item com esse nome. Use "Sem cadastro".</div>'};
   osModal(`<h2>Peca do estoque</h2><input class="os-in os-busca" id="pe-q" type="search" placeholder="Digite o nome ou codigo" autocomplete="off">${CAM_OK?`<button type="button" class="os-dash" id="pe-cam">${I.cam||''}Ler pela camera</button>`:''}<div class="os-ls" id="pe-l">${lst('')}</div><button type="button" class="os-op" data-x>Cancelar</button>`,(o,close)=>{
     const q=o.querySelector('#pe-q'),l=o.querySelector('#pe-l'),bd=()=>l.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{close();cb(stById(b.dataset.st))});q.oninput=()=>{l.innerHTML=lst(q.value);bd()};bd();o.querySelector('[data-x]').onclick=close;setTimeout(()=>q.focus(),60);
     const cm=o.querySelector('#pe-cam');if(cm)cm.onclick=()=>rdOpen({mode:'item',use:v=>{if(v.item&&!isKit(v.item)){close();cb(v.item)}else toast('Item nao encontrado no estoque')}})})}

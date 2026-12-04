@@ -61,7 +61,7 @@ for(const w of [390,360]){
  await W(600);await p.evaluate(()=>{const x=[...document.querySelectorAll('[data-lx]')].find(b=>/Oleos e filtros/.test(b.innerText));if(x&&x.getAttribute('aria-expanded')!=='true')x.click()});await W(300);await p.evaluate(()=>document.querySelectorAll('.ilist .ia-h').forEach(h=>{if(h.getAttribute('aria-expanded')!=='true')h.click()}));await W(400);
  await p.evaluate(()=>{const x=[...document.querySelectorAll('.ia-b>.s')].find(y=>y.offsetParent);x&&x.scrollIntoView({block:'center'})});await W(900);await p.evaluate(()=>{const x=[...document.querySelectorAll('.ia-h')].find(y=>y.offsetParent&&y.innerText.includes('externo'));x&&x.scrollIntoView({block:'start'})});await W(400);await shot('A1_ficha');
  let G=await geo(p,'.ia-b>.s');verif(`A ficha ${w}px`,G,2);
- R(`A ficha ${w}px: marca em texto simples na linha`,G.find(g=>/externo|estoque/.test(g.t))?.t,await p.evaluate(()=>[...document.querySelectorAll('.ia-b>.s')].some(x=>/estoque CAT /.test(x.innerText))));
+ R(`A ficha ${w}px: marca em texto simples na linha`,G.find(g=>/externo|estoque/.test(g.t))?.t,await p.evaluate(()=>[...document.querySelectorAll('.ia-b>.s')].some(x=>/estoque \S+ · CAT/.test(x.innerText))));
  await painel(p,`A ficha ${w}px`,'.ia-b>.s','CAT',n=>shot('A2_ficha_'+n));
  await p.evaluate(()=>history.back());await W(500);
  // B) Registrar preventiva › itens do plano (os 4 entram no lancamento)
@@ -78,8 +78,8 @@ for(const w of [390,360]){
  await p.evaluate(()=>{const x=document.querySelector('.os-pc');x&&x.scrollIntoView({block:'start'});scrollBy(0,-40)});await W(200);await shot('C1_os');
  G=await geo(p,'.os-pc');verif(`C OS ${w}px`,G,2);
  const cx=await p.evaluate(()=>[...document.querySelectorAll('.os-pc')].map(h=>{const q=h.querySelector('[data-pq$=":1"]');return q?Math.round(q.getBoundingClientRect().right):0}));R(`C OS ${w}px: botoes − + no mesmo lugar`,cx,new Set(cx).size===1);
- R(`C OS ${w}px: linha de baixo em 1 linha, codigo inteiro`,'',await p.evaluate(()=>[...document.querySelectorAll('.os-pc small.e62-sm')].every(x=>x.getBoundingClientRect().height<20&&x.querySelector('.e62-cd').scrollWidth<=x.querySelector('.e62-cd').clientWidth+1&&x.querySelector('.e62-cd').getBoundingClientRect().right<=x.getBoundingClientRect().right+0.5)));
- R(`C OS ${w}px: marca em texto simples`,'',await p.evaluate(()=>[...document.querySelectorAll('.os-pc small')].some(x=>/Do estoque\W*CAT\W*FIL-0011/.test(x.textContent))));
+ R(`C OS ${w}px: linha de baixo em 1 linha, codigo inteiro`,'',await p.evaluate(()=>[...document.querySelectorAll('.os-pc small.e62-sm')].every(x=>x.getBoundingClientRect().height<20&&x.querySelector('.e64-c').scrollWidth<=x.querySelector('.e64-c').clientWidth+1&&x.querySelector('.e64-c').getBoundingClientRect().right<=x.getBoundingClientRect().right+0.5)));
+ R(`C OS ${w}px: marca em texto simples`,'',await p.evaluate(()=>[...document.querySelectorAll('.os-pc small')].some(x=>/FIL-0011 · CAT/.test(x.textContent))));
  await painel(p,`C OS ${w}px`,'.os-pc','externo',n=>shot('C2_os_'+n));
  // + na linha com E continua somando (nao abre o painel)
  const mais=await p.evaluate(()=>{const r=[...document.querySelectorAll('.os-pc')].find(y=>y.innerText.includes('externo'));r.querySelector('[data-pq$=":1"]').click();const r2=[...document.querySelectorAll('.os-pc')].find(y=>y.innerText.includes('externo'));return r2.querySelector('.os-qn').innerText});
@@ -87,7 +87,7 @@ for(const w of [390,360]){
  // marca sem destaque no Estoque (item 61)
  await p.evaluate(()=>history.back());await W(500);
  await p.evaluate(()=>{const o=document.querySelector('.os-scr');o&&o.remove();const b=document.querySelector('[data-acc="estoque"]');b&&b.click()});await W(600);await p.fill('#esq','filtro');await W(600);await shot('D1_estoque');
- const mk=await p.evaluate(()=>[...document.querySelectorAll('.e61-mk')].filter(x=>x.offsetParent).map(x=>{const c=getComputedStyle(x),pc=getComputedStyle(x.parentElement);return {t:x.innerText,bg:c.backgroundColor,pad:c.paddingLeft,fw:c.fontWeight,col:c.color===pc.color,ff:c.fontFamily===pc.fontFamily}}));
+ const mk=await p.evaluate(()=>[...document.querySelectorAll('.e64-m')].filter(x=>x.offsetParent).map(x=>{const c=getComputedStyle(x),pc=getComputedStyle(x.parentElement);return {t:x.innerText,bg:c.backgroundColor,pad:c.paddingLeft,fw:c.fontWeight,col:c.color===pc.color,ff:c.fontFamily===pc.fontFamily}}));
  R(`D Estoque ${w}px: marca sem destaque (sem fundo, mesma letra e cor)`,mk.slice(0,2),mk.length>0&&mk.every(m=>m.bg==='rgba(0, 0, 0, 0)'&&m.pad==='0px'&&m.col&&m.ff&&m.fw!=='600'));
  await ctx.close()}
 // mini app: Nova OS igual a antes (frase amarela, sem E)

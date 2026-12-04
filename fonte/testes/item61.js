@@ -35,7 +35,7 @@ const geo=p=>p.evaluate(()=>[...document.querySelectorAll('.es-r')].filter(r=>r.
     ein={dr:T.right-E.right,dt:E.top-N.top,w:E.width,h:E.height};eok=Math.abs(T.right-E.right)<0.6&&E.top-N.top>=0&&E.top-N.top<=4&&Math.abs(E.width-14)<0.6&&Math.abs(E.height-14)<0.6&&E.left>=N.right-0.5}
   const lh=parseFloat(getComputedStyle(n).lineHeight)||18;
   return {t:n.innerText.replace(/\n/g,' ').slice(0,40),over:r.scrollWidth>r.clientWidth+1||R.right>innerWidth+0.5,bw:Math.round(b.width),bh:Math.round(b.height),lines:Math.round(N.height/lh),sub1:C.height<20,subOver:c.scrollWidth>c.clientWidth+1&&!(getComputedStyle(c).textOverflow==='ellipsis'),
-    mk:mk?mk.innerText:'',mkOk:!mk||(mk.getBoundingClientRect().right<=C.right+0.5&&mk.getBoundingClientRect().height<=17),e:!!e,eok,ein,txt:c.innerText,ov:r.getBoundingClientRect().left<0}}));
+    mk:mk?mk.innerText:'',mkOk:!mk||(mk.getBoundingClientRect().right<=C.right+0.5&&mk.getBoundingClientRect().height<=17),e:!!e,eok,ein,txt:(r.querySelector(".es-c")||c).textContent,ov:r.getBoundingClientRect().left<0}}));
 const verif=(t,G,minE)=>{R(t+': nenhuma linha passa da tela/da linha',G.filter(g=>g.over||g.ov).map(g=>g.t),G.length>0&&!G.some(g=>g.over||g.ov));
   R(t+': quadro do saldo sempre do mesmo tamanho',[...new Set(G.map(g=>g.bw+'x'+g.bh))],new Set(G.map(g=>g.bw+'x'+g.bh)).size===1);
   R(t+': nome em ate 2 linhas',G.filter(g=>g.lines>2).map(g=>g.t),!G.some(g=>g.lines>2));
@@ -51,7 +51,7 @@ for(const w of [390,360]){
  await p.evaluate(()=>{const b=document.querySelector('[data-acc="estoque"]');b&&b.click()});await W(600);await p.fill('#esq','filtro');await W(600);
  await p.evaluate(()=>{const r=[...document.querySelectorAll('.es-r')].find(x=>/Filtro ar motor/.test(x.innerText));r&&r.scrollIntoView({block:'start'});scrollBy(0,-90)});await W(300);await sh('1_estoque');
  let G=await geo(p);verif(`Estoque ${w}px`,G,5);
- R(`Estoque ${w}px: marca CAT e "FIL-0011 · 528-0585"`,G.find(g=>/Filtro ar motor/.test(g.t))?.txt,/CAT\s*FIL-0011 · 528-0585/.test(G.find(g=>/Filtro ar motor/.test(g.t))?.txt||''));
+ R(`Estoque ${w}px: "FIL-0011 · CAT · 528-0585" (item 64)`,G.find(g=>/Filtro ar motor/.test(g.t))?.txt,/FIL-0011 · CAT · 528-0585/.test(G.find(g=>/Filtro ar motor/.test(g.t))?.txt||''));
  R(`Estoque ${w}px: sem marca = sem etiqueta`,G.find(g=>/separador de agua$/.test(g.t))?.mk,G.find(g=>/separador de agua$/.test(g.t))?.mk==='');
  R(`Estoque ${w}px: E so em quem tem equivalente`,G.filter(g=>g.e).map(g=>g.t.slice(0,18)),!G.find(g=>/Oleo lubrificante/.test(g.t))?.e&&!!G.find(g=>/Filtro ar motor/.test(g.t))?.e&&!G.find(g=>/^Filtro do oleo/.test(g.t))?.e);
  // 2) 1o toque no E

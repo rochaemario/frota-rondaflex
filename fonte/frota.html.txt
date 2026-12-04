@@ -1631,6 +1631,10 @@ textarea.os-in{resize:none;line-height:1.4}.os-in:focus{border-color:var(--accen
 .tk-l{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.45;list-style:disc}.tk-l li{margin:3px 0;display:list-item}.tk-f{flex-wrap:wrap}.tk-f .btn{flex:1 1 40%}.tk-f [data-tkx]{flex-basis:100%}
 /* item 59 */
 .pc-ja{display:block;width:fit-content;max-width:100%;margin-top:3px;padding:1px 7px;border-radius:6px;background:#fff6e3;color:#8a5a00;font-size:12px;font-weight:600;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* item 63R: Reprogramar ao lado do Intervalo no Editar equipamento */
+.pe-b .pe-iv .ivw{flex-direction:column;align-items:stretch;gap:6px;font-size:13px;font-weight:600}.pe-b .pe-iv .ivw select.ivs{width:100%}
+.pe-ivr{display:flex;flex-direction:row;align-items:flex-end;gap:8px}.pe-ivr .ivw{flex:1;min-width:0}.btn.pe-rpb{flex:none;min-height:40px}.btn.pe-rpb[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pe-rp{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:12px;background:var(--sunk)}.pe-rp .f{margin:0}.pe-rpi{font-size:13px;color:var(--muted)}.pe-rpi b{color:var(--fg);font-weight:600}
 /* item 49: enquadramento (nada alem de espaco e quebra de linha) */
 .acc-h h2{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(18px,5.8vw,23px)}
 .os-op{padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(13.5px,3.9vw,15px)}
@@ -4747,7 +4751,7 @@ function openEq(id){
   <div class="spec" style="margin-top:12px">${(()=>{const si=eqSituacao(e);return f('Situacao',`<span class="sit ${si.cls}">${si.label}</span>`)+(si.its.length?`<div class="r sit-l"><div class="es-l">${si.its.map(x=>itRow(x)).join('')}</div></div>`:'')+(si.est.length?`<div class="r ls sit-e"><span>Estoque</span><ul class="sl">${si.est.map(x=>`<li><span class="sl-n">${esc(x.s.desc)}<small class="num">${esc(stCod(x.s))}</small></span><b class="${x.c==='bad'?'sit-bad':'sit-warn'}">${x.t}</b></li>`).join('')}</ul></div>`:'')})()}</div>
   ${docsHTML(e)}
   <button type="button" class="lbl lbl-x" data-lx aria-expanded="false">Oleos e filtros <span class="c">${(e.itens||[]).length}</span>${I.chev}</button>
-  <div class="lx-b" hidden>${itemList(e,eqItens(e).map(it=>({it,st:itemStatus(e,it)})),'<div class="empty">Sem oleos e filtros. Monte o plano pelo + › Editar cadastro.</div>')}</div>
+  <div class="lx-b" hidden>${itemList(e,eqItens(e).map(it=>({it,st:itemStatus(e,it)})),'<div class="empty">Sem oleos e filtros. Monte o plano pelo + › Editar cadastro.</div>','ficha')}</div>
   ${(()=>{const pc=encaixeDe(id);return pc.length?`<button type="button" class="lbl lbl-x" data-lx aria-expanded="false">Pecas com encaixe <span class="c">${pc.length}</span>${I.chev}</button><div class="lx-b" hidden><div class="es-l">${pc.map(s=>esRow(s,{attr:`data-encst="${esc(s.id)}"`})).join('')}</div></div>`:''})()}
   <div class="lbl">Historico <span class="c">${hist.length}</span></div>
   ${hist.length?`<div class="ilist">${hist.map(t=>`<div class="ia"><button type="button" class="ia-h hh" data-tr="${esc(t.id)}"><span class="ia-t">${tTit(t)}${t.ajuste&&t.tipo!=='informada'?AJS:''}</span><span class="hh-hm num">${nf(t.horimetro,2)} h</span><span class="hh-d">${fdate(t.data)}</span>${I.chev}</button></div>`).join('')}</div>`:'<div class="empty">Sem preventivas registradas.</div>'}
@@ -5052,12 +5056,13 @@ function specList(lab,rows){if(!rows.length)return `<div class="r"><span>${esc(l
   return `<div class="r ls"><span>${esc(lab)}</span><ul class="sl">${rows.map(([n,c,q])=>`<li><span class="sl-n">${esc(n)}${c?`<small class="num">${esc(c)}</small>`:''}</span>${q?`<b class="num">${esc(q)}</b>`:''}</li>`).join('')}</ul></div>`}
 /* atalhos que levam ao caminho oficial de edicao */
 function goEditar(kind,id){kind==='eq'?formEq(id):isKit(stById(id))?formKit(id):formStock(id)}
-function itemList(e,its,empty){
+function itemList(e,its,empty,ctx){
   if(!its.length)return empty;
   const G=[['kit','Kits'],...CATS.map(c=>[catKey(c),catPl(c)])],gk=t=>t==='kit'?'kit':CATS.includes(catNm(t))?catKey(catNm(t)):'outro';
-  return G.map(([k,lab])=>{const g=its.filter(x=>gk(x.it.tipo)===k);return g.length?`<div class="ig-h">${lab} <span>${g.length}</span></div>${itemRows(e,g)}`:''}).join('');
+  return G.map(([k,lab])=>{const g=its.filter(x=>gk(x.it.tipo)===k);return g.length?`<div class="ig-h">${lab} <span>${g.length}</span></div>${itemRows(e,g,ctx)}`:''}).join('');
 }
-function itemRows(e,its){
+/* item 63R: ctx 'ficha' = so mostra (sem Intervalo e Reprogramar); 'pd' = Painel (Reprogramar tambem no laranja, so admin e editor); 'cr' = cronograma (como antes) */
+function itemRows(e,its,ctx){
   return `<div class="ilist">${its.map(({it,st:st0},i)=>{const st=stVis(e,st0),sk=it.estoqueId&&stById(it.estoqueId);return `<div class="ia"><button type="button" class="ia-h" data-ia aria-expanded="false"><span class="idot ${st.cls}"></span><span class="ia-t">${esc(itNome(it))}</span><span class="ist ${st.cls}">${st.label.toLowerCase()}</span>${I.chev}</button>
     <div class="ia-b" hidden>${(()=>{const mec=ehMec(),tx=`${esc(it.espec||'Sem especificacao')}${it.qtd!==''&&it.qtd!=null?` · ${nf(it.qtd,2)} ${esc(it.un||'')}`:''}${sk?` · estoque ${mec?esc(sk.codigo):`${e62Mk(sk)}<span class="e62-nw">${esc(sk.codigo)}</span>`}`:''}`;
       return e62Tem(sk)?`<div class="s e61-l" data-e61r="${esc(sk.id)}" data-e61so><span class="e62-n">${tx}</span>${E61}</div>`:`<div class="s">${tx}</div>`})()}
@@ -5065,7 +5070,7 @@ function itemRows(e,its){
     <div class="facts"><div>Ultima troca<b>${it.ultimaH!==''&&it.ultimaH!=null?(()=>{const o=it.ultimaData?hmOrig(e.id,it.ultimaH,it.ultimaData):{v:Number(it.ultimaH),d:0};return nf(o.v,2)+' h'+(o.d?'<small class="rp-mk">relogio antigo</small>':'')})():'—'}</b>${it.ultimaData?sdate(it.ultimaData):''}</div><div>${st.cls==='bad'&&!st.sl?'Venceu em':'Proxima'}<b>${st.prox!=null?(()=>{const lt=hmTrocas(e.id).sort((a,b)=>(b.data||'').localeCompare(a.data||''))[0];
       /* vencimento que caiu antes da troca do relogio: mostra no relogio antigo */
       if(st.cls==='bad'&&!st.sl&&lt&&it.ultimaData&&(it.ultimaData<(lt.data||''))&&st.prox<=Number(lt.horimetro)){const o=hmOrig(e.id,st.prox,it.ultimaData);return nf(o.v,2)+' h<small class="rp-mk">relogio antigo</small>'}
-      return nf(st.prox)+' h'})():'—'}</b>${it.reprog&&st.manual?'<span class="rp-mk">reprogramada</span>':''}</div><div>Horimetro<b>${hmTxt(e)} h</b></div></div>${(()=>{const def=!it.virt&&!adOleo(it)&&it.ultimaH!==''&&it.ultimaH!=null&&!(sk&&isKit(sk));const rp=st.cls==='bad'&&!st.sl&&!it.virt;
+      return nf(st.prox)+' h'})():'—'}</b>${it.reprog&&st.manual?'<span class="rp-mk">reprogramada</span>':''}</div><div>Horimetro<b>${hmTxt(e)} h</b></div></div>${(()=>{const def=!it.virt&&!adOleo(it)&&it.ultimaH!==''&&it.ultimaH!=null&&!(sk&&isKit(sk));if(ctx==='ficha')return '';const rp=(st.cls==='bad'||(ctx==='pd'&&st.cls==='warn'))&&!st.sl&&!it.virt&&(ctx!=='pd'||(podeEscrever()&&!ehMec()));
       return rp||def?`<div class="pn-bt">${def?`<button type="button" class="btn sm" data-ivd="${esc(e.id)}|${esc(it.pid)}">Intervalo</button>`:''}${rp?`<button type="button" class="btn sm" data-rp="${esc(e.id)}|${esc(it.pid)}">Reprogramar</button>`:''}</div><div class="ivd-box"></div>`:''})()}</div></div>`}).join('')}</div>`;
 }
 /* intervalo de troca do item: pode ser mudado a qualquer momento */
@@ -5127,7 +5132,7 @@ function openPend(id,all){
   openSheet({title:esc(e.codigo),sub:`Horimetro ${hmTxt(e)} h${e.horimetroData?` em ${sdate(e.horimetroData)}`:''}`,
   body:`<div class="pend-sit"><span class="sit ${si.cls}">${si.label}</span>${semLeit(e)?'':`<span class="note">${npend?`${npend} ${npend===1?'item pendente':'itens pendentes'}`:'Nenhum item pendente'}</span>`}</div>
     ${ultBox(e)}<div class="lbl">${all?'Cronograma de trocas':'O que esta pendente'}</div>
-    ${itemList(e,its,`<div class="empty">${all?'Sem oleos e filtros no plano.':'Nenhuma troca pendente.'}</div>`)}
+    ${itemList(e,its,`<div class="empty">${all?'Sem oleos e filtros no plano.':'Nenhuma troca pendente.'}</div>`,all?'cr':'pd')}
     ${stk.length?`<div class="lbl">Estoque</div><div class="spec">${stk.map(m=>`<div class="r"><span>${esc(m)}</span></div>`).join('')}</div>`:''}`,
   foot:`<button class="btn" data-k="fi">Ver ficha</button><button class="btn pri" data-k="rg">Registrar preventiva</button>`,
   mount:sh=>{novoBind(sh,e);sh.querySelector('[data-k="fi"]').onclick=()=>openEq(id);sh.querySelector('[data-k="rg"]').onclick=()=>formRegistrar(id)}});
@@ -5347,7 +5352,9 @@ function planRow(it,aberto,eqIv){const P=esc(it.pid||uid());const cod=it.espec||
   <label class="f">Qtd<input data-p="qtd" type="number" step="0.1" inputmode="decimal" value="${esc(it.qtd??'')}"></label>
   <label class="f">Unid.<input data-p="un" value="${esc(it.un||(it.tipo?catUn(it.tipo):'un'))}"></label>
   <label class="f w">Estoque<select data-p="estoqueId">${stockOpts(it.estoqueId)}</select></label>
-  <div class="f w pe-iv">${ivSelect(it.ivSel??'',eqIv,'data-piv')}</div>
+  ${(()=>{/* item 63R: Reprogramar ao lado do Intervalo (item ja gravado no plano, qualquer cor; grava so ao Salvar) */
+    const e0=eqById(planRow.eqId),i0=e0&&(e0.itens||[]).find(x=>x.pid===it.pid),st=i0&&!i0.virt&&!semLeit(e0)&&itemStatus(e0,i0),ok=podeEscrever()&&!ehMec()&&st&&['ok','warn','bad'].includes(st.cls),h=e0&&(Number(e0.horimetro)||0);
+    return `<div class="f w pe-iv${ok?' pe-ivr':''}">${ivSelect(it.ivSel??'',eqIv,'data-piv')}${ok?`<button type="button" class="btn sm pe-rpb" data-perp aria-expanded="false">Reprogramar</button>`:''}</div>${ok?`<div class="w pe-rp" hidden><div class="pe-rpi">${st.cls==='bad'?'Venceu em':'Proxima'} <b class="num">${nf(st.prox)} h</b> · horimetro <b class="num">${hmTxt(e0)} h</b></div><label class="f">Nova proxima (h)<input type="number" step="0.1" inputmode="decimal" data-perv placeholder="Maior que ${nf(h,2)}"></label><div class="f">Motivo${rpMotHTML('pe'+P)}</div><label class="f">Responsavel<input data-perr placeholder="Mecanico ou oficina"></label></div>`:''}`})()}
   <button type="button" class="btn danger w" data-rm>Remover do plano</button></div></div>`;
 }
 function formEq(id,mais){
@@ -5405,6 +5412,7 @@ function formEq(id,mais){
     plan.addEventListener('keydown',ev=>{const h=ev.target.closest&&ev.target.closest('[data-trh]');if(h&&ev.target===h&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();h.click()}});
     plan.addEventListener('input',ev=>{const r=ev.target.closest('.pe2');if(r)head(r)});plan.addEventListener('change',ev=>{const r=ev.target.closest('.pe2');if(r)head(r)});
     const bind=()=>plan.querySelectorAll('.pe2').forEach(p=>{p.querySelector('[data-rm]').onclick=()=>{p.remove();toast('Removido do plano · confirme ao salvar')};
+      {const rb=p.querySelector('[data-perp]');if(rb&&!rb.onclick){const bx=p.querySelector('.pe-rp');bindRpMot(bx);rb.onclick=()=>{const o=bx.hidden;bx.hidden=!o;rb.setAttribute('aria-expanded',o);if(o)setTimeout(()=>bx.querySelector('[data-perv]').focus({preventScroll:true}),0)}}}
       p.querySelector('[data-p="tipo"]').onchange=ev=>{const u=p.querySelector('[data-p="un"]');if(UNS_AUTO().includes(u.value.trim()))u.value=catUn(ev.target.value)};
       p.querySelector('[data-p="estoqueId"]').onchange=ev=>{const k=stById(ev.target.value);if(!isKit(k))return;const f=n=>p.querySelector(`[data-p="${n}"]`);
         f('tipo').value='kit';f('un').value='kit';f('qtd').value=1;if(!f('desc').value.trim())f('desc').value=k.desc;if(!f('espec').value.trim())f('espec').value=k.codigo}});
@@ -5436,17 +5444,23 @@ function formEq(id,mais){
         const add=o.itens.filter(it=>!have.includes(String(it.desc||'').trim().toLowerCase())).map(it=>({tipo:it.tipo,desc:it.desc,espec:it.espec,qtd:it.qtd,un:it.un,intervalo:it.intervalo,estoqueId:it.estoqueId,ivSel:it.ivSel??''}));
         add.forEach(it=>plan.insertAdjacentHTML('beforeend',planRow(it,false,e.intervaloPrev)));bind();plan.querySelectorAll('.pe2').forEach(head);cb.innerHTML='';
         toast(add.length?`${add.length} ${add.length===1?'item copiado':'itens copiados'} de ${o.codigo}. Confira antes de salvar.`:'Esses itens ja estao no plano.')}};
-    sh.querySelector('#fe').onsubmit=ev=>{ev.preventDefault();
+    /* item 63R: reprogramacoes abertas no plano; null = tudo certo; senao mostra o erro na linha */
+    const rpLe=r=>{const bx=r.querySelector('.pe-rp');if(!bx||bx.hidden)return null;const k='pe'+r.dataset.pid;return {v:Number(bx.querySelector('[data-perv]').value),vt:bx.querySelector('[data-perv]').value.trim(),mot:rpMot(bx,k),resp:bx.querySelector('[data-perr]').value.trim(),bx}};
+    const rpErr=()=>{const hm=sh.querySelector('#e-horimetro').value.trim(),h=Math.max(Number(e.horimetro)||0,hm===''?0:Number(hm)||0);
+      for(const r of plan.querySelectorAll('.pe2')){const x=rpLe(r);if(!x)continue;const m=!x.vt||!(x.v>h)?`A nova proxima precisa ser maior que ${nf(h,2)} h.`:!x.mot?'Escolha o motivo.':'';
+        if(m){x.bx.scrollIntoView({block:'center',behavior:'smooth'});toast(m);return true}}return false};
+    sh.querySelector('#fe').onsubmit=ev=>{ev.preventDefault();if(rpErr())return;
       const keep=new Set([...plan.querySelectorAll('.pe2')].map(x=>x.dataset.pid));
       const removed=[...(e.itens||[]).filter(i=>!keep.has(i.pid)).map(i=>i.desc||'item do plano'),...fotoOrig.filter(x=>!fotoNow.includes(x)).map(()=>'foto')];
       confirmRemovals(sh.querySelector('#delbox'),removed,saveEq)};
     const hmStE={ok:true,salto:true};
     const saveEq=async()=>{
       const g=k=>sh.querySelector('#e-'+k).value.trim();
-      const old=Object.fromEntries((e.itens||[]).map(i=>[i.pid,i]));
+      const old=Object.fromEntries((e.itens||[]).map(i=>[i.pid,i])),rps=[];
       const itens=[...plan.querySelectorAll('.pe2')].map(r=>{const o0=old[r.dataset.pid]||{},o={...o0,pid:r.dataset.pid,intervalo:''};r.querySelectorAll('[data-p]').forEach(i=>o[i.dataset.p]=i.value.trim());
         o.qtd=o.qtd===''?'':Number(o.qtd);if(o.tipo!=='Aditivo')o.sub='';o.ultimaH=o0.ultimaH??'';o.ultimaData=o0.ultimaData||'';o.proxH=o0.proxH??'';
-        const ivE=r.querySelector('[data-piv]');if(ivE){const nv=ivVal(ivE.value);if(String(nv)!==String(o0.ivSel??'')){o.ivSel=nv;o.ivDef=true;o.reprog='';o.proxH=ivProx(nv,Number(o.ultimaH)||0,'')}}return o}).filter(o=>o.desc);
+        const ivE=r.querySelector('[data-piv]');if(ivE){const nv=ivVal(ivE.value);if(String(nv)!==String(o0.ivSel??'')){o.ivSel=nv;o.ivDef=true;o.reprog='';o.proxH=ivProx(nv,Number(o.ultimaH)||0,'')}}
+        const rx=rpLe(r);if(rx)rps.push({pid:o.pid,para:rx.v,motivo:rx.mot,resp:rx.resp});return o}).filter(o=>o.desc);
       const hm=g('horimetro');
       /* horimetro menor que o atual so com troca de relogio */
       if(id&&hm!==''){let gb=sh.querySelector('#e-hmg');if(!gb){sh.querySelector('#e-horimetro').closest('label').insertAdjacentHTML('afterend','<div id="e-hmg" class="w"></div>');gb=sh.querySelector('#e-hmg')}
@@ -5458,7 +5472,11 @@ function formEq(id,mais){
       /* edicao: mantem os campos que este formulario nao mostra (base do combustivel, equipamento novo, correcoes...) */
       if(id){const cur=eqById(id)||e,{id:_x,...resto}=cur;Object.keys(body).forEach(k=>delete resto[k]);Object.assign(body,resto,{...body})}
       const ref=id?S.db.doc('equipamentos/'+id):S.db.collection('equipamentos').doc();
-      if(await safe(()=>ref.set(body),id?'Equipamento atualizado':'Equipamento cadastrado')){commitPhotos(fotoOrig,fotoNow);const docIds=d=>d?[d.id,...(d.pages||[])].filter((x,i,a)=>x&&a.indexOf(x)===i):[];DOCS.forEach(([k])=>{const n=docNow[k],o=docOrig[k];docIds(n).forEach(x=>PEND.delete(x));if(o&&(!n||n.id!==o.id))docIds(o).forEach(dropAsset)});after(()=>openEq(ref.id))}
+      /* item 63R: reprogramacao aplicada depois do intervalo (vale a nova proxima) e registrada no historico, como no Reprogramar */
+      const rpL=id?rps.map(x=>{const i=body.itens.find(o=>o.pid===x.pid);if(!i)return null;return {pid:x.pid,de:itemStatus({...body,id},i).prox,para:x.para,motivo:x.motivo,data:today(),resp:x.resp}}).filter(Boolean):[];
+      const rpD=rpL.map(r=>rpDoc({...body,id},[r],r.resp,r.data));
+      if(rpL.length)body.itens=body.itens.map(i=>{const r=rpL.find(x=>x.pid===i.pid);return r?rpApply(i,r):i});
+      if(await safe(async()=>{await ref.set(body);for(const d of rpD)await S.db.collection('trocas').add(d)},id?(rpL.length?'Equipamento atualizado · reprogramado':'Equipamento atualizado'):'Equipamento cadastrado')){commitPhotos(fotoOrig,fotoNow);const docIds=d=>d?[d.id,...(d.pages||[])].filter((x,i,a)=>x&&a.indexOf(x)===i):[];DOCS.forEach(([k])=>{const n=docNow[k],o=docOrig[k];docIds(n).forEach(x=>PEND.delete(x));if(o&&(!n||n.id!==o.id))docIds(o).forEach(dropAsset)});after(()=>openEq(ref.id))}
     };
   }});
 }

@@ -1738,11 +1738,13 @@ button.cat-r{cursor:pointer}.cat-r>svg{width:18px;height:18px;flex:none;color:va
 .cat-eqs .rl-ck small{color:var(--muted);font-weight:500}.cat-all{font-weight:700}
 .cat-res{display:flex;flex-direction:column;gap:4px;margin-top:6px}.cat-res:empty{display:none}
 .cat-del{margin-top:18px;width:100%}
+/* item 69: Registrar preventiva: E no fim da 1a linha do nome (mesma coluna); nome em ate 2 linhas com … */
+.tr-h .e61-l>.e61-e{top:0;margin:4px 0 0}.tr-h .e61-l>b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.__APPV='v454'</script>
-<script src="config.js?v=e2d7bc34b9"></script>
-<script src="shim.js?v=e2d7bc34b9"></script>
+<script>window.__APPV='v455'</script>
+<script src="config.js?v=fa1ec33b5a"></script>
+<script src="shim.js?v=fa1ec33b5a"></script>
 </head>
 <body>
 
@@ -2001,7 +2003,7 @@ function itensInforme(t){const out=[],ix={};
   const add=o=>{const k=o.estoqueId||('#'+(o.pid||o.desc));if(ix[k]){ix[k].qtd=Math.round(((Number(ix[k].qtd)||0)+(Number(o.qtd)||0))*10)/10;return}ix[k]={...o};out.push(ix[k])};
   (t.itens||[]).forEach(i=>{const k=i.estoqueId&&stById(i.estoqueId);
     if(k&&isKit(k)){const n=Number(i.qtd)||1;kitComps(k).forEach(({c,s})=>add({desc:s.desc,espec:stCod(s),estoqueId:s.id,un:s.un||'un',qtd:Math.round(n*(Number(c.qtd)||1)*10)/10}))}
-    else add(i)});
+    else add(k&&!isKit(k)?{...i,desc:k.desc,un:k.un||i.un}:i)});/* item 69: mostra sempre o item que saiu do estoque (nome e unidade dele) */
   return out}
 /* ---------- equivalencia de filtros entre preventivas ---------- */
 const eqvKey=(a,b)=>{const x=nzCod(a),y=nzCod(b);return x<y?x+'|'+y:y+'|'+x};
@@ -2011,8 +2013,11 @@ const eqvCods=c=>{const k=nzCod(c);return S.equiv.filter(p=>p.status==='eq'&&(nz
 /* ---------- equivalentes do estoque: itens que se substituem (grupo pelos pares "eq" de config/equivalencias; vale nos dois sentidos e para o grupo todo) ---------- */
 const EQV_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L4 7l3 3M4 7h16M17 14l3 3-3 3M20 17H4"/></svg>';
 const eqvKs=s=>s?[s.ref,s.codigo,s.alm].map(nzCod).filter(Boolean):[];
-const eqvK1=s=>eqvKs(s)[0]||'';
-const _eqvC={e:null,s:null,m:new Map()};
+/* item 69: par novo usa o codigo almoxarifado (unico por item); pares antigos (pela referencia) continuam valendo */
+const eqvK1=s=>s?(nzCod(s.alm)||nzCod(s.codigo)||nzCod(s.ref)||''):'';
+const _eqvC={e:null,s:null,m:new Map(),ix:null,adj:null};
+/* equivalentes: mesma referencia (ou codigo) entra junto + pares ligados (grupo A=B e B=C → A=C). Item 69: equivalente so substitui;
+   o registro, a baixa e a linha ficam sempre com o item aplicado (o id dele), nunca com o substituido. */
 function eqvGrupo(s){if(!s||isKit(s))return [];if(_eqvC.e!==S.equiv||_eqvC.s!==S.estoque){_eqvC.e=S.equiv;_eqvC.s=S.estoque;_eqvC.m=new Map()}
   if(_eqvC.m.has(s.id))return _eqvC.m.get(s.id);
   const C=new Set(eqvKs(s)),P=(S.equiv||[]).filter(p=>p.status==='eq').map(p=>[nzCod(p.a),nzCod(p.b)]);let r=[];
@@ -5863,7 +5868,7 @@ function formFiltroAr(eqId,sub,osId){
       let h=np.map(p=>`<div class="cc-r bad"><span class="main"><b>${esc(p.nome)} · ${nf(p.qtd,2)}</b><small>Nao e preventiva · retire pelo Editar OS</small></span><button type="button" class="btn sm" data-cced>Editar OS</button></div>`).join('');
       show.forEach(i=>{const r=rec[i.pid],P=esc(i.pid);
         if(r){const st=stById(r.id),pc=itCodPl(i),cd=st?stCod(st):'',jaEq=!pc||!cd||nzCod(pc)===nzCod(cd)||eqvDec(pc,cd)==='eq'||(st&&eqvGrupo(st).some(x=>itMatchSt(i,x))),K='s:'+r.id;
-          h+=`<input type="checkbox" hidden checked data-pl="${P}"><div class="cc-r ok${r.man?' man':''}"${r.man?` data-ccop="${P}" role="button" tabindex="0"`:mk(K)}><span class="main"><b>✓ ${esc(itNome(i))}</b><small>${refH(refSt(st))} · ${r.man?'trocado por este':r.same?'mesmo item':'equivalente'}${r.man?'':cr(K)}</small>${r.man?'':lg(K)}</span>${r.man||pksL(K).length?I.chev:''}</div>`;
+          h+=`<input type="checkbox" hidden checked data-pl="${P}"><div class="cc-r ok${r.man?' man':''}"${r.man?` data-ccop="${P}" role="button" tabindex="0"`:mk(K)}><span class="main"><b>✓ ${esc(st&&!r.same?st.desc:itNome(i))}</b><small>${refH(refSt(st))} · ${r.man?`no lugar de ${esc(itNome(i))}`:r.same?'mesmo item':`equivalente de ${esc(itNome(i))}`}${r.man?'':cr(K)}</small>${r.man?'':lg(K)}</span>${r.man||pksL(K).length?I.chev:''}</div>`;
           if(r.man&&arOpen===i.pid)h+=`<div class="cc-x">${jaEq?'':`<button type="button" class="btn sm" data-cceq="${P}">Gravar como equivalente</button>`}<button type="button" class="btn sm" data-ccun="${P}">Desfazer ligacao</button></div>`;
           if(!r.man)h+=acts(K)}
         else{h+=`<div class="cc-r pen"><span class="main"><b>${esc(itNome(i))}</b><small>${refH(refIt(i))} · Pendente · mantem a programacao</small></span>${sobra.length?`<button type="button" class="btn sm" data-cctp="${P}">Trocado por...</button>`:''}</div>`;
@@ -5961,7 +5966,13 @@ function farViaPrev(eqId){const real=new Set(S.trocas.filter(t=>t.tipo==='filtro
 const farTodas=eqId=>[...S.trocas.filter(t=>t.tipo==='filtro_ar'&&(!eqId||t.equipId===eqId)),...farViaPrev(eqId)];
 const codeEq=(a,b)=>{const A=nzCod(a),B=nzCod(b);if(!A||!B)return false;return A===B||(Math.min(A.length,B.length)>=6&&(A.endsWith(B)||B.endsWith(A)))};
 const stCodes=s=>[stCod(s),s.codigo,s.ref].filter(Boolean);
-const itMatchSt=(it,s)=>!!(it&&s)&&(it.estoqueId===s.id||[it.espec,itCod(it)].some(c=>c&&stCodes(s).some(x=>codeEq(c,x))));
+/* item 69: "mesmo item" so quando e o mesmo item do estoque (mesmo id). Item do plano sem item do estoque: pelo codigo que identifica um item so
+   (codigo almoxarifado, codigo, ou referencia que nenhum outro item tem; oleos repetem a referencia = viscosidade) */
+const _refC={s:null,m:null};
+const refN=r=>{const k=nzCod(r);if(!k)return 0;if(_refC.s!==S.estoque){_refC.s=S.estoque;const m=new Map();S.estoque.forEach(x=>{if(isKit(x))return;const y=nzCod(x.ref);if(y)m.set(y,(m.get(y)||0)+1)});_refC.m=m}return _refC.m.get(k)||0};
+const stCodesUn=s=>s?[s.alm,s.codigo,...(s.ref&&refN(s.ref)<=1?[s.ref]:[])].filter(Boolean):[];
+const itMatchSt=(it,s)=>{if(!it||!s)return false;if(it.estoqueId&&it.estoqueId===s.id)return true;if(it.estoqueId&&stById(it.estoqueId))return false;
+  return [it.espec,itCod(it)].some(c=>c&&stCodesUn(s).some(x=>codeEq(c,x)))};
 /* item 22: item de preventiva = Filtro, Oleo, Aditivo, Graxa e Fluido (kit tambem); equivalente pelo grupo de equivalentes do estoque */
 const PREV_T=['filtro','oleo','Aditivo','Graxa','Fluido'];
 const ehPrevSt=s=>!!s&&(isKit(s)||PREV_T.includes(s.tipo));
@@ -5969,7 +5980,10 @@ const itEqvSt=(it,s)=>itMatchSt(it,s)||(!!s&&eqvGrupo(s).some(x=>itMatchSt(it,x)
 const itCodPl=it=>it.espec||itCod(it)||(it.estoqueId&&stById(it.estoqueId)?stCod(stById(it.estoqueId)):'');
 /* item 58: peca x item do plano. 'ok' = mesmo item ou equivalente cadastrado (anda sem aviso); 'tp' = item do plano sem estoque e peca do mesmo tipo (so com confirmacao); 'dif' = outro item (nao mexe no plano) */
 const plTp=i=>{const k=stOfIt(i);if(k&&k.tipo)return k.tipo;if(i&&i.tipo&&i.tipo!=='outro')return i.tipo;const n=_na(itNome(i)+' '+((i&&i.desc)||''));return /OLEO/.test(n)?'oleo':/FILTRO|ELEMENTO/.test(n)?'filtro':/GRAXA/.test(n)?'Graxa':/FLUIDO/.test(n)?'Fluido':/ADITIVO/.test(n)?'Aditivo':''};
-const plCmp=(i,s)=>{if(!i||!s||isKit(s))return 'dif';if(itEqvSt(i,s))return 'ok';if(!stOfIt(i)&&s.tipo&&plTp(i)===s.tipo)return 'tp';return 'dif'};
+/* item 69: 'rf' = outro item com a mesma referencia do item do plano (oleo de mesma viscosidade, filtro de segunda linha): nao e o mesmo nem equivalente; so anda o plano com confirmacao */
+const plRf=(i,s)=>{if(!i||!s||isKit(s)||!s.ref)return false;const P0=i.estoqueId&&stById(i.estoqueId);
+  if(P0)return P0.id!==s.id&&!isKit(P0)&&!!P0.ref&&nzCod(P0.ref)===nzCod(s.ref);return [i.espec,itCod(i)].some(c=>c&&codeEq(c,s.ref))};
+const plCmp=(i,s)=>{if(!i||!s||isKit(s))return 'dif';if(itEqvSt(i,s))return 'ok';if(plRf(i,s))return 'rf';if(!stOfIt(i)&&s.tipo&&plTp(i)===s.tipo)return 'tp';return 'dif'};
 /* codigo digitado (fora do estoque) */
 const plCmpCod=(i,c)=>{if(!i||!c)return 'dif';const pc=itCodPl(i);if(pc&&(nzCod(pc)===nzCod(c)||eqvDec(pc,c)==='eq'))return 'ok';return stOfIt(i)?'dif':'tp'};
 const plDm=d=>d?fdate(d).slice(0,5):'—';
@@ -6012,13 +6026,13 @@ function formTroca(eqId,osId){
   foot:`<button class="btn pri" form="ft">Registrar preventiva</button>`,
   mount:sh=>{
     if(vOS&&!formTroca.draft)formTroca.draft=osParaTroca(vOS,eqById(vOS.eq)||{});
-    const COR=(vOS&&formTroca.draft&&formTroca.draft.cor)||{};let SRC=(vOS&&formTroca.draft&&formTroca.draft.src)||{p:{},s:{}};
+    const COR=(vOS&&formTroca.draft&&formTroca.draft.cor)||{},UNL=new Set((vOS&&formTroca.draft&&formTroca.draft.unl)||[]);let SRC=(vOS&&formTroca.draft&&formTroca.draft.src)||{p:{},s:{}};
     const sel=sh.querySelector('#t-eq'),box=sh.querySelector('#t-items'),hm=sh.querySelector('#t-hm');
     const fill=()=>{const e=eqById(sel.value);if(!e){box.innerHTML='<div class="empty">Escolha o equipamento.</div>';sh.querySelector('#t-kits').hidden=true;return}
       hm.value=e.horimetro||'';
       /* lista mostra so o que esta no lancamento; tocar na linha abre codigo usado, intervalo e retirar */
       const row=it=>{const s=itemStatus(e,it),st=it.estoqueId&&stById(it.estoqueId),on=false,P=esc(it.pid);return `<div class="tr-i" data-row="${P}"${on?'':' hidden'}><input type="checkbox" hidden data-pid="${P}"${on?' checked':''}>
-        <div class="tr-h" data-trh role="button" tabindex="0" aria-expanded="false"${e62Tem(st)?` data-e61r="${esc(st.id)}" data-e61so`:''}><div class="main">${e62Tem(st)?`<div class="e61-l"><b>${esc(itNome(it))}</b>${E61}</div>`:`<b>${esc(itNome(it))}</b>`}<div class="s"><span class="pill ${s.cls}">${s.label}</span><span class="num" data-cdv="${P}">${esc(it.espec||(st?stCod(st):''))}</span>${st?`<span>${isKit(st)?'disponivel':'saldo'} ${nf(stQtd(st),2)} ${esc(stUn(st))}</span>`:''}</div></div>
+        <div class="tr-h" data-trh role="button" tabindex="0" aria-expanded="false"${e62Tem(st)?` data-e61r="${esc(st.id)}" data-e61so`:''}><div class="main">${e62Tem(st)?`<div class="e61-l"><b data-trn="${P}">${esc(itNome(it))}</b>${E61}</div>`:`<b data-trn="${P}">${esc(itNome(it))}</b>`}<div class="s"><span class="pill ${s.cls}">${s.label}</span><span class="num" data-cdv="${P}">${esc(it.espec||(st?stCod(st):''))}</span>${st?`<span data-trs="${P}">${isKit(st)?'disponivel':'saldo'} ${nf(stQtd(st),2)} ${esc(stUn(st))}</span>`:`<span data-trs="${P}" hidden></span>`}</div></div>
         <input class="q" type="number" step="0.1" inputmode="decimal" data-q="${P}" value="${esc(it.qtd??'')}" aria-label="Quantidade usada de ${esc(it.desc)}"><span class="u">${esc(it.un||'')}</span>${I.chev}</div>
         <div class="tr-b" hidden><label class="f">Codigo usado<input class="cd" data-cd="${P}" value="${esc(it.espec||'')}" placeholder="Codigo usado" autocapitalize="characters" aria-label="Codigo usado em ${esc(itNome(it))}"></label>${st&&isKit(st)?'':ivSelect(ivPad(e,it),e.intervaloPrev,`data-ivp="${P}"`)}${st&&isKit(st)?`<button type="button" class="btn" data-kv>Ver itens do kit</button><div class="kv-w" hidden>${kitLista(st,it.qtd||1)}</div>`:''}<button type="button" class="btn" data-trm="${P}">Retirar do lancamento</button></div></div>`};
       const its=e.itens||[];
@@ -6051,7 +6065,12 @@ function formTroca(eqId,osId){
       xb.querySelectorAll('[data-xq]').forEach(q=>{q.oninput=()=>{extras[Number(q.dataset.xq)].q=q.value}});
       xb.querySelectorAll('[data-xiv]').forEach(v=>{v.onclick=ev=>ev.stopPropagation();v.onchange=()=>{extras[Number(v.dataset.xiv)].iv=v.value}});sh.querySelectorAll('[data-kit]').forEach(b=>{const on=kitTodo(stById(b.dataset.kit));b.querySelector('.kt-a').textContent=on?'Adicionado':'Adicionar kit';b.classList.toggle('on',on)});vis()};
     /* mostra so as linhas que estao no lancamento */
-    const vis=()=>{let n=0;box.querySelectorAll('[data-row]').forEach(r=>{const on=r.querySelector('input[type=checkbox]').checked;r.hidden=!on;if(on)n++});const z=box.querySelector('#t-none');if(z)z.hidden=!!(n||extras.length);drawConc()};
+    /* item 69: a linha do plano mostra o item informado (nome, saldo) e "equivalente" / "no lugar de <item do plano>" */
+    const trNm=r=>{const e=eqById(sel.value),cb=r.querySelector('input[type=checkbox]'),it=e&&(e.itens||[]).find(i=>i.pid===cb.dataset.pid);if(!it)return;const P=CSS.escape(it.pid),P0=stOfIt(it),
+        u=cb.checked&&cb.dataset.sid&&stById(cb.dataset.sid),ou=!!u&&(!P0||P0.id!==u.id),sh2=ou?u:P0,nb=r.querySelector(`[data-trn="${P}"]`),sb=r.querySelector(`[data-trs="${P}"]`);
+      if(nb)nb.textContent=ou?u.desc:itNome(it);if(sb){sb.hidden=!sh2;if(sh2)sb.textContent=`${isKit(sh2)?'disponivel':'saldo'} ${nf(stQtd(sh2),2)} ${stUn(sh2)}`}
+};
+    const vis=()=>{let n=0;box.querySelectorAll('[data-row]').forEach(r=>{const on=r.querySelector('input[type=checkbox]').checked;r.hidden=!on;if(on)n++;trNm(r)});const z=box.querySelector('#t-none');if(z)z.hidden=!!(n||extras.length);drawConc()};
     /* item 22: conciliacao com o plano (so no registro vindo da OS) */
     /* item 45: referencia em toda linha; item lancado pelo mecanico: Trocar item / Tirar (correcao por peca da OS, COR) e Voltar ao lancado */
     let ccOpen='',ccLk='',ccMo='',ccTk='',ccTs='';
@@ -6080,7 +6099,7 @@ function formTroca(eqId,osId){
       let h=np.map(p=>`<div class="cc-r bad"><span class="main"><b>${esc(p.nome)} · ${nf(p.qtd,2)}</b><small>Nao e preventiva · retire pelo Editar OS</small></span><button type="button" class="btn sm" data-cced>Editar OS</button></div>`).join('');
       its.forEach(i=>{const c=on.get(i.pid),P=esc(i.pid),K='p:'+i.pid;
         if(c){const man=!!c.dataset.man,st=c.dataset.sid&&stById(c.dataset.sid),same=!st||itMatchSt(i,st),cd=cdOf(i.pid),pc=itCodPl(i),jaEq=!!(pc&&cd&&(nzCod(pc)===nzCod(cd)||eqvDec(pc,cd)==='eq'||(st&&eqvGrupo(st).some(x=>itMatchSt(i,x))))),rf=st?refSt(st):cd||refIt(i);
-          h+=`<div class="cc-r ok${man?' man':''}"${man?` data-ccop="${P}" role="button" tabindex="0"`:mk(K)}><span class="main"><b>✓ ${esc(itNome(i))}</b><small>${refH(rf)} · ${man?'trocado por este':farPlIt(i)?'filtro de ar':same?'mesmo item':'equivalente'}${man?'':cr(K)}</small>${lg(K)}</span>${man||pksL(K).length?I.chev:''}</div>`;
+          h+=`<div class="cc-r ok${man?' man':''}"${man?` data-ccop="${P}" role="button" tabindex="0"`:mk(K)}><span class="main"><b>✓ ${esc(st&&!same?st.desc:itNome(i))}</b><small>${refH(rf)} · ${man?`no lugar de ${esc(itNome(i))}`:farPlIt(i)?(same?'filtro de ar':`filtro de ar · equivalente de ${esc(itNome(i))}`):same?'mesmo item':`equivalente de ${esc(itNome(i))}`}${man?'':cr(K)}</small>${lg(K)}</span>${man||pksL(K).length?I.chev:''}</div>`;
           if(man&&ccOpen===i.pid)h+=`<div class="cc-x">${jaEq||!pc||!cd?'':`<button type="button" class="btn sm" data-cceq="${P}">Gravar como equivalente</button>`}<button type="button" class="btn sm" data-ccun="${P}">Desfazer ligacao</button></div>`;
           if(!man)h+=acts(K)}
         else{h+=`<div class="cc-r pen"><span class="main"><b>${esc(itNome(i))}</b><small>${refH(refIt(i))} · Pendente · mantem a programacao</small></span>${sobra.length?`<button type="button" class="btn sm" data-cctp="${P}">Trocado por...</button>`:''}</div>`;
@@ -6112,19 +6131,19 @@ function formTroca(eqId,osId){
         cb.dataset.sid=x.s.id;cb.dataset.man='1';const qi=box.querySelector(`[data-q="${CSS.escape(pid)}"]`);if(qi)qi.value=x.q;const cdI=box.querySelector(`[data-cd="${CSS.escape(pid)}"]`);if(cdI){cdI.value=stCod(x.s);const v=box.querySelector(`[data-cdv="${CSS.escape(pid)}"]`);if(v)v.textContent=stCod(x.s)}
         cb.checked=true;extras.splice(extras.indexOf(x),1);ccLk='';ccOpen=pid;drawX();box.dispatchEvent(new Event('change'))});
       cc.querySelectorAll('[data-ccun]').forEach(b=>b.onclick=()=>{const pid=b.dataset.ccun,cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(pid)}"]`);if(!cb)return;const st=stById(cb.dataset.sid),q=(box.querySelector(`[data-q="${CSS.escape(pid)}"]`)||{}).value;
-        cb.checked=false;delete cb.dataset.man;delete cb.dataset.sid;if(st)extras.push({s:st,q:q||1});ccOpen='';drawX();box.dispatchEvent(new Event('change'))});
+        cb.checked=false;delete cb.dataset.man;delete cb.dataset.sid;if(st)extras.push({s:st,q:q||1});if((SRC.p[pid]||[]).length)UNL.add(pid);ccOpen='';drawX();box.dispatchEvent(new Event('change'))});
       cc.querySelectorAll('[data-cceq]').forEach(b=>b.onclick=async()=>{const i=(e.itens||[]).find(x=>x.pid===b.dataset.cceq);if(!i)return;if(await eqvGrava(itCodPl(i),cdOf(i.pid),itNome(i),e.id))drawConc()});
       cc.querySelectorAll('[data-ccnv]').forEach(v=>{v.onchange=()=>{const x=extras[Number(v.dataset.ccnv)];if(!x)return;x.iv=v.value==='eqp'?'':ivVal(v.value);x.ivOk=true}})}
     /* item 45: refaz o lancamento a partir das pecas da OS corrigidas (mantem o resto do que foi preenchido e a rolagem) */
     const reb=()=>{const e=eqById(sel.value);if(!e||!vOS)return;const bd=sh.querySelector('.sh-body'),y=bd?bd.scrollTop:0;
-      const d=snap(),b=osParaTroca({...vOS,pecas:osPcCorr(vOS,COR)},e),oS=SRC,same=(x,y2)=>(x||[]).join()===(y2||[]).join();
+      const d=snap(),b=osParaTroca({...vOS,pecas:osPcCorr(vOS,COR)},e,{unl:[...UNL]}),oS=SRC,same=(x,y2)=>(x||[]).join()===(y2||[]).join();
       const oldC=new Map(d.chk.map(c=>[c[0],c])),manS=new Set(d.man.map(pid=>(d.sid.find(x=>x[0]===pid)||[])[1]).filter(Boolean));
       const chk=b.chk.map(c=>{const o=oldC.get(c[0]);return o&&oS.p[c[0]]&&same(oS.p[c[0]],b.src.p[c[0]])?o:c});
       d.chk.forEach(c=>{if(c[1]&&!oS.p[c[0]]&&!d.man.includes(c[0])&&!chk.some(x=>x[0]===c[0]))chk.push(c)});
       let ex=b.ex.filter(x=>!(oS.s[x[0]]&&same(oS.s[x[0]],b.src.s[x[0]])&&!d.ex.some(y2=>y2[0]===x[0])&&!manS.has(x[0]))).map(x=>{const o=d.ex.find(y2=>y2[0]===x[0]);return o&&same(oS.s[x[0]],b.src.s[x[0]])?o:x});
       d.ex.forEach(x=>{if(!oS.s[x[0]]&&!ex.some(y2=>y2[0]===x[0]))ex.push(x)});
       const sid=b.sid.slice();d.sid.forEach(([pid,s0])=>{if(!oS.p[pid]&&!d.man.includes(pid)&&!sid.some(x=>x[0]===pid))sid.push([pid,s0])});
-      const man=[];d.man.forEach(pid=>{const s0=(d.sid.find(x=>x[0]===pid)||[])[1],j=ex.findIndex(x=>x[0]===s0),o=oldC.get(pid);if(j<0||chk.some(c=>c[0]===pid&&c[1]))return;const st=stById(s0);ex.splice(j,1);
+      const man=[...(b.man||[])];d.man.forEach(pid=>{if(man.includes(pid))return;const s0=(d.sid.find(x=>x[0]===pid)||[])[1],j=ex.findIndex(x=>x[0]===s0),o=oldC.get(pid);if(j<0||chk.some(c=>c[0]===pid&&c[1]))return;const st=stById(s0);ex.splice(j,1);
         const k2=chk.findIndex(c=>c[0]===pid);if(k2>=0)chk.splice(k2,1);chk.push([pid,true,o?o[2]:'1',st?stCod(st):'']);sid.push([pid,s0]);man.push(pid)});
       SRC=b.src;const ivM=new Map(extras.map(x=>[x.s.id,[x.iv,x.ivOk]]));
       formTroca.draft={...d,chk,ex,sid,man,src:SRC,cor:COR};sh._restore();
@@ -6142,7 +6161,8 @@ function formTroca(eqId,osId){
         else{const qi=box.querySelector(`[data-q="${CSS.escape(ja.pid)}"]`);if(qi){qi.value=Math.round(((Number(qi.value)||0)+1)*100)/100;qi.dispatchEvent(new Event('input',{bubbles:true}))}pcJa(box.querySelector(`[data-row="${CSS.escape(ja.pid)}"] .main`),qi?qi.value:1)}
         return}
       const chk0=pid=>{const c=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(pid)}"]`);return !!c&&c.checked};
-      let it=(e2.itens||[]).find(i=>itMatchSt(i,st))||(e2.itens||[]).find(i=>!i.virt&&!chk0(i.pid)&&itEqvSt(i,st));/* item 58: equivalente cadastrado vai para a linha do item do plano */
+      let it=(e2.itens||[]).find(i=>itMatchSt(i,st)&&!chk0(i.pid))||(e2.itens||[]).find(i=>!i.virt&&!chk0(i.pid)&&itEqvSt(i,st));/* item 69: linha ja ocupada por outro item nao e trocada *//* item 58: equivalente cadastrado vai para a linha do item do plano */
+      if(!it){const rf=(e2.itens||[]).filter(i=>!i.virt&&!chk0(i.pid)&&plRf(i,st));if(rf.length===1){it=rf[0];const cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(it.pid)}"]`);if(cb)cb.dataset.man='1'}}/* item 69: mesma referencia, outro item: confirma ao registrar */
       if(!it&&!vOS){const tp=(e2.itens||[]).filter(i=>!i.virt&&!chk0(i.pid)&&plCmp(i,st)==='tp');if(tp.length===1){it=tp[0];const cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(it.pid)}"]`);if(cb)cb.dataset.man='1'}}/* item do plano sem estoque: peca do mesmo tipo (confirma ao registrar) */
       if(it){const cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(it.pid)}"]`),cdI=box.querySelector(`[data-cd="${CSS.escape(it.pid)}"]`);
         if(cb)cb.dataset.sid=st.id;if(cdI){cdI.value=stCod(st);cdI.dispatchEvent(new Event('input'))}if(cb&&!cb.checked){cb.checked=true;box.dispatchEvent(new Event('change'))}
@@ -6150,8 +6170,8 @@ function formTroca(eqId,osId){
       extras.push({s:st,q:1});drawX();hint();
       const r=xb.querySelector(`[data-xrow="${extras.findIndex(x=>x.s.id===st.id)}"]`);r&&r.scrollIntoView({block:'center',behavior:'smooth'});toast(`${st.desc} adicionado`)};
     /* ja esta no lancamento? (linha do plano marcada ou item adicionado; mesmo codigo com prefixo diferente conta) */
-    const jaOnde=st=>{const e2=eqById(sel.value),x=extras.find(x=>x.s.id===st.id||stCodes(x.s).some(c=>stCodes(st).some(d=>codeEq(c,d))));if(x)return {x};
-      const cb=[...box.querySelectorAll('input[type=checkbox][data-pid]:checked')].find(cb=>{const it=((e2||{}).itens||[]).find(i=>i.pid===cb.dataset.pid);const cd=(box.querySelector(`[data-cd="${CSS.escape(cb.dataset.pid)}"]`)||{}).value;return cb.dataset.sid===st.id||itMatchSt(it,st)||(cd&&stCodes(st).some(x=>codeEq(cd,x)))});
+    const jaOnde=st=>{const e2=eqById(sel.value),x=extras.find(x=>x.s.id===st.id);if(x)return {x};/* item 69: so o mesmo item do estoque (outra marca com a mesma referencia e outro item) */
+      const cb=[...box.querySelectorAll('input[type=checkbox][data-pid]:checked')].find(cb=>{if(cb.dataset.sid)return cb.dataset.sid===st.id;const it=((e2||{}).itens||[]).find(i=>i.pid===cb.dataset.pid);if(itMatchSt(it,st))return true;if(it&&it.estoqueId&&stById(it.estoqueId))return false;const cd=(box.querySelector(`[data-cd="${CSS.escape(cb.dataset.pid)}"]`)||{}).value;return !!cd&&stCodesUn(st).some(x=>codeEq(cd,x))});
       return cb?{pid:cb.dataset.pid}:null};
     const jaTem=st=>!!jaOnde(st);
     const kitsAdd=new Set();
@@ -6178,7 +6198,7 @@ function formTroca(eqId,osId){
     const val=q=>sh.querySelector(q).value;
     const snap=()=>({eq:sel.value,dt:val('#t-dt'),hm:val('#t-hm'),resp:val('#t-resp'),obs:val('#t-obs'),prox:val('#t-prox'),iv,
       chk:[...box.querySelectorAll('input[type=checkbox][data-pid]')].map(c=>{const p=c.dataset.pid;return [p,c.checked,(box.querySelector(`[data-q="${CSS.escape(p)}"]`)||{}).value,(box.querySelector(`[data-cd="${CSS.escape(p)}"]`)||{}).value]}),
-      ex:extras.map(x=>[x.s.id,x.q,x.kit||'']),sid:[...box.querySelectorAll('input[type=checkbox][data-sid]')].map(c=>[c.dataset.pid,c.dataset.sid]),man:[...box.querySelectorAll('input[type=checkbox][data-man]')].map(c=>c.dataset.pid),kits:[...kitsAdd],src:SRC,cor:COR});
+      ex:extras.map(x=>[x.s.id,x.q,x.kit||'']),sid:[...box.querySelectorAll('input[type=checkbox][data-sid]')].map(c=>[c.dataset.pid,c.dataset.sid]),man:[...box.querySelectorAll('input[type=checkbox][data-man]')].map(c=>c.dataset.pid),kits:[...kitsAdd],src:SRC,cor:COR,unl:[...UNL]});
     sh._restore=()=>{const d=formTroca.draft;formTroca.draft=null;if(!d)return;
       if(d.eq&&eqById(d.eq)){const e1=eqById(d.eq);sel.value=d.eq;fill();const ei=sh.querySelector('.eqs-in');if(ei){ei.value=`${e1.codigo} · ${e1.tipo||''}`;ei.setCustomValidity('')}}
       sh.querySelector('#t-dt').value=d.dt;hm.value=d.hm;sh.querySelector('#t-resp').value=d.resp;sh.querySelector('#t-obs').value=d.obs;sh.querySelector('#t-prox').value=d.prox;
@@ -6210,8 +6230,11 @@ function formTroca(eqId,osId){
       if(vOS&&osNaoPrev(vOS,e).length){toast('Retire pelo Editar OS o que nao e preventiva');const c=sh.querySelector('#t-conc');c&&c.scrollIntoView({block:'start',behavior:'smooth'});return}
       if(vOS&&extras.some(x=>!isKit(x.s)&&!x.kit&&ehPrevSt(x.s)&&!ehFiltroAr(x.s.desc)&&!x.ivOk)){toast('Escolha o intervalo dos itens novos no plano');const c=sh.querySelector('#t-conc');c&&c.scrollIntoView({block:'start',behavior:'smooth'});return}
       const picked=[...box.querySelectorAll('input[type=checkbox]:checked')].map(c=>{const it=e.itens.find(i=>i.pid===c.dataset.pid);const q=box.querySelector(`[data-q="${CSS.escape(it.pid)}"]`).value;const cd=box.querySelector(`[data-cd="${CSS.escape(it.pid)}"]`).value.trim().toUpperCase();const ivI=box.querySelector(`[data-ivp="${CSS.escape(it.pid)}"]`);/* item do plano sem ligacao com o estoque: liga pelo codigo (mesmo item mesmo com prefixo diferente) para dar baixa */
-        const lig=c.dataset.sid||it.estoqueId||(S.estoque.find(s=>!isKit(s)&&itMatchSt({...it,estoqueId:'',espec:cd||it.espec},s))||{}).id||'';
-        return {...it,estoqueId:lig,usado:q===''?0:Number(q),espec:cd||it.espec||'',ivEsc:ivI?ivVal(ivI.value):undefined,man:!!c.dataset.man}});
+        /* item 69: a baixa sai sempre do item informado: o da linha (data-sid), o do plano so se o codigo usado for dele, senao o item que o codigo identifica (sem item: sem baixa) */
+        const P0=it.estoqueId&&stById(it.estoqueId),cdP=x=>!cd||nzCod(cd)===nzCod(it.espec||'')||[...stCodes(x),x.alm].some(y=>y&&codeEq(cd,y));
+        const lig=c.dataset.sid||(P0&&cdP(P0)?P0.id:'')||(S.estoque.find(s=>!isKit(s)&&itMatchSt({...it,estoqueId:'',espec:cd||it.espec},s))||{}).id||'';
+        const U=lig&&stById(lig),ou=U&&(!P0||P0.id!==U.id);
+        return {...it,...(ou?{desc:U.desc,un:isKit(U)?'kit':U.un||it.un||'un'}:{}),estoqueId:lig,usado:q===''?0:Number(q),espec:cd||it.espec||'',ivEsc:ivI?ivVal(ivI.value):undefined,man:!!c.dataset.man}});
       const avul=extras.map(x=>({pid:isKit(x.s)||x.kit||ehFiltroAr(x.s.desc)?'':novoPid(),desc:x.s.desc,espec:stCod(x.s),usado:Number(x.q)||0,un:isKit(x.s)?'kit':x.s.un||'un',estoqueId:x.s.id,tipo:x.s.tipo||'',ivEsc:isKit(x.s)||x.kit||ehFiltroAr(x.s.desc)?undefined:ivVal(x.iv??((e.ivEnc||{})[x.s.id]??''))}));
       /* item 56: item adicionado (fora das linhas do plano) que e o mesmo ou equivalente de um filtro de ar do plano liga a esse item (nao vira item novo no plano) */
       {const us=new Set(picked.map(p=>p.pid));avul.forEach(a=>{if(!a.estoqueId)return;const st=stById(a.estoqueId);if(!st||isKit(st))return;
@@ -6382,7 +6405,7 @@ function formEditTroca(id){
         if(c.lig&&c.lig!=='-'){const P=plOf(c.lig);if(!P)return;
           if(P.ultimaH===''||P.ultimaH==null||(P.ultimaData||'')<(t.data||'')||((P.ultimaData||'')===(t.data||'')&&Number(P.ultimaH)<eff)){anda.push(P.pid);Lx.push(`<b>${esc(itNome(P))}</b> passa a contar a troca de ${plDm(t.data)}: ultima troca ${plUlt(P)} → ${nf(effO,2)} h (${plDm(t.data)})`)}
           else Lx.push(`<b>${esc(itNome(P))}</b> fica ligado a esta troca; ultima troca continua ${plUlt(P)}`);return}
-        if(i.pid&&sbx(k)&&efPid(k)===i.pid){const P=plOf(i.pid),x=c.sid&&stById(c.sid);if(P&&cmpK(k,P)==='tp')Lx.push(`<b>${esc(itNome(P))}</b> continua contando a troca de ${plDm(t.data)} com ${esc(x?x.desc:c.espec)}`)}});
+        if(i.pid&&sbx(k)&&efPid(k)===i.pid){const P=plOf(i.pid),x=c.sid&&stById(c.sid);if(P&&['tp','rf'].includes(cmpK(k,P)))Lx.push(`<b>${esc(itNome(P))}</b> continua contando a troca de ${plDm(t.data)} com ${esc(x?x.desc:c.espec)}`)}});
       return {L:Lx,volta,anda}};
     const draw=()=>{if(!L)return;L.innerHTML=its.map((i,k)=>{const c=cur[k],x=c.sid&&stById(c.sid),op=aberto===k,ch=codTx(k)!==cur0[k],qch=Number(c.qtd)!==Number(i.qtd||0);
       const nm=(ch||c.lig)&&x?x.desc:itNome(i),un=(ch||c.lig)&&x?(isKit(x)?'kit':x.un||'un'):i.un||'',ep=efPid(k),lgP=c.lig&&plOf(c.lig),mm=mmK(k);
@@ -6475,7 +6498,7 @@ function formEditTroca(id){
       L.querySelectorAll('[data-tkgo]').forEach(b=>b.onclick=()=>{b.disabled=true;tkApply(i,b.dataset.tkgo==='1')})};
     const cur0=cur.map((c,k)=>codTx(k));draw();
     /* incluir itens que ficaram de fora; ao salvar, o app pergunta se da baixa no estoque deles */
-    const addIt=x=>{if(!x)return;const j=cur.findIndex(c=>c.sid===x.id||stCodes(x).some(d=>codeEq(c.espec,d)));
+    const addIt=x=>{if(!x)return;const j=cur.findIndex(c=>c.sid?c.sid===x.id:stCodesUn(x).some(d=>codeEq(c.espec,d)));/* item 69: so o mesmo item */
       const nk=cur.findIndex(c=>{const k=c.sid&&stById(c.sid);return k&&isKit(k)&&kitComps(k).some(cc=>cc.s.id===x.id)});if(j<0&&nk>=0){toast(`${x.desc} ja esta no kit desta preventiva`);return}if(j>=0){/* item 59: soma 1 na linha que ja existe */cur[j].qtd=Math.round(((Number(cur[j].qtd)||0)+1)*10)/10;aberto=-1;modo='';draw();cf.innerHTML='';const r=L.querySelectorAll('.et-i')[j];pcJa(r&&r.querySelector('.et-n'),cur[j].qtd);return}
       its.push({pid:'',desc:x.desc,espec:stCod(x),qtd:1,un:isKit(x)?'kit':x.un||'un',estoqueId:x.id,tipo:x.tipo||'',novo:true});cur.push({espec:stCod(x),qtd:1,sid:x.id});cur0.push(stCod(x));
       aberto=-1;modo='';draw();cf.innerHTML='';toast(`${x.desc} adicionado`)};
@@ -8071,17 +8094,19 @@ function osPendAviso(sh,sel,e,tp,osId,usar){const bx=sh.querySelector(sel);if(!b
   bx.innerHTML=L.length?`<div class="nv-b nv-col" style="margin:0 0 12px;background:#fff6e3"><div><b>${L.length===1?osNum(L[0])+' aguardando registro':L.length+' OS aguardando registro'}</b><span>${esc(L.map(v=>`${osNum(v)} · ${fdate(v.data)} · ${v.resp.map(osNomeDe).join(', ')}`).join(' / '))}. Para nao registrar duas vezes, use a OS.</span></div><button type="button" class="btn sm" data-osuse="${esc(L[0].id)}">Usar ${osNum(L[0])}</button></div>`:'';
   const b=bx.querySelector('[data-osuse]');if(b)b.onclick=()=>usar(b.dataset.osuse)}
 /* OS -> rascunho do Registrar preventiva (itens ligados ao plano; o resto entra como item adicionado) */
-function osParaTroca(v,e){const chk=[],sid=[],ex=[],sc=[],plan=(e.itens||[]).filter(i=>!i.virt),src={p:{},s:{}},sp=(o,k,pk)=>{if(pk)(o[k]=o[k]||[]).push(pk)};
+function osParaTroca(v,e,opt){const unl=new Set((opt&&opt.unl)||[]),man=[],chk=[],sid=[],ex=[],sc=[],plan=(e.itens||[]).filter(i=>!i.virt),src={p:{},s:{}},sp=(o,k,pk)=>{if(pk)(o[k]=o[k]||[]).push(pk)};
   v.pecas.forEach(p=>{const q=Number(p.qtd)||0;if(p.k==='sc')return;
     const st=p.k==='est'?stById(p.id):null;let it=p.pid&&plan.find(i=>i.pid===p.pid);
     if(!it&&st){const s0=sid.find(x=>x[1]===st.id);if(s0)it=plan.find(i=>i.pid===s0[0])}/* item 59: mesmo item em duas linhas da OS = uma linha com a soma */
     if(!it&&st)it=plan.find(i=>itMatchSt(i,st)&&!chk.some(c=>c[0]===i.pid));
     if(!it&&st)it=plan.find(i=>itEqvSt(i,st)&&!chk.some(c=>c[0]===i.pid));
-    if(it){sp(src.p,it.pid,p.pk);const j=chk.findIndex(c=>c[0]===it.pid);if(j>=0){chk[j][2]=String((Number(chk[j][2])||0)+q);return}chk.push([it.pid,true,String(q),st&&!itMatchSt(it,st)?stCod(st):(it.espec||p.cod||'')]);if(st)sid.push([it.pid,st.id]);return}
+    /* item 69: outro item com a mesma referencia do item do plano (ex.: Ursa 15W-40 no lugar do Mobil 15W-40): fica com o proprio nome e baixa; o plano so anda com confirmacao */
+    let mn=false;if(!it&&st&&ehPrevSt(st)){const r=plan.filter(i=>!unl.has(i.pid)&&!chk.some(c=>c[0]===i.pid)&&plRf(i,st));if(r.length===1){it=r[0];mn=true}}
+    if(it){sp(src.p,it.pid,p.pk);const j=chk.findIndex(c=>c[0]===it.pid);if(j>=0){chk[j][2]=String((Number(chk[j][2])||0)+q);return}chk.push([it.pid,true,String(q),st&&!itMatchSt(it,st)?stCod(st):(it.espec||p.cod||'')]);if(st)sid.push([it.pid,st.id]);if(mn)man.push(it.pid);return}
     if(st&&!ehPrevSt(st))return;
     if(st){sp(src.s,st.id,p.pk);const k=ex.find(x=>x[0]===st.id);if(k)k[1]=(Number(k[1])||0)+q;else ex.push([st.id,q,''])}else sc.push(`${p.nome} (${nf(q,2)})`)});
   const hv=osHmNum(v.hor);
-  return {eq:e.id,dt:v.data||today(),hm:hv==null?'':String(hv),resp:v.resp.map(osNomeDe).join(', '),obs:[osNum(v),v.feito,sc.length?'Sem ligacao com o estoque: '+sc.join(', '):''].filter(Boolean).join(' · '),prox:'',iv:0,chk,ex,sid,kits:v.kit?[v.kit]:[],src}}
+  return {eq:e.id,dt:v.data||today(),hm:hv==null?'':String(hv),resp:v.resp.map(osNomeDe).join(', '),obs:[osNum(v),v.feito,sc.length?'Sem ligacao com o estoque: '+sc.join(', '):''].filter(Boolean).join(' · '),prox:'',iv:0,chk,ex,sid,man,kits:v.kit?[v.kit]:[],src}}
 /* item 45: correcoes do registro vindo da OS (por peca da OS): {t:'tira'} ou {t:'troca',p:<peca nova>} */
 const osPcCorr=(v,COR)=>v.pecas.map(p=>{const c=COR[p.pk];return !c?p:c.t==='tira'?null:{...c.p,pk:p.pk,src:p.src}}).filter(Boolean);
 const osPcTx=p=>p?[p.nome,p.cod].filter(Boolean).join(' · '):'';

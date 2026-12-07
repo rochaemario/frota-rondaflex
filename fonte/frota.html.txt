@@ -1682,6 +1682,35 @@ button.e61-r:first-child,div.e61-r:first-child{box-shadow:none;padding-top:2px}b
 .e61-rq{flex:none;font-family:var(--mono);font-weight:700;font-size:13px;white-space:nowrap}.e61-rq.ok{color:var(--ok)}.e61-rq.bad{color:var(--bad)}
 .e61-ch{flex:none;color:var(--faint);font-size:17px;line-height:1}
 .e61-os{border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:0 1px 2px rgba(15,27,51,.05),0 2px 8px rgba(15,27,51,.05)}.e61-os>.es-r{background:var(--surface)}
+/* item 66 */
+.cbx-mb.vlk-mb{width:24px;height:40px;background:none;margin-right:-6px}
+.cbx-pop.pd2 button{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:12px;row-gap:1px;align-content:center;padding:8px 12px}.cbx-pop.pd2 small{grid-column:2;margin:0}
+.vlk-l{display:flex;flex-direction:column;gap:6px}
+.vlk-lb{margin:12px 2px 2px}.vlk-l>.vlk-lb:first-child{margin-top:0}
+.vlk-r{display:flex;flex-direction:column;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 11px;cursor:pointer;font-size:14px;min-width:0}
+.vlk-r.bad{border:2px solid var(--bad);padding:8px 10px;background:var(--bad-bg)}
+.vlk-r.av{border-color:var(--warn);background:var(--warn-bg)}
+.vlk-r.sem{border-style:dashed}
+.vlk-r.ja{background:var(--sunk)}.vlk-r.ja .vlk-a>b,.vlk-r.ja .vlk-h{color:var(--muted)}
+.vlk-r.ti{cursor:default;opacity:.75}
+.vlk-r.ab{cursor:default;border-left:3px solid var(--accent)}
+.vlk-a{display:flex;align-items:baseline;gap:8px;min-width:0}
+.vlk-a>b{font-family:var(--mono);font-size:13.5px;font-weight:600;flex:none}
+.vlk-a>small{color:var(--faint);font-size:11px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vlk-h{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;flex:none}
+.vlk-a .cpl-vt{margin-left:auto;flex:none}
+.vlk-b{display:flex;gap:8px;font-size:12px;color:var(--muted);min-width:0}
+.vlk-s{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-variant-numeric:tabular-nums}
+.vlk-d{flex:none;font-variant-numeric:tabular-nums}
+.vlk-m{font-size:12.5px;font-weight:600;color:var(--warn)}
+.vlk-lk{display:flex;flex-wrap:wrap;gap:4px 14px}
+.vlk-lk button{background:none;border:0;padding:4px 0;color:var(--bad);font:600 12.5px var(--body);text-decoration:underline;cursor:pointer}
+.vlk-dc:empty{display:none}
+.vlk-lig{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.vlk-res{display:flex;flex-direction:column;gap:4px}.vlk-res:empty{display:none}
+.vlk-ri{display:flex;gap:8px;align-items:baseline;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;color:inherit;cursor:pointer;min-width:0}
+.vlk-ri>b{font-family:var(--mono);font-size:13px;flex:none}.vlk-ri>span{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.vlk-r .cpl-ac{margin-top:6px}
 </style>
 
 <div id="scroller">
@@ -2441,12 +2470,13 @@ const cbxMsg=(lvl,html)=>`<div class="cbx-msg ${lvl}">${CBX_IC[lvl]||''}<span>${
 /* menu ⋯ no cabecalho da gaveta */
 function cbxMore(sh,itens){const hd=sh.querySelector('.sh-head');if(!hd)return;const b=document.createElement('button');b.type='button';b.className='cbx-mb';b.setAttribute('aria-label','Mais opcoes');b.setAttribute('aria-expanded','false');b.innerHTML=CBX_IC.more;
   const pri=hd.querySelector('.hd-pri');pri?hd.insertBefore(b,pri):hd.appendChild(b);
-  const pop=document.createElement('div');pop.className='cbx-pop';pop.hidden=true;pop.innerHTML=itens.map((x,i)=>`<button type="button" data-cm="${i}">${x.ic||''}<span>${x.t}</span>${x.d?`<small>${esc(x.d)}</small>`:''}</button>`).join('');
+  const pop=document.createElement('div');pop.className='cbx-pop';pop.hidden=true;const fI=typeof itens==='function'?itens:null;let L=fI?fI():itens;if(fI)pop.classList.add('pd2');
+  const monta=()=>{pop.innerHTML=L.map((x,i)=>`<button type="button" data-cm="${i}">${x.ic||''}<span>${x.t}</span>${x.d?`<small>${esc(x.d)}</small>`:''}</button>`).join('');pop.querySelectorAll('[data-cm]').forEach(x=>x.onclick=()=>{close();L[Number(x.dataset.cm)].fn()})};
   sh.querySelector('.sh-top').appendChild(pop);
   const close=()=>{pop.hidden=true;b.setAttribute('aria-expanded','false');document.removeEventListener('click',out,true)};
   const out=ev=>{if(!pop.contains(ev.target)&&ev.target!==b&&!b.contains(ev.target))close()};
-  b.onclick=()=>{if(!pop.hidden){close();return}pop.hidden=false;b.setAttribute('aria-expanded','true');setTimeout(()=>document.addEventListener('click',out,true),0)};
-  pop.querySelectorAll('[data-cm]').forEach(x=>x.onclick=()=>{close();itens[Number(x.dataset.cm)].fn()})}
+  b.onclick=()=>{if(!pop.hidden){close();return}if(fI){L=fI();monta()}pop.hidden=false;b.setAttribute('aria-expanded','true');setTimeout(()=>document.addEventListener('click',out,true),0)};
+  monta()}
 async function cbxTrocar(after){const c=await cbxCfg(),l=cbxAtivos(c);if(l.length<2){toast('So ha um comboio cadastrado. Para outro: + › Ajustes do app › Combustivel.');return}
   const cur=cbxCur(c);nav('cbx:tc',()=>cbxTrocar(after));
   openSheet({title:'Trocar comboio',body:`<div class="menu">${l.map(x=>`<button class="mi mi1" data-tc="${esc(x.id)}"><span class="ic">${I.comb}</span><span class="tx"><b>${esc(x.nome)}</b></span>${x.id===cur.id?'<span class="pill ok">Atual</span>':I.chev}</button>`).join('')}</div>`,
@@ -5204,7 +5234,7 @@ function formLeituras(focusId){
     <div class="chips lr-chips">${groups.map(g=>`<button class="chip" data-g="${esc(g)}" aria-pressed="${D.g===g}">${esc(g||'Todos')} <em>${g?S.eqCtl.filter(e=>hmGroupOf(e)===g).length:S.equips.length}</em></button>`).join('')}</div>
     <div class="lr-list">${rows||'<div class="empty">Nenhum equipamento neste grupo.</div>'}</div><div id="lr-conf"></div>`,
   foot:`<button class="btn pri" id="lr-save"${cnt?'':' disabled'}>${cnt?`Salvar ${cnt} leitura${cnt===1?'':'s'}`:'Salvar leituras'}</button>`,
-  mount:sh=>{
+  mount:sh=>{vlkMenu(sh);
     const upd=()=>{const c=Object.keys(D.v).length,b=sh.querySelector('#lr-save');b.disabled=!c;b.textContent=c?`Salvar ${c} leitura${c===1?'':'s'}`:'Salvar leituras';hmDraftSave(D)};
     const setDt=v=>{v=v||today();if(v>today())v=today();D.dt=v;if(D.dt===today())delete D.dtDia;else D.dtDia=today();hmDraftSave(D);
       const top=sh.querySelector('.lr-top');top.innerHTML=dayStrip(D.dt);bindStrip()};
@@ -5240,6 +5270,126 @@ function formLeituras(focusId){
       doSave()};
   }});
 }
+
+/* ---------- item 66: importar horimetros do VisionLink (Lancar horimetros › … › Importar VisionLink) ----------
+   arquivo .csv (ou .xlsx) da lista de ativos do VisionLink; serie do ativo = Serie do cadastro (nzB).
+   Conferencia guardada no aparelho (vlkGet/vlkSet) ate lancar, importar outro ou Excluir todos.
+   Sem desfazer da importacao (Mario, 07/12): leitura errada se corrige como hoje (Leitura anterior errada / Editar equipamento). */
+const vlkK=()=>'frota.vlk.'+CBX_NS();
+const vlkGet=()=>{try{return JSON.parse(localStorage.getItem(vlkK())||'null')}catch(e){return null}};
+const vlkSet=v=>{try{if(v&&v.rows&&v.rows.length)localStorage.setItem(vlkK(),JSON.stringify(v));else localStorage.removeItem(vlkK())}catch(e){}};
+const vlkPode=()=>podeEscrever()&&!ehMec();
+/* csv com aspas (virgulas dentro de aspas, aspas dobradas) */
+function vlkCsv(t){t=t.replace(/^﻿/,'');const l0=t.split(/\r?\n/)[0]||'',sep=(l0.match(/;/g)||[]).length>(l0.match(/,/g)||[]).length?';':',';
+  const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===sep){row.push(f.trim());f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f.trim());out.push(row);row=[];f=''}else f+=c}
+  if(f!==''||row.length){row.push(f.trim());out.push(row)}return out}
+const vlkNum=v=>{if(typeof v==='number')return v;let s=String(v||'').trim().replace(/\s/g,'');if(!s)return NaN;if(s.includes(',')&&s.includes('.'))s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');else if(s.includes(','))s=s.replace(',','.');return Number(s)};
+const p2=n=>String(n).padStart(2,'0');
+/* data/hora do relatorio: ISO com fuso (vira o dia e a hora deste aparelho), dd/mm/aaaa hh:mm ou numero do Excel */
+function vlkDt(v){if(v==null||v==='')return null;let d=null;
+  if(typeof v==='number'&&v>20000){const x=new Date(Math.round((v-25569)*864e5));d=new Date(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate(),x.getUTCHours(),x.getUTCMinutes())}
+  else{const s=String(v).trim();let m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})(?:[ T](\d{1,2}):(\d{2}))?/);
+    if(m)d=new Date(Number(m[3]),Number(m[2])-1,Number(m[1]),Number(m[4]||0),Number(m[5]||0));
+    else if(/^\d{4}-\d{2}-\d{2}/.test(s)){d=new Date(/T\d|\s\d/.test(s)?s.replace(' ','T'):s+'T12:00:00')}}
+  if(!d||isNaN(d))return null;return {dt:iso(d),hr:`${p2(d.getHours())}:${p2(d.getMinutes())}`}}
+function vlkLer(aoa){const N=v=>nzB(String(v||''));
+  const hi=aoa.findIndex(r=>r.some(v=>N(v).includes('numerodeserie'))&&r.some(v=>N(v).includes('horimetro')));
+  if(hi<0){toast('Nao achei as colunas do VisionLink (Numero de serie e Horimetro).');return null}
+  const H=aoa[hi].map(N),col=(...fs)=>{for(const f of fs){const i=H.findIndex(f);if(i>=0)return i}return -1};
+  const ci={se:col(h=>h==='numerodeseriedoativo',h=>h.includes('serie')&&h.includes('ativo'),h=>h.includes('numerodeserie')),
+    hv:col(h=>h==='ultimovalorconhecidodohorimetro',h=>h.includes('valor')&&h.includes('horimetro')),
+    un:col(h=>h==='ultimaunidadeconhecidadohorimetro',h=>h.includes('unidade')&&h.includes('horimetro')),
+    tm:col(h=>h==='horadoultimorelatorioconhecidodohorimetro',h=>h.includes('horimetro')&&h.includes('relatorio'),h=>h.includes('horimetro')&&/hora|data/.test(h)&&!/valor|unidade/.test(h))};
+  if(ci.se<0||ci.hv<0||ci.tm<0){toast('Nao achei as colunas do VisionLink (Numero de serie, Valor e Hora do relatorio do horimetro).');return null}
+  const by={};let ign=0;
+  aoa.slice(hi+1).forEach(r=>{if(!r||!r.some(v=>String(v).trim()))return;const se=String(r[ci.se]??'').trim(),hv=vlkNum(r[ci.hv]),un=ci.un>=0?N(r[ci.un]):'',d=vlkDt(r[ci.tm]);
+    if(!se||!isFinite(hv)||hv<0||!d||(un&&!/^(h|hr|hrs|hora|horas)$/.test(un))){ign++;return}
+    const x={serie:se,h:Math.round(hv*10)/10,dt:d.dt,hr:d.hr},k=nzB(se);if(by[k]){ign++;if(by[k].dt+by[k].hr>=x.dt+x.hr)return}by[k]=x});
+  const rows=Object.values(by).map((x,i)=>({id:'v'+(i+1),...x}));
+  if(!rows.length){toast('Nenhuma linha com serie, horimetro e data.');return null}
+  return {rows,ign}}
+function vlkImport(){const inp=document.createElement('input');inp.type='file';inp.accept='.csv,.xlsx,.xls,text/csv';
+  inp.onchange=async()=>{const fl=inp.files&&inp.files[0];if(!fl)return;
+    try{let aoa;if(/\.csv$/i.test(fl.name)||fl.type==='text/csv')aoa=vlkCsv(await fl.text());
+      else{if(!window.XLSX)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=ok;s.onerror=()=>no(new Error('xlsx'));document.head.appendChild(s)});
+        const wb=XLSX.read(await fl.arrayBuffer(),{type:'array',cellDates:false});aoa=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})}
+      const r=vlkLer(aoa);if(!r)return;
+      const vai=()=>{vlkSet({rows:r.rows,arq:fl.name,ts:Date.now()});toast(`${r.rows.length} linha${r.rows.length===1?'':'s'} do VisionLink${r.ign?` · ${r.ign} ignorada${r.ign===1?'':'s'}`:''}`);
+        if(NAV.length&&NAV[NAV.length-1].key==='vlk')NAV.pop();vlkConf()};
+      const ex=vlkGet(),bx=document.querySelector('#sheet #vlk-ask')||document.querySelector('#sheet #lr-conf');
+      if(ex&&bx)askConfirm(bx,'Substituir',`Ja tem ${ex.rows.length} linha${ex.rows.length===1?'':'s'} do VisionLink nao lancada${ex.rows.length===1?'':'s'}. Substituir pelo arquivo novo?`,()=>{bx.innerHTML='';vai()});else vai()}
+    catch(e){console.error(e);toast(e&&e.message==='xlsx'?'Para ler .xlsx precisa de internet na primeira vez. Ou use o .csv.':'Nao foi possivel ler o arquivo.')}};
+  inp.click()}
+const vlkEq=r=>{const e=r.eq&&eqById(r.eq);if(e)return e;const k=nzB(r.serie);return S.equipsAll.find(x=>x.serie&&nzB(x.serie)===k)||null};
+/* situacao da linha: sem (sem TAG), bad (menor que a ultima), ja (ja lancada), av (amarela), ok */
+function vlkSt(r){const e=vlkEq(r);if(!e)return {k:'sem'};
+  const dl=hmDeltaApos(e.id,r.dt),h=Math.round((r.h+dl)*10)/10,tem=e.horimetro!==''&&e.horimetro!=null,cur=tem?Number(e.horimetro):null,ed=e.horimetroData||'';
+  const o={e,h,cur,dif:tem?Math.round((h-cur)*10)/10:null};
+  if(tem){if(ed&&r.dt<ed)return {...o,k:'ja'};if(h===cur)return {...o,k:'ja'};if(ed&&r.dt===ed&&Math.abs(h-cur)<1)return {...o,k:'ja'};if(h<cur)return {...o,k:'bad'}}
+  const dias=Math.round((Date.parse(today())-Date.parse(r.dt))/864e5),sj=hmSalto(e,h,r.dt),m=[];
+  if(dias>30)m.push(`${dias} dias`);if(sj)m.push(`+${nf(sj.dif)} h em ${sj.days} dia${sj.days>1?'s':''}`);
+  return {...o,k:m.length?'av':'ok',m}}
+/* itens do … do Lancar horimetros */
+function vlkMenu(sh){if(!vlkPode())return;cbxMore(sh,()=>{const P=vlkGet();
+  return [{ic:CBX_IC.file,t:'Importar VisionLink',d:P?`Em conferencia · ${P.rows.length} linha${P.rows.length===1?'':'s'}`:'',fn:()=>{vlkGet()?vlkConf():vlkImport()}}]});const mb=sh.querySelector('.cbx-mb');if(mb)mb.classList.add('vlk-mb')}
+function vlkConf(){
+  if(!vlkPode())return;nav('vlk',()=>vlkConf());
+  let P=vlkGet();if(!P){toast('Nenhuma importacao em conferencia.');goBack();return}
+  let aberta='',busca='';
+  const salva=()=>vlkSet(P);
+  const cab=(t,n)=>`<div class="lbl vlk-lb">${t} · ${n}</div>`;
+  const linha=(r,st)=>{const e=st.e,cls=st.k==='sem'?'sem':st.k,ab=aberta===r.id;
+    const sub=st.k==='sem'?'<span class="vlk-s"></span>':st.cur==null?'<span class="vlk-s">no app sem leitura</span>':`<span class="vlk-s">no app ${nf(st.cur,1)} h${e.horimetroData?' · '+sdate(e.horimetroData):''}${st.k!=='ja'||st.dif?` · ${st.dif>0?'+':''}${nf(st.dif,1)} h`:''}</span>`;
+    const ms=st.k==='av'?`<div class="vlk-m">${esc(st.m.join(' · '))}</div>`:'';
+    const lk=st.k==='bad'?`<div class="vlk-lk"><button type="button" data-vcor>Leitura anterior errada?</button><button type="button" data-vthm>Trocou o relogio?</button></div>`:'';
+    const lig=ab&&st.k==='sem'?`<div class="vlk-lig"><div class="search">${I.search}<input type="search" data-vq placeholder="Ligar a uma TAG" autocomplete="off" aria-label="Ligar a uma TAG" value="${esc(busca)}"></div><div class="vlk-res" data-vres></div></div>`:'';
+    const ac=ab?`<div class="cpl-ac"><button type="button" class="btn" data-vt>Tirar da lista</button><button type="button" class="btn pri" data-vok>OK</button></div>`:'';
+    return `<div class="vlk-r ${cls}${ab?' ab':''}" data-vr="${r.id}" role="button" tabindex="0"><div class="vlk-a"><b>${esc(e?e.codigo:'Sem TAG')}</b><small>${esc(r.serie)}</small><span class="vlk-h">${nf(r.h,1)} h</span></div>
+      <div class="vlk-b">${sub}<span class="vlk-d">${sdate(r.dt)} ${esc(r.hr||'')}</span></div>${ms}${lk}<div class="vlk-dc"></div>${lig}${ac}</div>`};
+  const grupos=()=>{const G={bad:[],av:[],sem:[],ok:[],ja:[]},ti=[];P.rows.forEach(r=>{if(r.out){ti.push(r);return}const st=vlkSt(r);G[st.k].push([r,st])});
+    const tg=([r,s])=>s.e?s.e.codigo:'~'+r.serie;Object.values(G).forEach(l=>l.sort((a,b)=>_an(tg(a),tg(b))));return {G,ti}};
+  const lista=()=>{const {G,ti}=grupos();let h='';
+    [['bad'],['av'],['sem'],['ok','Prontas'],['ja','Ja lancadas']].forEach(([k,t])=>{if(G[k].length)h+=(t?cab(t,G[k].length):'')+G[k].map(([r,s])=>linha(r,s)).join('')});
+    if(ti.length)h+=cab('Tiradas da lista',ti.length)+ti.map(r=>{const e=vlkEq(r);return `<div class="vlk-r ti" data-vti="${r.id}"><div class="vlk-a"><b>${esc(e?e.codigo:'Sem TAG')}</b><small>${esc(r.serie)}</small><button type="button" class="cpl-vt" data-vv="${r.id}">Voltar</button></div></div>`}).join('');
+    return h||'<div class="empty">Nenhuma linha.</div>'};
+  const lancaveis=()=>P.rows.filter(r=>!r.out).map(r=>[r,vlkSt(r)]).filter(([,s])=>s.k==='ok'||s.k==='av');
+  openSheet({title:'VisionLink',body:`<div id="vlk-ask"></div><div class="vlk-l" id="vlk-l"></div>`,
+    foot:`<button type="button" class="btn pri" id="lt-go">Lancar</button>`,
+    mount:sh=>{const go=sh.querySelector('#lt-go'),box=sh.querySelector('#vlk-l'),bd=sh.querySelector('.sh-body');
+      cbxMore(sh,[{ic:CBX_IC.bad,t:'Excluir todos',fn:()=>askDelete(sh.querySelector('#vlk-ask'),`Excluir as ${P.rows.length} linhas do VisionLink? Nada disso foi lancado.`,()=>{vlkSet(null);toast('Importacao excluida');goBack()})},
+        {ic:CBX_IC.file,t:'Importar outro arquivo',fn:()=>vlkImport()}]);
+      const topo=()=>{const n=lancaveis().length;go.textContent=n?`Lancar ${n}`:'Lancar';go.disabled=!n;go.title=go.textContent;go.setAttribute('aria-label',n?`Lancar ${n} horimetro${n===1?'':'s'}`:'Nada para lancar')};
+      const desenha=()=>{const y=bd.scrollTop;box.innerHTML=lista();liga();topo();bd.scrollTop=y};
+      const res=(el,r)=>{const rb=el.querySelector('[data-vres]');if(!rb)return;const q=busca.trim();
+        const L=q?bOrdEq(S.equipsAll.filter(e=>bTodas(q,[e.codigo,e.tipo,e.marca,e.modelo,e.serie])).sort(byCode),q).slice(0,8):[];
+        rb.innerHTML=L.map(e=>`<button type="button" class="vlk-ri" data-veq="${esc(e.id)}"><b>${esc(e.codigo)}</b><span>${esc([e.tipo,e.modelo].filter(Boolean).join(' · '))}</span></button>`).join('');
+        rb.querySelectorAll('[data-veq]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const e=eqById(b.dataset.veq);if(!e)return;
+          const grava=async()=>{if(!await safe(()=>S.db.doc('equipamentos/'+e.id).update({serie:r.serie}),`Serie ligada a ${e.codigo}`))return;r.eq=e.id;aberta='';busca='';salva();setTimeout(desenha,60)};
+          if(e.serie&&nzB(e.serie)!==nzB(r.serie)){const dc=el.querySelector('.vlk-dc');askConfirm(dc,'Trocar',`${esc(e.codigo)} tem a serie ${esc(e.serie)}. Trocar por ${esc(r.serie)}?`,()=>{dc.innerHTML='';grava()})}else grava()})};
+      const liga=()=>{
+        box.querySelectorAll('[data-vr]').forEach(el=>{const id=el.dataset.vr,r=P.rows.find(z=>z.id===id);
+          el.onclick=ev=>{if(ev.target.closest('button,input,.vlk-dc'))return;if(aberta===id)return;aberta=id;busca='';desenha();const nw=box.querySelector(`[data-vr="${id}"]`);if(nw){nw.scrollIntoView({block:'nearest'});const q=nw.querySelector('[data-vq]');if(q)setTimeout(()=>q.focus({preventScroll:true}),30)}};
+          el.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target===el){ev.preventDefault();el.click()}};
+          const q=el.querySelector('[data-vq]');if(q){q.oninput=()=>{busca=q.value;res(el,r)};q.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();const b=el.querySelector('[data-veq]');b&&b.click()}};res(el,r)}
+          const ok=el.querySelector('[data-vok]');if(ok)ok.onclick=ev=>{ev.stopPropagation();aberta='';desenha()};
+          const vt=el.querySelector('[data-vt]');if(vt)vt.onclick=ev=>{ev.stopPropagation();r.out=true;aberta='';salva();desenha()};
+          const th=el.querySelector('[data-vthm]');if(th)th.onclick=ev=>{ev.stopPropagation();const s=vlkSt(r);if(s.e)formTrocaHm(s.e.id,r.h)};
+          const co=el.querySelector('[data-vcor]');if(co)co.onclick=ev=>{ev.stopPropagation();const s=vlkSt(r);if(!s.e)return;const dc=el.querySelector('.vlk-dc');
+            askConfirm(dc,'Confirmar correcao',`A leitura de <b>${nf(s.cur,1)} h</b> estava errada. O horimetro de ${esc(s.e.codigo)} passa a ser <b>${nf(s.h,1)} h</b> (VisionLink ${sdate(r.dt)}), sem troca de relogio.`,async()=>{
+              const cur=eqById(s.e.id)||s.e,u=EU(),reg={data:today(),de:Number(cur.horimetro),para:s.h,por:(u&&u.nome)||''};
+              if(!await safe(()=>S.db.doc('equipamentos/'+cur.id).update({horimetro:s.h,horimetroData:r.dt,hmCorr:[...(cur.hmCorr||[]),reg]}),'Leitura corrigida'))return;
+              dc.innerHTML='';setTimeout(desenha,60)})}});
+        box.querySelectorAll('[data-vv]').forEach(b=>b.onclick=()=>{const r=P.rows.find(z=>z.id===b.dataset.vv);if(r){delete r.out;salva();desenha()}})};
+      go.onclick=async()=>{const L=lancaveis();if(!L.length)return;go.disabled=true;const u=(EU()||{}).uid||'';let n=0;const feitos=new Set();
+        const ok=await safe(async()=>{for(const [r,s0] of L){const s=vlkSt(r);if(s.k!=='ok'&&s.k!=='av')continue;const e=eqById(s.e.id),em=Date.now()+n;
+          if(e.horimetro!==''&&e.horimetro!=null&&s.h<=Number(e.horimetro))continue;
+          await S.db.doc('equipamentos/'+e.id).update({horimetro:s.h,horimetroData:r.dt,horimetroReg:today(),horimetroPor:u,horimetroEm:em});n++;feitos.add(r.id)}},null);
+        P.rows=P.rows.filter(r=>!feitos.has(r.id)&&(r.out||vlkSt(r).k!=='ja'));vlkSet(P);
+        toast(ok?`${n} horimetro${n===1?' lancado':'s lancados'}${P.rows.length?` · ${P.rows.length} ${P.rows.length===1?'ficou':'ficaram'} em Importar VisionLink`:''}`:`${n} lancados. Tente de novo.`);
+        if(ok)goBack();else{P=vlkGet()||{rows:[]};desenha()}};
+      desenha()}})}
 
 /* ---------- troca do relogio do horimetro ----------
    O relogio novo comeca noutra contagem. Para nao quebrar o cronograma, cada item do plano e

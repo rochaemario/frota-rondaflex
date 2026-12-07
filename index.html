@@ -1742,9 +1742,9 @@ button.cat-r{cursor:pointer}.cat-r>svg{width:18px;height:18px;flex:none;color:va
 .tr-h .e61-l>.e61-e{top:0;margin:4px 0 0}.tr-h .e61-l>b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.__APPV='v456'</script>
-<script src="config.js?v=13e5eaa797"></script>
-<script src="shim.js?v=13e5eaa797"></script>
+<script>window.__APPV='v457'</script>
+<script src="config.js?v=1a86e85538"></script>
+<script src="shim.js?v=1a86e85538"></script>
 </head>
 <body>
 
@@ -1797,9 +1797,21 @@ const _bTx=tx=>Array.isArray(tx)?tx.filter(x=>x!=null&&x!=='').join(' '):tx;
 const bPalOk=(q,tx)=>{const ws=bPal(q);if(!ws.length)return false;const t=bS(_bTx(tx));return ws.every(w=>t.includes(w))};
 /* tudo junto: o digitado inteiro sem simbolos nem espacos aparece no texto inteiro sem simbolos nem espacos */
 const bJunto=(q,tx)=>{const qc=bCx(q);return !!qc&&bCx(_bTx(tx)).includes(qc)};
-const bTodas=(q,tx)=>bPalOk(q,tx)||bJunto(q,tx);
+/* item 71: codigo almoxarifado (letras + numero de 4 algarismos ou mais, ex. FIL-0080) bate tambem sem os zeros a esquerda:
+   fil80, fil 80, fil080, FIL-80 e fil0080 = FIL-0080 (faixa 0); fil80 nao acha FIL-0800. So vale para o codigo almoxarifado. */
+const _baC=new Map(),_bqC=new Map(),_brC=new Map();
+/* codigo do cadastro com cara de codigo almoxarifado → letras + numero sem zeros a esquerda ('' se nao for) */
+function bAz(v){const s=v==null?'':String(v);let r=_baC.get(s);if(r===undefined){const m=/^([a-z]{2,4})-?(\d{4,})$/.exec(bN(s).trim());r=m?m[1]+m[2].replace(/^0+(?=\d)/,''):'';if(_baC.size>40000)_baC.clear();_baC.set(s,r)}return r}
+/* digitado com cara de codigo (letras + numero, simbolos ignorados) → [letras, numero sem zeros] ou null */
+function bAq(q){const s=q==null?'':String(q);let r=_bqC.get(s);if(r===undefined){const m=/^([a-z]{2,4})(\d{1,})$/.exec(bCx(s));r=m?[m[1],m[2].replace(/^0+(?=\d)/,'')]:null;if(_bqC.size>2000)_bqC.clear();_bqC.set(s,r)}return r}
+/* o codigo (ou um dos codigos) e o codigo almoxarifado digitado sem os zeros */
+const bAlmEq=(q,cs)=>{const a=bAq(q);if(!a)return false;const z=a[0]+a[1];return (Array.isArray(cs)?cs:[cs]).some(c=>c!=null&&c!==''&&bAz(c)===z)};
+/* o texto tem o codigo almoxarifado digitado sem os zeros (letras, traco opcional, zeros, numero; 4 algarismos ou mais) */
+function bAlmTx(q,tx){const a=bAq(q);if(!a)return false;let re=_brC.get(a.join('|'));if(!re){re=new RegExp(a[0]+'-?(0*'+a[1]+')(?![0-9])','g');if(_brC.size>2000)_brC.clear();_brC.set(a.join('|'),re)}
+  const t=bN(_bTx(tx));re.lastIndex=0;let m;while((m=re.exec(t))){if(m[1].length>=4)return true;if(re.lastIndex===m.index)re.lastIndex++}return false}
+const bTodas=(q,tx)=>bPalOk(q,tx)||bJunto(q,tx)||bAlmTx(q,tx);
 function bRank(q,cods,nome){const ws=bPal(q);if(!ws.length)return 9;const qc=bCx(q),w=ws[0],cs=(cods||[]).filter(c=>c!=null&&c!=='');
-  if(qc&&cs.some(c=>bCx(c)===qc))return 0;const n=bS(nome);
+  if(qc&&cs.some(c=>bCx(c)===qc))return 0;if(bAlmEq(q,cs))return 0;const n=bS(nome);
   if(n.startsWith(w))return 1;
   if((qc&&cs.some(c=>bCx(c).startsWith(qc)))||n.split(' ').some(x=>x&&x.startsWith(w)))return 2;
   /* faixa 4 (por ultimo): achado so pelo "tudo junto" */
@@ -4483,7 +4495,7 @@ function bindView(){
       if(!toks.length&&!S.esAll&&!fil){blks.forEach(blk=>blk.hidden=true);const z=$('#esq-0');if(z)z.hidden=true;return}
       blks.forEach(blk=>{let n=0,first=null;blk.querySelectorAll('[data-q]').forEach(r=>{const t=r.dataset.q,w=bS(t).split(' '),c=bCx(t);
         /* palavra comecando pelo termo; codigos com numeros tambem valem sem traco/ponto (cb05 = CB-05) */
-        const ok=toks.every(k=>w.some(x=>x.startsWith(k))||(/\d/.test(k)&&c.includes(k)))||(qj.length>1&&c.includes(qj));r.hidden=!ok;r.classList.remove('es-first');if(ok){n++;if(!first){first=r;r.classList.add('es-first')}}});
+        const ok=toks.every(k=>w.some(x=>x.startsWith(k))||(/\d/.test(k)&&c.includes(k)))||(qj.length>1&&c.includes(qj))||bAlmTx(esq.value,t);r.hidden=!ok;r.classList.remove('es-first');if(ok){n++;if(!first){first=r;r.classList.add('es-first')}}});
         blk.hidden=!n;const em=blk.querySelector('.es-g em');if(em)em.textContent=n;tot+=n});
       if(toks.length&&blks.length)junta(blks);
       const z=$('#esq-0');if(z)z.hidden=!!tot||(fil&&!blks.length);const en=$('#es-n');if(en&&fil)en.textContent=`${tot} ${tot===1?'item encontrado':'itens encontrados'}`};
@@ -6835,7 +6847,7 @@ function formAviso(pre){
   show();
 }
 /* item do estoque pelo codigo exato (codigo, referencia ou codigo de barras) */
-function stFind(v){const t=nzB(v);if(t.length<3)return null;const l=S.estoque.filter(x=>[stCod(x),x.alm,...(x.almAnt||[]),x.codigo,x.ref,...(x.eans||[])].some(c=>c&&nzB(c)===t));return l.length===1?l[0]:null}
+function stFind(v){const t=nzB(v);if(t.length<3)return null;let l=S.estoque.filter(x=>[stCod(x),x.alm,...(x.almAnt||[]),x.codigo,x.ref,...(x.eans||[])].some(c=>c&&nzB(c)===t));if(!l.length&&bAq(v))l=S.estoque.filter(x=>bAlmEq(v,[x.alm,...(x.almAnt||[])]));return l.length===1?l[0]:null}
 /* tela: preventivas realizadas de um equipamento (cada linha abre o detalhamento) */
 /* selo de ajuste: lancamento feito com o modo Ajuste ligado (sem mexer no estoque).
    Um toque no selo mostra o significado num balao pequeno, sem abrir a linha. */
@@ -7029,7 +7041,7 @@ function openEqv(id){
 }
 /* + › Entrada / Saida: informa so o codigo ou a referencia; o item e localizado sozinho */
 const nzCod=v=>String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[\s.\-\/]/g,'');
-const findSt=v=>{const k=nzB(v);return k?S.estoque.find(x=>!isKit(x)&&(nzB(x.alm)===k||nzB(x.codigo)===k||nzB(x.ref)===k||(x.almAnt||[]).some(a=>nzB(a)===k))):null};
+const findSt=v=>{const k=nzB(v);return k?(S.estoque.find(x=>!isKit(x)&&(nzB(x.alm)===k||nzB(x.codigo)===k||nzB(x.ref)===k||(x.almAnt||[]).some(a=>nzB(a)===k)))||(bAq(v)?S.estoque.find(x=>!isKit(x)&&bAlmEq(v,[x.alm,...(x.almAnt||[])])):null)||null):null};
 function formMovEst(dir){
   nav('mve:'+dir,()=>formMovEst(dir));
   const ent=dir==='entrada',D=formMovEst.d=formMovEst.d||{};D.dt=D.dt||today();
@@ -7070,7 +7082,7 @@ function formMovEst(dir){
       step(true);go.textContent='Lancar';q.value=keepQ?(D.q||''):'';if(!keepQ)D.q='';prev();if(!keepQ)setTimeout(()=>q.focus(),60)};
     const search=()=>{cur=null;prev();const k=nzB(c.value);go.textContent='Lancar';
       if(!k){hit.innerHTML='';return}
-      const its=S.estoque.filter(x=>!isKit(x)),score=x=>{const a=nzB(x.codigo),b=nzB(x.ref);return a===k||b===k?0:a.startsWith(k)||b.startsWith(k)?1:a.includes(k)||b.includes(k)||nzB(x.desc).includes(k)?2:bTodas(c.value,[x.desc,x.codigo,x.ref])?3:9};
+      const its=S.estoque.filter(x=>!isKit(x)),score=x=>{const a=nzB(x.codigo),b=nzB(x.ref);return a===k||b===k||bAlmEq(c.value,[x.alm,...(x.almAnt||[])])?0:a.startsWith(k)||b.startsWith(k)?1:a.includes(k)||b.includes(k)||nzB(x.desc).includes(k)?2:bTodas(c.value,[x.desc,x.codigo,x.ref])?3:9};
       const m=its.map(x=>[score(x),x]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||byCode(a[1],b[1])).slice(0,5).map(a=>a[1]);
       if(m.length){hit.innerHTML=`<div class="tsec-l">${m.map(x=>esRow(x,{attr:`data-pk="${esc(x.id)}"`})).join('')}</div>`;
         hit.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>pick(stById(b.dataset.pk)))}
@@ -7224,7 +7236,7 @@ function addPicker(box,has,onPick,onAvulso){
     c.oninput=()=>{const k=nzB(c.value);if(!k){hit.innerHTML='';return}
       /* TAG de equipamento: mostra o kit dele e os filtros compativeis */
       const eq=S.equips.find(e=>nzB(e.codigo)===k),cp=eq?eqCompat(eq):{kits:[],its:[]},shown=new Set([...cp.kits,...cp.its].map(x=>x.id));
-      const m=S.estoque.filter(x=>!shown.has(x.id)&&(nzB(x.codigo).includes(k)||nzB(x.ref).includes(k)||nzB(x.desc).includes(k)||bTodas(c.value,[x.desc,x.codigo,x.ref]))).sort(bCmpSt(c.value)).slice(0,5);
+      const m=S.estoque.filter(x=>!shown.has(x.id)&&(nzB(x.codigo).includes(k)||nzB(x.ref).includes(k)||nzB(x.desc).includes(k)||bTodas(c.value,[x.desc,x.codigo,x.ref])||bAlmEq(c.value,[x.alm,...(x.almAnt||[])]))).sort(bCmpSt(c.value)).slice(0,5);
       const rows=l=>`<div class="tsec-l">${l.map(x=>esRow(x,{attr:`data-ad="${esc(x.id)}"`,end:has(x)?'<span class="es-e">na lista</span>':`<span class="es-e">${I.plus}</span>`})).join('')}</div>`;
       hit.innerHTML=(eq?`<div class="ct-eq"><b class="num">${esc(eq.codigo)}</b> ${esc(eq.tipo||'')}</div>${cp.kits.length?`<div class="ig-h">${cp.kits.length>1?'Kits':'Kit'}</div>${rows(cp.kits)}`:''}${cp.its.length?`<div class="ig-h">Filtros compativeis</div>${rows(cp.its)}`:''}${!cp.kits.length&&!cp.its.length?'<p class="note" style="margin:0 2px">Nenhum kit ou filtro ligado a este equipamento.</p>':''}`:'')
         +(m.length?(eq?'<div class="ig-h">Outros resultados</div>':'')+rows(m):'')
@@ -7825,7 +7837,7 @@ function rdShow(txt,tipo){const r=RD;if(!r)return;r.paused=true;const fr=r.el.qu
     const cb=async id=>{setTimeout(()=>{const x=stById(id);if(x)u({item:x})},350)};cb.msg='Item cadastrado';formStock(null,pre,cb)};
   const l=box.querySelector('[data-l]');if(l)l.onclick=()=>{
     box.innerHTML=`<div class="rdr-c"><span class="rdr-k">Ligar ${esc(code.length>24?code.slice(0,24)+'…':code)} a qual item?</span><div class="search">${I.search}<input type="search" data-q placeholder="Codigo, referencia ou descricao" autocomplete="off"></div><div class="rdr-l" data-ll></div></div><button type="button" class="btn ghost" data-a>Cancelar</button>`;
-    const q=box.querySelector('[data-q]'),ll=box.querySelector('[data-ll]');const draw=()=>{const k=nzB(q.value);ll.innerHTML=S.estoque.filter(x=>!isKit(x)&&(!k||nzB(x.codigo).includes(k)||nzB(x.ref).includes(k)||nzB(x.desc).includes(k)||bTodas(q.value,[x.desc,x.codigo,x.ref]))).sort(bCmpSt(q.value)).slice(0,30).map(row).join('')||'<p class="note" style="margin:6px 2px">Nenhum item.</p>';
+    const q=box.querySelector('[data-q]'),ll=box.querySelector('[data-ll]');const draw=()=>{const k=nzB(q.value);ll.innerHTML=S.estoque.filter(x=>!isKit(x)&&(!k||nzB(x.codigo).includes(k)||nzB(x.ref).includes(k)||nzB(x.desc).includes(k)||bTodas(q.value,[x.desc,x.codigo,x.ref])||bAlmEq(q.value,[x.alm,...(x.almAnt||[])]))).sort(bCmpSt(q.value)).slice(0,30).map(row).join('')||'<p class="note" style="margin:6px 2px">Nenhum item.</p>';
       ll.querySelectorAll('[data-rit]').forEach(b=>b.onclick=async()=>{const x=stById(b.dataset.rit);const eans=[...new Set([...(x.eans||[]),code])];
         if(await safe(()=>S.db.doc('estoque/'+x.id).update({eans}),'Codigo ligado a '+stCod(x)))done({item:{...x,eans}})})};
     q.oninput=draw;draw();box.querySelector('[data-a]').onclick=again}}

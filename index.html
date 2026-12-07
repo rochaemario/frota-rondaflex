@@ -1722,11 +1722,27 @@ button.e61-r:first-child,div.e61-r:first-child{box-shadow:none;padding-top:2px}b
 .vlk-ri{display:flex;gap:8px;align-items:baseline;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;color:inherit;cursor:pointer;min-width:0}
 .vlk-ri>b{font-family:var(--mono);font-size:13px;flex:none}.vlk-ri>span{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .vlk-r .cpl-ac{margin-top:6px}
+/* item 67 */
+.cat-l{display:flex;flex-direction:column;gap:6px}
+.cat-r{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font:inherit;color:inherit;min-width:0}
+button.cat-r{cursor:pointer}.cat-r>svg{width:18px;height:18px;flex:none;color:var(--faint)}
+.cat-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.cat-t>b{font-size:14.5px;font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.cat-t>small{display:flex;font-size:12.5px;color:var(--muted);min-width:0;white-space:nowrap}
+.cat-c{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.cat-s{flex:none;font-weight:600}.cat-s.ok{color:var(--ok)}.cat-s.z{color:var(--bad)}
+.sh-head .hd-pri.cat-add::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}
+.cat-av{margin-top:2px;padding:9px 11px;border-radius:10px;background:var(--bad-bg);color:var(--bad);font-size:13px;font-weight:600}
+.cat-lb{margin:14px 2px 4px}
+.cat-eqs{display:flex;flex-direction:column}.cat-eqs:empty{display:none}
+.cat-eqs .rl-ck small{color:var(--muted);font-weight:500}.cat-all{font-weight:700}
+.cat-res{display:flex;flex-direction:column;gap:4px;margin-top:6px}.cat-res:empty{display:none}
+.cat-del{margin-top:18px;width:100%}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.__APPV='v453'</script>
-<script src="config.js?v=dc1b80d7c7"></script>
-<script src="shim.js?v=dc1b80d7c7"></script>
+<script>window.__APPV='v454'</script>
+<script src="config.js?v=e2d7bc34b9"></script>
+<script src="shim.js?v=e2d7bc34b9"></script>
 </head>
 <body>
 
@@ -4526,7 +4542,7 @@ function goBack0(){dropPending();NAV.pop();const prev=NAV[NAV.length-1];if(prev)
 function after(fn){NAV.pop();fn()}
 function finishReg(eqId){const i=NAV.findIndex(n=>n.key.startsWith('eq:'));const j=NAV.findIndex(n=>n.key==='reg'||n.key==='ar:esc');const cut=j>=0?j:NAV.length-1;
   if(i>=0&&i<cut){NAV.length=i+1;NAV[i].fn()}else if(cut>0){NAV.length=cut;NAV[cut-1].fn()}else closeSheet()}
-let rsT;function refreshSheet(){clearTimeout(rsT);rsT=setTimeout(()=>{const top=NAV[NAV.length-1];if(!sheetOpen||!top||!/^(eq|tr|lst|mv|pd|cr|cart|listas|alq|sp|avs|av):/.test(top.key))return;const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#sheet')&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.value)return;
+let rsT;function refreshSheet(){clearTimeout(rsT);rsT=setTimeout(()=>{const top=NAV[NAV.length-1];if(!sheetOpen||!top||!/^(eq|tr|lst|mv|pd|cr|cart|listas|alq|sp|avs|av|cat):/.test(top.key))return;const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#sheet')&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.value)return;
   const b=$('#sheet .sh-body'),y=b?b.scrollTop:0;top.fn();const nb=$('#sheet .sh-body');if(nb)nb.scrollTop=y},60)}
 function closeSheet(){dropPending();NAV.length=0;$('#scrim').hidden=true;$('#sheet').innerHTML='';sheetOpen=false;document.documentElement.style.overflow='';render();lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}
 $('#scrim').addEventListener('click',e=>{if(e.target.id!=='scrim')return;if(typeof osSujo==='function'&&osSujo()){osSairSem(closeSheet);return}closeSheet()});
@@ -4593,7 +4609,7 @@ function openMenu(mode){
   const T={
     '':{title:'Menu',sub:'Escolha a area',body:mi('frota',I.equip,'Frota','Equipamentos, manutencoes e horimetro')+mi('est',I.estoque,'Estoque','Entrada, saida, itens, kits e compras')+mi('comb',I.comb,'Combustivel','Abastecimentos')+mi('aj',DB_IC,'Ajustes do app','Listas do app e copia de seguranca')},
     os:{title:'Corretiva',sub:'Ordens de servico',body:(podeEscrever()?mi('os-nova',I.plus,'Nova OS','Abrir uma ordem de servico'):'')+mi('os-ab',I.os,'Concluir OS','OS abertas em que voce e responsavel')+g('Correcoes')+(osAdm()?mi('os-ed',EDI,'Editar OS','Corrige uma OS concluida'):'')+mi('os-ad',EDI,'Adendo','Acrescenta ou corrige uma OS concluida')+(osAdm()?mi('os-cf',MV_OUT,'Conferir pecas','Baixa no estoque das pecas das OS'):'')+mi('os-cx',DEL,'Cancelar OS','O numero nao e reutilizado')},
-    frota:{title:'Frota',sub:'Equipamentos, manutencoes e horimetro',body:mi('x:eq',I.equip,'Equipamentos','Novo, editar ou excluir')+mi('thm',I.manut,'Troca de horimetro','O relogio de horas foi substituido')
+    frota:{title:'Frota',sub:'Equipamentos, manutencoes e horimetro',body:mi('x:eq',I.equip,'Equipamentos','Novo, editar ou excluir')+mi('thm',I.manut,'Troca de horimetro','O relogio de horas foi substituido')+(catPode()?mi('catp',ICON_TAG,'Catalogo de pecas','Codigos e aplicacao das pecas'):'')
       +g('Manutencoes')+mi('far',AIR_IC,'Filtros de ar','Motor ou ar condicionado')+mi('prev',I.manut,'Preventiva','Troca de oleos e filtros do plano')+(OS_ON&&!ehMec()?mi('os',I.os,'Ordens de servico','Corretiva, preventiva e filtro de ar: nova, editar, adendo e conferir pecas'):'')
       +g('Correcoes')+mi('ed-tr',EDI,'Editar preventiva','Preventivas e filtros de ar: data, horimetro e pecas')+mi('thm-x',I.back,'Desfazer troca de horimetro','Volta a contagem do relogio antigo')},
     est:{title:'Estoque',sub:'Movimento e cadastro de itens',body:mi('mv-entrada',MV_IN,'Entrada no estoque','Itens que chegaram ao almoxarifado')+mi('mv-saida',MV_OUT,'Saida do estoque','Retirada avulsa, fora das preventivas')
@@ -4611,7 +4627,7 @@ function openMenu(mode){
       if(m.startsWith('l:'))return formLista(m.slice(2),'tudo');
       if(m.startsWith('g:'))return formGerir(m.slice(2));
       if(m.startsWith('mv-')){formMovEst.done=null;formMovEst.d&&(formMovEst.d.cur=null,formMovEst.d.q='');return formMovEst(m.slice(3))}
-      const A={mecs:()=>openMecs(),vir31:()=>openVir31(),'os-nova':()=>osNova(),'os-ed':()=>osMenuPick('ed'),'os-ad':()=>osMenuPick('ad'),'os-cf':()=>osMenuPick('cf'),'os-cx':()=>osMenuPick('cx'),'os-ab':()=>osMenuPick('ab'),cfe:()=>{confEst.d=null;confEst()},acat:()=>formACats(),backup:()=>backupAll(b),abast:formAbast,'cbx-lt':()=>cbxLote(),'cbx-en':()=>cbxEntrada(),'cbx-de':()=>cbxDelEnt(),'cbx-aj':()=>cbxAjustes(),cart:openListas,etq:()=>openEtq(),eqv:()=>openEqv(),far:()=>formFiltroAr(''),prev:()=>formTroca(''),'ed-tr':()=>formPickTr(),'dl-ab':openDelAbast,eq:()=>formEq(),thm:()=>formTrocaHm(),'thm-x':openDesfazHm,'ed-tr':formPickTr,st:()=>formStock(),kit:()=>formKit(),
+      const A={catp:()=>formPickEdit('cat'),mecs:()=>openMecs(),vir31:()=>openVir31(),'os-nova':()=>osNova(),'os-ed':()=>osMenuPick('ed'),'os-ad':()=>osMenuPick('ad'),'os-cf':()=>osMenuPick('cf'),'os-cx':()=>osMenuPick('cx'),'os-ab':()=>osMenuPick('ab'),cfe:()=>{confEst.d=null;confEst()},acat:()=>formACats(),backup:()=>backupAll(b),abast:formAbast,'cbx-lt':()=>cbxLote(),'cbx-en':()=>cbxEntrada(),'cbx-de':()=>cbxDelEnt(),'cbx-aj':()=>cbxAjustes(),cart:openListas,etq:()=>openEtq(),eqv:()=>openEqv(),far:()=>formFiltroAr(''),prev:()=>formTroca(''),'ed-tr':()=>formPickTr(),'dl-ab':openDelAbast,eq:()=>formEq(),thm:()=>formTrocaHm(),'thm-x':openDesfazHm,'ed-tr':formPickTr,st:()=>formStock(),kit:()=>formKit(),
         'ed-eq':()=>formPickEdit('eq'),'ed-st':()=>formPickEdit('st'),'ed-kit':()=>formPickEdit('kit'),'dl-eq':()=>formPickDel('eq'),'dl-st':()=>formPickDel('st'),'dl-kit':()=>formPickDel('kit')};
       A[m]&&A[m]()})});
 }
@@ -4809,6 +4825,7 @@ function openEq(id){
   <button type="button" class="lbl lbl-x" data-lx aria-expanded="false">Oleos e filtros <span class="c">${(e.itens||[]).length}</span>${I.chev}</button>
   <div class="lx-b" hidden>${itemList(e,eqItens(e).map(it=>({it,st:itemStatus(e,it)})),'<div class="empty">Sem oleos e filtros. Monte o plano pelo + › Editar cadastro.</div>','ficha')}</div>
   ${(()=>{const pc=encaixeDe(id);return pc.length?`<button type="button" class="lbl lbl-x" data-lx aria-expanded="false">Pecas com encaixe <span class="c">${pc.length}</span>${I.chev}</button><div class="lx-b" hidden><div class="es-l">${pc.map(s=>esRow(s,{attr:`data-encst="${esc(s.id)}"`})).join('')}</div></div>`:''})()}
+  ${catFicha(e)}
   <div class="lbl">Historico <span class="c">${hist.length}</span></div>
   ${hist.length?`<div class="ilist">${hist.map(t=>`<div class="ia"><button type="button" class="ia-h hh" data-tr="${esc(t.id)}"><span class="ia-t">${tTit(t)}${t.ajuste&&t.tipo!=='informada'?AJS:''}</span><span class="hh-hm num">${nf(t.horimetro,2)} h</span><span class="hh-d">${fdate(t.data)}</span>${I.chev}</button></div>`).join('')}</div>`:'<div class="empty">Sem preventivas registradas.</div>'}
   ${OS_ON?osFichaHTML(e):''}
@@ -5065,19 +5082,100 @@ function photoEditor(box,list,max,escolha){
   draw();return list;
 }
 function commitPhotos(orig,now){now.forEach(id=>PEND.delete(id));orig.filter(x=>!now.includes(x)).forEach(dropAsset)}
+/* ---------- item 67: catalogo de pecas do equipamento ----------
+   lista no proprio equipamento: equipamentos/<id>.catalogo = [{k, desc, ref, marca, orig, obs, por, em}]
+   (o Editar equipamento mantem campos que nao mostra). Edicao so pelo + › Frota › Catalogo de pecas; ficha so mostra. */
+const catDe=e=>(e&&Array.isArray(e.catalogo)?e.catalogo:[]).slice().sort((a,b)=>_an(a.desc||'',b.desc||'')||_an(a.ref||'',b.ref||''));
+const catPode=()=>podeEscrever()&&!ehMec();
+const catChave=p=>nzB(p.ref||'')+'|'+nzB(p.marca||'');
+const catSt=p=>{const t=nzB(p.ref||'');if(t.length<2)return null;return S.estoqueAll.find(x=>!isKit(x)&&!x.inativo&&[x.alm,x.ref,x.codigo,stCod(x)].some(c=>c&&nzB(c)===t))||S.estoqueAll.find(x=>!isKit(x)&&[x.alm,x.ref,x.codigo,stCod(x)].some(c=>c&&nzB(c)===t))||null};
+function catLinha(p,attr){const s=catSt(p),q=s?stQtd(s):0;
+  const st=s?`<span class="cat-s ${q>0?'ok':'z'}">&nbsp;· ${esc(stAlm(s)||stCod(s))} ${nf(q,2)} ${esc(s.un||'un')}</span>`:'';
+  const tg=attr?'button':'div';
+  return `<${tg}${attr?` type="button" ${attr}`:''} class="cat-r"><span class="cat-t"><b>${esc(p.desc||'')}</b><small><span class="cat-c">${esc([p.marca,p.ref].filter(Boolean).join(' · '))}</span>${st}</small></span>${attr?I.chev:''}</${tg}>`}
+/* ficha do equipamento: so mostra */
+const catFicha=e=>{const L=catDe(e);return L.length?`<button type="button" class="lbl lbl-x" data-lx aria-expanded="false">Catalogo <span class="c">${L.length}</span>${I.chev}</button><div class="lx-b" hidden><div class="cat-l">${L.map(p=>catLinha(p)).join('')}</div></div>`:''};
+/* + › Frota › Catalogo de pecas › TAG */
+function catLista(eqId){
+  if(!catPode())return;nav('cat:'+eqId,()=>catLista(eqId));
+  const e=eqById(eqId);if(!e){toast('Equipamento nao encontrado.');goBack();return}
+  const L=catDe(e);
+  openSheet({title:`Catalogo · ${esc(e.codigo)}`,body:`<div class="cat-l" id="cat-l">${L.map(p=>catLinha(p,`data-catk="${esc(p.k)}"`)).join('')||'<div class="empty">Nenhuma peca no catalogo.</div>'}</div>`,
+    mount:sh=>{const hd=sh.querySelector('.sh-head');hd.insertAdjacentHTML('beforeend','<button type="button" class="hd-pri cat-add" id="cat-add" title="Adicionar" aria-label="Adicionar peca">Adicionar</button>');
+      sh.querySelector('#cat-add').onclick=()=>catForm(eqId,'');
+      sh.querySelectorAll('[data-catk]').forEach(b=>b.onclick=()=>catForm(eqId,b.dataset.catk))}})}
+/* cadastro em tela propria: adicionar (com Adicionar tambem em) ou editar */
+function catForm(eqId,k){
+  if(!catPode())return;nav('catf:'+eqId+':'+k,()=>catForm(eqId,k));
+  const e=eqById(eqId);if(!e){goBack();return}
+  const p=k?catDe(e).find(x=>x.k===k):null;if(k&&!p){toast('Peca nao encontrada.');goBack();return}
+  const v=p||{desc:'',ref:'',marca:'',orig:true,obs:''};
+  const mods=k?[]:S.equipsAll.filter(x=>x.id!==e.id&&x.status!=='inativo'&&eqMod(x)&&eqMod(x)===eqMod(e)&&eqSig(x)===eqSig(e)).sort(byCode);
+  const marc=new Set(),extra=[];
+  const modN=e.modelo||[e.marca,e.tipo].filter(Boolean).join(' ');
+  openSheet({title:`Peca · ${esc(e.codigo)}`,
+    body:`<form id="cat-f" class="fset" novalidate>
+      <label class="f">Descricao<input id="cat-d" maxlength="120" value="${esc(v.desc)}" autocomplete="off"></label>
+      <label class="f">Codigo / referencia<input id="cat-r" maxlength="60" value="${esc(v.ref)}" autocomplete="off"></label>
+      <label class="f">Marca<input id="cat-m" maxlength="60" value="${esc(v.marca)}" autocomplete="off"></label>
+      <div class="f">Tipo<div class="seg" role="group" aria-label="Tipo"><button type="button" data-cto="1" aria-pressed="${v.orig!==false}">Original</button><button type="button" data-cto="0" aria-pressed="${v.orig===false}">Alternativa</button></div></div>
+      <label class="f">Observacao<input id="cat-o" maxlength="200" value="${esc(v.obs||'')}" autocomplete="off"></label>
+      <div id="cat-w"></div>
+      ${k?'':`<div class="lbl cat-lb">Adicionar tambem em</div><div class="cat-eqs" id="cat-eqs"></div>
+        <div class="search">${I.search}<input id="cat-q" type="search" placeholder="Outro equipamento: TAG, tipo ou modelo" autocomplete="off" aria-label="Buscar equipamento"></div><div class="cat-res" id="cat-res"></div>`}
+    </form>${k?'<div id="cat-dx"></div><button type="button" class="btn danger cat-del" id="cat-del">Excluir</button>':''}`,
+    foot:`<button class="btn pri" form="cat-f" type="submit">Salvar</button>`,
+    mount:sh=>{const f=sh.querySelector('#cat-f'),w=sh.querySelector('#cat-w'),g=id=>sh.querySelector('#'+id).value.trim();let orig=v.orig!==false;
+      sh.querySelectorAll('[data-cto]').forEach(b=>b.onclick=()=>{orig=b.dataset.cto==='1';sh.querySelectorAll('[data-cto]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+      const rep=(eq,ch,exc)=>catDe(eq).find(x=>x.k!==exc&&catChave(x)===ch);
+      const aviso=()=>{const r=g('cat-r');if(!r){w.innerHTML='';return}const x=rep(e,catChave({ref:r,marca:g('cat-m')}),k);
+        w.innerHTML=x?`<div class="cat-av">Ja existe no catalogo da ${esc(e.codigo)}: ${esc(x.desc)}</div>`:''};
+      ['cat-r','cat-m'].forEach(id=>sh.querySelector('#'+id).addEventListener('input',aviso));aviso();
+      const box=sh.querySelector('#cat-eqs');
+      const desenha=()=>{if(!box)return;const lst=[...mods,...extra.filter(x=>!mods.includes(x))];
+        const all=mods.length&&mods.every(x=>marc.has(x.id));
+        box.innerHTML=(mods.length?`<label class="rl-ck cat-all"><span>Todos ${esc(modN)} · ${mods.length}</span><input type="checkbox" data-call${all?' checked':''}></label>`:'')
+          +lst.map(x=>`<label class="rl-ck"><span><b class="num">${esc(x.codigo)}</b> <small>${esc([x.marca,x.modelo].filter(Boolean).join(' ')||x.tipo||'')}</small></span><input type="checkbox" data-ceq="${esc(x.id)}"${marc.has(x.id)?' checked':''}></label>`).join('');
+        const a=box.querySelector('[data-call]');if(a)a.onchange=()=>{mods.forEach(x=>a.checked?marc.add(x.id):marc.delete(x.id));box.querySelectorAll('[data-ceq]').forEach(c=>{if(mods.some(x=>x.id===c.dataset.ceq))c.checked=a.checked})};
+        box.querySelectorAll('[data-ceq]').forEach(c=>c.onchange=()=>{c.checked?marc.add(c.dataset.ceq):marc.delete(c.dataset.ceq);const a2=box.querySelector('[data-call]');if(a2)a2.checked=mods.every(x=>marc.has(x.id))})};
+      desenha();
+      const q=sh.querySelector('#cat-q'),rs=sh.querySelector('#cat-res');
+      if(q){const busca=()=>{const t=q.value.trim();if(!t){rs.innerHTML='';return}
+          const hit=bOrdEq(S.equipsAll.filter(x=>x.id!==e.id&&!mods.includes(x)&&!extra.includes(x)&&bTodas(t,[x.codigo,x.tipo,x.marca,x.modelo])),t).slice(0,8);
+          rs.innerHTML=hit.map(x=>`<button type="button" class="tq" data-cadd="${esc(x.id)}"><span class="tq-c">${esc(x.codigo)}</span><span class="tq-m">${esc([x.marca,x.modelo].filter(Boolean).join(' ')||x.tipo||'')}</span></button>`).join('')||'<div class="empty">Nada encontrado.</div>';
+          rs.querySelectorAll('[data-cadd]').forEach(b=>b.onclick=()=>{const x=eqById(b.dataset.cadd);if(!x)return;extra.push(x);marc.add(x.id);q.value='';rs.innerHTML='';desenha()})};
+        q.addEventListener('input',busca);q.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();const b=rs.querySelector('[data-cadd]');b&&b.click()}}}
+      const del=sh.querySelector('#cat-del');if(del)del.onclick=()=>askDelete(sh.querySelector('#cat-dx'),`Excluir ${esc(v.desc)} do catalogo da ${esc(e.codigo)}?`,async()=>{
+        const cur=eqById(eqId);if(await safe(()=>S.db.doc('equipamentos/'+eqId).update({catalogo:(cur.catalogo||[]).filter(x=>x.k!==k)}),'Peca excluida'))goBack()});
+      f.onsubmit=async ev=>{ev.preventDefault();
+        const d=g('cat-d'),r=g('cat-r'),m=g('cat-m');
+        if(!d){toast('Informe a descricao');sh.querySelector('#cat-d').focus();return}
+        if(!r){toast('Informe o codigo / referencia');sh.querySelector('#cat-r').focus();return}
+        const ch=catChave({ref:r,marca:m}),cur=eqById(eqId);
+        if(rep(cur,ch,k)){aviso();w.scrollIntoView({block:'nearest'});toast('Peca ja esta no catalogo.');return}
+        const u=EU()||{},base={desc:d,ref:r,marca:m,orig,obs:g('cat-o'),por:u.nome||'',em:Date.now()};
+        const nk=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+        let pul=[],n=0;
+        const ok=await safe(async()=>{
+          if(k)await S.db.doc('equipamentos/'+eqId).update({catalogo:(cur.catalogo||[]).map(x=>x.k===k?{...x,...base}:x)});
+          else{await S.db.doc('equipamentos/'+eqId).update({catalogo:[...(cur.catalogo||[]),{k:nk(),...base}]});
+            for(const id of marc){const x=eqById(id);if(!x||id===eqId)continue;if(rep(x,ch)){pul.push(x.codigo);continue}
+              await S.db.doc('equipamentos/'+id).update({catalogo:[...(x.catalogo||[]),{k:nk(),...base}]});n++}}},null);
+        if(!ok)return;
+        toast(k?'Peca atualizada':`Peca salva${n?` · copiada para ${n} equipamento${n===1?'':'s'}`:''}${pul.length?` · ja tinham: ${pul.join(', ')}`:''}`);goBack()}}})}
 /* + › Editar: escolher o item */
 function formPickEdit(kind){
   nav('pk:'+kind,()=>formPickEdit(kind));
-  const isEq=kind==='eq',K=kind==='kit';
+  const CT=kind==='cat',isEq=kind==='eq'||CT,K=kind==='kit';
   const all=(isEq?S.equipsAll:S.estoqueAll.filter(x=>isKit(x)===K)).slice().sort(byCode);
   const draw=l=>isEq?porTipo(l,row):l.length?`<div class="tsec-l">${l.map(row).join('')}</div>`:'';
   const row=x=>!isEq?esRow(x,{attr:`data-pe="${esc(x.id)}"`}):`<button type="button" class="tq" data-pe="${esc(x.id)}"><span class="tq-c">${esc(isEq?x.codigo:stCod(x))}</span><span class="tq-m">${esc(isEq?([x.marca,x.modelo].filter(Boolean).join(' ')||'—'):x.desc)}</span>${I.chev}</button>`;
-  openSheet({title:isEq?'Editar equipamento':K?'Editar kit':'Editar item do estoque',sub:'Busque e toque no item para editar',
+  openSheet({title:CT?'Catalogo de pecas':isEq?'Editar equipamento':K?'Editar kit':'Editar item do estoque',sub:CT?'Escolha o equipamento':'Busque e toque no item para editar',
   body:`<div class="search">${I.search}<input id="pe-q" type="search" placeholder="${isEq?'TAG, tipo ou modelo':'Codigo, referencia ou descricao'}" autocomplete="off" aria-label="Buscar"></div>${isEq?'':rdBtn('pe-cam')}
     <div id="pe-l" style="margin-top:8px">${draw(all)||'<div class="empty">Nada cadastrado ainda.</div>'}</div>`,
   mount:sh=>{const l=sh.querySelector('#pe-l'),q=sh.querySelector('#pe-q');
     const norm=v=>String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-    const bind=()=>l.querySelectorAll('[data-pe]').forEach(b=>b.onclick=()=>isEq?formEq(b.dataset.pe,1):K?formKit(b.dataset.pe):formStock(b.dataset.pe));
+    const bind=()=>l.querySelectorAll('[data-pe]').forEach(b=>b.onclick=()=>CT?catLista(b.dataset.pe):isEq?formEq(b.dataset.pe,1):K?formKit(b.dataset.pe):formStock(b.dataset.pe));
     q.oninput=()=>{const t=norm(q.value.trim()),tc=t.replace(/[^a-z0-9]/g,'');const hit=all.filter(x=>!t||norm(x.codigo).replace(/[^a-z0-9]/g,'').includes(tc)||norm(isEq?[x.tipo,x.marca,x.modelo].join(' '):[x.alm,x.ref,x.desc].join(' ')).includes(t)||bTodas(q.value,isEq?[x.codigo,x.tipo,x.marca,x.modelo]:[x.codigo,x.alm,x.ref,x.desc]));
       if(!t){l.innerHTML=draw(hit)||'<div class="empty">Nada encontrado.</div>';bind();return}
       bLista(l,isEq?bOrdEq(hit,q.value):bOrdSt(hit,q.value),row,bind,{wrap:'tsec-l',vazio:'<div class="empty">Nada encontrado.</div>'})};bind();

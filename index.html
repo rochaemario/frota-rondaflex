@@ -1433,7 +1433,7 @@ textarea.os-in{resize:none;line-height:1.4}.os-in:focus{border-color:var(--accen
 .os-mut{font-size:13px;color:var(--muted);margin:0}
 .eqv-av{display:block;margin-top:3px;padding:3px 8px;border-radius:8px;background:#fff4d6;color:#5c4300;font-size:12px;font-weight:600;line-height:1.35;width:fit-content;max-width:100%}
 .lbl-x .lx-ic{display:inline-flex;color:var(--accent)}.lbl-x .lx-ic svg{width:18px;height:18px}.lbl-x .lx-t{margin-right:auto}
-.eqv-r{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer}.eqv-r span{display:flex;flex-direction:column}.eqv-r small{font-size:12px;color:var(--muted)}.eqv-ok{color:#1d7a3a}.eqv-z{color:#c8202f}
+.eqv-r{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer}.eqv-r>span{display:flex;flex-direction:column}.eqv-r small{font-size:12px;color:var(--muted)}/* item 70 */.spec .r.eqv-r{align-items:center}.eqv-r>.eqv-t{flex:1;min-width:0;gap:3px;color:var(--fg)}.eqv-n{font-size:14.5px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:left}.eqv-t>.es-c{text-align:left}.spec .r.eqv-r>b{flex:none}.eqv-ok{color:#1d7a3a}.eqv-z{color:#c8202f}
 .cp-b{margin:10px 0 8px}.cp-b.warn{background:#fff4d6;color:#5c4300}.cp-b.err{background:#fde4e6;color:#8a1520}.cp-b span{display:block;font-size:13px}.cp-l{max-height:34vh;overflow:auto;border:1px solid #cdd5e1;border-radius:12px;padding:4px 10px;margin-bottom:8px}.cp-r{padding:7px 0;font-size:13px;border-top:1px solid #e3e8ef}.cp-r:first-child{border-top:0}
 #cp-st:empty{display:none}#cp-bt{margin-top:12px}
 .os-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.os-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -1742,9 +1742,9 @@ button.cat-r{cursor:pointer}.cat-r>svg{width:18px;height:18px;flex:none;color:va
 .tr-h .e61-l>.e61-e{top:0;margin:4px 0 0}.tr-h .e61-l>b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.__APPV='v455'</script>
-<script src="config.js?v=fa1ec33b5a"></script>
-<script src="shim.js?v=fa1ec33b5a"></script>
+<script>window.__APPV='v456'</script>
+<script src="config.js?v=13e5eaa797"></script>
+<script src="shim.js?v=13e5eaa797"></script>
 </head>
 <body>
 
@@ -6983,14 +6983,14 @@ function formMov(id){
   ${OS_ON?(()=>{const L=osLista().map(v=>({v,q:osPendPecas(v).filter(p=>p.k==='est'&&p.id===id).reduce((a,p)=>a+(Number(p.qtd)||0),0)})).filter(x=>x.q>0);if(!L.length)return '';const t=L.reduce((a,x)=>a+x.q,0);
     return `<div class="lbl">Reservado em OS</div><div class="spec"><div class="r"><span>Aguardando conferencia</span><b class="num">${nf(t,2)} ${esc(s.un||'')}</b></div>${L.map(x=>`<button type="button" class="r os-rr" data-osv="${esc(x.v.id)}"><span>${osNum(x.v)} · <b class="num">${esc((eqById(x.v.eq)||{}).codigo||x.v.eq)}</b></span><b class="num">${nf(x.q,2)} ${esc(s.un||'')}</b></button>`).join('')}</div><p class="note" style="margin:6px 2px 0">Sai do saldo quando o administrador confere a peca na OS.</p>`})():''}
   <div class="lbl">Dados do item</div><div class="spec"><div class="r"><span>Codigo almoxarifado</span><b class="num">${stAlm(s)?esc(stAlm(s)):'<span style="color:var(--faint)">—</span>'}</b></div>${s.ref?`<div class="r"><span>Referencia</span><b class="num">${esc(s.ref)}</b></div>`:''}${s.descFab?`<div class="r"><span>Descricao do fabricante</span><b>${esc(s.descFab)}</b></div>`:''}${s.marca?`<div class="r"><span>Marca</span><b>${esc(s.marca)}</b></div>`:''}${s.aplic?`<div class="r"><span>Aplicacao</span><b>${esc(s.aplic)}</b></div>`:''}${s.local?`<div class="r"><span>Local</span><b>${esc(s.local)}</b></div>`:''}</div>
-  ${eqv.length?`<button type="button" class="lbl lbl-x" data-lx aria-expanded="false"><span class="lx-ic">${EQV_IC}</span><span class="lx-t">Equivalentes</span>${I.chev}</button><div class="lx-b" hidden><div class="spec">${eqv.map(x=>`<button type="button" class="r eqv-r" data-eqvo="${esc(x.id)}"><span><b class="num">${esc(x.ref||'—')}</b><small>${esc([stAlm(x),x.marca].filter(Boolean).join(' · '))}</small></span><b class="num ${stQtd(x)>0?'eqv-ok':'eqv-z'}">${nf(stQtd(x),2)} ${esc(x.un||'un')}</b></button>`).join('')}</div></div>`:''}
+  ${eqv.length?`<button type="button" class="lbl lbl-x" data-lx aria-expanded="false"><span class="lx-ic">${EQV_IC}</span><span class="lx-t">Equivalentes</span>${I.chev}</button><div class="lx-b" hidden><div class="spec">${eqv.map(x=>`<button type="button" class="r eqv-r" data-eqvo="${esc(x.id)}"><span class="eqv-t"><span class="eqv-n">${esc(x.desc||'—')}</span>${e61Sub(x,e61Cod(x))}</span><b class="num ${stQtd(x)>0?'eqv-ok':'eqv-z'}">${nf(stQtd(x),2)} ${esc(x.un||'un')}</b></button>`).join('')}</div></div>`:''}
   ${enc.length?`<div class="lbl">Encaixe de fabrica <span class="c">${enc.length}</span></div><div class="spec">${enc.map(e=>`<div class="r"><span><b class="num">${esc(e.codigo)}</b></span><b>${esc([e.marca,e.modelo].filter(Boolean).join(' '))}</b></div>`).join('')}</div>`:''}
   <div class="lbl">Usado em</div><div class="spec">${used.length?specList('Planos',used.map(u=>[u])):'<div class="r"><span>Planos</span><b>Nenhum ligado</b></div>'}${inKits.length?specList('Kits',inKits.map(k=>[k])):''}</div>
   <button type="button" class="lbl lbl-x" data-lx aria-expanded="false" id="mv-x"><span class="lx-t">Movimentacoes</span>${I.chev}</button><div class="lx-b" hidden id="mv-box"><div class="note" style="padding:6px 2px">Carregando…</div></div>
   ${fotoStHTML(s)}`,
   foot:avisarFoot('item',id)+etqBtnHTML(s),
   mount:sh=>{bindFotoSt(sh);
-    sh.querySelectorAll('[data-eqvo]').forEach(b=>b.onclick=()=>formMov(b.dataset.eqvo));
+    sh.querySelectorAll('[data-eqvo]').forEach(b=>b.onclick=()=>formMov(b.dataset.eqvo));{const ex=sh.querySelector('[data-eqvo]');const lx=ex&&ex.closest('.lx-b');if(lx&&lx.previousElementSibling)lx.previousElementSibling.addEventListener('click',()=>requestAnimationFrame(e64Fit))}/* item 70: lista comeca fechada; ajusta a linha de baixo ao abrir */
     const mvx=sh.querySelector('#mv-x');let mvOk=false;mvx.addEventListener('click',()=>{if(mvOk)return;mvOk=true;
     S.db.collection('movs').where('estoqueId','==',id).get().then(q=>{const b=sh.querySelector('#mv-box');if(!b||!b.isConnected)return;
       const l=q.docs.map(d=>d.data()).sort((a,b)=>(b.data||'').localeCompare(a.data||'')||(b.ts||0)-(a.ts||0)).slice(0,6);

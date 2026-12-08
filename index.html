@@ -1761,9 +1761,9 @@ button.cat-r{cursor:pointer}.cat-r>svg{width:18px;height:18px;flex:none;color:va
 .eqf-pl{margin:0 0 10px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.__APPV='v465'</script>
-<script src="config.js?v=de183943c7"></script>
-<script src="shim.js?v=de183943c7"></script>
+<script>window.__APPV='v466'</script>
+<script src="config.js?v=30872ddf72"></script>
+<script src="shim.js?v=30872ddf72"></script>
 </head>
 <body>
 
@@ -4088,7 +4088,7 @@ function vPainel(){
       <div class="es-l pn-esl">${its.map(x=>itRow(x)).join('')}</div>
       <div class="pn-bt"><button type="button" class="btn sm" data-pend="${esc(g.eq.id)}">Abrir pendencias</button>${(()=>{/* so itens reais do plano vao para a compra; 'Primeira preventiva' nao */const r=its.filter(x=>!x.it.virt);return r.length?cartBtnHTML('eq',g.eq.id,r.every(x=>inCartIt(x.it))):''})()}</div></div>`:''}</div>`};
   const stRow=x=>{const c=stockCls(x);
-    return `<div class="ia pn-r pn-st">${esRow(x,{attr:'data-ia aria-expanded="false"',cls2:'ia-h',end:I.chev,sub:esc(stCod(x))})}
+    return `<div class="ia pn-r pn-st">${esRow(x,{attr:'data-ia aria-expanded="false"',cls2:'ia-h',end:I.chev})}
     <div class="ia-b" hidden>
       <div class="pn-bt"><button type="button" class="btn sm" data-mov="${esc(x.id)}">Ver item</button>${cartBtnHTML('st',x.id,inCart('s:'+x.id))}</div></div></div>`};
   const tab=S.pnTab==='st'||(!S.pnTab&&!byEq.length&&!edA.length&&st.length)?'st':'eq';

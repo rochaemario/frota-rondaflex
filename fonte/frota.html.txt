@@ -1630,6 +1630,20 @@ textarea.os-in{resize:none;line-height:1.4}.os-in:focus{border-color:var(--accen
 .cc-tk .kt-r[disabled]{opacity:.55}
 .tk-l{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.45;list-style:disc}.tk-l li{margin:3px 0;display:list-item}.tk-f{flex-wrap:wrap}.tk-f .btn{flex:1 1 40%}.tk-f [data-tkx]{flex-basis:100%}
 /* item 59 */
+.c74-g{padding:14px 2px 6px}.c74-l{margin-top:0}
+.c74-r{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.c74-r[role]{cursor:pointer}.c74-r.op{background:#f3f6fc}
+.c74-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.c74-m b{overflow-wrap:anywhere}
+.c74-m small{font-size:12.5px;color:var(--muted)}.c74-r.ok small{color:#0a7a3d;font-weight:600}.c74-r.cf{background:#fff8e8}.c74-r.cf small{color:#8a5a00;font-weight:600}
+.c74-am{align-self:flex-start;margin-top:2px;padding:1px 7px;border-radius:6px;background:#fff1c9;color:#8a5a00;font-size:12px;font-weight:600}
+.c74-q{flex:none;font-weight:600;white-space:nowrap}.c74-ch svg{width:16px;height:16px;opacity:.5;display:block}.c74-r.op .c74-ch svg{transform:rotate(90deg)}
+.c74-op{padding:6px 12px 12px;border-bottom:1px solid var(--line);background:#f3f6fc}
+.c74-bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.c74-sg{padding:4px 0 6px}
+.c74-ls{display:flex;flex-direction:column;gap:6px}.c74-pi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:inherit;cursor:pointer}
+.c74-pi small{font-size:12.5px;color:var(--muted)}.c74-rpf{max-width:220px;margin:4px 0 6px}
+.c74-sc .scg-w{margin-top:0}
+.pn-ed .pn-h{gap:8px}.pn-edt{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;font-weight:600;color:#8a5a00;cursor:pointer;overflow-wrap:anywhere}
+.pc-pis{animation:pcPis .45s ease-in-out 3}@keyframes pcPis{50%{background:#ffe7a3;box-shadow:0 0 0 2px #f0b400 inset}}
 .pc-ja{display:block;width:fit-content;max-width:100%;margin-top:3px;padding:1px 7px;border-radius:6px;background:#fff6e3;color:#8a5a00;font-size:12px;font-weight:600;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* item 63R: Reprogramar ao lado do Intervalo no Editar equipamento */
 .pe-b .pe-iv .ivw{flex-direction:column;align-items:stretch;gap:6px;font-size:13px;font-weight:600}.pe-b .pe-iv .ivw select.ivs{width:100%}
@@ -4027,7 +4041,8 @@ function vPainel(){
   /* item 48: OS a registrar entram na linha da TAG (cartao azul); TAGs com cartao azul no topo; cada TAG conta uma vez */
   oR.forEach(v=>{const e=eqById(v.eq);if(!e)return;let g=byEq.find(g=>g.eq.id===e.id);if(!g)byEq.push(g={eq:e,items:[],bad:0,warn:0});(g.reg=g.reg||[]).push(v)});
   byEq.sort((a,b)=>(b.reg?1:0)-(a.reg?1:0)||(b.bad?1:0)-(a.bad?1:0)||byCode(a.eq,b.eq));
-  const n=byEq.length+st.length;
+  const edA=!ehMec()&&podeEscrever()?osEdApos():[];
+  const n=byEq.length+st.length+edA.length;
   const crit=byEq.some(g=>g.bad)||st.some(x=>stockCls(x)==='bad'),lvl=!n?'ok':crit?'bad':'warn';
   const WARN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5"/><path d="M12 17.3v.2"/></svg>';
   const head=`<div class="ph pnb ${lvl}"><h2>${lvl==='ok'?I.painel:WARN}Painel</h2>${n?`<span class="pnb-n">${n} ${n===1?'pendencia':'pendencias'}</span>`:'<span class="pnb-n">em dia</span>'}</div>`;
@@ -4045,10 +4060,11 @@ function vPainel(){
     return `<div class="ia pn-r pn-st">${esRow(x,{attr:'data-ia aria-expanded="false"',cls2:'ia-h',end:I.chev,sub:esc(stCod(x))})}
     <div class="ia-b" hidden>
       <div class="pn-bt"><button type="button" class="btn sm" data-mov="${esc(x.id)}">Ver item</button>${cartBtnHTML('st',x.id,inCart('s:'+x.id))}</div></div></div>`};
-  const tab=S.pnTab==='st'||(!S.pnTab&&!byEq.length&&st.length)?'st':'eq';
-  const tabs=`<div class="pn-tabs" role="tablist"><button type="button" role="tab" data-pntab="eq" aria-selected="${tab==='eq'}">Equipamentos <b class="${byEq.some(g=>g.bad)?'bad':byEq.some(g=>g.warn)?'warn':'rg'}">${byEq.length}</b></button><button type="button" role="tab" data-pntab="st" aria-selected="${tab==='st'}">Estoque <b class="stc">${st.length}</b></button></div>`;
-  const body=tab==='eq'?(byEq.length?byEq.map(eqRow).join(''):'<div class="pn-empty">Nenhum equipamento com troca pendente.</div>'):(st.length?st.map(stRow).join(''):'<div class="pn-empty">Nenhum item abaixo do minimo.</div>');
-  return head+((byEq.length||st.length)?tabs+`<div class="ilist pn-list">${body}</div>`:'');
+  const tab=S.pnTab==='st'||(!S.pnTab&&!byEq.length&&!edA.length&&st.length)?'st':'eq';
+  const tabs=`<div class="pn-tabs" role="tablist"><button type="button" role="tab" data-pntab="eq" aria-selected="${tab==='eq'}">Equipamentos <b class="${byEq.some(g=>g.bad)?'bad':byEq.some(g=>g.warn)||edA.length?'warn':'rg'}">${byEq.length+edA.length}</b></button><button type="button" role="tab" data-pntab="st" aria-selected="${tab==='st'}">Estoque <b class="stc">${st.length}</b></button></div>`;
+  const edR=edA.map(v=>`<div class="ia pn-r pn-ed"><div class="ia-h pn-h"><span class="pn-s warn"></span><button type="button" class="pn-edt" data-osab="${esc(v.id)}">${esc(osNum(v))} editada apos o registro · conferir</button><button type="button" class="btn sm" data-osok="${esc(v.id)}">Conferido</button></div></div>`).join('');
+  const body=tab==='eq'?(byEq.length||edR?edR+byEq.map(eqRow).join(''):'<div class="pn-empty">Nenhum equipamento com troca pendente.</div>'):(st.length?st.map(stRow).join(''):'<div class="pn-empty">Nenhum item abaixo do minimo.</div>');
+  return head+((byEq.length||st.length||edA.length)?tabs+`<div class="ilist pn-list">${body}</div>`:'');
 }
 /* item 48: cartao azul encurta se a linha da TAG nao couber; nunca quebra linha */
 addEventListener('resize',()=>{pnFit();pvtFit(document)});
@@ -4442,6 +4458,9 @@ function bindView(){
   app.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>openEq(b.dataset.eq));
   app.querySelectorAll('[data-pend]').forEach(b=>b.onclick=()=>{NAV.length=0;openPend(b.dataset.pend)});
   app.querySelectorAll('[data-osreg]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();NAV.length=0;osRegistrar(b.dataset.osreg)});
+  /* item 74 D: OS editada depois do registro */
+  app.querySelectorAll('[data-osab]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();NAV.length=0;openOS(b.dataset.osab)});
+  app.querySelectorAll('[data-osok]').forEach(b=>b.onclick=async ev=>{ev.stopPropagation();b.disabled=true;if(!await safe(()=>osEvento(b.dataset.osok,'regok',{}),'Conferido'))b.disabled=false});
   /* item 48: linha da TAG no Painel (cartao azul / vencidas) */
   app.querySelectorAll('[data-pnosl]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const l=b.closest('.pn-r').querySelector('.pn-osl');const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);l.hidden=o});
   app.querySelectorAll('.pn-h[data-pnx]').forEach(h=>h.onclick=()=>{const o=h.getAttribute('aria-expanded')==='true';h.setAttribute('aria-expanded',!o);h.closest('.pn-r').querySelector(':scope>.ia-b').hidden=o});
@@ -5895,7 +5914,7 @@ function formFiltroAr(eqId,sub,osId){
     const fillHm=()=>{const e=eqById(sel.value);hm.value=e&&e.horimetro!==''&&e.horimetro!=null?e.horimetro:'';
       /* troca de equipamento: sugere de novo o filtro de encaixe (so se a lista estiver vazia) */
       if(!L.length&&!vOS){const fit=filtros.filter(s=>(s.encaixe||[]).includes(sel.value)&&isAr(s)),pref=fit.filter(s=>sub==='Motor'?!isCabine(s):isCabine(s));if(pref.length===1)L.push({id:pref[0].id,q:1})}
-      drawL();fillPlan();const e2=eqById(sel.value);if(e2)osPendAviso(sh,'#a-osp',e2,'ar',osId,id=>{NAV.pop();formFiltroAr(e2.id,(osById(id)||{}).arSub||sub,id)})};sel.onchange=fillHm;fillHm();
+      drawL();fillPlan();const e2=eqById(sel.value);if(e2)osPendAviso(sh,'#a-osp',e2,'ar',osId,id=>{NAV.pop();osRegistrar(id)})};sel.onchange=fillHm;fillHm();
     /* veio da OS do mecanico: filtros, data, horimetro, responsaveis e servico ja preenchidos */
     if(vOS){const v=vOS;L.length=0;arL();
       const hv=osHmNum(v.hor);if(hv!=null)hm.value=hv;sh.querySelector('#a-dt').value=v.data||today();sh.querySelector('#a-resp').value=v.resp.map(osNomeDe).join(', ');
@@ -6042,7 +6061,7 @@ function formTroca(eqId,osId){
       kb.innerHTML=ks.length?`<div class="ti-g">Kits compativeis</div><div class="list">${ks.map(k=>`<button type="button" class="kt-r" data-kit="${esc(k.id)}"><span class="kt-n"><b>${esc(k.desc)}</b><small class="num">${esc(stCod(k))} · ${kitComps(k).length} itens${kitMont(k)?` · ${nf(kitMont(k),2)} ${kitMont(k)===1?'montado':'montados'}`:''} · disponivel ${nf(stQtd(k),2)}</small></span><span class="kt-a">Adicionar kit</span></button>`).join('')}</div>`:'';
       kb.querySelectorAll('[data-kit]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('on'))addKit(stById(b.dataset.kit))});
       drawPlan();
-      osPendAviso(sh,'#t-osp',e,'prev',osId,id=>{NAV.pop();formTroca(e.id,id)});
+      osPendAviso(sh,'#t-osp',e,'prev',osId,id=>{NAV.pop();osRegistrar(id)});
       };
     /* atalho: itens do plano (so entram quando tocados) */
     const drawPlan=()=>{const e=eqById(sel.value),pb=sh.querySelector('#t-plan');if(!e||vOS){pb.hidden=true;return}
@@ -6335,7 +6354,7 @@ function formPickTr(){
     q.oninput=()=>{const t=norm(q.value.trim());l.innerHTML=draw(bOrdena(all.filter(x=>!t||norm(eqById(x.equipId).codigo).includes(t)),q.value,x=>[eqById(x.equipId).codigo],x=>eqById(x.equipId).codigo,null));bind()};bind()}});
 }
 /* pecas que sairam do estoque num registro (kits viram componentes; ajuste nao conta) */
-function pecasUsadas(t,itens){const acc={};if(t.ajuste)return acc;(itens||t.itens||[]).forEach(i=>{const q=Number(i.qtd)||0;if(i.estoqueId&&q>0)addBaixa(acc,i.estoqueId,q)});kitMontAdj(acc,t.kitMont);
+function pecasUsadas(t,itens){const acc={};if(t.ajuste||t.semBaixa)return acc;(itens||t.itens||[]).forEach(i=>{const q=Number(i.qtd)||0;if(i.estoqueId&&q>0)addBaixa(acc,i.estoqueId,q)});kitMontAdj(acc,t.kitMont);
   Object.keys(acc).forEach(k=>{acc[k]=Math.round(acc[k]*10)/10;if(!stById(k))delete acc[k]});return acc}
 /* editar preventiva: data, horimetro, responsavel, observacoes, codigo e quantidade de cada peca.
    Peca a mais sai do estoque; peca a menos pode voltar ao estoque (pergunta antes). */
@@ -6353,7 +6372,9 @@ async function trExcluir(t){const e=eqById(t.equipId);
     if(mud)await S.db.doc('equipamentos/'+e.id).update({itens:its})}
   if(!t.ajuste)for(const[sid,q]of Object.entries(pecasUsadas(t))){const x=stById(sid);if(!x||!(q>0))continue;const saldo=Math.round(((Number(x.qtd)||0)+q)*10)/10;
     await S.db.doc('estoque/'+sid).update({qtd:saldo});try{await S.db.collection('movs').add({estoqueId:sid,tipo:'entrada',qtd:q,data:today(),obs:'Preventiva excluida',equipId:t.equipId,origem:'estorno',saldo,ts:Date.now()})}catch(er){console.error(er)}}
-  await S.db.doc('trocas/'+t.id).delete()}
+  await S.db.doc('trocas/'+t.id).delete();
+  /* item 74: registro de filtro de ar gerado junto com a preventiva sai junto */
+  for(const x of S.trocas.filter(x=>x.autoDe&&x.autoDe===t.id))await S.db.doc('trocas/'+x.id).delete()}
 const trDelPode=()=>{const u=EU();return !!u&&u.papel==='admin'};
 function trDelAsk(box,t){const e=eqById(t.equipId);if(!box||!e)return;
   askDelete(box,`Excluir ${t.tipo==='filtro_ar'?'filtro de ar':'preventiva'} ${esc(e.codigo)} · ${nf(t.horimetro,1)} h · ${esc(fdate(t.data))}?`,async()=>{if(await safe(()=>trExcluir(t),'Preventiva excluida'))goBack()})}
@@ -7834,6 +7855,9 @@ const OS_ON=true;
 const OS_TESTE=!!window.__frotaNS;
 /* item 31: ate a virada (parte B) o oficial nao mostra OS a registrar nem pecas a conferir e nao abre OS nova (numeracao vem do teste); a parte B troca para true */
 const VIRADA31=true;
+/* item 74: inicio da juncao de pecas repetidas entre lancamentos (v460, 08/12/2026) */
+const OS74_TS=new Date('2026-12-08T12:00:00-04:00').getTime();
+const osPkDe=(p,k)=>!!p&&(p.pk===k||(p.pks||[]).includes(k));
 const TRAVA31='OS novas no oficial so depois da virada';
 S.os=[];S.ose=[];S.mecs=[];S.osComo=null;S.osF={tab:'abertas',q:'',par:false,min:false,conf:false,show:false};
 try{const c=JSON.parse(localStorage.getItem('frota.osComo')||'null');if(c)S.osComo=c}catch(e){}
@@ -7856,23 +7880,26 @@ function osTodas(){const k=S.os.length+':'+S.ose.length+':'+(S.os[0]&&S.os[0].nu
 function osFold(r,evs){const o=r.o;
   const v={id:r.id,num:r.num||null,tipo:o.tipo||'cor',arSub:o.arSub||'',arSv:o.arSv||'',kit:o.kit||'',eq:o.eq,por:o.por,porNome:o.porNome||osNomeDe(o.por),ts:o.ts||r._em||0,o,data:o.data,hor:o.hor||'',aconteceu:o.aconteceu||'',feito:o.feito||'',estado:o.estado||'',
     sit:o.concl?'fechada':'aberta',concPor:o.concl?o.por:'',concTs:o.concl?o.ts:0,resp:[o.por,...(o.resp||[]).filter(x=>x&&x!==o.por)],vinc:o.vinc||'',filhas:[],ad:[],hist:[{ts:o.ts,k:o.concl?'co':'ab',txt:o.concl?'Abriu e concluiu a OS':'Abriu a OS',d:[o.hor?'Horimetro '+o.hor+' h':'',o.estado?(o.estado==='parado'?'Parado':'Liberado'):''].filter(Boolean).join(' · '),nome:o.porNome||'—'}],marc:{},pecas:[],fotos:(o.fotos||[]).slice(),conf:{},vir:null,estTs:o.estado?o.ts:0,evs};
-  const addP=(arr,src,eid)=>(arr||[]).forEach((p,i)=>v.pecas.push({...p,src,pk:eid+':'+i}));
-  addP(o.pecas,'',r.id);
+  /* item 74: a partir da v460, peca ja lancada na OS (abertura, conclusao, adendo) nao vira outra linha: soma na linha existente (pks guarda as origens).
+     Linha ja conferida pelo admin ou sem cadastro nunca junta. OS antigas ficam como estavam. */
+  const addP=(arr,src,eid,ts)=>(arr||[]).forEach((p,i)=>{const pk=eid+':'+i,x=(ts||0)>=OS74_TS&&p.k!=='sc'?v.pecas.find(y=>y.k!=='sc'&&!v.conf[y.pk]&&pcMesmo(y,p)):null;
+    if(x){x.qtd=Math.round(((Number(x.qtd)||0)+(Number(p.qtd)||0))*100)/100;x.pks=[...(x.pks||[x.pk]),pk];return}v.pecas.push({...p,src,pk})});
+  addP(o.pecas,'',r.id,o.ts||r._em);
   evs.forEach(e=>{const nm=e.porNome||osNomeDe(e.por);
     if(e.tipo==='cancelar'&&v.sit!=='cancelada'&&(v.resp.includes(e.por)||e.adm||e.enc)){v.sitAnt=v.sit;v.sit='cancelada';v.cancPor=e.por;v.cancNome=nm;v.cancTs=e.ts;v.cancMot=e.motivo||'';v.hist.push({ts:e.ts,k:'cx',txt:'Cancelou a OS',d:e.motivo||'',nome:nm})}
-    else if(e.tipo==='concluir'&&v.sit==='aberta'&&v.resp.includes(e.por)){v.sit='fechada';v.concPor=e.por;v.concTs=e.ts;if(e.feito)v.feito=e.feito;if(e.estado){v.estado=e.estado;v.estTs=e.ts}addP(e.pecas,'conclusao',e.id);if(e.kit)v.kit=e.kit;(e.fotos||[]).forEach(f=>v.fotos.push(f));v.hist.push({ts:e.ts,k:'co',txt:'Concluiu a OS',d:e.estado?(e.estado==='parado'?'Parado':'Liberado'):'',nome:nm})}
+    else if(e.tipo==='concluir'&&v.sit==='aberta'&&v.resp.includes(e.por)){v.sit='fechada';v.concPor=e.por;v.concTs=e.ts;if(e.feito)v.feito=e.feito;if(e.estado){v.estado=e.estado;v.estTs=e.ts}addP(e.pecas,'conclusao',e.id,e.ts);if(e.kit)v.kit=e.kit;(e.fotos||[]).forEach(f=>v.fotos.push(f));v.hist.push({ts:e.ts,k:'co',txt:'Concluiu a OS',d:e.estado?(e.estado==='parado'?'Parado':'Liberado'):'',nome:nm})}
     else if(e.tipo==='reabrir'&&v.sit==='fechada'&&v.resp.includes(e.por)){v.sit='aberta';v.hist.push({ts:e.ts,k:'re',txt:'Reabriu a OS',nome:nm,reab:1})}
     else if(e.tipo==='resp'&&e.por===v.por&&v.sit==='aberta'){const n=[v.por,...(e.resp||[]).filter(x=>x!==v.por)];const add=n.filter(x=>!v.resp.includes(x)),tir=v.resp.filter(x=>!n.includes(x));v.resp=n;
       if(add.length)v.hist.push({ts:e.ts,txt:'Adicionou '+add.map(osNomeDe).join(', ')+' como responsavel',nome:nm});if(tir.length)v.hist.push({ts:e.ts,txt:'Tirou '+tir.map(osNomeDe).join(', ')+' dos responsaveis',nome:nm})}
     else if(e.tipo==='adendo'&&v.sit==='fechada'&&!v.resp.includes(e.por)){const n=v.ad.length+1;const corr=[];
-      v.ad.push({n,id:e.id,por:e.por,nome:nm,ts:e.ts,obs:e.obs||'',corr,pecas:e.pecas||[],fotos:e.fotos||[]});addP(e.pecas,'adendo '+n,e.id);(e.fotos||[]).forEach(f=>v.fotos.push(f));v.hist.push({ts:e.ts,k:'ad',txt:`Fez o adendo ${n}`,d:e.obs||'',nome:nm})}
+      v.ad.push({n,id:e.id,por:e.por,nome:nm,ts:e.ts,obs:e.obs||'',corr,pecas:e.pecas||[],fotos:e.fotos||[]});addP(e.pecas,'adendo '+n,e.id,e.ts);(e.fotos||[]).forEach(f=>v.fotos.push(f));v.hist.push({ts:e.ts,k:'ad',txt:`Fez o adendo ${n}`,d:e.obs||'',nome:nm})}
     else if(e.tipo==='edit'&&e.campo==='tipo'&&((v.sit==='fechada'&&e.adm)||(v.sit==='aberta'&&v.resp.includes(e.por)))){const de=osTpTx(v);v.tipo=OS_TP[e.para]?e.para:'cor';v.arSub=v.tipo==='ar'?(e.arSub||''):'';v.arSv=v.tipo==='ar'?(e.arSv||''):'';v.hist.push({ts:e.ts,k:'ed',txt:'Editou tipo de servico',d:`${de} → ${osTpTx(v)}`,nome:nm})}
     else if(e.tipo==='edit'&&((v.sit==='fechada'&&e.adm)||(v.sit==='aberta'&&v.resp.includes(e.por)))){const de=v[e.campo];v[e.campo]=e.para;v.marc[e.campo]={t:'ed',nome:nm,ts:e.ts,de};if(e.campo==='estado')v.estTs=e.ts;v.hist.push({ts:e.ts,k:'ed',txt:`Editou ${(OS_CAMPOS[e.campo]||e.campo).toLowerCase()}`,d:`${osVal(e.campo,de)||'vazio'} → ${osVal(e.campo,e.para)||'vazio'}`,nome:nm})}
     else if(e.tipo==='pcliga'&&e.adm&&v.sit!=='cancelada'){const j=v.pecas.findIndex(p=>p.pk===e.pk&&p.k==='sc');if(j>=0&&e.para){const p0=v.pecas[j];v.pecas[j]={...e.para,pk:p0.pk,src:p0.src,orig:p0.nome,ligNome:nm,ligTs:e.ts};v.hist.push({ts:e.ts,k:'ed',txt:e.novo?'Cadastrou e ligou peca sem cadastro':'Ligou peca sem cadastro',d:`${p0.nome} → ${osPcTx(e.para)}${e.novo&&e.ent?' · entrada de '+nf(e.ent,2)+' (compra direta)':''}`,nome:nm})}}
-    else if(e.tipo==='pctroca'&&v.sit==='fechada'&&(e.adm||e.reg)){const j=v.pecas.findIndex(p=>p.pk===e.pk);if(j>=0&&e.para){const p0=v.pecas[j];v.pecas[j]={...e.para,pk:p0.pk,src:p0.src};v.hist.push({ts:e.ts,k:'ed',txt:'Item corrigido no registro',d:`${osPcTx(p0)} → ${osPcTx(e.para)}`,nome:nm})}}
+    else if(e.tipo==='pctroca'&&v.sit==='fechada'&&(e.adm||e.reg)){const j=v.pecas.findIndex(p=>osPkDe(p,e.pk));if(j>=0&&e.para){const p0=v.pecas[j];v.pecas[j]={...e.para,pk:p0.pk,src:p0.src};v.hist.push({ts:e.ts,k:'ed',txt:'Item corrigido no registro',d:`${osPcTx(p0)} → ${osPcTx(e.para)}`,nome:nm})}}
     else if(/^(pcadd|pcrm|ftadd|ftrm)$/.test(e.tipo)&&((v.sit==='aberta'&&v.resp.includes(e.por))||(v.sit==='fechada'&&(e.adm||(e.reg&&e.tipo==='pcrm'))))){
-      if(e.tipo==='pcadd'){addP(e.pecas,'',e.id);v.hist.push({ts:e.ts,txt:`Acrescentou ${(e.pecas||[]).map(p=>p.nome+' · '+nf(p.qtd,2)).join(', ')}`,nome:nm})}
-      else if(e.tipo==='pcrm'){const fora=v.pecas.filter(p=>(e.pks||[]).includes(p.pk)&&!v.conf[p.pk]);v.pecas=v.pecas.filter(p=>!fora.includes(p));if(fora.length)v.hist.push({ts:e.ts,txt:`Tirou ${fora.map(p=>p.nome+' · '+nf(p.qtd,2)).join(', ')}${e.reg?' no registro':''}${e.para?' · '+((e.paraPks||[]).length<fora.length?'os que nao sao preventiva ':'')+'foram para a '+osNumId(e.para):''}`,nome:nm})}
+      if(e.tipo==='pcadd'){addP(e.pecas,'',e.id,e.ts);v.hist.push({ts:e.ts,txt:`Acrescentou ${(e.pecas||[]).map(p=>p.nome+' · '+nf(p.qtd,2)).join(', ')}`,nome:nm})}
+      else if(e.tipo==='pcrm'){const fora=v.pecas.filter(p=>(e.pks||[]).some(k=>osPkDe(p,k))&&!v.conf[p.pk]);v.pecas=v.pecas.filter(p=>!fora.includes(p));if(fora.length)v.hist.push({ts:e.ts,txt:`Tirou ${fora.map(p=>p.nome+' · '+nf(p.qtd,2)).join(', ')}${e.reg?' no registro':''}${e.para?' · '+((e.paraPks||[]).length<fora.length?'os que nao sao preventiva ':'')+'foram para a '+osNumId(e.para):''}`,nome:nm})}
       else if(e.tipo==='ftadd'){(e.fotos||[]).forEach(f=>v.fotos.push(f));v.hist.push({ts:e.ts,txt:`Acrescentou ${(e.fotos||[]).length} foto(s)`,nome:nm})}
       else{v.fotos=v.fotos.filter(f=>!(e.fotos||[]).includes(f));v.hist.push({ts:e.ts,txt:`Tirou ${(e.fotos||[]).length} foto(s)`,nome:nm})}}
     else if(e.tipo==='conf'&&e.adm){v.conf[e.pk]=e;v.hist.push({ts:e.ts,k:'cf',txt:`Conferiu ${e.nome||'peca'}`,d:e.acao==='nao'?'Nao veio do estoque':e.acao==='ja'?'Baixa ja dada no oficial':'Baixa de '+nf(e.qtd,2)+' no estoque',nome:nm})}
@@ -8040,10 +8067,7 @@ const osPcDoIt=(e,i)=>{const st=i.estoqueId&&stById(i.estoqueId);return {k:st?'e
 const osPrevDue=e=>(e.itens||[]).filter(i=>!i.virt&&['bad','warn'].includes(itemStatus(e,i).cls));
 /* prepara a OS conforme o tipo: itens que vencem, filtro de ar de encaixe e textos automaticos (enquanto o mecanico nao mudar) */
 function osPrevPrep(d){const e=eqById(d.eq);if(!e||!d.tipo||d.tipo==='cor')return;
-  if(d.tipo==='prev'&&d.concl&&d.__pf!==d.eq){d.pecas=d.pecas.filter(p=>!p.pid).concat(osPrevDue(e).map(i=>osPcDoIt(e,i)));d.__pf=d.eq;d.kit=''}
-  if(d.tipo==='ar'&&d.concl&&d.arSub&&d.__pf!==d.eq+'|'+d.arSub+'|'+d.arSv){d.__pf=d.eq+'|'+d.arSub+'|'+d.arSv;d.pecas=d.pecas.filter(p=>!p.__ar);
-    if(/troca/i.test(d.arSv||'Troca')){const fit=S.estoque.filter(s=>s.tipo==='filtro'&&!isKit(s)&&isAr(s)&&(s.encaixe||[]).includes(e.id)),pref=fit.filter(s=>d.arSub==='Motor'?!isCabine(s):isCabine(s));
-      if(pref.length===1&&!d.pecas.some(p=>p.id===pref[0].id))d.pecas.push({k:'est',id:pref[0].id,nome:pref[0].desc,cod:stCod(pref[0]),un:pref[0].un||'',qtd:1,__ar:1})}}
+  /* item 74: o app nunca acrescenta pecas sozinho na OS (nem itens do plano na preventiva, nem filtro de encaixe no filtro de ar) */
   const iv=Math.max(0,...osPrevDue(e).map(i=>Number(itIv(e,i))||0));
   const ac=d.tipo==='prev'?'Preventiva'+(iv?' '+nf(iv)+' h':''):d.arSub?`Filtro de ar ${d.arSub==='Motor'?'do motor':'do ar condicionado'}`:'';
   const fe=d.tipo==='prev'?'Troca de oleos e filtros':d.arSub?(d.arSv||'Troca'):'';
@@ -8054,7 +8078,7 @@ function osTipoHTML(d){const b=(k,t)=>`<button type="button" class="os-op${d.tip
    ${d.tipo==='ar'?`<div class="os-f"><span>Qual filtro?</span><div class="os-g2"><button type="button" class="os-op${d.arSub==='Motor'?' on':''}" data-arsb="Motor">Motor</button><button type="button" class="os-op${d.arSub==='Ar condicionado'?' on':''}" data-arsb="Ar condicionado">Ar condicionado</button></div></div>
    ${d.arSub==='Ar condicionado'?`<div class="os-f"><span>Servico <i>(um ou os dois)</i></span><div class="os-g2"><button type="button" class="os-op${/troca/i.test(sv)?' on':''}" data-arsv="Troca">Troca</button><button type="button" class="os-op${/limpeza/i.test(sv)?' on':''}" data-arsv="Limpeza">Limpeza</button></div></div>`:''}`:''}`}
 function osBindTipo(sh,d,rd){
-  sh.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{if(d.tipo!==b.dataset.tp){d.tipo=b.dataset.tp;d.__pf='';d.kit='';d.pecas=d.pecas.filter(p=>!p.pid&&!p.__ar);if(d.tipo!=='ar'){d.arSub='';d.arSv=''}}rd()});
+  sh.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{if(d.tipo!==b.dataset.tp){d.tipo=b.dataset.tp;d.kit='';if(d.tipo!=='ar'){d.arSub='';d.arSv=''}}rd()});
   sh.querySelectorAll('[data-arsb]').forEach(b=>b.onclick=()=>{d.arSub=b.dataset.arsb;d.arSv=d.arSub==='Motor'?'Troca':(d.arSv||'Troca');rd()});
   sh.querySelectorAll('[data-arsv]').forEach(b=>b.onclick=()=>{const sv=d.arSv||'Troca';let t=/troca/i.test(sv),l=/limpeza/i.test(sv);if(b.dataset.arsv==='Troca')t=!t;else l=!l;if(!t&&!l)return;d.arSv=t&&l?'Troca e limpeza':t?'Troca':'Limpeza';rd()});
   sh.querySelectorAll('[data-pkit]').forEach(b=>b.onclick=()=>{const k=stById(b.dataset.pkit),e=eqById(d.eq)||{};if(!k)return;
@@ -8066,13 +8090,13 @@ function osBindTipo(sh,d,rd){
 function osKitHTML(d){const e=eqById(d.eq);if(!e)return '';const ks=eqCompat(e).kits.filter(k=>kitMont(k)>=1);
   return ks.length?`<div class="os-tpb" style="margin-bottom:8px">${ks.map(k=>`<button type="button" class="os-ad${d.kit===k.id?' pri':''}" data-pkit="${esc(k.id)}">${d.kit===k.id?'✓ Usando ':'Usar '}kit montado ${esc(k.codigo||k.desc)}</button>`).join('')}</div>`:''}
 /* Adicionar item: demais itens do plano e busca no estoque (nome, codigo, referencia e camera) */
-function osPickPrev(d,cb){const e=eqById(d.eq)||{},noL=new Set(d.pecas.map(p=>p.pid).filter(Boolean));
-  const plan=(e.itens||[]).filter(i=>!i.virt&&!noL.has(i.pid)).sort((a,b)=>_an(itNome(a),itNome(b)));
+function osPickPrev(d,cb){const e=eqById(d.eq)||{};
+  const plan=[];/* item 74: ninguem recebe sugestao de pecas (sem "Demais itens do plano") */
   const lst=q=>{const k=nzM(q||''),P=plan.filter(i=>!k||nzM([itNome(i),i.desc,i.espec,itCod(i)].join(' ')).includes(k)||bTodas(q,[itNome(i),i.desc,i.espec,itCod(i)]));
     const Sx=k?S.estoque.filter(s=>!isKit(s)&&!s.inativo&&!P.some(i=>itMatchSt(i,s))&&(nzM([s.desc,s.alm,s.codigo,s.ref,s.marca].join(' ')).includes(k)||bTodas(q,[s.desc,s.alm,s.codigo,s.ref,s.marca]))).sort(byCode).slice(0,40):[];
     const h=(P.length?`<div class="os-lb3">Demais itens do plano</div>${P.map(i=>{const s=itemStatus(e,i);return `<button type="button" class="os-lk" data-ppi="${esc(i.pid)}"><span class="os-st"><b>${esc(itNome(i))}</b><small>${esc([itCod(i)||i.espec||'',s.label].filter(Boolean).join(' · '))}</small></span></button>`}).join('')}`:'')
       +(Sx.length?`<div class="os-lb3">No estoque</div>${Sx.map(s=>ehMec()?`<button type="button" class="os-lk" data-st="${esc(s.id)}"${e62Tem(s)?` data-e61r="${esc(s.id)}"`:''}><span class="os-st">${e62Tem(s)?`<span class="e61-l"><b>${esc(s.desc)}</b>${E61}</span>`:`<b>${esc(s.desc)}</b>`}<small>${esc(stCod(s))} · saldo ${nf(stQtd(s),2)} ${esc(s.un||'')}</small></span></button>`:`<div class="e61-os">${esRow(s,{attr:`data-st="${esc(s.id)}"`})}</div>`).join('')}`:'');
-    return h||`<div class="os-vz">${k?'Nada encontrado. Use "Sem cadastro".':'Todos os itens do plano ja estao na lista. Digite para buscar no estoque.'}</div>`};
+    return h||`<div class="os-vz">${k?'Nada encontrado. Use "Sem cadastro".':'Digite para buscar no estoque.'}</div>`};
   osModal(`<h2>Adicionar item</h2><input class="os-in os-busca" id="pp-q" type="search" placeholder="Nome, codigo ou referencia" autocomplete="off">${CAM_OK?`<button type="button" class="os-dash" id="pp-cam">${I.cam||''}Ler pela camera</button>`:''}<div class="os-ls" id="pp-l">${lst('')}</div><button type="button" class="os-op" data-x>Cancelar</button>`,(o,close)=>{
     const q=o.querySelector('#pp-q'),l=o.querySelector('#pp-l');
     const bd=()=>{l.querySelectorAll('[data-ppi]').forEach(b=>b.onclick=()=>{close();cb({it:plan.find(i=>i.pid===b.dataset.ppi)})});l.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{close();cb({st:stById(b.dataset.st)})})};
@@ -8081,8 +8105,143 @@ function osPickPrev(d,cb){const e=eqById(d.eq)||{},noL=new Set(d.pecas.map(p=>p.
 /* quadro na OS: tipo e situacao do registro (administrador registra daqui ou pelo Painel) */
 function osTpBox(v){const t=osTr(v),adm=osAdm()&&!ehMec()&&podeEscrever(),nm=v.tipo==='ar'?'filtro de ar':'preventiva';
   return `<div class="os-adn" style="margin-top:10px"><b>${esc(OS_TP[v.tipo]||'')}${v.tipo==='ar'&&v.arSub?' · '+esc(v.arSub)+(v.arSv?' · '+esc(v.arSv):''):''}</b><span>${t?`Registrada no plano em ${fdate(t.data)}.`:v.sit==='fechada'?(adm?'Confira e registre para o plano andar.':'Aguardando o administrador registrar.'):'Ao concluir, vai para o administrador registrar.'}</span>${!t&&v.sit==='fechada'&&adm&&VIRADA31?`<button type="button" class="os-ad pri" data-a="registrar">Registrar ${nm}</button>`:''}</div>`}
+/* ---------- item 74: Registrar preventiva / filtro de ar vindo da OS = conciliacao plano x OS ----------
+   Quantidades exatamente as da OS (mesmo item em varias linhas = uma linha com a soma). Grupos "Conferir · falta N" e "Da OS".
+   Liga sozinho: mesmo item ou equivalente cadastrado, com um candidato so. Resto: o admin escolhe (o app nunca escolhe sozinho).
+   Registrar so funciona com Conferir zerado (inclui pecas sem cadastro). */
+const C74={};
+function c74Linhas(v){const L=[];
+  v.pecas.forEach(p=>{if(p.k==='sc')return;const q=Number(p.qtd)||0,st=p.k==='est'&&p.id?stById(p.id):null;
+    const key=st?'s:'+st.id:p.pid?'p:'+p.pid:'n:'+nzB(p.nome||p.cod||p.pk);let x=L.find(y=>y.key===key);
+    if(x){x.q=Math.round((x.q+q)*100)/100;x.pks.push(p.pk);return}
+    L.push({key,st,q,un:st?(st.un||''):(p.un||''),nome:st?st.desc:(p.nome||'Item'),cod:st?stCod(st):(p.cod||''),pid:!st&&p.pid?p.pid:'',pks:[p.pk]})});
+  return L}
+function c74Modelo(v,e,dec){const ar=v.tipo==='ar',sub=v.arSub||'Motor',plan=(e.itens||[]).filter(i=>!i.virt),L=c74Linhas(v),used=new Map(),res={};
+  L.forEach(x=>{const d=dec.os[x.key];if(!d)return;
+    if(d.t==='eqv'&&plan.some(i=>i.pid===d.pid)&&!used.has(d.pid)){res[x.key]={s:'eqv',pid:d.pid};used.set(d.pid,x.key)}
+    else if(d.t==='novo')res[x.key]={s:'novo',iv:d.iv};else if(d.t==='baixa')res[x.key]={s:'baixa'}});
+  L.forEach(x=>{if(res[x.key]||!x.pid)return;if(plan.some(i=>i.pid===x.pid)&&!used.has(x.pid)){res[x.key]={s:'ok',pid:x.pid};used.set(x.pid,x.key)}});
+  [[itMatchSt,'ok'],[itEqvSt,'eq']].forEach(([fn,s])=>L.forEach(x=>{if(res[x.key]||!x.st||isKit(x.st))return;const c=plan.filter(i=>!used.has(i.pid)&&fn(i,x.st));
+    if(c.length===1){res[x.key]={s,pid:c[0].pid};used.set(c[0].pid,x.key)}else if(c.length>1)res[x.key]={s:'conf',dup:c.map(i=>i.pid)}}));
+  L.forEach(x=>{if(res[x.key])return;if(x.st&&isKit(x.st)){res[x.key]={s:'kit'};return}
+    if(x.st&&ehFiltroAr(x.st.desc)){res[x.key]={s:'far'};return}/* filtro de ar fora do plano: registro de filtro de ar, so baixa (nunca entra no plano) */
+    res[x.key]={s:'conf'}});
+  const due=i=>['bad','warn'].includes(itemStatus(e,i).cls);
+  const falta=plan.filter(i=>!used.has(i.pid)&&due(i)&&(ar?farPlIt(i)&&farSubIt(i)===sub:!farPlIt(i))).sort((a,b)=>_an(itNome(a),itNome(b)));
+  const plOk=i=>{const d=dec.pl[i.pid];return !!d&&(d.t!=='rep'||Number(d.para)>0)};
+  const sc=osScPecas(v).length,nConf=L.filter(x=>res[x.key].s==='conf').length+falta.filter(i=>!plOk(i)).length+sc;
+  return {L,res,falta,plan,plOk,sc,nConf,ar,sub}}
+const c74Q=(q,un)=>`${nf(q,2)}${un?' '+esc(un):''}`;
+function formConc(osId){const v0=osById(osId);if(!v0){toast('OS nao encontrada');return}
+  nav('c74:'+osId,()=>formConc(osId));let vOS=v0;const e=eqById(vOS.eq);if(!e){goBack();toast('Equipamento nao encontrado');return}
+  const ar=vOS.tipo==='ar',sub=vOS.arSub||'Motor',sv=ar?(sub==='Motor'?'Troca':(vOS.arSv||'Troca')):'';
+  const S0=C74[osId]||(C74[osId]={dec:{os:{},pl:{}},open:'',sub:'',dt:vOS.data||today(),hm:(()=>{const h=osHmNum(vOS.hor);return h==null?'':String(h)})(),resp:vOS.resp.map(osNomeDe).join(', '),obs:[osNum(vOS),vOS.feito].filter(Boolean).join(' · ')});
+  const nm=ar?'filtro de ar':'preventiva';
+  openSheet({title:'Registrar '+nm,sub:esc(e.codigo)+(ar?' · '+esc(sub)+(sub==='Motor'?'':' · '+esc(sv)):''),
+  body:`${S.ajuste?AJ_BANNER:''}${osOrigemHTML(vOS)}<form id="fc74"><div class="fset">
+    <div class="grid"><label class="f">Data<input id="c74-dt" type="date" required value="${esc(S0.dt)}"></label>
+    <label class="f">Horimetro (h)<input id="c74-hm" type="number" step="0.1" inputmode="decimal" required value="${esc(S0.hm)}"></label></div><div id="c74-dup"></div>
+    <label class="f">Responsavel<input id="c74-resp" value="${esc(S0.resp)}" placeholder="Mecanico ou oficina"></label></div>
+    <div id="c74-l"></div>
+    <div class="fset" style="margin-top:12px"><label class="f">Observacoes<textarea id="c74-obs">${esc(S0.obs)}</textarea></label></div><div id="c74-hmg"></div></form>`,
+  foot:`<button class="btn pri" form="fc74">Registrar ${nm}</button>`,
+  mount:sh=>{const g=id=>sh.querySelector(id),lb=g('#c74-l'),hm=g('#c74-hm'),dtI=g('#c74-dt');
+    const guarda=()=>{S0.dt=dtI.value;S0.hm=hm.value;S0.resp=g('#c74-resp').value;S0.obs=g('#c74-obs').value};
+    ['#c74-dt','#c74-hm','#c74-resp','#c74-obs'].forEach(id=>g(id).addEventListener('input',guarda));
+    const scSt={open:'',q:'',aviso:false};
+    const plNm=pid=>{const i=(e.itens||[]).find(x=>x.pid===pid);return i?itNome(i):''};
+    const ivTx=iv=>iv==='aval'?'sob avaliacao':iv===''||iv==null?(e.intervaloPrev?`a cada ${nf(e.intervaloPrev)} h (do equipamento)`:'pelo intervalo do equipamento'):`a cada ${nf(iv)} h`;
+    const draw=()=>{const M=c74Modelo(vOS,e,S0.dec),conf=[],da=[];
+      const row=(k,nome,q,sit,cls,tap,am)=>{const op=tap&&S0.open===k;return `<div class="c74-r ${cls}${op?' op':''}" data-c74="${esc(k)}"${tap?' role="button" tabindex="0"':''}><span class="c74-m"><b>${esc(nome)}</b><small>${sit}</small>${am?`<span class="c74-am">${esc(am)}</span>`:''}</span><span class="c74-q num">${q}</span>${tap?`<span class="c74-ch">${I.chev}</span>`:''}</div>${op?`<div class="c74-op">${opts(k,M)}</div>`:''}`};
+      M.L.forEach(x=>{const r=M.res[x.key],k='o:'+x.key,q=c74Q(x.q,x.un),P=r.pid&&(e.itens||[]).find(i=>i.pid===r.pid);
+        const am=P&&Number(P.qtd)>0&&Math.abs(Number(P.qtd)-x.q)>0.001?`Plano: ${nf(P.qtd,2)}${P.un||x.un?' '+(P.un||x.un):''}`:'';
+        const ehAr=x.st&&ehFiltroAr(x.st.desc)&&!M.ar;
+        if(r.s==='conf'){conf.push(row(k,x.nome,q,r.dup?`${r.dup.length} itens do plano servem · escolha`:x.st?'Diferente do plano · escolha':'Sem ligacao com o estoque · escolha','cf',true));return}
+        const t={ok:'Plano ✓',eq:`Plano ✓ · equivalente do ${esc(plNm(r.pid))}`,eqv:`Plano ✓ · equivalente do ${esc(plNm(r.pid))}`,novo:`Entra no plano · ${esc(ivTx(r.iv))}`,baixa:'So baixa',kit:'Kit · so baixa',far:M.ar?'Filtro de ar · fora do plano':'Filtro de ar · registro de troca'}[r.s]+(ehAr&&r.s!=='far'?' · registro de filtro de ar':'');
+        da.push(row(k,x.nome,q,t,['ok','eq','eqv'].includes(r.s)?'ok':'',['eqv','novo','baixa'].includes(r.s),am))});
+      M.falta.forEach(i=>{const k='p:'+i.pid,d=S0.dec.pl[i.pid],s0=stOfIt(i),q=i.qtd?c74Q(i.qtd,i.un||(s0&&s0.un)||''):'',stt=itemStatus(e,i);
+        if(!M.plOk(i)){conf.push(row(k,itNome(i),q,`Do plano · nao esta na OS · ${esc(stt.label)}`,'cf',true));return}
+        da.push(row(k,itNome(i),d.t==='trocou'?q:'',d.t==='rep'?`Reprogramado para ${nf(d.para,2)} h`:d.t==='trocou'?'Do plano · trocou, faltou lancar':'Do plano · nao trocou · continua '+esc(stt.label.toLowerCase()),d.t==='trocou'?'ok':'',true))});
+      lb.innerHTML=(M.nConf?`<div class="ti-g c74-g" id="c74-cf">Conferir · falta ${M.nConf}</div><div class="c74-sc">${scgHTML(vOS,scSt)}</div><div class="list c74-l">${conf.join('')}</div>`:'')
+        +(da.length?`<div class="ti-g c74-g">Da OS</div><div class="list c74-l">${da.join('')}</div>`:'')
+        +(!M.L.length&&!M.falta.length&&!M.sc?'<p class="note" style="margin:10px 2px 0">Nenhuma peca na OS.</p>':'');
+      const sch=lb.querySelector('.c74-sc');if(sch)scgBind(sch,vOS,scSt,{draw,
+        liga:async(p,st)=>{if(!await osScLiga(vOS,p,st))return;vOS=osById(osId)||vOS;scSt.open='';if(!osScPecas(vOS).length)scSt.aviso=false;draw()},
+        cad:p=>{guarda();osScCad(vOS,p)}});
+      lb.querySelectorAll('[data-c74][role]').forEach(r=>{const tg=ev=>{if(ev.target.closest('button,input'))return;const k=r.dataset.c74;S0.open=S0.open===k?'':k;S0.sub='';draw()};r.onclick=tg;r.onkeydown=ev=>{if(ev.target===r&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();tg(ev)}}});
+      const set=(k,d)=>{if(k.startsWith('o:')){if(d)S0.dec.os[k.slice(2)]=d;else delete S0.dec.os[k.slice(2)]}else{if(d)S0.dec.pl[k.slice(2)]=d;else delete S0.dec.pl[k.slice(2)]}S0.open='';S0.sub='';draw()};
+      lb.querySelectorAll('[data-c74s]').forEach(b=>b.onclick=()=>{S0.sub=b.dataset.c74s;draw();const i=lb.querySelector('#c74-rp');i&&i.focus({preventScroll:true})});
+      lb.querySelectorAll('[data-c74eq]').forEach(b=>b.onclick=()=>set(S0.open,{t:'eqv',pid:b.dataset.c74eq}));
+      lb.querySelectorAll('[data-c74iv]').forEach(b=>b.onclick=()=>set(S0.open,{t:'novo',iv:ivVal(b.dataset.c74iv)}));
+      lb.querySelectorAll('[data-c74d]').forEach(b=>b.onclick=()=>{const t=b.dataset.c74d;if(t==='x'){set(S0.open,null);return}
+        if(t==='rep'){const i=lb.querySelector('#c74-rp'),n=Number(String(i&&i.value||'').replace(',','.')),h=Number(hm.value)||0;if(!(n>h)){toast(`A nova hora precisa ser maior que ${nf(h,2)} h`);i&&i.focus();return}set(S0.open,{t:'rep',para:Math.round(n*10)/10});return}
+        set(S0.open,{t})});
+      const rp=lb.querySelector('#c74-rp');if(rp)rp.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();lb.querySelector('[data-c74d="rep"]').click()}};
+      return M};
+    /* opcoes que abrem logo abaixo da linha */
+    const opts=(k,M)=>{const des=k.startsWith('o:')?!!S0.dec.os[k.slice(2)]:!!S0.dec.pl[k.slice(2)],dx=des?'<button type="button" class="btn sm" data-c74d="x">Desfazer escolha</button>':'';
+      if(k.startsWith('p:')){if(S0.sub==='rep')return `<label class="f c74-rpf">Nova hora da troca (h)<input id="c74-rp" type="number" step="1" inputmode="decimal" placeholder="Ex.: ${nf(Math.ceil(((Number(hm.value)||0)+100)/100)*100)}"></label><div class="c74-bt"><button type="button" class="btn sm pri" data-c74d="rep">Reprogramar</button><button type="button" class="btn sm" data-c74s="">‹ Voltar</button></div>`;
+        return `<div class="c74-bt"><button type="button" class="btn sm" data-c74s="rep">Reprogramar</button><button type="button" class="btn sm" data-c74d="trocou">Trocou, faltou lancar</button><button type="button" class="btn sm" data-c74d="nao">Nao trocou</button>${dx}</div>`}
+      const x=M.L.find(y=>'o:'+y.key===k),r=x&&M.res[x.key];if(!x)return '';
+      if(S0.sub==='eqv'){const usd=new Set(Object.entries(M.res).filter(([kk,rr])=>rr.pid&&kk!==x.key).map(([,rr])=>rr.pid));
+        const pr=i=>(r.dup||[]).includes(i.pid)?0:x.st&&plCmp(i,x.st)!=='dif'?1:2;
+        const L=M.plan.filter(i=>!usd.has(i.pid)&&(M.ar?farPlIt(i):!farPlIt(i))).sort((a,b)=>pr(a)-pr(b)||_an(itNome(a),itNome(b)));
+        return `<div class="ti-g c74-sg">E equivalente de</div>${L.length?`<div class="c74-ls">${L.map(i=>`<button type="button" class="c74-pi" data-c74eq="${esc(i.pid)}"><b>${esc(itNome(i))}</b><small>${refH(itCodPl(i)||refIt(i))}</small></button>`).join('')}</div>`:'<p class="note">Nenhum item do plano livre.</p>'}<div class="c74-bt"><button type="button" class="btn sm" data-c74s="">‹ Voltar</button></div>`}
+      if(S0.sub==='novo')return `<div class="ti-g c74-sg">Intervalo no plano</div><div class="c74-bt">${[['',e.intervaloPrev?`Do equipamento (${nf(e.intervaloPrev)} h)`:'Do equipamento'],...IV_OP.map(n=>[String(n),`A cada ${nf(n)} h`]),['aval','Sob avaliacao']].map(([v,t])=>`<button type="button" class="btn sm" data-c74iv="${v}">${t}</button>`).join('')}<button type="button" class="btn sm" data-c74s="">‹ Voltar</button></div>`;
+      return `<div class="c74-bt"><button type="button" class="btn sm" data-c74s="eqv">E equivalente de...</button>${x.st?'<button type="button" class="btn sm" data-c74s="novo">Acrescentar no plano</button>':''}<button type="button" class="btn sm" data-c74d="baixa">So baixa</button>${dx}</div>`};
+    draw();
+    const hmSt={ok:false};[hm,dtI].forEach(x=>x.addEventListener('input',()=>{hmSt.ok=false;hmSt.salto=false}));
+    const grp=ar?'ar:'+sub:'prev',dupB=g('#c74-dup'),dupC=()=>dupShow(dupB,e.id,grp,hm.value,'',dtI.value);hm.addEventListener('input',dupC);dtI.addEventListener('input',dupC);dupC();setTimeout(dupC,0);
+    g('#fc74').onsubmit=async ev=>{ev.preventDefault();guarda();vOS=osById(osId)||vOS;
+      if(osTr(vOS)){toast(osNum(vOS)+' ja foi registrada');return}
+      const M=draw();
+      if(M.nConf){if(M.sc){scSt.aviso=true;draw()}toast(`Falta conferir ${M.nConf}`);const c=g('#c74-cf');c&&c.scrollIntoView({block:'start',behavior:'smooth'});return}
+      if(dupC()){dupStop(dupB);return}
+      const h0=Number(hm.value),dt=dtI.value,gd=hmGuard(g('#c74-hmg'),e,h0,dt,hmSt,()=>g('#fc74').onsubmit({preventDefault(){}}));if(!gd)return;
+      const h=gd.h,dl=gd.dl,resp=g('#c74-resp').value.trim(),obs=g('#c74-obs').value.trim();
+      const picked=[],avul=[],eqvs=[],far={},rp=[],P=pid=>(e.itens||[]).find(i=>i.pid===pid);
+      M.L.forEach(x=>{const r=M.res[x.key],it0={desc:x.nome,espec:x.cod||'',qtd:x.q,un:x.un||'',estoqueId:x.st?x.st.id:''};
+        if(['ok','eq','eqv'].includes(r.s)){const p=P(r.pid);picked.push({...it0,pid:r.pid});
+          if(r.s==='eqv'){const a=itCodPl(p),b=x.st?stCod(x.st):x.cod;if(a&&b&&nzCod(a)!==nzCod(b)&&eqvDec(a,b)!=='eq'&&!eqvs.some(z=>eqvKey(z.a,z.b)===eqvKey(a,b)))eqvs.push({a,b,desc:itNome(p),equipId:e.id,status:'eq',data:dt})}}
+        else if(r.s==='novo')avul.push({...it0,pid:novoPid(),tipo:x.st&&x.st.tipo||'',ivEsc:r.iv});
+        else avul.push({...it0,pid:''});
+        if(!ar&&x.st&&!isKit(x.st)&&ehFiltroAr(x.st.desc)){const fs=farSub(x.st.desc);(far[fs]=far[fs]||[]).push({pid:'',...it0})}});
+      M.falta.forEach(i=>{const d=S0.dec.pl[i.pid];if(!d)return;
+        if(d.t==='rep')rp.push({pid:i.pid,para:d.para,motivo:'Nao trocou na '+osNum(vOS),de:itemStatus(e,i).prox,data:dt});
+        else if(d.t==='trocou'){const s0=stOfIt(i);picked.push({pid:i.pid,desc:s0?s0.desc:itNome(i),espec:itCodPl(i)||'',qtd:Number(i.qtd)||1,un:i.un||(s0&&s0.un)||'',estoqueId:s0?s0.id:''})}});
+      const faltou=M.falta.filter(i=>(S0.dec.pl[i.pid]||{}).t==='trocou').map(i=>itNome(i));
+      const obsF=[obs,faltou.length?'Trocou, faltou lancar na OS: '+faltou.join(', '):''].filter(Boolean).join(' · ');
+      const usados=[...picked,...avul],ids=new Set(picked.map(p=>p.pid)),rpM={};rp.forEach(r=>rpM[r.pid]=r);
+      const ok=await safe(async()=>{
+        const u={};usados.forEach(p=>{if(p.estoqueId)u[p.estoqueId]=(u[p.estoqueId]||0)+(Number(p.qtd)||0)});
+        const kitMontU=S.ajuste||ar||!vOS.kit?[]:[vOS.kit].filter(kid=>{const k=stById(kid);return k&&kitMont(k)>=1&&kitComps(k).length&&kitComps(k).every(({c})=>(u[c.id]||0)>=(Number(c.qtd)||0))});
+        if(rp.length)await S.db.collection('trocas').add(rpDoc({...e,horimetro:h},rp,resp,dt));
+        const itens=usados.map(p=>({pid:p.pid,desc:p.desc,espec:p.espec||'',qtd:p.qtd,un:p.un||'',estoqueId:p.estoqueId||''}));
+        const ref=ar?await S.db.collection('trocas').add({tipo:'filtro_ar',os:osId,regTs:Date.now(),sub,servico:sv,ajuste:!!S.ajuste,equipId:e.id,data:dt,horimetro:h0,...(dl?{hmConv:h}:{}),resp,obs:obsF,proximaH:'',
+            itens:itens.length?itens:[{pid:'',desc:`Filtro de ar ${sub==='Motor'?'do motor':'do ar condicionado'} (${sv.toLowerCase()})`,espec:'',qtd:0,un:'un',estoqueId:''}]})
+          :await S.db.collection('trocas').add({...(kitMontU.length?{kitMont:kitMontU}:{}),os:osId,regTs:Date.now(),equipId:e.id,data:dt,horimetro:h0,...(dl?{hmConv:h}:{}),resp,obs:obsF,proximaH:'',intervalo:'',ajuste:!!S.ajuste,itens,exemplo:!!e.exemplo});
+        /* plano: item trocado (mesmo, equivalente ou "trocou, faltou lancar") recomeca a contagem; reprogramado muda a proxima; item novo entra com o intervalo escolhido */
+        const upd={itens:e.itens.map(i=>ids.has(i.pid)?{...i,ultimaH:h,ultimaData:dt,proxH:'',reprog:''}:rpM[i.pid]?rpApply(i,rpM[i.pid]):i)};
+        avul.filter(a=>a.pid).forEach(a=>upd.itens.push({pid:a.pid,desc:a.desc,espec:a.espec,estoqueId:a.estoqueId,qtd:a.qtd,un:a.un,tipo:a.tipo||'outro',intervalo:'',ultimaH:h,ultimaData:dt,proxH:ivProx(a.ivEsc,h,''),reprog:'',ivSel:a.ivEsc,ivDef:true}));
+        if(e.novo0)upd.novo0=false;
+        if(h>(Number(e.horimetro)||0)){upd.horimetro=h;upd.horimetroData=dt;upd.horimetroReg=today()}
+        await S.db.doc('equipamentos/'+e.id).update(upd);
+        if(eqvs.length){const ks=new Set(eqvs.map(z=>eqvKey(z.a,z.b))),Lq=[...(S.equiv||[]).filter(z=>!ks.has(eqvKey(z.a,z.b))),...eqvs];await S.db.doc('config/equivalencias').set({pares:Lq});S.equiv=Lq}
+        /* filtro de ar lancado numa preventiva: registro de troca de filtro de ar junto (a baixa ja saiu na preventiva) */
+        for(const [fs,its] of Object.entries(far)){if(trDup(e.id,'ar:'+fs,h0,'',dt))continue;
+          await S.db.collection('trocas').add({tipo:'filtro_ar',sub:fs,servico:'Troca',ajuste:!!S.ajuste,equipId:e.id,data:dt,horimetro:h0,...(dl?{hmConv:h}:{}),resp,obs:'Junto com a preventiva da '+osNum(vOS),proximaH:'',itens:its,semBaixa:true,autoDe:ref&&ref.id||''})}
+        const baixa={};if(!S.ajuste){usados.forEach(p=>{if(p.estoqueId)addBaixa(baixa,p.estoqueId,Number(p.qtd)||0)});kitMontAdj(baixa,kitMontU)}
+        for(const[sid,q]of Object.entries(baixa)){const s=stById(sid);if(!s||!q)continue;await logBaixa(sid,q,dt,e.id);await S.db.doc('estoque/'+sid).update({qtd:Math.round(((Number(s.qtd)||0)-q)*10)/10})}
+      },ar?`Filtro de ar registrado (${sv.toLowerCase()})`:'Preventiva registrada');
+      if(ok){delete C74[osId];finishReg(e.id)}};
+  }})}
+/* item 74 D: OS mexida depois do registro (alerta no Painel ate o admin marcar Conferido) */
+const OS74_ED=new Set(['edit','pcadd','pcrm','pctroca','pcliga','adendo','ftadd','ftrm','concluir','reabrir','cancelar']);
+function osEdApos(){if(!OS_ON||!VIRADA31)return [];return osLista().filter(v=>{const t=osTr(v),t0=t&&(Number(t.regTs)||Number(t._em)||0);if(!t0)return false;
+  const ok=Math.max(t0,...(v.evs||[]).filter(x=>x.tipo==='regok').map(x=>x.ts||0));
+  return (v.evs||[]).some(x=>(x.ts||0)>ok&&OS74_ED.has(x.tipo)&&!x.reg)}).sort((a,b)=>(a.num||0)-(b.num||0))}
 function osRegistrar(id){if(!VIRADA31){toast('Registro pela OS so depois da virada');return}const v=osById(id);if(!v){toast('OS nao encontrada');return}if(osTr(v)){toast(osNum(v)+' ja foi registrada');return}
-  if(v.tipo==='ar')formFiltroAr(v.eq,v.arSub||'Motor',id);else formTroca(v.eq,id)}
+  formConc(id)}
 function osOrigemHTML(v){return `<div class="nv-b on" style="margin:0 0 12px"><div><b>Da ${osNum(v)} · ${esc(v.resp.map(osNomeDe).join(', '))}</b><span>${esc([v.aconteceu,v.feito].filter(Boolean).join(' · '))}</span></div></div>`}
 /* registro direto com OS de preventiva esperando: avisa para nao registrar duas vezes */
 function osPendAviso(sh,sel,e,tp,osId,usar){const bx=sh.querySelector(sel);if(!bx)return;const L=osId||!e?[]:osARegistrar().filter(v=>v.eq===e.id&&v.tipo===tp);
@@ -8179,6 +8338,7 @@ const pcCods=p=>{const st=p.id&&stById(p.id);return [p.cod,...(st?[st.alm,st.cod
 const pcMesmo=(a,b)=>{if(!a||!b||a===b||a.k==='sc'||b.k==='sc')return false;if(a.id&&b.id)return a.id===b.id;if(a.pid&&b.pid&&a.pid===b.pid)return true;const ca=pcCods(a);return pcCods(b).some(x=>ca.includes(x))};
 /* aviso no lugar: "Ja na lista · quantidade N" dentro da linha (sai ao mexer na tela ou no proximo desenho) */
 function pcJa(el,q){document.querySelectorAll('.pc-ja').forEach(x=>x.remove());if(!el)return;const s=document.createElement('span');s.className='pc-ja';s.textContent='Ja na lista · quantidade '+nf(q,2);el.appendChild(s);
+  /* item 74: a linha que ja existe pisca */const rw=el.closest('.os-pc,.tr-i,.kr')||el;rw.classList.remove('pc-pis');void rw.offsetWidth;rw.classList.add('pc-pis');setTimeout(()=>rw.classList.remove('pc-pis'),1400);
   const r=el.getBoundingClientRect();if(r.bottom<60||r.top>innerHeight-60)toast(s.textContent)}/* linha fora da tela: avisa sem mexer na rolagem */
 document.addEventListener('input',ev=>{if(ev.isTrusted)document.querySelectorAll('.pc-ja').forEach(x=>x.remove())},true);
 const pcJaOS=(i,q)=>{const b=document.querySelector(`#sheet [data-pq="${i}:1"]`),t=b&&b.closest('.os-pc');pcJa(t&&t.querySelector('.t'),q)};
@@ -8196,8 +8356,10 @@ function osBindPecas(sh,d,redraw,opt){opt=opt||{};
   const jaAdd=(np,q)=>{q=q||1;const i=d.pecas.findIndex(p=>pcMesmo(p,np));
     if(i>=0){const x=d.pecas[i];x.qtd=Math.round((Number(x.qtd)+q)*100)/100;if(!x.pid&&np.pid)x.pid=np.pid;redraw();pcJaOS(i,x.qtd);return}
     const a=(opt.at||[]).find(p=>!(d.rmPk||[]).includes(p.pk)&&pcMesmo(p,np));
-    if(a){const {pk,src,...r}=a;d.rmPk.push(pk);d.pecas.push({...r,pid:r.pid||np.pid||'',qtd:Math.round((Number(a.qtd)+q)*100)/100});redraw();pcJaOS(d.pecas.length-1,d.pecas[d.pecas.length-1].qtd);return}
-    d.pecas.push(np);redraw()};
+    if(a){const {pk,src,pks,...r}=a;d.rmPk.push(pk);d.pecas.push({...r,pid:r.pid||np.pid||'',qtd:Math.round((Number(a.qtd)+q)*100)/100});redraw();pcJaOS(d.pecas.length-1,d.pecas[d.pecas.length-1].qtd);return}
+    /* item 74: ja lancada antes nesta OS (abertura/conclusao/adendo): soma na mesma linha da OS */
+    const an=(opt.ant||[]).find(p=>p.k!=='sc'&&pcMesmo(p,np));
+    d.pecas.push(np);redraw();if(an){const t=Math.round(((Number(an.qtd)||0)+(Number(np.qtd)||0))*100)/100;pcJaOS(d.pecas.length-1,t);const j=document.querySelector('#sheet .pc-ja');if(j)j.textContent='Ja lancado na OS · soma na mesma linha · total '+nf(t,2)}};
   sh.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{const [i,n]=b.dataset.pq.split(':').map(Number);const p=d.pecas[i];p.qtd=Math.round((Number(p.qtd)+n)*100)/100;if(p.qtd<=0)d.pecas.splice(i,1);redraw()});
   const pe=sh.querySelector('[data-pest]');if(pe)pe.onclick=()=>osPickEst(st=>{if(st)jaAdd({k:'est',id:st.id,nome:st.desc,cod:stCod(st),un:st.un||'',qtd:1},1)});
   const ps=sh.querySelector('[data-psc]');if(ps)ps.onclick=()=>osPickSc(p=>{d.pecas.push(p);redraw()});
@@ -8314,7 +8476,7 @@ function formOS(){const d=S.osDraft;if(!d){closeSheet();return}osPrevPrep(d);if(
   nav('osf',()=>formOS());
   const dsel=d.dia==='hoje'?today():d.dia==='ontem'?iso(new Date(Date.now()-864e5)):d.outra;
   const dB=(k,t)=>`<button type="button" class="os-op${d.dia===k?' on':''}" data-dia="${k}">${t}</button>`;
-  const tpI=d.tipo==='prev'||d.tipo==='ar',pcSec=d.concl?`<div class="os-f"><span>${d.tipo==='prev'?'Itens da preventiva':d.tipo==='ar'?'Filtros trocados':'Pecas usadas'}</span>${d.tipo==='prev'?osKitHTML(d):''}${d.tipo==='prev'&&!d.pecas.length?'<p class="os-mut">Nenhum item vence agora. Use Adicionar item.</p>':''}${osPecasHTML(d.pecas,{prev:d.tipo==='prev'})}</div>`:'';
+  const tpI=d.tipo==='prev'||d.tipo==='ar',pcSec=d.concl?`<div class="os-f"><span>${d.tipo==='prev'?'Itens da preventiva':d.tipo==='ar'?'Filtros trocados':'Pecas usadas'}</span>${d.tipo==='prev'?osKitHTML(d):''}${osPecasHTML(d.pecas,{prev:d.tipo==='prev'})}</div>`:'';
   openSheet({title:conc?'Concluir '+osNum(v):'Nova OS',sub:esc(e.codigo||d.eq),
   body:`<form id="osf" class="os-frm" novalidate>
    <div class="os-eq"><b>${esc(e.codigo||d.eq)}</b><span>${esc([e.desc||e.tipo,e.modelo].filter(Boolean).join(' · '))}</span>${conc?'':'<button type="button" data-troca>Trocar</button>'}</div>
@@ -8340,7 +8502,7 @@ function formOS(){const d=S.osDraft;if(!d){closeSheet();return}osPrevPrep(d);if(
     const o=g('#of-out');if(o)o.onchange=()=>{d.outra=o.value;g('#of-dl').textContent=o.value?fdate(o.value):'Escolha o dia'};
     const tr=sh.querySelector('[data-troca]');if(tr)tr.onclick=()=>{ler();osModal(`<h2>Trocar equipamento</h2><input class="os-in os-busca" id="te-q" type="search" placeholder="Digite TAG ou nome" autocomplete="off"><div class="os-ls" id="te-l">${osEqLista('')}</div><button type="button" class="os-op" data-x>Cancelar</button>`,(m,close)=>{
       const q=m.querySelector('#te-q'),l=m.querySelector('#te-l'),bd=()=>l.querySelectorAll('[data-eqp]').forEach(b=>b.onclick=()=>{close();d.eq=b.dataset.eqp;formOS()});q.oninput=()=>{l.innerHTML=osEqLista(q.value);bd()};bd();m.querySelector('[data-x]').onclick=close;setTimeout(()=>q.focus(),60)})};
-    osBindPecas(sh,d,rd);osBindResp(sh,d,conc?v.por:osEu().uid,rd);osBindVinc(sh,d,rd);
+    osBindPecas(sh,d,rd,conc&&v?{ant:v.pecas.filter(p=>!v.conf[p.pk])}:{});osBindResp(sh,d,conc?v.por:osEu().uid,rd);osBindVinc(sh,d,rd);
     g('#osf').onsubmit=async ev=>{ev.preventDefault();ler();
       const falta=[];if(!conc&&!d.tipo)falta.push([null,'Escolha o tipo de servico']);if(!conc&&d.tipo==='ar'&&!d.arSub)falta.push([null,'Escolha qual filtro de ar']);if(!conc&&osHmNum(d.hor)==null)falta.push(['#of-hor','Informe o horimetro']);if(!conc&&!d.aconteceu.trim())falta.push(['#of-aco','Conte o que aconteceu']);if(d.concl&&!d.feito.trim())falta.push(['#of-fei','Conte o que foi feito']);if(d.concl&&!d.estado)falta.push([null,'Diga se ficou operando ou parado']);
       if(!conc&&d.dia==='outra'&&!d.outra)falta.push(['#of-out','Escolha a data do servico']);
@@ -8447,7 +8609,7 @@ function formOSAdendo(){const d=S.osDraft,v=osById(d.osId);nav('osa',()=>formOSA
   foot:`<button class="btn pri" form="osa">Salvar</button>`,
   mount:sh=>{const ler=()=>{d.obs=sh.querySelector('#oa-obs').value;sh.querySelectorAll('[data-cv]').forEach(x=>{d.corr[+x.dataset.cv].para=x.value})};
     const rd=()=>{ler();const b=sh.querySelector('.sh-body'),y=b?b.scrollTop:0;formOSAdendo();const nb=$('#sheet .sh-body');if(nb)nb.scrollTop=y};
-    osBindPecas(sh,d,rd);
+    osBindPecas(sh,d,rd,v?{ant:v.pecas.filter(p=>!v.conf[p.pk])}:{});
     sh.querySelector('#osa').onsubmit=async ev=>{ev.preventDefault();ler();const corr=[];
       if(!d.obs.trim()&&!corr.length&&!d.pecas.length&&!d.fotos.length){toast('Preencha pelo menos uma coisa');return}
       if(await safe(()=>osEvento(v.id,'adendo',{obs:d.obs.trim(),corr,pecas:d.pecas.map(p=>({...p})),fotos:d.fotos.slice()}),'Adendo salvo')){S.osDraft=null;NAV.pop();NAV.pop();openOS(v.id)}}}})}

@@ -6601,7 +6601,7 @@ function eqSearch(sel){if(sel.dataset.eqsOn)return;sel.dataset.eqsOn=1;
    Mostra so o basico e leva ao registro, avisando da baixa no estoque. */
 /* botao "Equipamento novo": aparece sem preventiva registrada e com horimetro abaixo do intervalo da ficha */
 /* equipamento sem nenhuma preventiva: informar a ultima feita (so data e horimetro), para o app programar as proximas. Depois disso a opcao some. */
-function ultBox(e){if(!semPrev(e)||!podeEscrever())return '';return `<div class="nv-b nv-col"><div><b>Ja teve preventiva antes?</b><span>Informe a data e o horimetro da ultima para o app programar as proximas.</span></div><button type="button" class="btn sm pri" data-ultp="${esc(e.id)}">Informar ultima preventiva</button></div>`}
+function ultBox(e){if(!semPrev(e)||!podeEscrever()||(e.novo0&&Number(e.intervaloPrev)))return '';/* item 72: novo (conta do zero) nao pergunta */return `<div class="nv-b nv-col"><div><b>Ja teve preventiva antes?</b><span>Informe a data e o horimetro da ultima para o app programar as proximas.</span></div><button type="button" class="btn sm pri" data-ultp="${esc(e.id)}">Informar ultima preventiva</button></div>`}
 function novoBox(e){return novoBox0(e)+ultBox(e)}
 function novoBox0(e){const iv=Number(e.intervaloPrev)||0,h=Number(e.horimetro)||0;if(!iv||!semPrev(e))return '';
   if(e.novo0)return `<div class="nv-b on"><div><b>Equipamento novo · conta do zero</b><span>${h>=iv?`Primeira preventiva vencida ha ${nf(h-iv)} h.`:`Primeira preventiva em ${nf(iv)} h (faltam ${nf(iv-h)} h).`}</span></div><button type="button" class="btn sm" data-nv="0">Desfazer</button></div>`;

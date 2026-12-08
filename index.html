@@ -1742,9 +1742,9 @@ button.cat-r{cursor:pointer}.cat-r>svg{width:18px;height:18px;flex:none;color:va
 .tr-h .e61-l>.e61-e{top:0;margin:4px 0 0}.tr-h .e61-l>b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.__APPV='v457'</script>
-<script src="config.js?v=1a86e85538"></script>
-<script src="shim.js?v=1a86e85538"></script>
+<script>window.__APPV='v458'</script>
+<script src="config.js?v=934d53aed9"></script>
+<script src="shim.js?v=934d53aed9"></script>
 </head>
 <body>
 
@@ -6618,7 +6618,7 @@ function eqSearch(sel){if(sel.dataset.eqsOn)return;sel.dataset.eqsOn=1;
    Mostra so o basico e leva ao registro, avisando da baixa no estoque. */
 /* botao "Equipamento novo": aparece sem preventiva registrada e com horimetro abaixo do intervalo da ficha */
 /* equipamento sem nenhuma preventiva: informar a ultima feita (so data e horimetro), para o app programar as proximas. Depois disso a opcao some. */
-function ultBox(e){if(!semPrev(e)||!podeEscrever())return '';return `<div class="nv-b nv-col"><div><b>Ja teve preventiva antes?</b><span>Informe a data e o horimetro da ultima para o app programar as proximas.</span></div><button type="button" class="btn sm pri" data-ultp="${esc(e.id)}">Informar ultima preventiva</button></div>`}
+function ultBox(e){if(!semPrev(e)||!podeEscrever()||(e.novo0&&Number(e.intervaloPrev)))return '';/* item 72: novo (conta do zero) nao pergunta */return `<div class="nv-b nv-col"><div><b>Ja teve preventiva antes?</b><span>Informe a data e o horimetro da ultima para o app programar as proximas.</span></div><button type="button" class="btn sm pri" data-ultp="${esc(e.id)}">Informar ultima preventiva</button></div>`}
 function novoBox(e){return novoBox0(e)+ultBox(e)}
 function novoBox0(e){const iv=Number(e.intervaloPrev)||0,h=Number(e.horimetro)||0;if(!iv||!semPrev(e))return '';
   if(e.novo0)return `<div class="nv-b on"><div><b>Equipamento novo · conta do zero</b><span>${h>=iv?`Primeira preventiva vencida ha ${nf(h-iv)} h.`:`Primeira preventiva em ${nf(iv)} h (faltam ${nf(iv-h)} h).`}</span></div><button type="button" class="btn sm" data-nv="0">Desfazer</button></div>`;

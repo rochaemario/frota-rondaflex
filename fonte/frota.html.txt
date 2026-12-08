@@ -2098,7 +2098,7 @@ const nzM=v=>String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase()
 const modKey=(ma,mo)=>mo?nzM(ma)+'|'+nzM(mo):'';
 const eqMod=e=>modKey(e.marca,e.modelo),kitMod=k=>modKey(k.kMarca,k.kModelo);
 const kitMont=k=>Math.max(0,Number(k&&k.qtd)||0);
-const KIT_TAB=[{s:'RE',n:'Retroescavadeira',r:/retro/},{s:'TE',n:'Trator de esteira',r:/esteira/},{s:'MN',n:'Motoniveladora',r:/motonivel/},{s:'RC',n:'Rolo compactador',r:/rolo/},{s:'EH',n:'Escavadeira hidraulica',r:/escavadeira/},{s:'RH',n:'Rompedor hidraulico',r:/rompedor/},{s:'PC',n:'Pa carregadeira',r:/carregadeira/},{s:'MT',n:'Manipuladora telescopica',r:/manipulador/},{s:'CB',n:'Caminhao basculante',r:/basculante/},{s:'CP',n:'Caminhao pipa',r:/pipa/},{s:'CL',n:'Comboio lubrificante',r:/comboio|lubrific/}];
+const KIT_TAB=[{s:'RE',n:'Retroescavadeira',r:/retro/},{s:'TE',n:'Trator de esteira',r:/esteira/},{s:'MN',n:'Motoniveladora',r:/motonivel/},{s:'RC',n:'Rolo compactador',r:/rolo/},{s:'EH',n:'Escavadeira hidraulica',r:/escavadeira/},{s:'RHD',n:'Rompedor hidraulico',r:/rompedor/},{s:'PC',n:'Pa carregadeira',r:/carregadeira/},{s:'MT',n:'Manipuladora telescopica',r:/manipulador/},{s:'CB',n:'Caminhao basculante',r:/basculante/},{s:'CP',n:'Caminhao pipa',r:/pipa/},{s:'CL',n:'Comboio lubrificante',r:/comboio|lubrific/}];
 const KIT_ROT=['250H','350H','500H','1000H','2000H'];
 const eqSig=e=>{const t=String(e&&e.tipo||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();if(!t)return '';const x=KIT_TAB.find(k=>k.r.test(t));return x?x.s:''};
 const kitTipoN=s=>(KIT_TAB.find(k=>k.s===s)||{}).n||s||'';
@@ -5744,7 +5744,7 @@ function formEq(id,mais){
   openSheet({title:id?(imp0?'Editar implemento':'Editar equipamento'):'Novo equipamento',sub:id?esc(e.codigo):'',
   body:`<form id="fe">
   <div class="fset"><h3>Identificacao</h3><div class="grid">
-    <label class="f">TAG<input id="e-codigo" required value="${esc(e.codigo||'')}" placeholder="${imp0?'RH-01':'ESC-01'}" autocapitalize="characters"></label>
+    <label class="f">TAG<input id="e-codigo" required value="${esc(e.codigo||'')}" placeholder="${imp0?'RHD-01':'ESC-01'}" autocapitalize="characters"></label>
     <label class="f" data-noimp${imp0?' hidden':''}>Ano<input id="e-ano" inputmode="numeric" value="${esc(e.ano||'')}" placeholder="2020/2021"></label>
     <label class="f w">Tipo<select id="e-tipo" required>${optList(TIPOS,e.tipo||'','Escolha…')}</select></label>
     <label class="f w" data-simp${imp0?'':' hidden'}>Descricao<input id="e-desc" value="${esc(e.desc||'')}" placeholder="Ex.: Rompedor da escavadeira"></label>
@@ -5790,7 +5790,7 @@ function formEq(id,mais){
     /* item 77: o tipo decide se e implemento (mostra/esconde as partes do cadastro) */
     const ehImpF=()=>IMPL.includes(sh.querySelector('#e-tipo').value);
     const visImp=()=>{const im=ehImpF();sh.querySelectorAll('[data-noimp]').forEach(x=>x.hidden=im);sh.querySelectorAll('[data-simp]').forEach(x=>x.hidden=!im);
-      sh.querySelector('#e-docs').classList.toggle('impl',im);sh.querySelector('[data-sl]').textContent=im?'Nº de serie':'Nº de serie / chassi';sh.querySelector('#e-codigo').placeholder=im?'RH-01':'ESC-01'};
+      sh.querySelector('#e-docs').classList.toggle('impl',im);sh.querySelector('[data-sl]').textContent=im?'Nº de serie':'Nº de serie / chassi';sh.querySelector('#e-codigo').placeholder=im?'RHD-01':'ESC-01'};
     sh.querySelector('#e-tipo').addEventListener('change',visImp);
     sh.querySelector('#e-apl').onchange=()=>{sh.querySelector('#e-apld-w').hidden=sh.querySelector('#e-apl').value===(e.aplicadoEm||'')};
     sh.querySelector('#e-aloc').onchange=vis;
@@ -7054,7 +7054,7 @@ function formStock(id,preset,onSaved){
       encBox.querySelectorAll('[data-enciv]').forEach(v=>v.onchange=()=>{encIv[v.dataset.enciv]=v.value})};drawEnc();
     const nz=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
     encQ.oninput=()=>{const q=nz(encQ.value);if(!q){encR.hidden=true;return}
-      const hits=bOrdEq(S.eqCtl.filter(e=>!enc.includes(e.id)&&(nz([e.codigo,e.marca,e.modelo,e.serie,e.tipo].join(' ')).includes(q)||bTodas(encQ.value,[e.codigo,e.marca,e.modelo,e.serie,e.tipo]))).sort(byCode),encQ.value).slice(0,8);
+      const hits=bOrdEq(S.equips.filter(e=>(!soCad(e)||ehImpl(e))&&!enc.includes(e.id)&&(nz([e.codigo,e.marca,e.modelo,e.serie,e.tipo].join(' ')).includes(q)||bTodas(encQ.value,[e.codigo,e.marca,e.modelo,e.serie,e.tipo]))).sort(byCode),encQ.value).slice(0,8);
       encR.hidden=false;encR.innerHTML=hits.map(e=>`<button type="button" class="tq" data-encadd="${esc(e.id)}"><span class="tq-c">${esc(e.codigo)}</span><span class="tq-m">${esc(eqLine(e))}</span><span class="btn sm pri enc-add">+ Adicionar</span></button>`).join('')||'<div class="empty">Nenhum equipamento encontrado.</div>';
       encR.querySelectorAll('[data-encadd]').forEach(b=>b.onclick=()=>{enc.push(b.dataset.encadd);encQ.value='';encR.hidden=true;drawEnc()})};
     const tpEf=()=>{const c=sh.querySelector('#s-cat').value;return c==='LUB'?sh.querySelector('#s-tipo').value:c==='FIL'?'filtro':(TIPO2AC[s.tipo]===c?s.tipo:'outro')};

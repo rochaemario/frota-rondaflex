@@ -8277,6 +8277,7 @@ function formConc(osId){const v0=osById(osId);if(!v0){toast('OS nao encontrada')
       const set=(k,d)=>{if(k.startsWith('o:')){if(d)S0.dec.os[k.slice(2)]=d;else delete S0.dec.os[k.slice(2)]}else{if(d)S0.dec.pl[k.slice(2)]=d;else delete S0.dec.pl[k.slice(2)]}S0.open='';S0.sub='';draw()};
       lb.querySelectorAll('[data-c74s]').forEach(b=>b.onclick=()=>{S0.sub=b.dataset.c74s;draw();const i=lb.querySelector('#c74-rp');i&&i.focus({preventScroll:true})});
       lb.querySelectorAll('[data-c74eq]').forEach(b=>b.onclick=()=>set(S0.open,{t:'eqv',pid:b.dataset.c74eq}));
+      lb.querySelectorAll('[data-c74pe]').forEach(b=>b.onclick=()=>{const pid=S0.open.slice(2);delete S0.dec.pl[pid];S0.dec.os[b.dataset.c74pe]={t:'eqv',pid};S0.open='';S0.sub='';draw()});
       lb.querySelectorAll('[data-c74iv]').forEach(b=>b.onclick=()=>set(S0.open,{t:'novo',iv:ivVal(b.dataset.c74iv)}));
       lb.querySelectorAll('[data-c74d]').forEach(b=>b.onclick=()=>{const t=b.dataset.c74d;if(t==='x'){set(S0.open,null);return}
         if(t==='rep'){const i=lb.querySelector('#c74-rp'),n=Number(String(i&&i.value||'').replace(',','.')),h=Number(hm.value)||0;if(!(n>h)){toast(`A nova hora precisa ser maior que ${nf(h,2)} h`);i&&i.focus();return}set(S0.open,{t:'rep',para:Math.round(n*10)/10});return}
@@ -8286,7 +8287,10 @@ function formConc(osId){const v0=osById(osId);if(!v0){toast('OS nao encontrada')
     /* opcoes que abrem logo abaixo da linha */
     const opts=(k,M)=>{const des=k.startsWith('o:')?!!S0.dec.os[k.slice(2)]:!!S0.dec.pl[k.slice(2)],dx=des?'<button type="button" class="btn sm" data-c74d="x">Desfazer escolha</button>':'';
       if(k.startsWith('p:')){if(S0.sub==='rep')return `<label class="f c74-rpf">Nova hora da troca (h)<input id="c74-rp" type="number" step="1" inputmode="decimal" placeholder="Ex.: ${nf(Math.ceil(((Number(hm.value)||0)+100)/100)*100)}"></label><div class="c74-bt"><button type="button" class="btn sm pri" data-c74d="rep">Reprogramar</button><button type="button" class="btn sm" data-c74s="">‹ Voltar</button></div>`;
-        return `<div class="c74-bt"><button type="button" class="btn sm" data-c74s="rep">Reprogramar</button><button type="button" class="btn sm" data-c74d="trocou">Trocou, faltou lancar</button><button type="button" class="btn sm" data-c74d="nao">Nao trocou</button>${dx}</div>`}
+        /* item 78: "Equivalente" lista as pecas da OS ainda sem ligacao com o plano */
+        if(S0.sub==='peq'){const L=M.L.filter(y=>y.st&&!isKit(y.st)&&(['conf','baixa'].includes(M.res[y.key].s)||(M.ar&&M.res[y.key].s==='far'))).sort((a,b)=>_an(a.nome,b.nome));
+          return `<div class="ti-g c74-sg">Equivalente da OS</div>${L.length?`<div class="c74-ls">${L.map(y=>`<button type="button" class="c74-pi" data-c74pe="${esc(y.key)}"><b>${esc(i76L(y.st,y.cod,y.nome))}</b>${i75L(y.st,y.cod)||'<span class="es-c i75">—</span>'}</button>`).join('')}</div>`:'<p class="note">Nenhuma peca da OS sem ligacao.</p>'}<div class="c74-bt"><button type="button" class="btn sm" data-c74s="">‹ Voltar</button></div>`}
+        return `<div class="c74-bt"><button type="button" class="btn sm" data-c74s="rep">Reprogramar</button><button type="button" class="btn sm" data-c74s="peq">Equivalente</button><button type="button" class="btn sm" data-c74d="trocou">Trocou, faltou lancar</button><button type="button" class="btn sm" data-c74d="nao">Nao trocou</button>${dx}</div>`}
       const x=M.L.find(y=>'o:'+y.key===k),r=x&&M.res[x.key];if(!x)return '';
       if(S0.sub==='eqv'){const usd=new Set(Object.entries(M.res).filter(([kk,rr])=>rr.pid&&kk!==x.key).map(([,rr])=>rr.pid));
         const pr=i=>(r.dup||[]).includes(i.pid)?0:x.st&&plCmp(i,x.st)!=='dif'?1:2;

@@ -1678,6 +1678,19 @@ textarea.os-in{resize:none;line-height:1.4}.os-in:focus{border-color:var(--accen
 .e61-ct{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* item 64 */
 .e64{display:flex!important;min-width:0;white-space:nowrap;overflow:hidden}.e64-c,.e64-s{flex:none;white-space:pre}.e64-m{flex:0 1000 auto;min-width:1.2em;overflow:hidden;text-overflow:ellipsis}.e64-r{flex:0 0 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.e64.nm .e64-m,.e64.nm .e64-m+.e64-s{display:none}.e64.rx .e64-r{flex-shrink:1}.e64x .e64-m{flex-shrink:1;max-width:40%}.e64x .e64-r{flex-shrink:100000}.e64x .e64-r{flex-basis:auto}
+/* item 81: linha compacta do item (app; mini app fica como esta) */
+body:not(.mec) .es-r{padding:5px 14px;gap:12px;min-height:52px}
+body:not(.mec) .pn-list .ia-h.es-r{padding:5px 10px 5px 14px;min-height:52px;gap:12px}
+body:not(.mec) .es-b{width:40px;height:40px;border-radius:10px}
+body:not(.mec) .es-b.wide{width:52px}
+body:not(.mec) .es-b b{font-size:15px}
+body:not(.mec) .es-b small{font-size:11px;margin-top:1px}
+body:not(.mec) .es-t{gap:1px}
+body:not(.mec) .es-c{font-family:inherit;font-size:12.5px;letter-spacing:0;line-height:1.3}
+body:not(.mec) .e64-m{flex:0 .0001 auto;min-width:0;max-width:none;overflow:hidden;text-overflow:ellipsis}
+body:not(.mec) .e64-r{flex:0 1000 auto;min-width:0}
+body:not(.mec) .e64.nm .e64-m,body:not(.mec) .e64.nm .e64-m+.e64-s{display:inline}
+body:not(.mec) #sec-painel .pn-list{margin:10px -14px -14px;border-radius:0}
 .e61-p{background:#f4f7fd;padding:10px 14px 12px;box-shadow:inset 0 1px 0 var(--line)}
 .e61-p+.es-r,.e61-p+.e61-os>.es-r{box-shadow:inset 0 1px 0 var(--line)}
 .es-r[hidden]+.e61-p{display:none}
@@ -4335,7 +4348,7 @@ const e61Cod=s=>{let c=stAlm(s),r=refSt(s);if(r&&nzB(r)===nzB(c))r='';if(!c){c=r
 const e64Mk=s=>s&&!isKit(s)?String(s.marca||'').trim():'';
 const e64Ln=(cls,mk,code,rest,pre,x)=>`<span class="${cls} e64${x?' e64x':''}">${pre?`<span class="e64-s">${pre}</span>`:''}<span class="e64-c">${code}</span>${mk?`<span class="e64-s"> · </span><span class="e64-m">${esc(mk)}</span>`:''}${rest?`<span class="e64-s"> · </span><span class="e64-r">${rest}</span>`:''}</span>`;
 /* sem espaco nem com a marca no minimo: some a marca; se ainda nao couber, a referencia ganha "…" (o codigo nunca corta) */
-function e64Fit(){document.querySelectorAll('.e64:not(.e64x)').forEach(x=>{if(!x.offsetParent)return;x.classList.remove('nm','rx');if(x.scrollWidth>x.clientWidth+1){x.classList.add('nm');if(x.scrollWidth>x.clientWidth+1)x.classList.add('rx')}})}
+function e64Fit(){/* item 81: no app a marca nunca some (a referencia encolhe pelo CSS); o 'nm' so vale no mini app */if(!document.body.classList.contains('mec')){document.querySelectorAll('.e64.nm,.e64.rx').forEach(x=>x.classList.remove('nm','rx'));return}document.querySelectorAll('.e64:not(.e64x)').forEach(x=>{if(!x.offsetParent)return;x.classList.remove('nm','rx');if(x.scrollWidth>x.clientWidth+1){x.classList.add('nm');if(x.scrollWidth>x.clientWidth+1)x.classList.add('rx')}})}
 {let q=0;const go=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;e64Fit()})};try{new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});addEventListener('resize',go)}catch(_){}}
 const e61Sub=(s,tx,x)=>{const mk=e64Mk(s);if(!mk)return `<span class="es-c">${tx}</span>`;const i=String(tx).indexOf(' · ');return e64Ln('es-c',mk,i<0?tx:tx.slice(0,i),i<0?'':tx.slice(i+3),'',x)};
 /* item 75: item listado em qualquer tela (app e mini app) = linha do estoque: nome; codigo · marca · referencia (so a marca encolhe); situacao so quando houver */

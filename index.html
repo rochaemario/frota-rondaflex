@@ -1775,9 +1775,9 @@ button.cat-r{cursor:pointer}.cat-r>svg{width:18px;height:18px;flex:none;color:va
 .eqf-pl{margin:0 0 10px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.__APPV='v468'</script>
-<script src="config.js?v=3336523200"></script>
-<script src="shim.js?v=3336523200"></script>
+<script>window.__APPV='v469'</script>
+<script src="config.js?v=f4f466481f"></script>
+<script src="shim.js?v=f4f466481f"></script>
 </head>
 <body>
 
@@ -8207,7 +8207,12 @@ const osDraftNovo=eq=>({modo:'novo',eq,tipo:'',arSub:'',arSv:'',kit:'',hor:'',di
    O mecanico lanca na OS; ao concluir, aparece no Painel do app principal como "preventiva a registrar".
    O administrador confere, ajusta e registra: so entao o plano anda e a baixa no estoque acontece (uma vez so). */
 const OS_TP={cor:'Corretiva',prev:'Preventiva',ar:'Filtro de ar'};
-const osTpTx=v=>(OS_TP[v.tipo]||'Corretiva')+(v.tipo==='ar'&&v.arSub?' · '+v.arSub+(v.arSv&&v.arSub!=='Motor'?' · '+v.arSv:''):'');
+/* item 83: OS de filtro de ar com Motor e Ar condicionado juntos (arSub = AR_AMB) */
+const AR_AMB='Motor e Ar condicionado';
+const arSubs=s=>s===AR_AMB?['Motor','Ar condicionado']:s?[s]:[];
+const arSubDe=L=>L.includes('Motor')&&L.includes('Ar condicionado')?AR_AMB:L[0]||'';
+const arTx=(sub,sv)=>sub===AR_AMB?'Filtro de ar do motor e do ar condicionado'+(sv&&sv!=='Troca'?' · ar condicionado: '+sv.toLowerCase():''):'Filtro de ar · '+sub+(sv&&sub!=='Motor'?' · '+sv:'');
+const osTpTx=v=>v.tipo==='ar'&&v.arSub?arTx(v.arSub,v.arSv):(OS_TP[v.tipo]||'Corretiva');
 const osTr=v=>S.trocas.find(t=>t.os===v.id);
 const osARegistrar=()=>OS_ON&&VIRADA31?osLista().filter(v=>v.tipo&&v.tipo!=='cor'&&v.sit==='fechada'&&!osTr(v)&&eqById(v.eq)).sort((a,b)=>(a.data||'').localeCompare(b.data||'')||a.ts-b.ts):[];
 const osHmNum=h=>{let s=String(h??'').trim().replace(/\s/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=Number(s);return s!==''&&isFinite(n)&&n>=0?n:null};
@@ -8218,19 +8223,19 @@ const osPrevDue=e=>(e.itens||[]).filter(i=>!i.virt&&['bad','warn'].includes(item
 function osPrevPrep(d){const e=eqById(d.eq);if(!e||!d.tipo||d.tipo==='cor')return;
   /* item 74: o app nunca acrescenta pecas sozinho na OS (nem itens do plano na preventiva, nem filtro de encaixe no filtro de ar) */
   const iv=Math.max(0,...osPrevDue(e).map(i=>Number(itIv(e,i))||0));
-  const ac=d.tipo==='prev'?'Preventiva'+(iv?' '+nf(iv)+' h':''):d.arSub?`Filtro de ar ${d.arSub==='Motor'?'do motor':'do ar condicionado'}`:'';
-  const fe=d.tipo==='prev'?'Troca de oleos e filtros':d.arSub?(d.arSv||'Troca'):'';
+  const ac=d.tipo==='prev'?'Preventiva'+(iv?' '+nf(iv)+' h':''):d.arSub?(d.arSub===AR_AMB?'Filtro de ar do motor e do ar condicionado':`Filtro de ar ${d.arSub==='Motor'?'do motor':'do ar condicionado'}`):'';
+  const fe=d.tipo==='prev'?'Troca de oleos e filtros':d.arSub===AR_AMB?(d.arSv&&d.arSv!=='Troca'?'Troca · ar condicionado: '+d.arSv.toLowerCase():'Troca'):d.arSub?(d.arSv||'Troca'):'';
   if(d.modo!=='concluir'&&(!String(d.aconteceu||'').trim()||d.aconteceu===d.__ac)){d.aconteceu=ac;d.__ac=ac}
   if(d.concl&&(!String(d.feito||'').trim()||d.feito===d.__fe)){d.feito=fe;d.__fe=fe}}
 function osTipoHTML(d,imp){const b=(k,t)=>`<button type="button" class="os-op${d.tipo===k?' on':''}" data-tp="${k}">${t}</button>`,sv=d.arSv||'Troca';
   /* item 77: implemento so tem Corretiva */
   if(imp)return `<div class="os-f"><span>Tipo de servico</span><div class="os-g3">${b('cor','Corretiva')}</div></div>`;
   return `<div class="os-f"><span>Tipo de servico</span><div class="os-g3">${b('cor','Corretiva')}${b('prev','Preventiva')}${b('ar','Filtro de ar')}</div></div>
-   ${d.tipo==='ar'?`<div class="os-f"><span>Qual filtro?</span><div class="os-g2"><button type="button" class="os-op${d.arSub==='Motor'?' on':''}" data-arsb="Motor">Motor</button><button type="button" class="os-op${d.arSub==='Ar condicionado'?' on':''}" data-arsb="Ar condicionado">Ar condicionado</button></div></div>
-   ${d.arSub==='Ar condicionado'?`<div class="os-f"><span>Servico <i>(um ou os dois)</i></span><div class="os-g2"><button type="button" class="os-op${/troca/i.test(sv)?' on':''}" data-arsv="Troca">Troca</button><button type="button" class="os-op${/limpeza/i.test(sv)?' on':''}" data-arsv="Limpeza">Limpeza</button></div></div>`:''}`:''}`}
+   ${d.tipo==='ar'?`<div class="os-f"><span>Qual filtro? <i>(um ou os dois)</i></span><div class="os-g2"><button type="button" class="os-op${arSubs(d.arSub).includes('Motor')?' on':''}" data-arsb="Motor">Motor</button><button type="button" class="os-op${arSubs(d.arSub).includes('Ar condicionado')?' on':''}" data-arsb="Ar condicionado">Ar condicionado</button></div></div>
+   ${arSubs(d.arSub).includes('Ar condicionado')?`<div class="os-f"><span>Servico <i>(um ou os dois)</i></span><div class="os-g2"><button type="button" class="os-op${/troca/i.test(sv)?' on':''}" data-arsv="Troca">Troca</button><button type="button" class="os-op${/limpeza/i.test(sv)?' on':''}" data-arsv="Limpeza">Limpeza</button></div></div>`:''}`:''}`}
 function osBindTipo(sh,d,rd){
   sh.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{if(d.tipo!==b.dataset.tp){d.tipo=b.dataset.tp;d.kit='';if(d.tipo!=='ar'){d.arSub='';d.arSv=''}}rd()});
-  sh.querySelectorAll('[data-arsb]').forEach(b=>b.onclick=()=>{d.arSub=b.dataset.arsb;d.arSv=d.arSub==='Motor'?'Troca':(d.arSv||'Troca');rd()});
+  sh.querySelectorAll('[data-arsb]').forEach(b=>b.onclick=()=>{const L=arSubs(d.arSub),k=b.dataset.arsb,N=L.includes(k)?L.filter(x=>x!==k):[...L,k];d.arSub=arSubDe(N);d.arSv=N.includes('Ar condicionado')?(d.arSv||'Troca'):'Troca';rd()});
   sh.querySelectorAll('[data-arsv]').forEach(b=>b.onclick=()=>{const sv=d.arSv||'Troca';let t=/troca/i.test(sv),l=/limpeza/i.test(sv);if(b.dataset.arsv==='Troca')t=!t;else l=!l;if(!t&&!l)return;d.arSv=t&&l?'Troca e limpeza':t?'Troca':'Limpeza';rd()});
   sh.querySelectorAll('[data-pkit]').forEach(b=>b.onclick=()=>{const k=stById(b.dataset.pkit),e=eqById(d.eq)||{};if(!k)return;
     if(d.kit===k.id){d.kit='';rd();return}d.kit=k.id;
@@ -8255,7 +8260,7 @@ function osPickPrev(d,cb){const e=eqById(d.eq)||{};
     const cm=o.querySelector('#pp-cam');if(cm)cm.onclick=()=>rdOpen({mode:'item',use:v=>{if(v.item&&!isKit(v.item)){close();cb({st:v.item})}else toast('Item nao encontrado no estoque')}})})}
 /* quadro na OS: tipo e situacao do registro (administrador registra daqui ou pelo Painel) */
 function osTpBox(v){const t=osTr(v),adm=osAdm()&&!ehMec()&&podeEscrever(),nm=v.tipo==='ar'?'filtro de ar':'preventiva';
-  return `<div class="os-adn" style="margin-top:10px"><b>${esc(OS_TP[v.tipo]||'')}${v.tipo==='ar'&&v.arSub?' · '+esc(v.arSub)+(v.arSv?' · '+esc(v.arSv):''):''}</b><span>${t?`Registrada no plano em ${fdate(t.data)}.`:v.sit==='fechada'?(adm?'Confira e registre para o plano andar.':'Aguardando o administrador registrar.'):'Ao concluir, vai para o administrador registrar.'}</span>${!t&&v.sit==='fechada'&&adm&&VIRADA31?`<button type="button" class="os-ad pri" data-a="registrar">Registrar ${nm}</button>`:''}</div>`}
+  return `<div class="os-adn" style="margin-top:10px"><b>${esc(v.tipo==='ar'&&v.arSub?arTx(v.arSub,v.arSv):OS_TP[v.tipo]||'')}</b><span>${t?`Registrada no plano em ${fdate(t.data)}.`:v.sit==='fechada'?(adm?'Confira e registre para o plano andar.':'Aguardando o administrador registrar.'):'Ao concluir, vai para o administrador registrar.'}</span>${!t&&v.sit==='fechada'&&adm&&VIRADA31?`<button type="button" class="os-ad pri" data-a="registrar">Registrar ${nm}</button>`:''}</div>`}
 /* ---------- item 74: Registrar preventiva / filtro de ar vindo da OS = conciliacao plano x OS ----------
    Quantidades exatamente as da OS (mesmo item em varias linhas = uma linha com a soma). Grupos "Conferir · falta N" e "Da OS".
    Liga sozinho: mesmo item ou equivalente cadastrado, com um candidato so. Resto: o admin escolhe (o app nunca escolhe sozinho).
@@ -8267,7 +8272,7 @@ function c74Linhas(v){const L=[];
     if(x){x.q=Math.round((x.q+q)*100)/100;x.pks.push(p.pk);return}
     L.push({key,st,q,un:st?(st.un||''):(p.un||''),nome:st?st.desc:(p.nome||'Item'),cod:st?stCod(st):(p.cod||''),pid:!st&&p.pid?p.pid:'',pks:[p.pk]})});
   return L}
-function c74Modelo(v,e,dec){const ar=v.tipo==='ar',sub=v.arSub||'Motor',plan=(e.itens||[]).filter(i=>!i.virt),L=c74Linhas(v),used=new Map(),res={};
+function c74Modelo(v,e,dec){const ar=v.tipo==='ar',sub=v.arSub||'Motor',subs=arSubs(sub),plan=(e.itens||[]).filter(i=>!i.virt),L=c74Linhas(v),used=new Map(),res={};
   L.forEach(x=>{const d=dec.os[x.key];if(!d)return;
     if(d.t==='eqv'&&plan.some(i=>i.pid===d.pid)&&!used.has(d.pid)){res[x.key]={s:'eqv',pid:d.pid};used.set(d.pid,x.key)}
     else if(d.t==='novo')res[x.key]={s:'novo',iv:d.iv};else if(d.t==='baixa')res[x.key]={s:'baixa'}});
@@ -8278,17 +8283,17 @@ function c74Modelo(v,e,dec){const ar=v.tipo==='ar',sub=v.arSub||'Motor',plan=(e.
     if(x.st&&ehFiltroAr(x.st.desc)){res[x.key]={s:'far'};return}/* filtro de ar fora do plano: registro de filtro de ar, so baixa (nunca entra no plano) */
     res[x.key]={s:'conf'}});
   const due=i=>['bad','warn'].includes(itemStatus(e,i).cls);
-  const falta=plan.filter(i=>!used.has(i.pid)&&due(i)&&(ar?farPlIt(i)&&farSubIt(i)===sub:!farPlIt(i))).sort((a,b)=>_an(itNome(a),itNome(b)));
+  const falta=plan.filter(i=>!used.has(i.pid)&&due(i)&&(ar?farPlIt(i)&&subs.includes(farSubIt(i)):!farPlIt(i))).sort((a,b)=>_an(itNome(a),itNome(b)));
   const plOk=i=>{const d=dec.pl[i.pid];return !!d&&(d.t!=='rep'||Number(d.para)>0)};
   const sc=osScPecas(v).length,nConf=L.filter(x=>res[x.key].s==='conf').length+falta.filter(i=>!plOk(i)).length+sc;
   return {L,res,falta,plan,plOk,sc,nConf,ar,sub}}
 const c74Q=(q,un)=>`${nf(q,2)}${un?' '+esc(un):''}`;
 function formConc(osId){const v0=osById(osId);if(!v0){toast('OS nao encontrada');return}
   nav('c74:'+osId,()=>formConc(osId));let vOS=v0;const e=eqById(vOS.eq);if(!e){goBack();toast('Equipamento nao encontrado');return}
-  const ar=vOS.tipo==='ar',sub=vOS.arSub||'Motor',sv=ar?(sub==='Motor'?'Troca':(vOS.arSv||'Troca')):'';
+  const ar=vOS.tipo==='ar',sub=vOS.arSub||'Motor',subs=arSubs(sub),svDe=s=>s==='Motor'?'Troca':(vOS.arSv||'Troca'),sv=ar?(sub===AR_AMB?(vOS.arSv||'Troca'):svDe(sub)):'';
   const S0=C74[osId]||(C74[osId]={dec:{os:{},pl:{}},open:'',sub:'',dt:vOS.data||today(),hm:(()=>{const h=osHmNum(vOS.hor);return h==null?'':String(h)})(),resp:vOS.resp.map(osNomeDe).join(', '),obs:[osNum(vOS),vOS.feito].filter(Boolean).join(' · ')});
   const nm=ar?'filtro de ar':'preventiva';
-  openSheet({title:'Registrar '+nm,sub:esc(e.codigo)+(ar?' · '+esc(sub)+(sub==='Motor'?'':' · '+esc(sv)):''),
+  openSheet({title:'Registrar '+nm,sub:esc(e.codigo)+(ar?' · '+(sub===AR_AMB?'Motor e Ar cond.'+(sv!=='Troca'?' · '+esc(sv):''):esc(sub)+(sub==='Motor'?'':' · '+esc(sv))):''),
   body:`${S.ajuste?AJ_BANNER:''}${osOrigemHTML(vOS)}<form id="fc74"><div class="fset">
     <div class="grid"><label class="f">Data<input id="c74-dt" type="date" required value="${esc(S0.dt)}"></label>
     <label class="f">Horimetro (h)<input id="c74-hm" type="number" step="0.1" inputmode="decimal" required value="${esc(S0.hm)}"></label></div><div id="c74-dup"></div>
@@ -8346,7 +8351,7 @@ function formConc(osId){const v0=osById(osId);if(!v0){toast('OS nao encontrada')
       return `<div class="c74-bt"><button type="button" class="btn sm" data-c74s="eqv">E equivalente de...</button>${x.st?'<button type="button" class="btn sm" data-c74s="novo">Acrescentar no plano</button>':''}<button type="button" class="btn sm" data-c74d="baixa">So baixa</button>${dx}</div>`};
     draw();
     const hmSt={ok:false};[hm,dtI].forEach(x=>x.addEventListener('input',()=>{hmSt.ok=false;hmSt.salto=false}));
-    const grp=ar?'ar:'+sub:'prev',dupB=g('#c74-dup'),dupC=()=>dupShow(dupB,e.id,grp,hm.value,'',dtI.value);hm.addEventListener('input',dupC);dtI.addEventListener('input',dupC);dupC();setTimeout(dupC,0);
+    const grps=ar?subs.map(x=>'ar:'+x):['prev'],dupB=g('#c74-dup'),dupC=()=>{let r=null;for(const gr of grps){r=dupShow(dupB,e.id,gr,hm.value,'',dtI.value);if(r)break}return r};hm.addEventListener('input',dupC);dtI.addEventListener('input',dupC);dupC();setTimeout(dupC,0);
     g('#fc74').onsubmit=async ev=>{ev.preventDefault();guarda();vOS=osById(osId)||vOS;
       if(osTr(vOS)){toast(osNum(vOS)+' ja foi registrada');return}
       const M=draw();
@@ -8372,9 +8377,13 @@ function formConc(osId){const v0=osById(osId);if(!v0){toast('OS nao encontrada')
         const kitMontU=S.ajuste||ar||!vOS.kit?[]:[vOS.kit].filter(kid=>{const k=stById(kid);return k&&kitMont(k)>=1&&kitComps(k).length&&kitComps(k).every(({c})=>(u[c.id]||0)>=(Number(c.qtd)||0))});
         if(rp.length)await S.db.collection('trocas').add(rpDoc({...e,horimetro:h},rp,resp,dt));
         const itens=usados.map(p=>({pid:p.pid,desc:p.desc,espec:p.espec||'',qtd:p.qtd,un:p.un||'',estoqueId:p.estoqueId||''}));
-        const ref=ar?await S.db.collection('trocas').add({tipo:'filtro_ar',os:osId,regTs:Date.now(),sub,servico:sv,ajuste:!!S.ajuste,equipId:e.id,data:dt,horimetro:h0,...(dl?{hmConv:h}:{}),resp,obs:obsF,proximaH:'',
-            itens:itens.length?itens:[{pid:'',desc:`Filtro de ar ${sub==='Motor'?'do motor':'do ar condicionado'} (${sv.toLowerCase()})`,espec:'',qtd:0,un:'un',estoqueId:''}]})
-          :await S.db.collection('trocas').add({...(kitMontU.length?{kitMont:kitMontU}:{}),os:osId,regTs:Date.now(),equipId:e.id,data:dt,horimetro:h0,...(dl?{hmConv:h}:{}),resp,obs:obsF,proximaH:'',intervalo:'',ajuste:!!S.ajuste,itens,exemplo:!!e.exemplo});
+        /* item 83: um registro de filtro de ar por filtro marcado; cada peca vai para o registro do seu filtro (farSub, item 56); a que nao se encaixa fica no Motor */
+        const subDe=p=>{if(subs.length<2)return subs[0];const st=p.estoqueId&&stById(p.estoqueId);if(st&&ehFiltroAr(st.desc))return farSub(st.desc);
+          const pl=p.pid&&(e.itens||[]).find(i=>i.pid===p.pid);return pl&&farPlIt(pl)?farSubIt(pl):'Motor'};
+        let ref=null;if(ar)for(const sb of subs){const its=itens.filter(p=>subDe(p)===sb),sv1=svDe(sb);
+          const r1=await S.db.collection('trocas').add({tipo:'filtro_ar',os:osId,regTs:Date.now(),sub:sb,servico:sv1,ajuste:!!S.ajuste,equipId:e.id,data:dt,horimetro:h0,...(dl?{hmConv:h}:{}),resp,obs:obsF,proximaH:'',
+            itens:its.length?its:[{pid:'',desc:`Filtro de ar ${sb==='Motor'?'do motor':'do ar condicionado'} (${sv1.toLowerCase()})`,espec:'',qtd:0,un:'un',estoqueId:''}]});ref=ref||r1}
+        if(!ar)ref=await S.db.collection('trocas').add({...(kitMontU.length?{kitMont:kitMontU}:{}),os:osId,regTs:Date.now(),equipId:e.id,data:dt,horimetro:h0,...(dl?{hmConv:h}:{}),resp,obs:obsF,proximaH:'',intervalo:'',ajuste:!!S.ajuste,itens,exemplo:!!e.exemplo});
         /* plano: item trocado (mesmo, equivalente ou "trocou, faltou lancar") recomeca a contagem; reprogramado muda a proxima; item novo entra com o intervalo escolhido */
         const upd={itens:e.itens.map(i=>ids.has(i.pid)?{...i,ultimaH:h,ultimaData:dt,proxH:'',reprog:''}:rpM[i.pid]?rpApply(i,rpM[i.pid]):i)};
         avul.filter(a=>a.pid).forEach(a=>upd.itens.push({pid:a.pid,desc:a.desc,espec:a.espec,estoqueId:a.estoqueId,qtd:a.qtd,un:a.un,tipo:a.tipo||'outro',intervalo:'',ultimaH:h,ultimaData:dt,proxH:ivProx(a.ivEsc,h,''),reprog:'',ivSel:a.ivEsc,ivDef:true}));
@@ -8387,7 +8396,7 @@ function formConc(osId){const v0=osById(osId);if(!v0){toast('OS nao encontrada')
           await S.db.collection('trocas').add({tipo:'filtro_ar',sub:fs,servico:'Troca',ajuste:!!S.ajuste,equipId:e.id,data:dt,horimetro:h0,...(dl?{hmConv:h}:{}),resp,obs:'Junto com a preventiva da '+osNum(vOS),proximaH:'',itens:its,semBaixa:true,autoDe:ref&&ref.id||''})}
         const baixa={};if(!S.ajuste){usados.forEach(p=>{if(p.estoqueId)addBaixa(baixa,p.estoqueId,Number(p.qtd)||0)});kitMontAdj(baixa,kitMontU)}
         for(const[sid,q]of Object.entries(baixa)){const s=stById(sid);if(!s||!q)continue;await logBaixa(sid,q,dt,e.id);await S.db.doc('estoque/'+sid).update({qtd:Math.round(((Number(s.qtd)||0)-q)*10)/10})}
-      },ar?`Filtro de ar registrado (${sv.toLowerCase()})`:'Preventiva registrada');
+      },ar?(sub===AR_AMB?'Filtros de ar registrados (motor e ar condicionado)':`Filtro de ar registrado (${sv.toLowerCase()})`):'Preventiva registrada');
       if(ok){delete C74[osId];finishReg(e.id)}};
   }})}
 /* item 74 D: OS mexida depois do registro (alerta no Painel ate o admin marcar Conferido) */

@@ -29,7 +29,7 @@ const rows=()=>p.evaluate(()=>[...document.querySelectorAll('[data-pvp]:not([hid
 const tabs=()=>p.evaluate(()=>[...document.querySelectorAll('.seg.pvt [data-pvt]')].map(x=>x.innerText.replace(/\s+/g,' ').trim()+(x.getAttribute('aria-pressed')==='true'?'*':'')));
 await p.evaluate(()=>{const T=__T();T.S.focus='far';T.render()});await W(500);
 const tx=await p.evaluate(()=>document.querySelector('#app').innerText);
-R('topo: Registrar filtro de ar e Relatorio',null,/Registrar filtro de ar/.test(tx)&&/Relatorio/.test(tx));
+R('topo: so Relatorio (Registrar so pelo +, item 85)',null,!/Registrar filtro de ar/.test(tx)&&/Relatorio/.test(tx));
 R('busca com o texto das Preventivas',await p.evaluate(()=>document.querySelector('#fq')&&document.querySelector('#fq').placeholder),await p.evaluate(()=>document.querySelector('#fq').placeholder==='Buscar equipamento: TAG, tipo ou modelo'&&!!document.querySelector('#fq').closest('.finder .search')));
 R('sem o texto "Ultima troca de cada equipamento"',null,!/Ultima troca/.test(tx)&&!(await p.evaluate(()=>!!document.querySelector('[data-farh]'))));
 let t=await tabs();R('abas Motor 3 (aberta) e Ar condicionado 2',t,t[0]==='Motor 3*'&&/^Ar cond(icionado|\.) 2$/.test(t[1]));

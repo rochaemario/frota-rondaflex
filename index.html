@@ -1676,7 +1676,7 @@ textarea.os-in{resize:none;line-height:1.4}.os-in:focus{border-color:var(--accen
 /* item 56 */
 .far-vp{color:var(--muted);font-weight:400;font-size:12.5px}
 /* item 84: data discreta no centro e coluna da direita com largura minima (datas alinhadas) */
-.tq.t84{gap:8px}.tq .tq-m.d84{text-align:center;font-size:12px;color:var(--muted);opacity:.72;font-variant-numeric:tabular-nums}.tq.far82 .r84{min-width:132px}.tq .r84{flex:0 0 auto;min-width:124px;text-align:right;font-size:12.5px;color:var(--muted);white-space:nowrap}.tq .r84 b{color:var(--fg);font-size:13px}.tq .r84 .l84{font-size:11px;margin-right:5px}
+#e-novow[hidden],#e-novon[hidden]{display:none!important}.tq.t84{gap:8px}.tq .tq-m.d84{text-align:center;font-size:12px;color:var(--muted);opacity:.72;font-variant-numeric:tabular-nums}.tq.far82 .r84{min-width:132px}.tq .r84{flex:0 0 auto;min-width:124px;text-align:right;font-size:12.5px;color:var(--muted);white-space:nowrap}.tq .r84 b{color:var(--fg);font-size:13px}.tq .r84 .l84{font-size:11px;margin-right:5px}
 
 /* item 61: marca, E de equivalentes e painel abaixo da linha */
 .e61-e{position:relative;display:inline-grid;place-items:center;flex:none;width:14px;height:14px;border-radius:50%;background:var(--accent);color:#fff;font:700 9px/14px Arial,sans-serif;margin:0 2px 0 8px;vertical-align:-1px;cursor:pointer}
@@ -1776,9 +1776,9 @@ button.cat-r{cursor:pointer}.cat-r>svg{width:18px;height:18px;flex:none;color:va
 .eqf-pl{margin:0 0 10px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.__APPV='v470'</script>
-<script src="config.js?v=d10207a009"></script>
-<script src="shim.js?v=d10207a009"></script>
+<script>window.__APPV='v471'</script>
+<script src="config.js?v=38b4a86e11"></script>
+<script src="shim.js?v=38b4a86e11"></script>
 </head>
 <body>
 
@@ -4310,7 +4310,7 @@ function vFar(){
     return `<button class="tq far82 t84" data-fart="${esc(t.via||t.id)}" data-fq="${esc(t.equipId)}"><span class="tq-c">${esc(e.codigo)}</span><span class="tq-m d84">${fdate(t.data)}</span><span class="r84">${lp?'<small class="l84">Limpeza</small>':''}<b class="num">${nf(t.horimetro,2)} h</b></span>${I.chev}</button>`};
   const ab=(k,t,c)=>`<button type="button" data-pvt="${k}" data-full="${t}" data-curto="${c}" aria-pressed="${tb===k}"><span class="pvt-t">${t}</span> <b class="pvt-n">${L[k].length}</b></button>`;
   const pane=k=>`<div class="pvt-p" data-pvp="${k}"${tb===k?'':' hidden'}>${L[k].length?`<div class="tsec-l">${L[k].map(row).join('')}</div><div class="empty far82-0" hidden>Nenhum registro deste equipamento.</div>`:'<div class="empty">Nenhum registro.</div>'}</div>`;
-  return `<div class="tb" style="justify-content:center"><button class="btn dark sm" data-a="new-far">${AIR_IC}<span>Registrar filtro de ar</span></button><button class="btn sm" data-a="rel-far">${RG_IC}<span>Relatorio</span></button></div>`+
+  return `<div class="tb" style="justify-content:center"><button class="btn sm" data-a="rel-far">${RG_IC}<span>Relatorio</span></button></div>`+
   (S.equips.length?`<div class="finder"><div class="search">${I.search}<input id="fq" type="search" placeholder="Buscar equipamento: TAG, tipo ou modelo" autocomplete="off" aria-label="Buscar equipamento"></div></div>`:'')+
   `<div class="seg pvt" role="group" aria-label="Filtros de ar" data-st="farTab" data-def="mot">${ab('mot','Motor','Motor')}${ab('ac','Ar condicionado','Ar cond.')}</div>`+
   `<div class="pvt-w">${pane('mot')}${pane('ac')}</div>`;
@@ -4348,7 +4348,7 @@ function vManut(){
   const si=planosACompletar();if(S.pvTab==='si'&&!si.length)S.pvTab='cron';const tb=S.pvTab||'cron';
   const ab=(k,t,c,n,cls)=>`<button type="button" data-pvt="${k}" data-full="${t}" data-curto="${c}" aria-pressed="${tb===k}"><span class="pvt-t">${t}</span> <b class="pvt-n${cls?' '+cls:''}">${n}</b></button>`;
   const pane=(k,h)=>`<div class="pvt-p" data-pvp="${k}"${tb===k?'':' hidden'}>${h}</div>`;
-  return `<div class="tb" style="justify-content:center"><button class="btn dark sm" data-a="new-tr">${I.manut}<span>Registrar preventiva</span></button><button class="btn sm" data-a="rel-pv">${RG_IC}<span>Relatorio</span></button></div>`+
+  return `<div class="tb" style="justify-content:center"><button class="btn sm" data-a="rel-pv">${RG_IC}<span>Relatorio</span></button></div>`+
   (S.equips.length?`<div class="finder"><div class="search">${I.search}<input id="pq" type="search" placeholder="Buscar equipamento: TAG, tipo ou modelo" autocomplete="off" aria-label="Buscar equipamento"></div><div class="fres" id="pq-r" hidden></div></div>`:'')+
   `<div class="seg pvt" role="group" aria-label="Preventivas">${ab('cron','Cronograma','Cronograma',grp.length)}${ab('hist','Historico','Historico',hist.length)}${si.length?ab('si','A completar','Completar',si.length,'bad'):''}</div>`+
   `<div class="pvt-w">`+
@@ -4945,7 +4945,7 @@ function openEq(id){
   body:`${ehInativo('eq',e)?`<div class="nv-b on" style="margin:0 0 12px"><div><b>Equipamento inativo</b><span>Fora das listas, buscas e do cronograma. Para reativar: + › Editar.</span></div></div>`:''}<div class="lbl">Ficha do equipamento</div>
   <div class="spec">${f('TAG',`<span class="num">${esc(e.codigo)}</span>`)}${f('Tipo',esc(e.tipo))}${f('Marca',esc(e.marca))}${f('Modelo',esc(e.modelo))}${(()=>{const n=kitsDoEq(e).length,key=eqSig(e)&&eqMod(e)?eqSig(e)+'|'+eqMod(e):'';return key||n?f('Kits',`<button type="button" class="btn sm" data-ekits="${esc(e.kitProprio||!key?'':key)}" data-ekit1="${esc(e.id)}">${n?`${n} ${n===1?'kit':'kits'}${e.kitProprio?' (proprio)':' do modelo'}`:'Sem kit · ver'}</button>`):''})()}${f('Ano',esc(e.ano))}
     ${f('Nº de serie / chassi',e.serie?`<button type="button" class="cp num" data-copy="${esc(e.serie)}" aria-label="Copiar numero de serie">${esc(e.serie)}</button>`:'')}${f('Nº do motor',e.motor?`<button type="button" class="cp num" data-copy="${esc(e.motor)}" aria-label="Copiar numero do motor">${esc(e.motor)}</button>`:'')}${f('Motorista',esc(e.motorista||''))}${f('Placa',e.placa?`<button type="button" class="cp num" data-copy="${esc(e.placa)}" aria-label="Copiar placa">${esc(e.placa)}</button>`:'')}
-    ${novoBox(e)?`<div class="r" style="display:block">${novoBox(e)}</div>`:''}
+    ${ultBox(e)?`<div class="r" style="display:block">${ultBox(e)}</div>`:''}
     ${(()=>{const L=implsEm(e.id);return L.length?f('Implementos',L.map(x=>`<button type="button" class="imp-lk num" data-eqi="${esc(x.id)}">${esc(x.codigo)}</button>`).join(' ')):''})()}${f('Proprietario',esc(e.locador))}${f('Posse','Rondaflex Ltda')}${f('Alocado em',esc(e.alocacao))}${e.alocacao==='DM1'?f('Area',e.area===RES?'Reserva (compartilhada no DM1)':esc(e.area))+(e.area===RES?'':f('Frente',esc(e.frente))):''}
     ${f('Horimetro',`${e.horimetro===''||e.horimetro==null?'<span style="color:var(--faint)">sem leitura</span>':`<span class="hm">${hmTxt(e)}<small>H</small></span>`}${e.horimetroData?`<div class="note" style="margin-top:3px">leitura de ${fdate(e.horimetroData)}</div>`:''}${(e.hmCorr||[]).length?(()=>{const c=e.hmCorr[e.hmCorr.length-1];return `<div class="note" style="margin-top:3px">corrigido de ${nf(c.de)} h em ${fdate(c.data)}${c.por?' por '+esc(c.por):''}</div>`})():''}`)}
     ${f('Intervalo preventivas',e.intervaloPrev?`<span class="num">${nf(e.intervaloPrev)} h</span>`:'')}${f('Oleos e filtros no plano',String((e.itens||[]).length))}${f('Trocas registradas',String(hist.length))}${f('Observacoes',esc(e.obs))}</div>
@@ -5440,8 +5440,8 @@ function openPend(id,all){
     ${ultBox(e)}<div class="lbl">${all?'Cronograma de trocas':'O que esta pendente'}</div>
     ${itemList(e,its,`<div class="empty">${all?'Sem oleos e filtros no plano.':'Nenhuma troca pendente.'}</div>`,all?'cr':'pd')}
     ${stk.length?`<div class="lbl">Estoque</div><div class="spec">${stk.map(m=>`<div class="r"><span>${esc(m)}</span></div>`).join('')}</div>`:''}`,
-  foot:`<button class="btn" data-k="fi">Ver ficha</button><button class="btn pri" data-k="rg">Registrar preventiva</button>`,
-  mount:sh=>{novoBind(sh,e);sh.querySelector('[data-k="fi"]').onclick=()=>openEq(id);sh.querySelector('[data-k="rg"]').onclick=()=>formRegistrar(id)}});
+  foot:`<button class="btn" data-k="fi">Ver ficha</button>`,
+  mount:sh=>{novoBind(sh,e);sh.querySelector('[data-k="fi"]').onclick=()=>openEq(id)}});
 }
 /* ---------- leitura rapida de horimetros ---------- */
 const HMD_KEY='frota.hmDraft';
@@ -5814,7 +5814,8 @@ function formEq(id,mais){
   <div class="fset" id="fe-prev" data-noimp${imp0?' hidden':''}><h3>Preventivas</h3><div class="grid">
     <div class="f w">Intervalo<input type="hidden" id="e-ivp" value="${esc(e.intervaloPrev??'')}"><div class="seg iv-seg ivp-seg" role="group" aria-label="Intervalo de preventivas">${[...new Set([...IV_OP,...(e.intervaloPrev&&!IV_OP.includes(Number(e.intervaloPrev))?[Number(e.intervaloPrev)]:[])])].sort((a,b)=>a-b).map(v=>`<button type="button" data-ivb="${v}" aria-pressed="${Number(e.intervaloPrev)===v}">${nf(v)} h</button>`).join('')}</div></div>
     <p class="note ivp-n w" id="e-ivpn" style="margin:0">${e.intervaloPrev?`Preventiva a cada ${nf(e.intervaloPrev)} h de uso.`:'Escolha o intervalo: sem ele o equipamento nao entra no cronograma.'}</p>
-    <label class="chk w"><input type="checkbox" id="e-kprop"${e.kitProprio?' checked':''}> Kit proprio (nao usa os kits do modelo)</label></div></div>
+    <label class="chk w"><input type="checkbox" id="e-kprop"${e.kitProprio?' checked':''}> Kit proprio (nao usa os kits do modelo)</label>
+    ${id&&semPrev(e)?`<label class="chk w" id="e-novow"${nv85(e,e.intervaloPrev)?'':' hidden'}><input type="checkbox" id="e-novo"${e.novo0?' checked':''}> Equipamento novo (conta do zero)</label><p class="note w" id="e-novon" style="margin:-4px 0 0"${nv85(e,e.intervaloPrev)?'':' hidden'}>${nv85t(e,e.intervaloPrev,!!e.novo0)}</p>`:''}</div></div>
   <div class="fset" data-noimp${imp0?' hidden':''}><h3>Oleos e filtros</h3><p class="note" style="margin:0">Quantidade de cada item; a troca segue o intervalo do equipamento. Ligue ao estoque para dar baixa automatica nas trocas.</p>
     <div class="sug-w t-add p-add"><div class="search">${I.search}<input id="p-q" type="search" placeholder="Adicionar item por codigo ou nome" autocomplete="off" aria-label="Adicionar item ao plano"></div><div class="sug" id="p-qh"></div></div>
     ${rdBtn('p-cam','Adicionar item pela camera')}
@@ -5844,7 +5845,10 @@ function formEq(id,mais){
     sh.querySelector('#e-aloc').onchange=vis;
     sh.querySelector('#e-area').onchange=ev=>{vis();const f=sh.querySelector('#e-frente'),cur=f.value;f.innerHTML=optList(frentesDe(ev.target.value),frentesDe(ev.target.value).includes(cur)?cur:'','Escolha…')};
     const ivp=sh.querySelector('#e-ivp');sh.querySelectorAll('[data-ivb]').forEach(b=>b.onclick=()=>{const v=Number(b.dataset.ivb),on=Number(ivp.value)!==v;ivp.value=on?v:'';
-      sh.querySelectorAll('[data-ivb]').forEach(x=>x.setAttribute('aria-pressed',on&&x===b));sh.querySelector('#e-ivpn').textContent=on?`Preventiva a cada ${nf(v)} h de uso.`:'Escolha o intervalo: sem ele o equipamento nao entra no cronograma.'});
+      sh.querySelectorAll('[data-ivb]').forEach(x=>x.setAttribute('aria-pressed',on&&x===b));sh.querySelector('#e-ivpn').textContent=on?`Preventiva a cada ${nf(v)} h de uso.`:'Escolha o intervalo: sem ele o equipamento nao entra no cronograma.';nv85p()});
+    /* item 85: "Equipamento novo (conta do zero)" so aqui; visivel sem preventiva registrada e com intervalo */
+    const nv85p=()=>{const w=sh.querySelector('#e-novow');if(!w)return;const iv=Number(ivp.value)||0,c=sh.querySelector('#e-novo'),n=sh.querySelector('#e-novon'),ok=nv85(e,iv)||(c.checked&&iv>0);w.hidden=!ok;n.hidden=!ok;n.textContent=nv85t(e,iv,c.checked)};
+    {const c=sh.querySelector('#e-novo');if(c)c.onchange=nv85p}
     const plan=sh.querySelector('#plan');
     const head=p=>{const f=n=>p.querySelector(`[data-p="${n}"]`);p.querySelector('[data-pn]').textContent=f('desc').value.trim()||'Novo item';const k=stById(f('estoqueId').value);p.querySelector('[data-pc]').textContent=f('espec').value.trim()||(k?stCod(k):'');p.querySelector('[data-pq]').textContent=f('qtd').value!==''?nf(Number(f('qtd').value),1)+' '+f('un').value.trim():''};
     plan.addEventListener('click',ev=>{const h=ev.target.closest('[data-trh]');if(!h)return;const r=h.closest('.tr-i'),b=r.querySelector('.tr-b'),o=b.hidden;b.hidden=!o;r.classList.toggle('op',o);h.setAttribute('aria-expanded',o)});
@@ -5919,6 +5923,7 @@ function formEq(id,mais){
       const rpL=id?rps.map(x=>{const i=body.itens.find(o=>o.pid===x.pid);if(!i)return null;return {pid:x.pid,de:itemStatus({...body,id},i).prox,para:x.para,motivo:x.motivo,data:today(),resp:x.resp}}).filter(Boolean):[];
       const rpD=rpL.map(r=>rpDoc({...body,id},[r],r.resp,r.data));
       if(rpL.length)body.itens=body.itens.map(i=>{const r=rpL.find(x=>x.pid===i.pid);return r?rpApply(i,r):i});
+      {const c=sh.querySelector('#e-novo'),w=sh.querySelector('#e-novow');if(c&&w&&!w.hidden&&c.checked!==!!e.novo0){body.novo0=c.checked;if(c.checked)body.itens=(body.itens||[]).map(i=>i.reprog?i:{...i,ultimaH:'',ultimaData:'',proxH:''})}}
       if(await safe(async()=>{await ref.set(body);for(const d of rpD)await S.db.collection('trocas').add(d)},id?(rpL.length?'Equipamento atualizado · reprogramado':imp?'Implemento atualizado':'Equipamento atualizado'):imp?'Implemento cadastrado':'Equipamento cadastrado')){commitPhotos(fotoOrig,fotoNow);const docIds=d=>d?[d.id,...(d.pages||[])].filter((x,i,a)=>x&&a.indexOf(x)===i):[];DOCS.forEach(([k])=>{const n=docNow[k],o=docOrig[k];docIds(n).forEach(x=>PEND.delete(x));if(o&&(!n||n.id!==o.id))docIds(o).forEach(dropAsset)});after(()=>openEq(ref.id))}
     };
   }});
@@ -6774,6 +6779,9 @@ function eqSearch(sel){if(sel.dataset.eqsOn)return;sel.dataset.eqsOn=1;
 /* equipamento sem nenhuma preventiva: informar a ultima feita (so data e horimetro), para o app programar as proximas. Depois disso a opcao some. */
 function ultBox(e){if(!semPrev(e)||!podeEscrever()||(e.novo0&&Number(e.intervaloPrev)))return '';/* item 72: novo (conta do zero) nao pergunta */return `<div class="nv-b nv-col"><div><b>Ja teve preventiva antes?</b><span>Informe a data e o horimetro da ultima para o app programar as proximas.</span></div><button type="button" class="btn sm pri" data-ultp="${esc(e.id)}">Informar ultima preventiva</button></div>`}
 function novoBox(e){return novoBox0(e)+ultBox(e)}
+/* item 85: opcao "Equipamento novo" do Editar equipamento (mesma regra do antigo novoBox0: marcado ou horimetro abaixo do intervalo) */
+const nv85=(e,iv)=>{iv=Number(iv)||0;return !!iv&&semPrev(e)&&(!!e.novo0||(Number(e.horimetro)||0)<iv)};
+const nv85t=(e,iv,on)=>{iv=Number(iv)||0;const h=Number(e.horimetro)||0;if(!iv)return '';return on?(h>=iv?`Primeira preventiva vencida ha ${nf(h-iv)} h.`:`Primeira preventiva em ${nf(iv)} h (faltam ${nf(iv-h)} h).`):`Marque se veio zerado de fabrica: a primeira preventiva vence em ${nf(iv)} h.`};
 function novoBox0(e){const iv=Number(e.intervaloPrev)||0,h=Number(e.horimetro)||0;if(!iv||!semPrev(e))return '';
   if(e.novo0)return `<div class="nv-b on"><div><b>Equipamento novo · conta do zero</b><span>${h>=iv?`Primeira preventiva vencida ha ${nf(h-iv)} h.`:`Primeira preventiva em ${nf(iv)} h (faltam ${nf(iv-h)} h).`}</span></div><button type="button" class="btn sm" data-nv="0">Desfazer</button></div>`;
   if(h>=iv)return '';
@@ -6809,11 +6817,10 @@ function openSemPrev(id){
   openSheet({title:`<span class="code" style="font-size:16px">${esc(e.codigo)}</span>${esc(e.tipo||'')}`,sub:'Sem preventiva registrada',
   body:`<div class="spec"><div class="r"><span>Marca / modelo</span><b>${esc([e.marca,e.modelo].filter(Boolean).join(' ')||'—')}</b></div><div class="r"><span>Alocado em</span><b>${esc(alocTxt(e)||'—')}</b></div>
     <div class="r"><span>Ultima leitura</span><b class="num">${hm?`${nf(e.horimetro,2)} h${e.horimetroData?` <small class="sp-d">${fdate(e.horimetroData)}</small>`:''}`:'—'}</b></div></div>
-    <div class="empty" style="margin-top:12px"><b>Nenhuma preventiva registrada</b>Este equipamento ainda nao tem preventivas lancadas.</div>${novoBox(e)}
+    <div class="empty" style="margin-top:12px"><b>Nenhuma preventiva registrada</b>Este equipamento ainda nao tem preventivas lancadas.</div>${ultBox(e)}
     <div class="sp-aj${S.ajuste?' on':''}"><div><b>${S.ajuste?'Ajuste ligado':'O lancamento da baixa no estoque'}</b><span>${S.ajuste?'Os itens usados nao serao baixados do estoque.':'Os itens usados saem do estoque. Se nao for a intencao, ligue o Ajuste.'}</span></div>
     <button type="button" class="sp-sw" role="switch" aria-checked="${!!S.ajuste}" aria-label="Ajuste"></button></div>`,
-  foot:`<button type="button" class="btn pri" id="sp-go">${I.manut}<span>Registrar preventiva</span></button>`,
-  mount:sh=>{novoBind(sh,e);sh.querySelector('.sp-sw').onclick=()=>{setAjuste(!S.ajuste);refreshSheet()};sh.querySelector('#sp-go').onclick=()=>formRegistrar(id)}});
+  mount:sh=>{novoBind(sh,e);sh.querySelector('.sp-sw').onclick=()=>{setAjuste(!S.ajuste);refreshSheet()}}});
 }
 
 /* ===================== Avisos entre a equipe =====================

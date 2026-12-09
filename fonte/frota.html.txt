@@ -1062,6 +1062,9 @@ body.focus .brandmark{display:none}
 .subbar .homebar svg{width:18px;height:18px}
 .subbar h2{flex:0 1 auto;margin:0;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:.02em;text-transform:uppercase;line-height:1.1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .subbar h2 span{color:var(--muted);font-size:15px}
+.sb-rel{flex:0 0 auto;margin:-6px 0 -6px auto;min-width:44px;min-height:44px;padding:2px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:none;border:0;cursor:pointer;color:var(--accent)}
+.sb-rel-c{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface)}.sb-rel-c svg{width:18px;height:18px;color:var(--accent)}.sb-rel:active .sb-rel-c{background:var(--sunk)}
+.sb-rel-t{font-size:10px;line-height:1;font-weight:600;color:var(--accent);white-space:nowrap}
 .sb-sub{flex:1 1 0;min-width:0;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 /* card aberto: sem moldura; o conteudo usa a largura toda */
 body.focus main{padding-top:0;gap:0}
@@ -4048,11 +4051,13 @@ function render(){
   const cards=[['frota',vFrota],['equip',vEquip],['mnt',vMnt],['far',vFar],['manut',vManut],['estoque',vEstoque],['comb',vComb],['aloc',vAloc],['ident',vIdent],...(OS_ON?[['os',vOSFocus]]:[])].filter(([k])=>S.focus?S.focus===k:!FROTA_KIDS.includes(k)&&!MNT_KIDS.includes(k)).map(([k,f])=>{const o=S.focus===k,n=TABS.find(t=>t[0]===k)[1];
       return `<section class="card acc${o?' open':''}" id="sec-${k}">${o?'':`<button class="acc-h" data-acc="${k}" aria-expanded="${o}" aria-controls="b-${k}"><span class="ic">${I[k]}</span><h2>${n}</h2><span class="tg">${I.chev}</span></button>`}
       <div class="acc-b" id="b-${k}"${o?'':' hidden'}>${o?f():''}</div></section>`}).join('');
-  $('#app').innerHTML=(S.focus?`<div class="subbar"><button class="homebar" data-a="up" aria-label="Voltar" title="Voltar">${I.back}</button><h2>${subT()}</h2>${TB_SUB?`<span class="sb-sub">${TB_SUB}</span>`:''}</div>`:osTesteBar()+exBanner()+`<section class="card" id="sec-painel" aria-label="Painel">${vPainel()}</section>`)+cards+(S.focus?'':`<div class="brandmark"><img src="${LOGO}" alt="Rondaflex" width="132" height="17"></div>`);
+  $('#app').innerHTML=(S.focus?`<div class="subbar"><button class="homebar" data-a="up" aria-label="Voltar" title="Voltar">${I.back}</button><h2>${subT()}</h2>${TB_SUB?`<span class="sb-sub">${TB_SUB}</span>`:''}${SB_REL[S.focus]?`<button type="button" class="sb-rel" data-a="${SB_REL[S.focus]}" aria-label="Relatorio" title="Relatorio"><span class="sb-rel-c">${RG_IC}</span><span class="sb-rel-t">Relatorio</span></button>`:''}</div>`:osTesteBar()+exBanner()+`<section class="card" id="sec-painel" aria-label="Painel">${vPainel()}</section>`)+cards+(S.focus?'':`<div class="brandmark"><img src="${LOGO}" alt="Rondaflex" width="132" height="17"></div>`);
   const sb=document.querySelector('.subbar');document.documentElement.style.setProperty('--subh',(sb?sb.offsetHeight:0)+'px');
   bindView();quickHm();if(S.focus==='os')bindOSFocus();
 }
 let TB_SUB='';
+/* item 86: botao Relatorio no cabecalho da tela (padrao do botao Relatorio) */
+const SB_REL={manut:'rel-pv',far:'rel-far'};
 /* com um card aberto, o resumo vai para a faixa do topico (economiza uma linha) */
 const toolbar=(sub,btn)=>{if(S.focus&&!btn){TB_SUB=sub||'';return ''}return `<div class="tb"><span class="sub">${sub||''}</span>${btn||''}</div>`};
 function exBanner(){
@@ -4293,7 +4298,7 @@ function vFar(){
     return `<button class="tq far82 t84" data-fart="${esc(t.via||t.id)}" data-fq="${esc(t.equipId)}"><span class="tq-c">${esc(e.codigo)}</span><span class="tq-m d84">${fdate(t.data)}</span><span class="r84">${lp?'<small class="l84">Limpeza</small>':''}<b class="num">${nf(t.horimetro,2)} h</b></span>${I.chev}</button>`};
   const ab=(k,t,c)=>`<button type="button" data-pvt="${k}" data-full="${t}" data-curto="${c}" aria-pressed="${tb===k}"><span class="pvt-t">${t}</span> <b class="pvt-n">${L[k].length}</b></button>`;
   const pane=k=>`<div class="pvt-p" data-pvp="${k}"${tb===k?'':' hidden'}>${L[k].length?`<div class="tsec-l">${L[k].map(row).join('')}</div><div class="empty far82-0" hidden>Nenhum registro deste equipamento.</div>`:'<div class="empty">Nenhum registro.</div>'}</div>`;
-  return `<div class="tb" style="justify-content:center"><button class="btn sm" data-a="rel-far">${RG_IC}<span>Relatorio</span></button></div>`+
+  return ``+
   (S.equips.length?`<div class="finder"><div class="search">${I.search}<input id="fq" type="search" placeholder="Buscar equipamento: TAG, tipo ou modelo" autocomplete="off" aria-label="Buscar equipamento"></div></div>`:'')+
   `<div class="seg pvt" role="group" aria-label="Filtros de ar" data-st="farTab" data-def="mot">${ab('mot','Motor','Motor')}${ab('ac','Ar condicionado','Ar cond.')}</div>`+
   `<div class="pvt-w">${pane('mot')}${pane('ac')}</div>`;
@@ -4331,7 +4336,7 @@ function vManut(){
   const si=planosACompletar();if(S.pvTab==='si'&&!si.length)S.pvTab='cron';const tb=S.pvTab||'cron';
   const ab=(k,t,c,n,cls)=>`<button type="button" data-pvt="${k}" data-full="${t}" data-curto="${c}" aria-pressed="${tb===k}"><span class="pvt-t">${t}</span> <b class="pvt-n${cls?' '+cls:''}">${n}</b></button>`;
   const pane=(k,h)=>`<div class="pvt-p" data-pvp="${k}"${tb===k?'':' hidden'}>${h}</div>`;
-  return `<div class="tb" style="justify-content:center"><button class="btn sm" data-a="rel-pv">${RG_IC}<span>Relatorio</span></button></div>`+
+  return ``+
   (S.equips.length?`<div class="finder"><div class="search">${I.search}<input id="pq" type="search" placeholder="Buscar equipamento: TAG, tipo ou modelo" autocomplete="off" aria-label="Buscar equipamento"></div><div class="fres" id="pq-r" hidden></div></div>`:'')+
   `<div class="seg pvt" role="group" aria-label="Preventivas">${ab('cron','Cronograma','Cronograma',grp.length)}${ab('hist','Historico','Historico',hist.length)}${si.length?ab('si','A completar','Completar',si.length,'bad'):''}</div>`+
   `<div class="pvt-w">`+

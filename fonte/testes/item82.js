@@ -33,12 +33,12 @@ R('topo: Registrar filtro de ar e Relatorio',null,/Registrar filtro de ar/.test(
 R('busca com o texto das Preventivas',await p.evaluate(()=>document.querySelector('#fq')&&document.querySelector('#fq').placeholder),await p.evaluate(()=>document.querySelector('#fq').placeholder==='Buscar equipamento: TAG, tipo ou modelo'&&!!document.querySelector('#fq').closest('.finder .search')));
 R('sem o texto "Ultima troca de cada equipamento"',null,!/Ultima troca/.test(tx)&&!(await p.evaluate(()=>!!document.querySelector('[data-farh]'))));
 let t=await tabs();R('abas Motor 3 (aberta) e Ar condicionado 2',t,t[0]==='Motor 3*'&&/^Ar cond(icionado|\.) 2$/.test(t[1]));
-let r=await rows();R('Motor: todos os registros, mais recentes primeiro',r,r.length===3&&r[0].startsWith('fr2 CB-01')&&r[1].startsWith('pv1 EH-01 via preventiva')&&r[2].startsWith('fr1 EH-01'));
+let r=await rows();R('Motor: todos os registros, mais recentes primeiro',r,r.length===3&&r[0].startsWith('fr2 CB-01')&&r[1].startsWith('pv1 EH-01 01/10')&&r[2].startsWith('fr1 EH-01'));
 R('linha: TAG, data e horimetro',r[0],/CB-01 01\/11\/2026 450(,00)? h/.test(r[0]));
 await p.screenshot({path:`${OUT}/motor-${WD}.png`});
 await p.evaluate(()=>document.querySelector('[data-pvt="ac"]').click());await W();
 t=await tabs();r=await rows();
-R('aba Ar condicionado: Limpeza e via preventiva',r,t[1].endsWith('*')&&r.length===2&&/^fr3 EH-02 Limpeza 10\/11\/2026 2\.050,5/.test(r[0])&&/^pv2 EH-01 via preventiva 20\/10\/2026/.test(r[1]));
+R('aba Ar condicionado: Limpeza e via preventiva',r,t[1].endsWith('*')&&r.length===2&&/^fr3 EH-02 10\/11\/2026 Limpeza ?2\.050,5/.test(r[0])&&/^pv2 EH-01 20\/10\/2026 900/.test(r[1]));
 await p.screenshot({path:`${OUT}/ac-${WD}.png`});
 const fora=await p.evaluate(()=>[...document.querySelectorAll('[data-fart],.seg.pvt [data-pvt]')].filter(x=>x.offsetParent&&(x.scrollWidth>x.clientWidth+1||x.getBoundingClientRect().right>document.documentElement.clientWidth+1)).length);
 R('nada corta nem sai da tela',fora,fora===0);

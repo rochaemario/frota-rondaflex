@@ -1781,7 +1781,7 @@ button.cat-r{cursor:pointer}.cat-r>svg{width:18px;height:18px;flex:none;color:va
 .bootx{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
 .bootx img{width:176px;height:auto;opacity:.92}.bootx-b{min-height:48px;padding:0 28px;font-size:16px}
 </style>
-<script>window.__APPV='v473';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
+<script>window.__APPV='v474';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 window.__bootErr=function(a){F.push(a)};
@@ -1793,8 +1793,8 @@ var d=rd(D)||[];d.push({arq:q.join(' | '),v:window.__APPV||'',rede:cn.type||'',e
 if(b.n<2){wr(K,{n:b.n+1,t:Date.now()});try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()}).catch(function(){})}catch(e){}
 setTimeout(function(){location.reload()},b.n?2500:1200);return R='tenta'}return R='botao'};})();</script>
 <script src="lib/supabase-2.45.4.min.js" onerror="__bootErr('supabase')"></script>
-<script src="config.js?v=d11ef9d27b" onerror="__bootErr('config')"></script>
-<script src="shim.js?v=d11ef9d27b" onerror="__bootErr('shim')"></script>
+<script src="config.js?v=b49d05d815" onerror="__bootErr('config')"></script>
+<script src="shim.js?v=b49d05d815" onerror="__bootErr('shim')"></script>
 </head>
 <body>
 
@@ -1936,16 +1936,23 @@ const CFG_DEF={donos:['Serginho','Polidoro','Rondaflex'],locais:['DM1','PQ','Out
   tipos:['Caminhao basculante','Caminhao pipa','Caminhao comboio','Caminhao prancha','Pa carregadeira','Motoniveladora','Manipulador telescopico','Retroescavadeira','Escavadeira hidraulica','Trator de esteira','Rolo compactador','Veiculo leve']};
 const ACAT_DEF=[{n:'Filtros',s:'FIL'},{n:'Pecas mecanicas',s:'MEC'},{n:'Pecas eletricas',s:'ELE'},{n:'Lubrificantes',s:'LUB'},{n:'Mangueiras',s:'MAN'},{n:'Parafusos e fixadores',s:'FIX'},{n:'Ferramentas',s:'FER'},{n:'Material de consumo',s:'CON'}];
 let ACATS=ACAT_DEF,ACATX=[];
-let DONOS=CFG_DEF.donos, LOCAIS=CFG_DEF.locais, AREAS=CFG_DEF.areas, FRENTES=CFG_DEF.frentes, TIPOS=CFG_DEF.tipos, CATS=CFG_DEF.cats, CATUN=CFG_DEF.catUn;
+/* item 91: listas de escolha em ordem alfabetica (sem acento, sem maiusculas: _an); "Outros", "Sem tipo" e "Sem categoria" por ultimo.
+   So a exibicao: as variaveis abaixo ficam ordenadas e CFG_RAW guarda a ordem gravada (cfgNow devolve a gravada; nada muda no banco). */
+const _fimL=x=>/^(outros?|sem tipo|sem categoria)$/i.test(String(x??'').trim());
+const ordL=(l,f)=>(l||[]).slice().sort((a,b)=>{const x=f?f(a):a,y=f?f(b):b;return (_fimL(x)-_fimL(y))||_an(x,y)});
+let CFG_RAW={donos:CFG_DEF.donos,locais:CFG_DEF.locais,areas:CFG_DEF.areas,frentes:CFG_DEF.frentes,tipos:CFG_DEF.tipos,cats:CFG_DEF.cats};
+let DONOS=ordL(CFG_DEF.donos), LOCAIS=ordL(CFG_DEF.locais), AREAS=ordL(CFG_DEF.areas), FRENTES=ordL(CFG_DEF.frentes), TIPOS=ordL(CFG_DEF.tipos), CATS=ordL(CFG_DEF.cats), CATUN=CFG_DEF.catUn;
 /* item 77: tipos marcados como implemento (Ajustes › Tipos de equipamento). Antes de a lista ser gravada com o campo impl, vale o Rompedor hidraulico */
 const IMPL_DEF=['Rompedor hidraulico'];let IMPL=IMPL_DEF;
 function applyCfg(c){c=c||{};DONOS=c.donos||CFG_DEF.donos;LOCAIS=c.locais||CFG_DEF.locais;AREAS=c.areas||CFG_DEF.areas;FRENTES=c.frentes||CFG_DEF.frentes;TIPOS=c.tipos||CFG_DEF.tipos;CATS=c.cats||CFG_DEF.cats;if(!CATS.includes('Aditivo'))CATS=[...CATS.slice(0,2),'Aditivo',...CATS.slice(2)];CATUN={...CFG_DEF.catUn,...(c.catUn||{})};ACATS=Array.isArray(c.acats)&&c.acats.length?c.acats:ACAT_DEF;ACATX=Array.isArray(c.acatsX)?c.acatsX:[];
   IMPL=Array.isArray(c.impl)?c.impl:IMPL_DEF;if(!Array.isArray(c.impl))IMPL_DEF.forEach(t=>{if(!TIPOS.includes(t))TIPOS=[...TIPOS,t]});
+  CFG_RAW={donos:DONOS,locais:LOCAIS,areas:AREAS,frentes:FRENTES,tipos:TIPOS,cats:CATS};
+  DONOS=ordL(DONOS);LOCAIS=ordL(LOCAIS);AREAS=ordL(AREAS);FRENTES=ordL(FRENTES);TIPOS=ordL(TIPOS);CATS=ordL(CATS);
   if(S&&S.equips)S.eqCtl=S.equips.filter(e=>!soCad(e))}
-const cfgNow=()=>({donos:DONOS,locais:LOCAIS,areas:AREAS,frentes:FRENTES,tipos:TIPOS,cats:CATS,catUn:CATUN,acats:ACATS,acatsX:ACATX,impl:IMPL.filter(t=>TIPOS.includes(t))});
+const cfgNow=()=>({...CFG_RAW,catUn:CATUN,acats:ACATS,acatsX:ACATX,impl:IMPL.filter(t=>TIPOS.includes(t))});
 const RES='Reserva';
 const AREAS_DM=()=>[...AREAS.filter(a=>a!==RES),RES];
-const frentesDe=a=>a===RES?[]:a==='Mina'?['UG','Geral']:FRENTES.filter(f=>f!=='UG');
+const frentesDe=a=>a===RES?[]:a==='Mina'?['Geral','UG']:FRENTES.filter(f=>f!=='UG');
 const hmTxt=e=>e.horimetro===''||e.horimetro==null?'—':nf(e.horimetro,2);
 const alocTxt=e=>[e.alocacao,e.alocacao==='DM1'?e.area:'',e.frente].filter(Boolean).join(' · ');
 const optList=(list,val,ph)=>`<option value="">${ph}</option>`+[...list,...(val&&!list.includes(val)?[val]:[])].map(o=>`<option${o===val?' selected':''}>${esc(o)}</option>`).join('');
@@ -4909,7 +4916,7 @@ function formLista(k,mode='editar'){
   openSheet({title:L.t,sub:`${list.length} cadastrado${list.length===1?'':'s'}`,
   body:`${mode==='novo'||mode==='tudo'?'':'<!--'}<form id="fl" class="fset"><label class="f">${L.f?'Nova':'Novo'} ${L.one}<div class="lst-add"><input id="l-v" required placeholder="${esc(L.ph)}" autocomplete="off">${L.est?unSel('','id="l-u" class="l-u"'):''}<button class="btn pri">Adicionar</button></div></label></form>${mode==='novo'||mode==='tudo'?'':'-->'}
     <div class="lbl">Cadastrados</div>${mode==='novo'?'':`<p class="note" style="margin:0 2px 8px">Toque num nome para ${mode==='excluir'?'excluir':mode==='tudo'?'renomear ou excluir':'renomear'}.</p>`}
-    <div class="list">${list.map((v,i)=>[v,i]).sort((a,b)=>_an(a[0],b[0])).map(([v,i])=>`<div class="lst-item" data-i="${i}"><button class="lst-row" data-sel="${i}" aria-expanded="false"${mode==='novo'?' disabled':''}><span>${esc(v)}</span><em>${uso(v)} ${L.est?(uso(v)===1?'item':'itens')+' · '+esc(CATUN[v]||'un'):'equip.'}${k==='tipos'&&IMPL.includes(v)?' · implemento':''}</em>${I.chev}</button>
+    <div class="list">${list.map((v,i)=>[v,i]).sort((a,b)=>(_fimL(a[0])-_fimL(b[0]))||_an(a[0],b[0])).map(([v,i])=>`<div class="lst-item" data-i="${i}"><button class="lst-row" data-sel="${i}" aria-expanded="false"${mode==='novo'?' disabled':''}><span>${esc(v)}</span><em>${uso(v)} ${L.est?(uso(v)===1?'item':'itens')+' · '+esc(CATUN[v]||'un'):'equip.'}${k==='tipos'&&IMPL.includes(v)?' · implemento':''}</em>${I.chev}</button>
       <div class="lst-act" hidden>${L.est?`<label class="lst-un">Unidade ${unSel(v,`data-cu="${i}"`)}</label>`:''}${k==='tipos'&&mode!=='novo'?`<button class="btn sm${IMPL.includes(v)?' pri':''}" data-imp="${i}" aria-pressed="${IMPL.includes(v)}">Implemento: ${IMPL.includes(v)?'sim':'nao'}</button>`:''}${isCore(k,v)?'<span class="note" style="margin-right:auto">Nome usado pela estrutura do app; nao pode ser alterado.</span>':(mode==='excluir'?`<button class="btn sm danger" data-rm="${i}">Excluir</button>`:mode==='tudo'?`<button class="btn sm danger" data-rm="${i}">Excluir</button><button class="btn sm" data-ren="${i}">Renomear</button>`:`<button class="btn sm" data-ren="${i}">Renomear</button>`)}</div><div class="lst-conf"></div></div>`).join('')||'<div class="empty">Nenhum cadastrado.</div>'}</div>`,
   mount:sh=>{
     const save=async(arr,msg,ex)=>{const c={...cfgNow(),[k]:arr,...(ex||{})};applyCfg(c);if(await safe(()=>S.db.doc('config/listas').set(c),msg))formLista(k,mode)};

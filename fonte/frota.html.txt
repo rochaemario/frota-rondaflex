@@ -1636,7 +1636,7 @@ textarea.os-in{resize:none;line-height:1.4}.os-in:focus{border-color:var(--accen
 .c74-r{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
 .c74-r[role]{cursor:pointer}.c74-r.op{background:#f3f6fc}
 .c74-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.c74-m b{overflow-wrap:anywhere}
-.i75{display:block;min-width:0;max-width:100%}.i75w{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding:6px 0}.i75w>.ia-t{flex:none;padding:0}.c74-pi .i75{width:100%}.os-pr .d .i75{margin-top:1px}
+.i75{display:block;min-width:0;max-width:100%}.os-pr .d .i95l,.os-pr .d .i95r{display:block;height:auto;max-height:none;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:break-word}.i75w{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding:6px 0}.i75w>.ia-t{flex:none;padding:0}.c74-pi .i75{width:100%}.os-pr .d .i75{margin-top:1px}
 .c74-m small{font-size:12.5px;color:var(--muted)}.c74-r.ok small{color:#0a7a3d;font-weight:600}.c74-r.cf{background:#fff8e8}.c74-r.cf small{color:#8a5a00;font-weight:600}
 .c74-am{align-self:flex-start;margin-top:2px;padding:1px 7px;border-radius:6px;background:#fff1c9;color:#8a5a00;font-size:12px;font-weight:600}
 .c74-q{flex:none;font-weight:600;white-space:nowrap}.c74-ch svg{width:16px;height:16px;opacity:.5;display:block}.c74-r.op .c74-ch svg{transform:rotate(90deg)}
@@ -4420,6 +4420,10 @@ const i76N=(nome,tk)=>{const n0=String(nome==null?'':nome),k=i76K(tk||'');if(k.l
   if(!cut.length)return n0;for(let q=cut.length-1;q>=0;q--)out=out.slice(0,cut[q][0])+'\u0001'+out.slice(cut[q][1]);
   out=out.replace(/\u0001/g,' ').replace(/\(\s*\)/g,' ').replace(/\s*([|·])\s*(?:[|·\-,;:]\s*)+/g,' $1 ').replace(/\s+-\s+(?:-\s+)+/g,' - ').replace(/\s{2,}/g,' ').replace(/^[\s|\-·,/;:]+|[\s|\-·,/;:(]+$/g,'').trim();
   return out||n0};
+/* item 95: so na OS aberta (pcRow): linha 2 = codigo · marca; linha 3 = referencia inteira (quebra linha, nunca corta). Kit e item sem estoque: padrao i75L */
+const i95L=s=>{if(!s||isKit(s))return i75L(s);const c=stAlm(s);let r=refSt(s);if(r&&c&&nzB(r)===nzB(c))r='';const mk=e64Mk(s);
+  const l2=c||mk?`<span class="es-c i75 i95l">${esc([c,mk].filter(Boolean).join(' · '))}</span>`:'';
+  return l2+(r?`<span class="es-c i75 i95r">${esc(r)}</span>`:'')};
 const i76L=(s,fb,nome)=>i76N(nome==null?(s&&s.desc):nome,s&&!isKit(s)?i76Tk(s):s?'':(fb||''));
 const i76I=(i,nome)=>{const st=stOfIt(i);return i76N(nome==null?itNome(i):nome,st&&!isKit(st)?i76Tk(st):st?'':(i?itCodPl(i):''))};
 const i75S=t=>t&&String(t).trim()?`<small>${t}</small>`:'';
@@ -8780,7 +8784,7 @@ function openOS(id,acao){const AC=ehMec()||!!acao;nav((AC&&!ehMec()?'osx:':'os:'
   const marca=c=>{const m=v.marc[c];return m&&m.t==='ad'?` <em class="os-cor">· corrigido no adendo ${m.n}</em>`:''};
   const mm=[e.marca,e.modelo].filter(Boolean).join(' · ');
   const stP=p=>{if(v.tipo!=='cor')return cx?'<span class="os-sx">liberada</span>':osTr(v)?'<span class="os-sb">registrado</span>':`<span class="os-sp">${v.sit==='fechada'?'a registrar':'pendente'}</span>`;const cf=v.conf[p.pk];return cf?(cf.acao==='nao'?'<span class="os-sx">nao veio</span>':'<span class="os-sb">baixado</span>'):cx?'<span class="os-sx">liberada</span>':`<span class="os-sp">${adm?'conferir':'pendente'}</span>`};
-  const cfOk=p=>admA&&!cx&&!v.conf[p.pk]&&v.tipo==='cor',pcRow=p=>`<button type="button" class="os-pr${cfOk(p)?' cfp':''}" data-pk="${esc(p.pk)}"${cfOk(p)?'':' disabled'}><span class="q">${nf(p.qtd,2)}</span><span class="d">${esc(p.k==='est'&&stById(p.id)?i76L(stById(p.id),'',p.nome):p.nome)}${p.k==='est'&&stById(p.id)?i75L(stById(p.id))+(p.src&&p.src!=='conclusao'?`<small>${esc(p.src)}</small>`:''):`<small>${p.k==='sc'?'sem cadastro':esc(p.cod||'')}${p.src&&p.src!=='conclusao'?' · '+esc(p.src):''}</small>`}${p.orig&&!ehMec()?(cfOk(p)?scgLig([p]):`<small class="scg-na"><span class="scg-lg">✓ ligado</span> · na OS: ${esc(p.orig)}</small>`):''}</span>${stP(p)}</button>`;
+  const cfOk=p=>admA&&!cx&&!v.conf[p.pk]&&v.tipo==='cor',pcRow=p=>`<button type="button" class="os-pr${cfOk(p)?' cfp':''}" data-pk="${esc(p.pk)}"${cfOk(p)?'':' disabled'}><span class="q">${nf(p.qtd,2)}</span><span class="d">${esc(p.k==='est'&&stById(p.id)?i76L(stById(p.id),'',p.nome):p.nome)}${p.k==='est'&&stById(p.id)?(ehMec()?i75L:i95L)(stById(p.id))+(p.src&&p.src!=='conclusao'?`<small>${esc(p.src)}</small>`:''):`<small>${p.k==='sc'?'sem cadastro':esc(p.cod||'')}${p.src&&p.src!=='conclusao'?' · '+esc(p.src):''}</small>`}${p.orig&&!ehMec()?(cfOk(p)?scgLig([p]):`<small class="scg-na"><span class="scg-lg">✓ ligado</span> · na OS: ${esc(p.orig)}</small>`):''}</span>${stP(p)}</button>`;
   /* item 47: na conferencia (admin, corretiva) as pecas sem cadastro ficam na secao propria */
   const scC=admA&&!cx&&v.tipo==='cor'&&osScPecas(v).length>0,pcs=scC?v.pecas.filter(p=>p.k!=='sc'):v.pecas,scH=scC?'<div id="os-sc"></div>':'';
   const fotos=v.fotos.length?`<div class="os-g3f">${v.fotos.map((f,i)=>`<button type="button" data-fv="${i}">${imgTag(f)}</button>`).join('')}</div>`:'';

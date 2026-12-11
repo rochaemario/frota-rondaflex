@@ -7,7 +7,7 @@ const LST={donos:['Serginho','Polidoro','Rondaflex','Alfa Locacoes'],locais:['DM
  cats:['Filtro','Oleo','Aditivo','Graxa','Outros','Correia'],tipos:['Pa carregadeira','Motoniveladora','Manipulador telescopico','Retroescavadeira','Escavadeira hidraulica','Caminhao basculante','Rompedor hidraulico'],impl:['Rompedor hidraulico']};
 const seed={'config/listas':LST,'equipamentos/CB-01':{codigo:'CB-01',tipo:'Caminhao basculante',status:'ativo',alocacao:'DM1',area:'Mina',frente:'UG',itens:[]},
  'estoque/s1':{desc:'Filtro de oleo',tipo:'Filtro',ref:'W950',marca:'Mann',qtd:2,alm:'FIL-0001'}};
-const page=eu=>`<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><script>${fake};window.__db=__mkdb(${JSON.stringify(seed)});window.claude={use:async n=>n==="db"?window.__db:null};window.__frotaEu=${JSON.stringify(eu)}</script></head><body>${html}</body></html>`;
+const page=eu=>`<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>[hidden]{display:none!important}body{margin:0}</style><script>${fake};window.__db=__mkdb(${JSON.stringify(seed)});window.claude={use:async n=>n==="db"?window.__db:null};window.__frotaEu=${JSON.stringify(eu)}</script></head><body>${html}</body></html>`;
 let nok=0,nfa=0;const R=(k,v,ok)=>{ok?nok++:nfa++;console.log((ok?'ok   ':'FALHA ')+k.padEnd(62),JSON.stringify(v))};
 const az=(l,fim)=>{const f=x=>/^(outros?|sem tipo|sem categoria)$/i.test(x);const c=new Intl.Collator('pt-BR',{numeric:true,sensitivity:'base'});return l.slice().sort((a,b)=>(f(a)-f(b))||c.compare(a,b))};
 const igual=(a,b)=>JSON.stringify(a)===JSON.stringify(b);

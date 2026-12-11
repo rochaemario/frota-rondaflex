@@ -13,7 +13,7 @@
 <title>Controle de Frota</title>
 <meta name="theme-color" content="#0b2470">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Layout: celular primeiro — cabecalho fino no topo, cartoes empilhados, barra de navegacao no polegar, formularios em gaveta de tela cheia */
 :root{
@@ -1777,11 +1777,24 @@ button.cat-r{cursor:pointer}.cat-r>svg{width:18px;height:18px;flex:none;color:va
 .imp-hl{list-style:none;margin:6px 0 0;padding:0}.imp-hl li{display:flex;gap:10px;justify-content:space-between;padding:4px 0;border-top:1px solid var(--line,#e3e7ef);font-size:13px}.imp-hl li:first-child{border-top:0}.imp-hl b{font-weight:600}
 #e-docs.impl .doc-ed:first-child{display:none}
 .eqf-pl{margin:0 0 10px}
+/* item 87: tela de abertura quando um arquivo do app nao carregou (so a logo; botao unico no fim das tentativas) */
+.bootx{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
+.bootx img{width:176px;height:auto;opacity:.92}.bootx-b{min-height:48px;padding:0 28px;font-size:16px}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.__APPV='v472'</script>
-<script src="config.js?v=3e441c92aa"></script>
-<script src="shim.js?v=3e441c92aa"></script>
+<script>window.__APPV='v473';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
+function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+window.__bootErr=function(a){F.push(a)};
+addEventListener('error',function(e){if(!window.claude&&e&&e.message&&F.length<6)F.push('erro: '+String(e.message).slice(0,140))});
+window.__bootOk=function(){try{localStorage.removeItem(K)}catch(e){}};addEventListener('DOMContentLoaded',function(){if(window.claude)window.__bootOk()});
+window.__bootFalha=function(){if(R)return R;var b=rd(K)||{n:0,t:0};if(Date.now()-(b.t||0)>180000)b={n:0,t:0};
+var cn=navigator.connection||{},q=F.slice();if(!q.length)q.push(!window.supabase?'supabase':!window.FROTA_CFG?'config':'shim');
+var d=rd(D)||[];d.push({arq:q.join(' | '),v:window.__APPV||'',rede:cn.type||'',ef:cn.effectiveType||'',rtt:cn.rtt==null?null:cn.rtt,online:navigator.onLine,tent:b.n+1,em:new Date().toISOString()});wr(D,d.slice(-30));
+if(b.n<2){wr(K,{n:b.n+1,t:Date.now()});try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()}).catch(function(){})}catch(e){}
+setTimeout(function(){location.reload()},b.n?2500:1200);return R='tenta'}return R='botao'};})();</script>
+<script src="lib/supabase-2.45.4.min.js" onerror="__bootErr('supabase')"></script>
+<script src="config.js?v=d11ef9d27b" onerror="__bootErr('config')"></script>
+<script src="shim.js?v=d11ef9d27b" onerror="__bootErr('shim')"></script>
 </head>
 <body>
 
@@ -4058,7 +4071,9 @@ function render(){
   if(S.db&&!(S.loaded.e&&S.loaded.t&&S.loaded.s&&S.loaded.c)) return;
   if(S.db&&ehMec()){document.body.classList.add('mec');$('#app').innerHTML=osTesteBar()+vMec();bindMec();const fb=$('#fab');if(fb)fb.hidden=true;return}
   document.body.classList.remove('mec');
-  if(!S.db){$('#app').innerHTML=`<div class="card"><div class="hero"><h3>Sem conexao com os dados</h3><p>Este app guarda a frota no armazenamento do proprio link. Abra-o pelo Claude, conectado a sua conta, para ver e editar.</p></div></div>`;return}
+  /* item 87: sem a camada de dados (arquivo que nao carregou): so a logo enquanto tenta de novo sozinho; esgotadas as tentativas, um unico botao */
+  if(!S.db){const r=window.__bootFalha?window.__bootFalha():'botao';$('#app').innerHTML=`<div class="bootx"><img src="${LOGO}" alt="Rondaflex" width="176" height="23">${r==='botao'?'<button type="button" class="btn pri bootx-b" id="bootx-b">Tentar de novo</button>':''}</div>`;
+    const bb=$('#bootx-b');if(bb)bb.onclick=()=>{try{localStorage.removeItem('frota.boot')}catch(_){}location.reload()};return}
   /* item 44: fora do mini app o + volta a aparecer (Ver o app como mecanico › Voltar a admin escondia de vez) */
   {const fb=$('#fab');if(fb)fb.hidden=false}
   const subT=()=>{const n=(TABS.find(t=>t[0]===S.focus)||[])[1]||'';const pf=FROTA_KIDS.includes(S.focus)?'<span>Frota › </span>':MNT_KIDS.includes(S.focus)?'<span>Manutencoes › </span>':'';if(S.focus!=='aloc'||!S.alocSite)return pf+esc(n);
@@ -9128,6 +9143,7 @@ function abrirCopia(){
   const db=window.claude&&window.claude.use?await window.claude.use('db'):null;
   window.claude&&window.claude.use&&window.claude.use('assets').then(a=>{S.assets=a;setTimeout(idLimpa,4000);if(sheetOpen)refreshSheet()}).catch(()=>{});
   S.db=db;const sy=$('#sync');
+  if(db&&window.__bootOk)window.__bootOk();
   if(!db){sy.textContent='Offline';sy.className='sync off';render();return}
   const sub=(col,key,lk)=>db.collection(col).onSnapshot(snap=>{const L0=snap.docs.map(d=>({id:d.id,...d.data()}));if(key==='equips'){S.equipsAll=L0;S[key]=L0.filter(e=>e.status!=='inativo');S.eqCtl=S[key].filter(e=>!soCad(e))}else if(key==='estoque'){S.estoqueAll=L0;S[key]=L0.filter(x=>!x.inativo)}else S[key]=L0;S.loaded[lk]=1;
       sy.textContent='Sincronizado';sy.className='sync on';if(!sheetOpen)render();else refreshSheet()},

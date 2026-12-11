@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#0b2470">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Layout: celular primeiro — cabecalho fino no topo, cartoes empilhados, barra de navegacao no polegar, formularios em gaveta de tela cheia */
 :root{
@@ -1766,6 +1766,9 @@ button.cat-r{cursor:pointer}.cat-r>svg{width:18px;height:18px;flex:none;color:va
 .imp-hl{list-style:none;margin:6px 0 0;padding:0}.imp-hl li{display:flex;gap:10px;justify-content:space-between;padding:4px 0;border-top:1px solid var(--line,#e3e7ef);font-size:13px}.imp-hl li:first-child{border-top:0}.imp-hl b{font-weight:600}
 #e-docs.impl .doc-ed:first-child{display:none}
 .eqf-pl{margin:0 0 10px}
+/* item 87: tela de abertura quando um arquivo do app nao carregou (so a logo; botao unico no fim das tentativas) */
+.bootx{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
+.bootx img{width:176px;height:auto;opacity:.92}.bootx-b{min-height:48px;padding:0 28px;font-size:16px}
 </style>
 
 <div id="scroller">
@@ -4041,7 +4044,9 @@ function render(){
   if(S.db&&!(S.loaded.e&&S.loaded.t&&S.loaded.s&&S.loaded.c)) return;
   if(S.db&&ehMec()){document.body.classList.add('mec');$('#app').innerHTML=osTesteBar()+vMec();bindMec();const fb=$('#fab');if(fb)fb.hidden=true;return}
   document.body.classList.remove('mec');
-  if(!S.db){$('#app').innerHTML=`<div class="card"><div class="hero"><h3>Sem conexao com os dados</h3><p>Este app guarda a frota no armazenamento do proprio link. Abra-o pelo Claude, conectado a sua conta, para ver e editar.</p></div></div>`;return}
+  /* item 87: sem a camada de dados (arquivo que nao carregou): so a logo enquanto tenta de novo sozinho; esgotadas as tentativas, um unico botao */
+  if(!S.db){const r=window.__bootFalha?window.__bootFalha():'botao';$('#app').innerHTML=`<div class="bootx"><img src="${LOGO}" alt="Rondaflex" width="176" height="23">${r==='botao'?'<button type="button" class="btn pri bootx-b" id="bootx-b">Tentar de novo</button>':''}</div>`;
+    const bb=$('#bootx-b');if(bb)bb.onclick=()=>{try{localStorage.removeItem('frota.boot')}catch(_){}location.reload()};return}
   /* item 44: fora do mini app o + volta a aparecer (Ver o app como mecanico › Voltar a admin escondia de vez) */
   {const fb=$('#fab');if(fb)fb.hidden=false}
   const subT=()=>{const n=(TABS.find(t=>t[0]===S.focus)||[])[1]||'';const pf=FROTA_KIDS.includes(S.focus)?'<span>Frota › </span>':MNT_KIDS.includes(S.focus)?'<span>Manutencoes › </span>':'';if(S.focus!=='aloc'||!S.alocSite)return pf+esc(n);
@@ -9111,6 +9116,7 @@ function abrirCopia(){
   const db=window.claude&&window.claude.use?await window.claude.use('db'):null;
   window.claude&&window.claude.use&&window.claude.use('assets').then(a=>{S.assets=a;setTimeout(idLimpa,4000);if(sheetOpen)refreshSheet()}).catch(()=>{});
   S.db=db;const sy=$('#sync');
+  if(db&&window.__bootOk)window.__bootOk();
   if(!db){sy.textContent='Offline';sy.className='sync off';render();return}
   const sub=(col,key,lk)=>db.collection(col).onSnapshot(snap=>{const L0=snap.docs.map(d=>({id:d.id,...d.data()}));if(key==='equips'){S.equipsAll=L0;S[key]=L0.filter(e=>e.status!=='inativo');S.eqCtl=S[key].filter(e=>!soCad(e))}else if(key==='estoque'){S.estoqueAll=L0;S[key]=L0.filter(x=>!x.inativo)}else S[key]=L0;S.loaded[lk]=1;
       sy.textContent='Sincronizado';sy.className='sync on';if(!sheetOpen)render();else refreshSheet()},

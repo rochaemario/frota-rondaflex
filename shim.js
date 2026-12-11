@@ -487,6 +487,20 @@
           x.style.color=falhas?'var(--bad)':'var(--ok)';x.textContent=falhas?`Concluido com ${falhas} arquivo(s) sem enviar. Importe de novo o mesmo pacote para tentar outra vez.`:`Pronto: ${docs.length} registros e ${arqs.length} arquivos importados.`;pull().catch(()=>{})}
         catch(e){console.error(e);x.style.color='var(--bad)';x.textContent='Nao foi possivel importar: '+((e&&e.message)||'erro')+'. Confira a internet e tente de novo.'}}})}
 
+  /* ---------- item 87: diagnostico invisivel da abertura ----------
+     A pagina guarda no aparelho (frota.diag) qual arquivo nao carregou, versao, rede e hora.
+     Aqui e enviado para a tabela diag quando houver internet e login (script fonte/pwa/item87_diag.sql).
+     Sem a tabela ou sem internet: fica guardado e tenta de novo depois. Nada aparece em tela. */
+  let diagEnv=false;const enviaDiag=async()=>{if(diagEnv||!navigator.onLine)return;let L;try{L=JSON.parse(localStorage.getItem('frota.diag')||'[]')}catch(_){L=[]}
+    if(!Array.isArray(L)||!L.length)return;diagEnv=true;
+    try{const {data}=await sb.auth.getSession();const ses=data&&data.session;if(!ses)return;
+      const ua=String(navigator.userAgent||'').slice(0,180);
+      const {error}=await sb.from('diag').insert(L.slice(-30).map(d=>({uid:ses.user.id,dados:{...d,ua,enviado:window.__APPV||''}})));
+      if(!error){let A;try{A=JSON.parse(localStorage.getItem('frota.diag')||'[]')}catch(_){A=[]}const resto=A.slice(L.length);
+        if(resto.length)localStorage.setItem('frota.diag',JSON.stringify(resto));else localStorage.removeItem('frota.diag')}}
+    catch(_){}finally{diagEnv=false}};
+  ready.then(()=>setTimeout(enviaDiag,5000));addEventListener('online',()=>setTimeout(enviaDiag,3000));
+
   /* ---------- o que o app pede ---------- */
   window.__PWA=true;
   window.claude=Object.freeze({use:async name=>{await ready;

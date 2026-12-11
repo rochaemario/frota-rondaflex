@@ -6,7 +6,22 @@ import json, os, re, shutil, hashlib, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(os.path.dirname(ROOT), 'frota.html')
 DIST = os.path.join(ROOT, 'dist')
-SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js'
+SB_JS = 'lib/supabase-2.45.4.min.js'  # item 87: guardada no proprio app (antes: CDN jsdelivr)
+
+# item 87: abertura silenciosa. Se a biblioteca do banco, config.js ou shim.js nao carregar, o app tenta de novo sozinho
+# (ate 2 recargas, intervalo curto), so com a logo; depois, um unico botao "Tentar de novo". Diagnostico guardado no aparelho
+# (frota.diag) e enviado pelo shim.js a tabela diag quando a conexao voltar; nada aparece em tela.
+BOOT_JS = r"""(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
+function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+window.__bootErr=function(a){F.push(a)};
+addEventListener('error',function(e){if(!window.claude&&e&&e.message&&F.length<6)F.push('erro: '+String(e.message).slice(0,140))});
+window.__bootOk=function(){try{localStorage.removeItem(K)}catch(e){}};addEventListener('DOMContentLoaded',function(){if(window.claude)window.__bootOk()});
+window.__bootFalha=function(){if(R)return R;var b=rd(K)||{n:0,t:0};if(Date.now()-(b.t||0)>180000)b={n:0,t:0};
+var cn=navigator.connection||{},q=F.slice();if(!q.length)q.push(!window.supabase?'supabase':!window.FROTA_CFG?'config':'shim');
+var d=rd(D)||[];d.push({arq:q.join(' | '),v:window.__APPV||'',rede:cn.type||'',ef:cn.effectiveType||'',rtt:cn.rtt==null?null:cn.rtt,online:navigator.onLine,tent:b.n+1,em:new Date().toISOString()});wr(D,d.slice(-30));
+if(b.n<2){wr(K,{n:b.n+1,t:Date.now()});try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()}).catch(function(){})}catch(e){}
+setTimeout(function(){location.reload()},b.n?2500:1200);return R='tenta'}return R='botao'};})();"""
 
 def versao_app():
     """Numero da versao mostrado no rodape do menu (item 30): o mesmo vNNN do ramo versao-vNNN.
@@ -69,10 +84,10 @@ def main():
 <meta name="apple-mobile-web-app-title" content="Frota">
 <style>:root{{color-scheme:light}}body{{margin:0}}[hidden]{{display:none!important}}img{{max-width:100%}}</style>
 {head}
-<script src="{SB_JS}"></script>
-<script>window.__APPV='{appv}'</script>
-<script src="config.js?v={ver}"></script>
-<script src="shim.js?v={ver}"></script>
+<script>window.__APPV='{appv}';{BOOT_JS}</script>
+<script src="{SB_JS}" onerror="__bootErr('supabase')"></script>
+<script src="config.js?v={ver}" onerror="__bootErr('config')"></script>
+<script src="shim.js?v={ver}" onerror="__bootErr('shim')"></script>
 </head>
 <body>{body}
 </body>

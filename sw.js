@@ -1,8 +1,11 @@
 /* Controle de Frota · funcionamento com internet ruim
    Páginas e bibliotecas ficam guardadas no aparelho; os dados sempre vêm do servidor. */
-const PFX='frota-',VER=PFX+'3e441c92aa';
-const SHELL=['./','index.html','shim.js','config.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
+const PFX='frota-',VER=PFX+'d11ef9d27b';
+const SHELL=['./','index.html','shim.js','config.js','shim.js?v=d11ef9d27b','config.js?v=d11ef9d27b','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
+/* item 87: biblioteca do banco guardada no proprio app (nada de site de fora para abrir); fica entre versoes (o nome tem a versao) */
+const LIBS=['lib/supabase-2.45.4.min.js'];
+self.addEventListener('install',e=>{e.waitUntil(Promise.all([caches.open(VER).then(c=>c.addAll(SHELL)),
+  caches.open('frota-libs').then(async c=>{for(const l of LIBS){if(!(await c.match(l)))await c.add(l)}})]).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER&&k.startsWith(PFX)&&(PFX!=='frota-'||!k.startsWith('frota-teste-'))&&k!=='frota-arquivos'&&k!=='frota-libs').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
@@ -20,6 +23,8 @@ self.addEventListener('fetch',e=>{
     e.respondWith((async()=>{const hit=(await caches.match(r))||(/\/(index\.html)?$/.test(u.pathname)?await caches.match('index.html'):null);if(!hit)return net;
       const cn=self.navigator&&self.navigator.connection,lenta=cn&&(cn.saveData||/(^|-)2g$/.test(cn.effectiveType||'')||(cn.rtt&&cn.rtt>=700));
       const res=await Promise.race([net.catch(()=>null),new Promise(ok=>setTimeout(()=>ok(null),lenta?0:1500))]);return res||hit})());return}
+  /* item 87: fontes ficam guardadas entre versoes (nao dependem do site de fora a cada versao nova) */
+  if(/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){e.respondWith(caches.open('frota-libs').then(async c=>{const hit=await c.match(r);const net=fetch(r).then(res=>{if(res.ok||res.type==='opaque')c.put(r,res.clone());return res}).catch(()=>hit||Response.error());return hit||net}));return}
   /* bibliotecas e fontes: usa a guardada e atualiza em segundo plano */
   e.respondWith(caches.open(VER).then(async c=>{const hit=await c.match(r);const net=fetch(r).then(res=>{if(res.ok||res.type==='opaque')c.put(r,res.clone());return res}).catch(()=>hit);return hit||net}));
 });

@@ -29,7 +29,7 @@ R('Item antigo sem origem: aviso "Sem item do estoque" na linha',L,L.some(x=>x[0
 await abre('Filtro de oleo');await W(300);
 const campos=await p.evaluate(()=>{const r=[...document.querySelectorAll('#sheet .pe2')].find(x=>x.querySelector('[data-pn]').innerText==='Filtro de oleo');
   return {inputs:[...r.querySelectorAll('.pe-b input,.pe-b select')].filter(i=>i.offsetParent).map(i=>i.dataset.p||i.className||i.tagName),botoes:[...r.querySelectorAll('.pe-b button')].filter(x=>x.offsetParent).map(x=>x.innerText.trim()),peca:r.querySelector('.pe-pc').innerText.replace(/\s+/g,' '),lbl:[...r.querySelectorAll('.pe-b label')].map(l=>l.innerText.split('\n')[0])}});
-R('Aberto: editaveis so Qtd, Intervalo, Reprogramar e Remover',campos,igual(campos.inputs,['qtd','ivs'])&&campos.botoes.includes('Remover do plano')&&!campos.lbl.some(l=>/Descricao|Tipo|Especificacao|Unid|Estoque/.test(l)));
+R('Aberto: editaveis so Qtd, Intervalo, Reprogramar e Remover',campos,igual(campos.inputs,['qtd','SELECT','ivs'])/* item 100: + Compartimento */&&campos.botoes.includes('Remover do plano')&&!campos.lbl.some(l=>/Descricao|Tipo|Especificacao|Unid|Estoque/.test(l)));
 R('Peca so para leitura com os dados atuais do estoque',campos.peca,/Filtro de oleo/.test(campos.peca)&&/FIL-0001 · Mann · WK7230/.test(campos.peca));
 await p.screenshot({path:`/tmp/t94-aberto-${WD}.png`});
 // adicionar: sem "sem ligar"; estoque + grupo Catalogo CB-14 (so o que nao esta no estoque)

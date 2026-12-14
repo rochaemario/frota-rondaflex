@@ -1769,6 +1769,17 @@ input.cat-ro{background:var(--sunk);color:var(--muted)}
 /* item 94: peca do plano so para leitura; item antigo sem origem */
 .pe-pc>.es-r,.pe-pc>.cat-r{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .pe-so{color:var(--warn);font-weight:600}
+.ipl-tg-h{font:700 13px/1.2 var(--body);letter-spacing:.04em;color:var(--muted);margin:14px 2px 4px}
+.ipl-r{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--sit-ok);border-radius:12px;padding:9px 11px;margin:6px 0;font-size:14px}
+.ipl-r.av{border-color:var(--warn);border-left-color:var(--sit-warn);background:var(--warn-bg)}.ipl-r.er{border-color:var(--bad);border-left-color:var(--sit-bad);background:var(--bad-bg)}
+.ipl-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.ipl-h b{min-width:0;overflow-wrap:anywhere}.ipl-q{white-space:nowrap;font-size:13px;color:var(--muted)}
+.ipl-s{font-size:12.5px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}.ipl-m{font-size:12.5px;margin-top:4px;font-weight:600;overflow-wrap:anywhere}
+.ipl-r.ok .ipl-m{color:var(--ok)}.ipl-r.av .ipl-m{color:var(--warn)}.ipl-r.er .ipl-m{color:var(--bad)}
+.ipl-dc{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.ipl-dc button{min-height:38px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);font:600 13.5px var(--body);color:var(--fg)}
+.ipl-dc button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ipl-r [data-iesc]{margin-top:8px}.ipl-eb{margin-top:8px}.ipl-tg{background:var(--ok-bg);color:var(--ok)}
+.ipl-ks{display:grid;gap:6px}.ipl-k{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}.ipl-k span{color:var(--muted);font-size:13px;white-space:nowrap}
+.pe-cpw select,.pe-cpw input{margin-top:6px}.pe-cpe{color:var(--bad);font-size:12.5px;font-weight:600;margin-top:4px}
 .pe-sob{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--warn-bg);color:var(--warn);font-weight:600}.pe-sob span{flex:1;min-width:0}
 .pe-esc{margin-top:8px}.pe-escr{position:static}.pe-cg{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:10px 2px 6px}
 .cat-del{margin-top:18px;width:100%}
@@ -2117,7 +2128,8 @@ function openEquiv(eqId){
 }
 /* nome e codigo de um item lancado vem sempre do cadastro (pelo vinculo, codigo ou referencia) */
 const stOfIt=i=>(i&&i.estoqueId&&stById(i.estoqueId))||(i&&i.espec&&typeof findSt==='function'&&(findSt(i.espec)||eqvCods(i.espec).map(findSt).find(Boolean)))||null;
-const itNome=i=>{const s=stOfIt(i);return s?s.desc:(i&&i.desc)||''};
+const itNome=i=>{const s=stOfIt(i);return (s?s.desc:(i&&i.desc)||'')+(i&&i.comp?' · '+i.comp:'')};/* item 100: nome com o compartimento (plano, cronograma, registro) */
+const itNome0=i=>{const s=stOfIt(i);return s?s.desc:(i&&i.desc)||''};
 const itCod=i=>{const s=stOfIt(i);return s?[s.codigo,s.ref].filter(Boolean).join(' · '):(i&&i.espec)||''};
 const stCod=s=>s?(s.codigo||s.ref||'—'):'—';
 /* pecas com encaixe de fabrica num equipamento */
@@ -4762,7 +4774,7 @@ function openMenu(mode){
       +mi('x:st',I.estoque,'Itens do estoque','Novo, editar ou excluir')+mi('x:kit',KIT_IC,'Kits','Novo, editar ou excluir')+(podeEscrever()?mi('eqv',EQV_IC,'Equivalentes','Ligar itens que se substituem'):'')+mi('cart',CART_IC,'Listas de compra','Listas concluidas: compartilhar, excluir ou mesclar')+(podeEscrever()?mi('etq',ETQ_IC,'Etiquetas','Fila de etiquetas: juntar itens e imprimir'):'')+g('Conferencia')+mi('cfe',I.estoque,'Conferencia de estoque','Ajusta o saldo pelo que foi contado')},
     comb:{title:'Combustivel',sub:'Abastecimentos',body:mi('cbx-lt',I.comb,'Abastecer frota','Lancamento de todos os equipamentos de uma vez')+mi('cbx-en',MV_IN,'Entrada de diesel','Litros que entraram no comboio')+g('Correcoes')+mi('dl-ab',DEL,'Abastecimentos','Editar ou excluir um abastecimento')+mi('cbx-de',DEL,'Entradas de diesel','Editar ou excluir uma entrada')},
     aj:{title:'Ajustes do app',sub:'Listas e copia de seguranca',body:g('Listas')+mi('l:donos',ICON_USER,'Proprietarios','Donos dos equipamentos da frota')+mi('l:tipos',ICON_TAG,'Tipos de equipamento','Categorias da frota')+mi('acat',ICON_TAG,'Categorias do estoque','Nome e sigla do codigo')+mi('l:locais',I.aloc,'Locais de alocacao','Ex.: DM1, PQ')+mi('l:areas',I.aloc,'Areas do DM1','Ex.: Planta, Mina')+mi('l:frentes',ICON_FLAG,'Frentes de trabalho','Ex.: Britador, Geral')
-      +g('Combustivel')+mi('cbx-aj',I.comb,'Combustivel','Centros de custo, UG e comboios')+((EU()||{}).papel==='admin'&&!S.osComo?g('Equipe')+mi('mecs',ICON_USER,'Mecanicos','Cadastro, QR de acesso e ativos')+mi('usrs',ICON_USER,'Usuarios','Acessos e papeis')+(!OS_TESTE&&(v31L1().length||v31L2().length)?mi('vir31',ICON_USER,'Conferencia da virada',(n=>n?n+' a decidir':'Tudo decidido')(v31Pend())):''):'')+g('Dados')+mi('backup',BK_IC,'Copia de seguranca','Baixa um arquivo com todos os dados do app')}};
+      +g('Combustivel')+mi('cbx-aj',I.comb,'Combustivel','Centros de custo, UG e comboios')+((EU()||{}).papel==='admin'&&!S.osComo?g('Equipe')+mi('mecs',ICON_USER,'Mecanicos','Cadastro, QR de acesso e ativos')+mi('usrs',ICON_USER,'Usuarios','Acessos e papeis')+(!OS_TESTE&&(v31L1().length||v31L2().length)?mi('vir31',ICON_USER,'Conferencia da virada',(n=>n?n+' a decidir':'Tudo decidido')(v31Pend())):''):'')+g('Dados')+mi('backup',BK_IC,'Copia de seguranca','Baixa um arquivo com todos os dados do app')+(iplAdm()?mi('ipl',I.manut,'Importar plano','Plano de preventiva por planilha'):'')}};
   /* tela limpa: Novo · Editar · Excluir */
   const X=(t,k,n)=>({title:t,sub:'O que voce quer fazer?',body:mi('eq'===k?'eq':k==='st'?'st':'kit',I.plus,'Novo','Cadastrar '+n)+mi('ed-'+k,EDI,'Editar','Alterar um cadastro existente')+mi('dl-'+k,DEL,'Excluir','Apagar um cadastro')});
   T['x:eq']=X('Equipamentos','eq','equipamento');T['x:st']=X('Itens do estoque','st','item do estoque');T['x:kit']=X('Kits','kit','kit');
@@ -4773,7 +4785,7 @@ function openMenu(mode){
       if(m.startsWith('l:'))return formLista(m.slice(2),'tudo');
       if(m.startsWith('g:'))return formGerir(m.slice(2));
       if(m.startsWith('mv-')){formMovEst.done=null;formMovEst.d&&(formMovEst.d.cur=null,formMovEst.d.q='');return formMovEst(m.slice(3))}
-      const A={catp:()=>formPickEdit('cat'),mecs:()=>openMecs(),usrs:()=>{window.__frotaEquipe&&window.__frotaEquipe()},vir31:()=>openVir31(),'os-nova':()=>osNova(),'os-ed':()=>osMenuPick('ed'),'os-ad':()=>osMenuPick('ad'),'os-cf':()=>osMenuPick('cf'),'os-cx':()=>osMenuPick('cx'),'os-ab':()=>osMenuPick('ab'),cfe:()=>{confEst.d=null;confEst()},acat:()=>formACats(),backup:()=>backupAll(b),abast:formAbast,'cbx-lt':()=>cbxLote(),'cbx-en':()=>cbxEntrada(),'cbx-de':()=>cbxDelEnt(),'cbx-aj':()=>cbxAjustes(),cart:openListas,etq:()=>openEtq(),eqv:()=>openEqv(),far:()=>formFiltroAr(''),prev:()=>formTroca(''),'ed-tr':()=>formPickTr(),'dl-ab':openDelAbast,eq:()=>formEq(),thm:()=>formTrocaHm(),'thm-x':openDesfazHm,'ed-tr':formPickTr,st:()=>formStock(),kit:()=>formKit(),
+      const A={catp:()=>formPickEdit('cat'),mecs:()=>openMecs(),usrs:()=>{window.__frotaEquipe&&window.__frotaEquipe()},vir31:()=>openVir31(),'os-nova':()=>osNova(),'os-ed':()=>osMenuPick('ed'),'os-ad':()=>osMenuPick('ad'),'os-cf':()=>osMenuPick('cf'),'os-cx':()=>osMenuPick('cx'),'os-ab':()=>osMenuPick('ab'),cfe:()=>{confEst.d=null;confEst()},acat:()=>formACats(),backup:()=>backupAll(b),ipl:()=>iplAbrir(),abast:formAbast,'cbx-lt':()=>cbxLote(),'cbx-en':()=>cbxEntrada(),'cbx-de':()=>cbxDelEnt(),'cbx-aj':()=>cbxAjustes(),cart:openListas,etq:()=>openEtq(),eqv:()=>openEqv(),far:()=>formFiltroAr(''),prev:()=>formTroca(''),'ed-tr':()=>formPickTr(),'dl-ab':openDelAbast,eq:()=>formEq(),thm:()=>formTrocaHm(),'thm-x':openDesfazHm,'ed-tr':formPickTr,st:()=>formStock(),kit:()=>formKit(),
         'ed-eq':()=>formPickEdit('eq'),'ed-st':()=>formPickEdit('st'),'ed-kit':()=>formPickEdit('kit'),'dl-eq':()=>formPickDel('eq'),'dl-st':()=>formPickDel('st'),'dl-kit':()=>formPickDel('kit')};
       A[m]&&A[m]()})});
 }
@@ -5829,24 +5841,214 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
 /* item 94: o plano so mexe em preventiva. Origem obrigatoria: item do estoque (estoqueId) ou peca do catalogo DESTE equipamento (catK).
    Peca do catalogo ligada ao estoque (item 93) conta como item do estoque. A peca aparece so para leitura, com os dados ATUAIS da origem.
    Itens antigos sem origem continuam valendo para o vencimento, com aviso "Sem item do estoque" + Escolher. */
+/* item 100: compartimento do item no plano (opcional; lista + outro digitado). O mesmo item entra uma vez por compartimento */
+const CMP_L=['Arrefecimento','Cabine','Eixo dianteiro','Eixo traseiro','Hidraulico','Motor','Transmissao'];
+const cmpN=v=>{const t=String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ');if(!t)return '';const k=nzM(t),l=CMP_L.find(x=>nzM(x)===k);return l||t.charAt(0).toUpperCase()+t.slice(1)};
+const cmpSel=v=>{v=cmpN(v);const L=v&&!CMP_L.includes(v)?[...CMP_L,v].sort(_an):CMP_L;return `<option value=""${v?'':' selected'}>Nenhum</option>${L.map(x=>`<option value="${esc(x)}"${x===v?' selected':''}>${esc(x)}</option>`).join('')}<option value="__o">Outro…</option>`};
 const planCat=(it,e)=>it&&it.catK&&e?(e.catalogo||[]).find(x=>x.k===it.catK)||null:null;
 function planSrc(it,e){const s=it&&it.estoqueId?stById(it.estoqueId):null;if(s)return {s};const c=planCat(it,e);if(c){const cs=catEst(c);return cs?{s:cs,c}:{c}}return null}
-const planNome=(it,e)=>{const o=planSrc(it,e);return o?o.s?(isKit(o.s)?o.s.desc:i76L(o.s)):(o.c.desc||''):(it.desc||'')};
+const planNome=(it,e)=>{const o=planSrc(it,e);return (o?o.s?(isKit(o.s)?o.s.desc:i76L(o.s)):(o.c.desc||''):(it.desc||''))+(it&&it.comp?' · '+it.comp:'')};
 const planL2=(it,e)=>{const o=planSrc(it,e);if(!o)return '<span class="pe-so">Sem item do estoque</span>';if(o.s)return isKit(o.s)?`<span class="num">${esc(stCod(o.s))}</span>`:i75L(o.s);return `<span class="num">${esc([o.c.marca,o.c.ref].filter(Boolean).join(' · '))}</span>`};
 const planUn=(it,e)=>{const o=planSrc(it,e);return o?o.s?(isKit(o.s)?'kit':o.s.un||'un'):'un':(it.un||'')};
 const planPit=it=>JSON.stringify({desc:it.desc||'',tipo:it.tipo||'',sub:it.sub||'',espec:it.espec||'',un:it.un||'',estoqueId:it.estoqueId||'',catK:it.catK||''});
 /* item do plano no Editar equipamento: linha fechada (nome; codigo · marca · referencia; quantidade); tocar abre Qtd, Intervalo, Reprogramar e Remover */
 function planRow(it,aberto,eqIv){const P=esc(it.pid||uid());const e=eqById(planRow.eqId)||planRow.eqObj||null,o=planSrc(it,e),un=planUn(it,e);
   const peca=o?(o.s?esRow(o.s,{tag:'div',noEqv:true}):catLinha(o.c)):`<div class="pe-sob"><span>Sem item do estoque</span><button type="button" class="btn sm" data-pesc>Escolher</button></div><div class="pe-esc" hidden></div>`;
-  return `<div class="tr-i pe2${aberto?' op':''}" data-pid="${P}" data-est="${esc(o&&o.s?o.s.id:it.estoqueId||'')}" data-catk="${esc(it.catK||'')}" data-nm="${esc(String(it.desc||'').trim().toLowerCase())}" data-un="${esc(un)}" data-pit="${esc(planPit(it))}"><div class="tr-h" data-trh role="button" tabindex="0" aria-expanded="${!!aberto}"><div class="main"><b data-pn>${esc(planNome(it,e)||'Item')}</b><div class="s" data-pc>${planL2(it,e)}</div></div><span class="pe-q num" data-pq>${it.qtd!==''&&it.qtd!=null?nf(it.qtd,2)+' '+esc(un):''}</span>${I.chev}</div>
+  return `<div class="tr-i pe2${aberto?' op':''}" data-pid="${P}" data-est="${esc(o&&o.s?o.s.id:it.estoqueId||'')}" data-catk="${esc(it.catK||'')}" data-cmp="${esc(cmpN(it.comp))}" data-nm="${esc(String(it.desc||'').trim().toLowerCase())}" data-un="${esc(un)}" data-pit="${esc(planPit(it))}"><div class="tr-h" data-trh role="button" tabindex="0" aria-expanded="${!!aberto}"><div class="main"><b data-pn data-pnb="${esc(planNome({...it,comp:''},e)||'Item')}">${esc(planNome(it,e)||'Item')}</b><div class="s" data-pc>${planL2(it,e)}</div></div><span class="pe-q num" data-pq>${it.qtd!==''&&it.qtd!=null?nf(it.qtd,2)+' '+esc(un):''}</span>${I.chev}</div>
   <div class="tr-b pe-b"${aberto?'':' hidden'}>
   <div class="w pe-pc">${peca}</div>
   <label class="f">Qtd${un?` (${esc(un)})`:''}<input data-p="qtd" type="number" step="0.1" inputmode="decimal" value="${esc(it.qtd??'')}"></label>
+  <div class="f pe-cpw">Compartimento<select data-pcs aria-label="Compartimento">${cmpSel(it.comp)}</select><input data-pco placeholder="Qual compartimento?" hidden aria-label="Outro compartimento"><input type="hidden" data-p="comp" value="${esc(cmpN(it.comp))}"><div class="pe-cpe" hidden></div></div>
   ${(()=>{/* item 63R: Reprogramar ao lado do Intervalo (item ja gravado no plano, qualquer cor; grava so ao Salvar) */
     const e0=eqById(planRow.eqId),i0=e0&&(e0.itens||[]).find(x=>x.pid===it.pid),st=i0&&!i0.virt&&!semLeit(e0)&&itemStatus(e0,i0),ok=podeEscrever()&&!ehMec()&&st&&['ok','warn','bad'].includes(st.cls),h=e0&&(Number(e0.horimetro)||0);
     return `<div class="f w pe-iv${ok?' pe-ivr':''}">${ivSelect(it.ivSel??'',eqIv,'data-piv')}${ok?`<button type="button" class="btn sm pe-rpb" data-perp aria-expanded="false">Reprogramar</button>`:''}</div>${ok?`<div class="w pe-rp" hidden><div class="pe-rpi">${st.cls==='bad'?'Venceu em':'Proxima'} <b class="num">${nf(st.prox)} h</b> · horimetro <b class="num">${hmTxt(e0)} h</b></div><label class="f">Nova proxima (h)<input type="number" step="0.1" inputmode="decimal" data-perv placeholder="Maior que ${nf(h,2)}"></label><div class="f">Motivo${rpMotHTML('pe'+P)}</div><label class="f">Responsavel<input data-perr placeholder="Mecanico ou oficina"></label></div>`:''}`})()}
   <button type="button" class="btn danger w" data-rm>Remover do plano</button></div></div>`;
 }
+/* ---------- item 100: Importar plano de preventiva por planilha (+ › Ajustes do app › Dados › Importar plano; so admin) ----------
+   Colunas: TAG; Compartimento; Codigo; Descricao; Marca; Qtd; Unidade; Intervalo; Equivalente de. Conferencia linha a linha antes de salvar:
+   verde = ja no estoque (so liga ao plano) ou ja no plano igual; amarelo = cadastra no estoque, muda linha do plano (Manter/Trocar), liga pela descricao (Escolher);
+   vermelho = nao entra. Guarda o que criou/mudou (config/importPlano) para "Criar kits sugeridos" e "Desfazer importacao". */
+const IPL={d:null};
+const iplAdm=()=>(EU()||{}).papel==='admin'&&!S.osComo;
+const iplNum=v=>{if(typeof v==='number')return v;let s=String(v??'').trim().replace(/\s/g,'');if(!s)return NaN;if(/,\d+$/.test(s))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)};
+const iplIv=v=>{const t=String(v??'').trim();if(!t)return null;if(nzB(t)==='sobavaliacao')return 'aval';const n=iplNum(t.replace(/\s*h(oras?)?$/i,''));return n>0?Math.round(n):null};
+const iplVisc=t=>{const n=_na(t);const m=n.match(/\b(\d{1,2})\s*W\s*-?\s*(\d{2,3})\b/);if(m)return m[1]+'W'+m[2];const s=n.match(/\bSAE\s*-?\s*(\d{2,3})\b/);return s?'SAE'+s[1]:''};
+const iplLub=x=>!isKit(x)&&(acOf(x)==='LUB'||['oleo','Fluido','Aditivo','Graxa'].includes(x.tipo));
+/* item do estoque pelo codigo (regra da busca: simbolos nao contam); prefere a mesma marca */
+function iplStCod(cod,marca){const k=nzB(cod);if(!k)return {s:null,L:[]};
+  const L=S.estoque.filter(x=>!isKit(x)&&[x.ref,x.codigo,x.alm,...(x.almAnt||[])].some(v=>v&&nzB(v)===k));
+  const m=marca?L.filter(x=>nzMarca(x.marca)===nzMarca(marca)):L;return {s:m[0]||null,L,outra:!m.length&&L.length?L[0]:null}}
+/* linha sem codigo (oleos e liquidos): pela descricao (viscosidade 15W40 / SAE-50; senao as palavras fora de OLEO/LIQUIDO e do que esta entre parenteses) */
+function iplStDesc(desc){const v=iplVisc(desc),L=S.estoque.filter(x=>iplLub(x)&&!x.inativo);
+  if(v)return L.filter(x=>iplVisc([x.desc,x.ref,x.codigo,x.descFab].join(' '))===v);
+  const tk=_na(String(desc).replace(/\(.*?\)/g,' ')).split(/[^A-Z0-9]+/).filter(w=>w.length>=2&&!['OLEO','LIQUIDO','FLUIDO','DE','DO','DA'].includes(w));
+  if(!tk.length)return [];return L.filter(x=>{const t=nzB([x.desc,x.ref,x.codigo,x.marca,x.descFab].join(' '));return tk.every(w=>t.includes(nzB(w)))})}
+/* tipo e categoria de um item novo pela descricao (e unidade) */
+function iplTipo(r){const d=_na(r.desc);if(/^(KIT\s+)?(ANEL|CORREIA|ORING|O-RING)/.test(d))return {cat:'MEC',tipo:'outro'};if(/FILTRO|ELEMENTO|RESPIRO/.test(d))return {cat:'FIL',tipo:'filtro'};
+  if(/ADITIVO/.test(d))return {cat:'LUB',tipo:'Aditivo'};if(/GRAXA/.test(d))return {cat:'LUB',tipo:'Graxa'};if(/OLEO/.test(d))return {cat:'LUB',tipo:'oleo'};if(/LIQUIDO|FLUIDO|ELC|ARREFEC/.test(d)||/^l$/i.test(r.un))return {cat:'LUB',tipo:'Fluido'};return {cat:'MEC',tipo:'outro'}}
+async function iplLer(fl){let aoa;if(/\.csv$/i.test(fl.name)||fl.type==='text/csv'){const t=(await fl.text()).replace(/^﻿/,''),l0=t.split('\n')[0],sep=(l0.match(/;/g)||[]).length>=(l0.match(/,/g)||[]).length?';':',';aoa=t.split(/\r?\n/).map(l=>l.split(sep).map(v=>v.replace(/^"|"$/g,'').trim()))}
+  else{if(!window.XLSX)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=ok;s.onerror=()=>no(new Error('xlsx'));document.head.appendChild(s)});
+    const wb=XLSX.read(await fl.arrayBuffer(),{type:'array',cellDates:false});aoa=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})}
+  return aoa}
+function iplAoa(aoa){const N=v=>nzB(v);const hi=aoa.findIndex(r=>r.some(v=>N(v)==='tag')&&r.some(v=>/^(codigo|descricao)$/.test(N(v))));
+  if(hi<0)return null;const H=aoa[hi].map(N),col=re=>H.findIndex(h=>re.test(h));
+  const c={tag:col(/^tag$/),comp:col(/^compart/),cod:col(/^(codigo|referencia|ref|cod)$/),desc:col(/^descri/),marca:col(/^marca/),qtd:col(/^(qtd|quantidade)$/),un:col(/^(unidade|un|und)$/),iv:col(/^intervalo/),eqv:col(/^equivalente/)};
+  const g=(r,k)=>c[k]>=0?String(r[c[k]]??'').trim():'';const out=[];
+  aoa.slice(hi+1).forEach((r,i)=>{if(!r.some(v=>String(v??'').trim()))return;
+    out.push({n:hi+i+2,tag:g(r,'tag').toUpperCase(),comp:cmpN(g(r,'comp')),cod:g(r,'cod').toUpperCase(),desc:g(r,'desc').toUpperCase(),marca:g(r,'marca'),qtdT:c.qtd>=0?r[c.qtd]:'',un:g(r,'un')||'un',ivT:c.iv>=0?r[c.iv]:'',eqv:g(r,'eqv').toUpperCase(),dec:'',pick:''})});
+  return out}
+/* conferencia: cor, mensagem e o que vai acontecer em cada linha (recalcula a cada escolha) */
+function iplConf(rows){const seen=new Set(),pega=new Map(),eqsF=[];/* pega: linhas do plano ja usadas por uma linha da planilha */
+  const parF=rows.filter(r=>r.eqv&&r.cod).map(r=>[nzB(r.cod),nzB(r.eqv)]);
+  const eqvF=(a,b)=>{a=nzB(a);b=nzB(b);return parF.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a))};
+  rows.forEach(r=>{r.cls='ok';r.msg='';r.acao='';r.st=null;r.troca=false;r.cad=false;r.q=null;r.iv=null;r.ant=null;r.eq=null;r.cand=null;r.depois=null;
+    const er=m=>{r.cls='er';r.msg=m;r.acao=''};
+    if(!r.tag)return er('Sem TAG');
+    const e=S.eqCtl.find(x=>nzB(x.codigo)===nzB(r.tag));if(!e)return er('TAG nao encontrada');if(ehImpl(e))return er('Implemento nao tem plano de preventiva');r.eq=e;
+    if(!r.cod&&!r.desc)return er('Sem codigo e sem descricao');
+    const k=[nzB(r.tag),r.cod?'c:'+nzB(r.cod):'d:'+nzB(r.desc),nzM(r.comp),r.eqv?'e':''].join('|');if(seen.has(k))return er('Linha repetida');seen.add(k);
+    /* equivalente: so cadastra (se preciso) e liga ao item indicado */
+    if(r.eqv&&String(r.qtdT??'').trim()===''&&String(r.ivT??'').trim()===''){
+      if(!r.cod)return er('Equivalente sem codigo');const o=iplStCod(r.cod,r.marca),a=iplStCod(r.eqv,'');
+      if(!a.s&&!rows.some(x=>x!==r&&!x.eqv&&nzB(x.cod)===nzB(r.eqv)))return er(`${r.eqv} nao esta no estoque nem na planilha`);
+      r.st=o.s;const ja=o.s&&a.s&&eqvGrupo(a.s).some(x=>x.id===o.s.id);
+      if(!o.s&&!r.marca)return er('Sem marca para cadastrar');
+      r.acao=ja?'nada':'eqv';r.cls=o.s?'ok':'av';r.msg=ja?`Ja e equivalente de ${r.eqv}`:(o.s?'':'Cadastra no estoque e ')+(o.s?'Liga':'liga')+` como equivalente de ${r.eqv}`;return}
+    const q=iplNum(r.qtdT),iv=iplIv(r.ivT);
+    if(!(q>0))return er(String(r.qtdT??'').trim()?'Qtd invalida':'Sem Qtd');
+    if(iv==null)return er(String(r.ivT??'').trim()?'Intervalo invalido':'Sem intervalo');
+    r.q=Math.round(q*100)/100;r.iv=iv;
+    /* item: pelo codigo; sem codigo pela descricao (Escolher quando nao acha exatamente um) */
+    let st=null,cad=false,outra=null;
+    if(r.cod){const o=iplStCod(r.cod,r.marca);st=o.s;outra=o.outra;if(!st){if(!r.marca)return er('Sem marca para cadastrar');cad=true}}
+    else{const L=iplStDesc(r.desc);r.cand=L;st=r.pick?stById(r.pick):L.length===1?L[0]:null;
+      if(!st){r.cls='av';r.acao='esc';r.msg=L.length?`${L.length} itens servem: escolha qual`:'Nao achei no estoque: escolha o item';return}}
+    r.st=st;r.cad=cad;
+    /* linha do plano: mesmo item e mesmo compartimento; linha sem compartimento serve uma vez; equivalente = troca de item */
+    const its=(e.itens||[]).filter(i=>!i.virt),us=pega.get(e.id)||new Set();pega.set(e.id,us);
+    const mesmo=i=>st?(i.estoqueId===st.id||itMatchSt(i,st)):[i.espec,itCodPl(i)].some(c=>c&&codeEq(c,r.cod));
+    const eqv=i=>!mesmo(i)&&((!!st&&itEqvSt(i,st))||(!!r.cod&&[i.espec,itCodPl(i)].some(c=>c&&eqvF(c,r.cod))));
+    const livre=i=>!us.has(i.pid),cOk=i=>nzM(i.comp)===nzM(r.comp),cSem=i=>!i.comp;
+    let a=its.find(i=>livre(i)&&mesmo(i)&&cOk(i))||its.find(i=>livre(i)&&mesmo(i)&&cSem(i)),troca=false;
+    if(!a){a=its.find(i=>livre(i)&&eqv(i)&&cOk(i))||its.find(i=>livre(i)&&eqv(i)&&cSem(i));troca=!!a}
+    if(a){us.add(a.pid);r.ant=a;const ivA=a.ivSel===''||a.ivSel==null?'':a.ivSel;
+      const L=[];if(troca)L.push(`${itNome0(a)} → ${st?st.desc:r.desc}`);if(Number(a.qtd)!==r.q)L.push(`Qtd ${nf(a.qtd,2)} → ${nf(r.q,2)}`);
+      if(String(ivA)!==String(iv))L.push(`Intervalo ${ivA==='aval'?'Sob avaliacao':ivA===''?'do equipamento':nf(ivA)+' h'} → ${iv==='aval'?'Sob avaliacao':nf(iv)+' h'}`);
+      if(nzM(a.comp)!==nzM(r.comp))L.push(`Compartimento ${a.comp||'nenhum'} → ${r.comp||'nenhum'}`);
+      if(!L.length&&!cad){r.acao='nada';r.cls='ok';r.msg='Ja esta no plano igual';return}
+      if(!L.length){r.acao='trocar';r.troca=true;r.cls='av';r.msg='Sem cadastro: cadastra no estoque e liga a linha que ja esta no plano';return}
+      r.depois=L;r.troca=troca;r.cls='av';r.acao=r.dec==='t'?'trocar':r.dec==='m'?'nada':'decidir';r.msg='Ja esta no plano: '+L.join(' · ');if(cad)r.msg='Cadastra no estoque. '+r.msg;return}
+    r.acao='novo';if(cad){r.cls='av';r.msg=outra?`Cadastra no estoque (${r.cod} ja existe com a marca ${outra.marca||'sem marca'})`:'Sem cadastro: cadastra no estoque e liga ao plano'}
+    else if(!r.cod){r.cls='av';r.msg=`Liga a ${st.desc}${st.marca?' · '+st.marca:''}`}else{r.cls='ok';r.msg='Ja no estoque: liga ao plano'}});
+  return rows}
+function iplAbrir(){nav('ipl',()=>iplAbrir());if(!iplAdm()){NAV.pop();toast('So o administrador importa plano.');return}
+  openSheet({title:'Importar plano',sub:'Plano de preventiva por planilha',
+    body:`<button type="button" class="btn pri block" id="ipl-esc">Escolher planilha</button><p class="note" style="margin:8px 0 0">xlsx ou csv: TAG, Compartimento, Codigo, Descricao, Marca, Qtd, Unidade, Intervalo, Equivalente de.</p>${IPL.d?`<button type="button" class="btn block" id="ipl-cont" style="margin-top:10px">Continuar a conferencia (${esc(IPL.d.arq)})</button>`:''}<div id="ipl-ult"></div>`,
+    mount:async sh=>{sh.querySelector('#ipl-esc').onclick=()=>iplArq();const ct=sh.querySelector('#ipl-cont');if(ct)ct.onclick=()=>iplTela();
+      let u=null;try{const d=await S.db.doc('config/importPlano').get();u=d.exists&&d.data()?d.data().ult:null}catch(x){}
+      const bx=sh.querySelector('#ipl-ult');if(!bx||!u)return;const R=u.res||{};
+      const ks=(u.kitSug||[]).filter(k=>!(u.kits||[]).some(x=>x.nome===k.nome));
+      bx.innerHTML=`<div class="lbl" style="margin-top:18px">Ultima importacao</div><div class="spec"><div class="r"><span>Planilha</span><b>${esc(u.arq||'')}</b></div><div class="r"><span>Data</span><b>${fdate(String(u.data||'').slice(0,10))}</b></div><div class="r"><span>Equipamento</span><b>${esc((u.tags||[]).join(', '))}</b></div><div class="r"><span>Linhas do plano</span><b>${nf(R.novos||0)} novas · ${nf(R.trocou||0)} mudadas</b></div><div class="r"><span>Itens cadastrados</span><b>${nf((u.itens||[]).length)}</b></div><div class="r"><span>Kits criados</span><b>${nf((u.kits||[]).length)}</b></div>${u.desfeito?`<div class="r"><span>Situacao</span><b>Desfeita em ${fdate(String(u.desfeito).slice(0,10))}</b></div>`:''}</div>
+        ${!u.desfeito&&ks.length?`<div class="lbl" style="margin-top:14px">Kits sugeridos</div><div class="ipl-ks">${ks.map(k=>`<div class="ipl-k"><b>${esc(k.nome)}</b><span>${k.comps.length} itens</span></div>`).join('')}</div><button type="button" class="btn pri block" id="ipl-kits" style="margin-top:8px">Criar kits sugeridos</button>`:''}
+        ${!u.desfeito?`<button type="button" class="btn danger block" id="ipl-dz" style="margin-top:12px">Desfazer importacao</button>`:''}<div id="ipl-ask"></div>`;
+      const kb=bx.querySelector('#ipl-kits');if(kb)kb.onclick=async()=>{kb.disabled=true;await iplKits(u);kb.disabled=false;iplAbrir()};
+      const db=bx.querySelector('#ipl-dz');if(db)db.onclick=()=>askConfirm(bx.querySelector('#ipl-ask'),'Desfazer',`Desfazer a importacao de ${esc(u.arq||'')}? Voltam as linhas do plano como estavam, saem as linhas novas, as equivalencias ligadas e os itens e kits criados que ainda nao foram usados.`,async()=>{bx.querySelector('#ipl-ask').innerHTML='';await iplDesfaz(u);iplAbrir()})}})}
+function iplArq(){const inp=document.createElement('input');inp.type='file';inp.accept='.xlsx,.xls,.csv,text/csv';
+  inp.onchange=async()=>{const fl=inp.files&&inp.files[0];if(!fl)return;toast('Lendo a planilha…');
+    try{const rows=iplAoa(await iplLer(fl));if(!rows){toast('Nao achei os titulos das colunas (TAG, Codigo ou Descricao).');return}if(!rows.length){toast('A planilha nao tem linhas.');return}
+      IPL.d={arq:fl.name,rows};iplTela()}
+    catch(e){console.error(e);toast(e&&e.message==='xlsx'?'Para ler .xlsx precisa de internet na primeira vez. Ou salve como .csv.':'Nao foi possivel ler a planilha.')}};
+  inp.click()}
+function iplTela(){nav('ipl:c',()=>iplTela());const D=IPL.d;if(!D){goBack();return}
+  let abertaEsc=-1;
+  const linha=(r,i)=>{const qv=r.q!=null?`${nf(r.q,2)} ${esc(r.un)} · ${r.iv==='aval'?'Sob avaliacao':nf(r.iv)+' h'}`:'';
+    const nm=r.cod?`<b class="num">${esc(r.cod)}</b>`:`<b>${esc(r.desc)}</b>`;
+    const sub=[r.cod?r.desc:'',r.comp].filter(Boolean).join(' · ');
+    const dec=r.depois&&r.depois.length?`<div class="ipl-dc" role="group" aria-label="Manter ou trocar"><button type="button" data-idec="m" aria-pressed="${r.dec==='m'}">Manter</button><button type="button" data-idec="t" aria-pressed="${r.dec==='t'}">Trocar</button></div>`:'';
+    const esq=r.cand!=null&&!r.cod?`<button type="button" class="btn sm" data-iesc>${r.pick?'Trocar item':'Escolher'}</button>${abertaEsc===i?`<div class="ipl-eb"><div class="search">${I.search}<input type="search" data-iescq placeholder="Codigo ou nome" autocomplete="off" aria-label="Escolher item do estoque"></div><div class="sug ipl-er">${(r.cand||[]).map(x=>esRow(x,{attr:`data-ipk="${esc(x.id)}"`})).join('')}</div></div>`:''}`:'';
+    return `<div class="ipl-r ${r.cls==='er'?'er':r.cls==='av'?'av':'ok'}" data-ir="${i}"><div class="ipl-h">${nm}<span class="ipl-q num">${qv}</span></div>${sub?`<div class="ipl-s">${esc(sub)}</div>`:''}<div class="ipl-m">${esc(r.msg)}</div>${dec}${esq}</div>`};
+  const resumo=()=>{const n={ok:0,av:0,er:0};D.rows.forEach(r=>n[r.cls]++);const dz=D.rows.filter(r=>r.acao==='decidir'||r.acao==='esc').length;
+    return `<div class="cpl-sm"><span class="cbx-tag">${D.rows.length} linha${D.rows.length===1?'':'s'}</span>${n.ok?`<span class="cbx-tag ipl-tg">${n.ok} verde${n.ok===1?'':'s'}</span>`:''}${n.av?`<span class="cbx-tag am">${n.av} amarela${n.av===1?'':'s'}</span>`:''}${n.er?`<span class="cbx-tag pq">${n.er} vermelha${n.er===1?'':'s'} · nao entra${n.er===1?'':'m'}</span>`:''}${dz?`<span class="cbx-tag am">${dz} a decidir</span>`:''}</div>`};
+  const lista=()=>{const tags=[...new Set(D.rows.map(r=>r.tag||'—'))];return tags.map(t=>`<div class="ipl-tg-h">${esc(t)}</div>${D.rows.map((r,i)=>[r,i]).filter(([r])=>(r.tag||'—')===t).map(([r,i])=>linha(r,i)).join('')}`).join('')};
+  openSheet({title:'Conferir plano',sub:esc(D.arq),
+    body:`<form id="ipl-f"><div id="ipl-sm"></div><div id="ipl-ask"></div><div id="ipl-rows"></div></form>`,
+    foot:`<button class="btn pri" form="ipl-f">Importar</button>`,
+    mount:sh=>{const box=sh.querySelector('#ipl-rows'),bd=sh.querySelector('.sh-body');
+      const desenha=()=>{const y=bd?bd.scrollTop:0;iplConf(D.rows);sh.querySelector('#ipl-sm').innerHTML=resumo();box.innerHTML=lista();liga();if(bd)bd.scrollTop=y};
+      const liga=()=>{box.querySelectorAll('[data-ir]').forEach(el=>{const i=Number(el.dataset.ir),r=D.rows[i];
+        el.querySelectorAll('[data-idec]').forEach(b=>b.onclick=()=>{r.dec=b.dataset.idec;desenha()});
+        const eb=el.querySelector('[data-iesc]');if(eb)eb.onclick=()=>{abertaEsc=abertaEsc===i?-1:i;desenha();const q=box.querySelector(`[data-ir="${i}"] [data-iescq]`);if(q)setTimeout(()=>q.focus({preventScroll:true}),0)};
+        const q=el.querySelector('[data-iescq]');if(q){const rs=el.querySelector('.ipl-er');const pinta=L=>{rs.innerHTML=L.map(x=>esRow(x,{attr:`data-ipk="${esc(x.id)}"`})).join('')||'<div class="eqs-v">Nada encontrado.</div>';rs.querySelectorAll('[data-ipk]').forEach(b=>b.onclick=()=>{r.pick=b.dataset.ipk;abertaEsc=-1;desenha()})};
+          pinta(r.cand||[]);q.oninput=()=>{const t=q.value;if(!nzB(t)){pinta(r.cand||[]);return}pinta(S.estoque.filter(x=>!isKit(x)).map(x=>[bScSt(x,t),x]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||byCode(a[1],b[1])).slice(0,8).map(a=>a[1]))}}})};
+      desenha();
+      sh.querySelector('#ipl-f').onsubmit=ev=>{ev.preventDefault();iplConf(D.rows);const vai=D.rows.filter(r=>['novo','trocar','eqv'].includes(r.acao)||(r.cad&&r.acao!=='decidir'));
+        const dz=D.rows.filter(r=>r.acao==='decidir'||r.acao==='esc').length,a=sh.querySelector('#ipl-ask');
+        if(!vai.length){toast(dz?'Escolha nas linhas amarelas antes de importar.':'Nada para importar: tudo ja esta no plano.');return}
+        const go=async()=>{a.innerHTML='';const hb=sh.querySelector('.hd-pri');if(hb)hb.disabled=true;const ok=await iplImporta(D);if(hb)hb.disabled=false;if(ok){IPL.d=null;NAV.pop();NAV.pop();iplAbrir()}};
+        askConfirm(a,'Importar',`${vai.length} linha${vai.length===1?'':'s'} entra${vai.length===1?'':'m'} no plano/estoque.${dz?` ${dz} amarela${dz===1?'':'s'} sem escolha fica${dz===1?'':'m'} de fora.`:''} Importar?`,go)}}})}
+/* grava: itens novos no estoque, linhas do plano, equivalencias; guarda o que fez (desfazer e kits sugeridos) */
+async function iplImporta(D){const rows=iplConf(D.rows),eu=EU()||{};const rec={id:'i'+Date.now().toString(36),data:new Date().toISOString(),arq:D.arq,por:eu.nome||'',itens:[],eqs:{},eqv:[],kits:[],kitSug:[],tags:[],res:{novos:0,trocou:0}};
+  try{
+    /* 1) cadastro dos itens sem cadastro (um por codigo + marca) */
+    const novoSt=new Map();
+    for(const r of rows){if(!r.cad||r.cls==='er'||r.acao==='decidir'||!r.cod)continue;const k=nzB(r.cod)+'|'+nzMarca(r.marca);if(novoSt.has(k)){r.st=novoSt.get(k);continue}
+      const t=iplTipo(r),body={cat:t.cat,codigo:'',ref:r.cod,desc:r.desc||r.cod,descFab:'',marca:r.marca,aplic:'',encaixe:[],tipo:t.tipo,sub:'',un:/^l$/i.test(r.un)?'L':r.un||'un',local:'',qtd:0,minimo:0,fotos:[],exemplo:false};
+      const ref=S.db.collection('estoque').doc();await ref.set(body);const st={...body,id:ref.id};novoSt.set(k,st);r.st=st;rec.itens.push(ref.id);
+      if(!S.estoque.some(x=>x.id===ref.id))S.estoque.push(st)}
+    /* 2) linhas do plano por equipamento */
+    const porEq=new Map();rows.forEach(r=>{if(r.eq&&['novo','trocar'].includes(r.acao)&&r.st){if(!porEq.has(r.eq.id))porEq.set(r.eq.id,[]);porEq.get(r.eq.id).push(r)}});
+    for(const [eid,L] of porEq){const e=eqById(eid);if(!e)continue;const itens=(e.itens||[]).map(i=>({...i})),reg={novos:[],antes:[]};
+      L.forEach(r=>{const st=r.st,base={desc:st.desc,espec:stCod(st),un:isKit(st)?'kit':st.un||'un',tipo:isKit(st)?'kit':st.tipo||'filtro',estoqueId:st.id};
+        if(r.acao==='novo'){const pid=novoPid();itens.push({pid,...base,sub:'',qtd:r.q,ivSel:r.iv,ivDef:true,intervalo:'',ultimaH:'',ultimaData:'',proxH:ivProx(r.iv,0,''),...(r.comp?{comp:r.comp}:{})});reg.novos.push(pid);rec.res.novos++}
+        else{const j=itens.findIndex(i=>i.pid===r.ant.pid);if(j<0)return;const o=itens[j];reg.antes.push(JSON.parse(JSON.stringify(o)));
+          const n={...o,...(r.troca?{...base,catK:''}:{}),qtd:r.q};if(!n.catK)delete n.catK;if(String(o.ivSel??'')!==String(r.iv)){n.ivSel=r.iv;n.ivDef=true;n.reprog='';n.proxH=ivProx(r.iv,Number(o.ultimaH)||0,'')}
+          if(r.comp)n.comp=r.comp;else delete n.comp;itens[j]=n;rec.res.trocou++}});
+      await S.db.doc('equipamentos/'+eid).update({itens});e.itens=itens;rec.eqs[eid]=reg;rec.tags.push(e.codigo)}
+    /* 3) equivalencias da coluna "Equivalente de" */
+    const pares=rows.filter(r=>r.acao==='eqv'&&r.cod);if(pares.length){const L=[...(S.equiv||[])];
+      pares.forEach(r=>{const k=eqvKey(r.eqv,r.cod);if(L.some(x=>eqvKey(x.a,x.b)===k))return;L.push({a:r.eqv,b:r.cod,desc:r.desc||'',equipId:r.eq?r.eq.id:'',status:'eq',data:today()});rec.eqv.push(k);
+});
+      /* equivalente sem cadastro: cadastra tambem */
+      for(const r of pares){if(r.st||!r.marca)continue;const k2=nzB(r.cod)+'|'+nzMarca(r.marca);if(novoSt.has(k2))continue;const t=iplTipo(r),body={cat:t.cat,codigo:'',ref:r.cod,desc:r.desc||r.cod,descFab:'',marca:r.marca,aplic:'',encaixe:[],tipo:t.tipo,sub:'',un:'un',local:'',qtd:0,minimo:0,fotos:[],exemplo:false};
+        const ref=S.db.collection('estoque').doc();await ref.set(body);novoSt.set(k2,{...body,id:ref.id});rec.itens.push(ref.id);if(!S.estoque.some(x=>x.id===ref.id))S.estoque.push({...body,id:ref.id})}
+      if(rec.eqv.length){await S.db.doc('config/equivalencias').set({pares:L});S.equiv=L}}
+    /* 4) kits sugeridos: um por intervalo em horas, so pecas (sem L e sem Sob avaliacao), por tipo + modelo do equipamento */
+    const G=new Map();rows.forEach(r=>{if(r.cls==='er'||!r.eq||!r.st||isKit(r.st)||r.acao==='eqv'||r.acao==='decidir'||r.acao==='esc'||r.iv==='aval'||/^l$/i.test(r.un)||!(r.q>0))return;
+      const e=r.eq,nome=kitSugNome(eqSig(e),e.modelo,r.iv+'H'),k=nome;if(!G.has(k))G.set(k,{nome,kTipo:eqSig(e),kMarca:e.marca||'',kModelo:e.modelo||'',kRot:r.iv+'H',comps:[]});
+      const g=G.get(k),c=g.comps.find(x=>x.id===r.st.id);if(c)c.qtd=Math.round((c.qtd+r.q)*100)/100;else g.comps.push({id:r.st.id,qtd:r.q})});
+    rec.kitSug=[...G.values()].filter(g=>g.comps.length>=2).sort((a,b)=>parseInt(a.kRot)-parseInt(b.kRot));
+    await S.db.doc('config/importPlano').set({ult:rec});
+    toast(`Plano importado: ${rec.res.novos} nova${rec.res.novos===1?'':'s'}, ${rec.res.trocou} mudada${rec.res.trocou===1?'':'s'}, ${rec.itens.length} cadastrado${rec.itens.length===1?'':'s'}`);return true}
+  catch(err){console.error(err);/* o que ja foi gravado fica registrado para o Desfazer */
+    try{if(rec.itens.length||Object.keys(rec.eqs).length)await S.db.doc('config/importPlano').set({ult:{...rec,parcial:true}})}catch(x){}
+    toast('Nao foi possivel concluir a importacao. Use Desfazer importacao para voltar o que entrou.');return false}}
+async function iplKits(u){const cria=[],ja=[];
+  for(const k of (u.kitSug||[])){if((u.kits||[]).some(x=>x.nome===k.nome))continue;
+    if(S.estoque.some(x=>nzM(x.codigo)===nzM(k.nome))){ja.push(k.nome);continue}
+    const comps=k.comps.filter(c=>stById(c.id));if(comps.length<2)continue;
+    const body={kit:true,tipo:'kit',codigo:k.nome,desc:k.nome,kTipo:k.kTipo,kMarca:k.kMarca,kModelo:k.kModelo,kRot:k.kRot,kIv:'',qtd:0,minimo:0,un:'kit',comps,encaixe:[],fotos:[]};
+    const ref=S.db.collection('estoque').doc();if(await safe(()=>ref.set(body))){cria.push({id:ref.id,nome:k.nome})}}
+  const kits=[...(u.kits||[]),...cria];u.kits=kits;try{await S.db.doc('config/importPlano').set({ult:u})}catch(x){}
+  toast(`${cria.length} kit${cria.length===1?'':'s'} criado${cria.length===1?'':'s'}${ja.length?` · ja existe: ${ja.join(', ')}`:''}`)}
+async function iplDesfaz(u){let fica=0;
+  try{
+    /* plano: tira as linhas novas e volta as mudadas (a ultima troca registrada depois continua) */
+    for(const [eid,reg] of Object.entries(u.eqs||{})){const e=eqById(eid)||S.equipsAll.find(x=>x.id===eid);if(!e)continue;const novos=new Set(reg.novos||[]);
+      const itens=(e.itens||[]).filter(i=>!novos.has(i.pid)).map(i=>{const a=(reg.antes||[]).find(x=>x.pid===i.pid);if(!a)return i;
+        const mesmaTroca=String(a.ultimaH??'')===String(i.ultimaH??'')&&String(a.ultimaData||'')===String(i.ultimaData||'');return mesmaTroca?a:{...a,ultimaH:i.ultimaH,ultimaData:i.ultimaData,proxH:i.proxH}});
+      await S.db.doc('equipamentos/'+eid).update({itens});e.itens=itens}
+    /* equivalencias ligadas pela importacao */
+    if((u.eqv||[]).length){const L=(S.equiv||[]).filter(x=>!u.eqv.includes(eqvKey(x.a,x.b)));await S.db.doc('config/equivalencias').set({pares:L});S.equiv=L}
+    /* kits criados (so os nao montados) e itens cadastrados (so os sem uso) */
+    for(const k of (u.kits||[])){const s=stById(k.id);if(!s)continue;if(kitMont(s)>0){fica++;continue}await S.db.doc('estoque/'+k.id).delete()}
+    const kitsF=new Set((u.kits||[]).map(k=>k.id));
+    for(const id of (u.itens||[])){const s=stById(id);if(!s)continue;let usado=(Number(s.qtd)||0)!==0||S.trocas.some(t=>(t.itens||[]).some(i=>i.estoqueId===id))
+        ||S.equipsAll.some(e=>(e.itens||[]).some(i=>i.estoqueId===id))||S.estoqueAll.some(k=>isKit(k)&&!kitsF.has(k.id)&&stById(k.id)&&(k.comps||[]).some(c=>c.id===id));
+      if(!usado){try{const q=await S.db.collection('movs').where('estoqueId','==',id).get();if(q.size)usado=true}catch(x){}}
+      if(usado){fica++;continue}await S.db.doc('estoque/'+id).delete()}
+    await S.db.doc('config/importPlano').set({ult:{...u,desfeito:new Date().toISOString(),ficou:fica}});
+    toast(fica?`Importacao desfeita · ${fica} item${fica===1?'':'s'} ja usado${fica===1?'':'s'} ficou no estoque`:'Importacao desfeita');return true}
+  catch(err){console.error(err);toast('Nao foi possivel desfazer tudo. Tente de novo.');return false}}
 function formEq(id,mais){
   planRow.eqId=id||'';planRow.eqObj=null;
   nav('fe:'+(id||'novo'),()=>formEq(id,mais));
@@ -5918,7 +6120,15 @@ function formEq(id,mais){
     plan.addEventListener('click',ev=>{const h=ev.target.closest('[data-trh]');if(!h)return;const r=h.closest('.tr-i'),b=r.querySelector('.tr-b'),o=b.hidden;b.hidden=!o;r.classList.toggle('op',o);h.setAttribute('aria-expanded',o)});
     plan.addEventListener('keydown',ev=>{const h=ev.target.closest&&ev.target.closest('[data-trh]');if(h&&ev.target===h&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();h.click()}});
     plan.addEventListener('input',ev=>{const r=ev.target.closest('.pe2');if(r)head(r)});plan.addEventListener('change',ev=>{const r=ev.target.closest('.pe2');if(r)head(r)});
-    const bind=()=>plan.querySelectorAll('.pe2').forEach(p=>{p.querySelector('[data-rm]').onclick=()=>{p.remove();toast('Removido do plano · confirme ao salvar')};
+    /* item 100: chave da linha (mesmo item) e conferencia de repetido (mesmo item + mesmo compartimento) na hora */
+    const pkey=r=>r.dataset.est?'s:'+r.dataset.est:r.dataset.catk?'c:'+r.dataset.catk:'n:'+(r.dataset.nm||'');
+    const pDup=r=>[...plan.querySelectorAll('.pe2')].find(x=>x!==r&&pkey(x)===pkey(r)&&nzM(x.dataset.cmp)===nzM(r.dataset.cmp));
+    const pCmpChk=()=>{let bad=null;plan.querySelectorAll('.pe2').forEach(r=>{const er=r.querySelector('.pe-cpe');if(!er)return;const d=pDup(r);er.hidden=!d;er.textContent=d?(r.dataset.cmp?`Ja esta no plano no compartimento ${r.dataset.cmp}.`:'Ja esta no plano sem compartimento. Escolha o compartimento.'):'';if(d&&!bad)bad=r});return bad};
+    const bind=()=>plan.querySelectorAll('.pe2').forEach(p=>{p.querySelector('[data-rm]').onclick=()=>{p.remove();pCmpChk();toast('Removido do plano · confirme ao salvar')};
+      {const cs=p.querySelector('[data-pcs]'),co=p.querySelector('[data-pco]'),ch=p.querySelector('[data-p="comp"]');
+        if(cs&&!cs.onchange){const put=v=>{v=cmpN(v);ch.value=v;p.dataset.cmp=v;const n=p.querySelector('[data-pn]');if(n)n.textContent=(n.dataset.pnb||'')+(v?' · '+v:'');pCmpChk()};
+          cs.onchange=()=>{if(cs.value==='__o'){co.hidden=false;co.value='';setTimeout(()=>co.focus({preventScroll:true}),0);put('');return}co.hidden=true;put(cs.value)};
+          co.oninput=()=>put(co.value)}}
       {const rb=p.querySelector('[data-perp]');if(rb&&!rb.onclick){const bx=p.querySelector('.pe-rp');bindRpMot(bx);rb.onclick=()=>{const o=bx.hidden;bx.hidden=!o;rb.setAttribute('aria-expanded',o);if(o)setTimeout(()=>bx.querySelector('[data-perv]').focus({preventScroll:true}),0)}}}
       /* item 94: item antigo sem origem: Escolher abre a mesma busca (estoque + catalogo deste equipamento) dentro da linha */
       const es=p.querySelector('[data-pesc]');if(es&&!es.onclick)es.onclick=()=>{const bx=p.querySelector('.pe-esc');if(!bx.hidden){bx.hidden=true;bx.innerHTML='';return}
@@ -5929,8 +6139,8 @@ function formEq(id,mais){
     const itDeSt=st=>({desc:st.desc,espec:stCod(st),un:isKit(st)?'kit':st.un||'un',tipo:isKit(st)?'kit':st.tipo||'filtro',estoqueId:st.id,catK:''});
     const itDeCat=c=>({desc:c.desc||'',espec:c.ref||'',un:'un',tipo:'outro',estoqueId:'',catK:c.k});
     const ligaRow=(p,st,c)=>{const pit=JSON.parse(p.dataset.pit||'{}'),qv=p.querySelector('[data-p="qtd"]').value,iv=p.querySelector('[data-piv]');
-      const nv={...pit,...(st?itDeSt(st):itDeCat(c)),sub:'',pid:p.dataset.pid,qtd:qv===''?'':Number(qv),ivSel:iv?ivVal(iv.value):''};
-      p.insertAdjacentHTML('afterend',planRow(nv,true,e.intervaloPrev));const n=p.nextElementSibling;p.remove();bind();head(n);toast('Item ligado · confirme ao salvar')};
+      const nv={...pit,...(st?itDeSt(st):itDeCat(c)),sub:'',pid:p.dataset.pid,qtd:qv===''?'':Number(qv),ivSel:iv?ivVal(iv.value):'',comp:(p.querySelector('[data-p="comp"]')||{}).value||''};
+      p.insertAdjacentHTML('afterend',planRow(nv,true,e.intervaloPrev));const n=p.nextElementSibling;p.remove();bind();head(n);pCmpChk();toast('Item ligado · confirme ao salvar')};
     /* busca do Adicionar e do Escolher: itens do estoque e, num grupo "Catalogo <TAG>", as pecas do catalogo deste equipamento que nao estao no estoque */
     const catFora=()=>(id?catDe(eqById(id)):[]).filter(c=>!catEst(c)&&!catSt(c));
     const sugere=(txt,box,pega)=>{const k=nzB(txt);if(!k){box.innerHTML='';return}
@@ -5949,10 +6159,13 @@ function formEq(id,mais){
         l.forEach(({c,s:x})=>{if(temSt(x.id))return;addRow({...itDeSt(x),qtd:Number(c.qtd)||1});n++});
         toast(n?`${n} ${n===1?'item do kit adicionado':'itens do kit adicionados'}`:'Os itens do kit ja estao no plano');return}
       const ja=temSt(st.id);
-      if(ja){ja.scrollIntoView({block:'center',behavior:'smooth'});toast(`${st.desc} ja esta no plano`);return}
+      if(ja){const L=[...plan.querySelectorAll('.pe2')].filter(r=>r.dataset.est===st.id),sem=L.find(r=>!r.dataset.cmp);/* item 100: outra linha so em outro compartimento */
+        if(sem){sem.scrollIntoView({block:'center',behavior:'smooth'});toast(`${st.desc} ja esta no plano. Para outro compartimento, escolha antes o compartimento desta linha.`);return}
+        const l=addRow({...itDeSt(st),qtd:1},true);pCmpChk();toast(`${st.desc} adicionado · escolha o compartimento`);const c=l.querySelector('[data-pcs]');if(c)setTimeout(()=>c.focus({preventScroll:true}),0);return}
       addRow({...itDeSt(st),qtd:1});toast(`${st.desc} adicionado`)};
-    const addCat=c=>{const ja=[...plan.querySelectorAll('.pe2')].find(r=>r.dataset.catk===c.k);
-      if(ja){ja.scrollIntoView({block:'center',behavior:'smooth'});toast(`${c.desc} ja esta no plano`);return}
+    const addCat=c=>{const ja=[...plan.querySelectorAll('.pe2')].find(r=>r.dataset.catk===c.k&&!r.dataset.cmp);
+      if(ja){ja.scrollIntoView({block:'center',behavior:'smooth'});toast(`${c.desc} ja esta no plano. Para outro compartimento, escolha antes o compartimento desta linha.`);return}
+      if([...plan.querySelectorAll('.pe2')].some(r=>r.dataset.catk===c.k)){addRow({...itDeCat(c),qtd:1},true);pCmpChk();toast(`${c.desc} adicionado · escolha o compartimento`);return}
       addRow({...itDeCat(c),qtd:1});toast(`${c.desc} adicionado`)};
     const pq=sh.querySelector('#p-q'),pqh=sh.querySelector('#p-qh');
     pq.oninput=()=>sugere(pq.value,pqh,(st,c)=>{pq.value='';pqh.innerHTML='';st?addSt(st):addCat(c)});
@@ -5963,10 +6176,10 @@ function formEq(id,mais){
       const src=S.eqCtl.filter(x=>x.id!==curId&&(x.itens||[]).length).sort((a,b)=>((me&&mm(b)===me)-(me&&mm(a)===me))||byCode(a,b));
       if(!src.length){toast('Nenhum outro equipamento tem plano cadastrado.');return}
       cb.innerHTML=`<label class="f" style="margin-top:10px">Copiar o plano de<select id="p-src"><option value="">Escolha o equipamento…</option>${src.map(x=>`<option value="${esc(x.id)}">${esc(x.codigo)} · ${esc([x.marca,x.modelo].filter(Boolean).join(' ')||x.tipo)}${me&&mm(x)===me?' (mesmo modelo)':''} · ${x.itens.length} itens</option>`).join('')}</select></label>`;
-      cb.querySelector('#p-src').onchange=ev=>{const o=eqById(ev.target.value);if(!o)return;const have=[...plan.querySelectorAll('.pe2')].map(r=>r.dataset.nm);
+      cb.querySelector('#p-src').onchange=ev=>{const o=eqById(ev.target.value);if(!o)return;const have=[...plan.querySelectorAll('.pe2')].map(r=>r.dataset.nm+'|'+nzM(r.dataset.cmp));
         /* item 94: peca do catalogo do outro equipamento: liga a mesma peca (codigo + marca) do catalogo deste; senao fica sem origem (aviso + Escolher) */
         const meuCat=k=>{const c0=planCat({catK:k},o);if(!c0)return '';const c=(eqById(id)?catDe(eqById(id)):[]).find(x=>catChave(x)===catChave(c0));return c?c.k:''};
-        const add=o.itens.filter(it=>!have.includes(String(it.desc||'').trim().toLowerCase())).map(it=>({tipo:it.tipo,desc:it.desc,espec:it.espec,qtd:it.qtd,un:it.un,intervalo:it.intervalo,estoqueId:it.estoqueId,catK:it.catK?meuCat(it.catK):'',ivSel:it.ivSel??''}));
+        const add=o.itens.filter(it=>!have.includes(String(it.desc||'').trim().toLowerCase()+'|'+nzM(it.comp))).map(it=>({tipo:it.tipo,desc:it.desc,espec:it.espec,qtd:it.qtd,un:it.un,intervalo:it.intervalo,estoqueId:it.estoqueId,catK:it.catK?meuCat(it.catK):'',ivSel:it.ivSel??'',...(it.comp?{comp:it.comp}:{})}));
         add.forEach(it=>plan.insertAdjacentHTML('beforeend',planRow(it,false,e.intervaloPrev)));bind();plan.querySelectorAll('.pe2').forEach(head);cb.innerHTML='';
         toast(add.length?`${add.length} ${add.length===1?'item copiado':'itens copiados'} de ${o.codigo}. Confira antes de salvar.`:'Esses itens ja estao no plano.')}};
     /* item 63R: reprogramacoes abertas no plano; null = tudo certo; senao mostra o erro na linha */
@@ -5975,6 +6188,7 @@ function formEq(id,mais){
       for(const r of plan.querySelectorAll('.pe2')){const x=rpLe(r);if(!x)continue;const m=!x.vt||!(x.v>h)?`A nova proxima precisa ser maior que ${nf(h,2)} h.`:!x.mot?'Escolha o motivo.':'';
         if(m){x.bx.scrollIntoView({block:'center',behavior:'smooth'});toast(m);return true}}return false};
     sh.querySelector('#fe').onsubmit=ev=>{ev.preventDefault();if(!ehImpF()&&rpErr())return;
+      if(!ehImpF()){const d=pCmpChk();if(d){const b=d.querySelector('.tr-b');if(b&&b.hidden)d.querySelector('[data-trh]').click();d.scrollIntoView({block:'center',behavior:'smooth'});toast('Item repetido no plano: escolha outro compartimento ou remova a linha.');return}}
       const keep=new Set([...plan.querySelectorAll('.pe2')].map(x=>x.dataset.pid));
       const removed=[...(e.itens||[]).filter(i=>!keep.has(i.pid)).map(i=>i.desc||'item do plano'),...fotoOrig.filter(x=>!fotoNow.includes(x)).map(()=>'foto')];
       confirmRemovals(sh.querySelector('#delbox'),removed,saveEq)};
@@ -5983,7 +6197,7 @@ function formEq(id,mais){
       const g=k=>sh.querySelector('#e-'+k).value.trim();
       const old=Object.fromEntries((e.itens||[]).map(i=>[i.pid,i])),rps=[];
       const itens=[...plan.querySelectorAll('.pe2')].map(r=>{const o0=old[r.dataset.pid]||{};let pit={};try{pit=JSON.parse(r.dataset.pit||'{}')}catch(_){}
-        const o={...o0,...pit,pid:r.dataset.pid,intervalo:''};if(!o.catK)delete o.catK;r.querySelectorAll('[data-p]').forEach(i=>o[i.dataset.p]=i.value.trim());
+        const o={...o0,...pit,pid:r.dataset.pid,intervalo:''};if(!o.catK)delete o.catK;r.querySelectorAll('[data-p]').forEach(i=>o[i.dataset.p]=i.value.trim());o.comp=cmpN(o.comp);if(!o.comp)delete o.comp;
         /* item 94: peca do catalogo que passou a ser ligada ao estoque (item 93) conta como item do estoque (baixa normal) */
         if(o.catK&&!o.estoqueId){const c=planCat(o,e),cs=c&&catEst(c);if(cs)o.estoqueId=cs.id}
         o.qtd=o.qtd===''?'':Number(o.qtd);if(o.tipo!=='Aditivo')o.sub='';o.ultimaH=o0.ultimaH??'';o.ultimaData=o0.ultimaData||'';o.proxH=o0.proxH??'';
@@ -6410,7 +6624,8 @@ function formTroca(eqId,osId){
     shB.addEventListener('keydown',ev=>{const h=ev.target.closest&&ev.target.closest('[data-trh]');if(h&&ev.target===h&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();h.click()}});
     const addPeca=st=>{const e2=eqById(sel.value);if(!e2){toast('Escolha o equipamento antes.');return}if(!st)return;
       if(isKit(st)){addKit(st);return}
-      const ja=jaOnde(st);if(ja){/* item 59: soma 1 na linha que ja existe */
+      const chk1=pid=>{const c=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(pid)}"]`);return !!c&&c.checked};
+      const ja=(e2.itens||[]).some(i=>!i.virt&&i.comp&&!chk1(i.pid)&&itMatchSt(i,st))?null:jaOnde(st);if(ja){/* item 59: soma 1 na linha que ja existe (item 100: com outro compartimento livre, vai para ele) */
         if(ja.x){ja.x.q=Math.round(((Number(ja.x.q)||0)+1)*100)/100;drawX();hint();const r=xb.querySelector(`[data-xrow="${extras.indexOf(ja.x)}"] .main`);pcJa(r,ja.x.q)}
         else{const qi=box.querySelector(`[data-q="${CSS.escape(ja.pid)}"]`);if(qi){qi.value=Math.round(((Number(qi.value)||0)+1)*100)/100;qi.dispatchEvent(new Event('input',{bubbles:true}))}pcJa(box.querySelector(`[data-row="${CSS.escape(ja.pid)}"] .main`),qi?qi.value:1)}
         return}
@@ -6552,7 +6767,7 @@ function formTroca(eqId,osId){
           return [...kitsAdd].filter(kid=>{const k=stById(kid);return k&&kitMont(k)>=1&&kitComps(k).length&&kitComps(k).every(({c})=>(u[c.id]||0)>=(Number(c.qtd)||0))})})();
         if(rp.length)await S.db.collection('trocas').add(rpDoc({...e,horimetro:h},rp,sh.querySelector('#t-resp').value.trim(),dt));
         await S.db.collection('trocas').add({...(kitMontU.length?{kitMont:kitMontU}:{}),...(osId?{os:osId}:{}),equipId:e.id,data:dt,horimetro:h0,...(dl?{hmConv:h}:{}),resp:sh.querySelector('#t-resp').value.trim(),obs:sh.querySelector('#t-obs').value.trim(),
-          proximaH:proxV,intervalo:iv||'',ajuste:!!S.ajuste,itens:[...picked,...avul].map(p=>({pid:p.pid,desc:p.desc,espec:p.espec||'',qtd:p.usado,un:p.un||'',estoqueId:p.estoqueId||''})),exemplo:!!e.exemplo});
+          proximaH:proxV,intervalo:iv||'',ajuste:!!S.ajuste,itens:[...picked,...avul].map(p=>({pid:p.pid,desc:p.desc,espec:p.espec||'',qtd:p.usado,un:p.un||'',estoqueId:p.estoqueId||'',...(p.pid&&p.comp?{comp:p.comp}:{})})),exemplo:!!e.exemplo});
         if(vOS&&Object.keys(COR).length)await osCorrGrava(vOS,COR);
         const ids=new Set(picked.map(p=>p.pid));
         /* peca diferente da do plano (marcada como "Diferentes") nao cumpre o item: ele continua pendente */
@@ -8455,14 +8670,14 @@ function formConc(osId){const v0=osById(osId);if(!v0){toast('OS nao encontrada')
       const h=gd.h,dl=gd.dl,resp=g('#c74-resp').value.trim(),obs=g('#c74-obs').value.trim();
       const picked=[],avul=[],eqvs=[],far={},rp=[],P=pid=>(e.itens||[]).find(i=>i.pid===pid);
       M.L.forEach(x=>{const r=M.res[x.key],it0={desc:x.nome,espec:x.cod||'',qtd:x.q,un:x.un||'',estoqueId:x.st?x.st.id:''};
-        if(['ok','eq','eqv'].includes(r.s)){const p=P(r.pid);picked.push({...it0,pid:r.pid});
+        if(['ok','eq','eqv'].includes(r.s)){const p=P(r.pid);picked.push({...it0,pid:r.pid,...(p&&p.comp?{comp:p.comp}:{})});
           if(r.s==='eqv'){const a=itCodPl(p),b=x.st?stCod(x.st):x.cod;if(a&&b&&nzCod(a)!==nzCod(b)&&eqvDec(a,b)!=='eq'&&!eqvs.some(z=>eqvKey(z.a,z.b)===eqvKey(a,b)))eqvs.push({a,b,desc:itNome(p),equipId:e.id,status:'eq',data:dt})}}
         else if(r.s==='novo')avul.push({...it0,pid:novoPid(),tipo:x.st&&x.st.tipo||'',ivEsc:r.iv});
         else avul.push({...it0,pid:''});
         if(!ar&&x.st&&!isKit(x.st)&&ehFiltroAr(x.st.desc)){const fs=farSub(x.st.desc);(far[fs]=far[fs]||[]).push({pid:'',...it0})}});
       M.falta.forEach(i=>{const d=S0.dec.pl[i.pid];if(!d)return;
         if(d.t==='rep')rp.push({pid:i.pid,para:d.para,motivo:'Nao trocou na '+osNum(vOS),de:itemStatus(e,i).prox,data:dt});
-        else if(d.t==='trocou'){const s0=stOfIt(i);picked.push({pid:i.pid,desc:s0?s0.desc:itNome(i),espec:itCodPl(i)||'',qtd:Number(i.qtd)||1,un:i.un||(s0&&s0.un)||'',estoqueId:s0?s0.id:''})}});
+        else if(d.t==='trocou'){const s0=stOfIt(i);picked.push({pid:i.pid,desc:s0?s0.desc:itNome0(i),...(i.comp?{comp:i.comp}:{}),espec:itCodPl(i)||'',qtd:Number(i.qtd)||1,un:i.un||(s0&&s0.un)||'',estoqueId:s0?s0.id:''})}});
       const faltou=M.falta.filter(i=>(S0.dec.pl[i.pid]||{}).t==='trocou').map(i=>itNome(i));
       const obsF=[obs,faltou.length?'Trocou, faltou lancar na OS: '+faltou.join(', '):''].filter(Boolean).join(' · ');
       const usados=[...picked,...avul],ids=new Set(picked.map(p=>p.pid)),rpM={};rp.forEach(r=>rpM[r.pid]=r);
@@ -8470,7 +8685,7 @@ function formConc(osId){const v0=osById(osId);if(!v0){toast('OS nao encontrada')
         const u={};usados.forEach(p=>{if(p.estoqueId)u[p.estoqueId]=(u[p.estoqueId]||0)+(Number(p.qtd)||0)});
         const kitMontU=S.ajuste||ar||!vOS.kit?[]:[vOS.kit].filter(kid=>{const k=stById(kid);return k&&kitMont(k)>=1&&kitComps(k).length&&kitComps(k).every(({c})=>(u[c.id]||0)>=(Number(c.qtd)||0))});
         if(rp.length)await S.db.collection('trocas').add(rpDoc({...e,horimetro:h},rp,resp,dt));
-        const itens=usados.map(p=>({pid:p.pid,desc:p.desc,espec:p.espec||'',qtd:p.qtd,un:p.un||'',estoqueId:p.estoqueId||''}));
+        const itens=usados.map(p=>({pid:p.pid,desc:p.desc,espec:p.espec||'',qtd:p.qtd,un:p.un||'',estoqueId:p.estoqueId||'',...(p.pid&&p.comp?{comp:p.comp}:{})}));
         /* item 83: um registro de filtro de ar por filtro marcado; cada peca vai para o registro do seu filtro (farSub, item 56); a que nao se encaixa fica no Motor */
         const subDe=p=>{if(subs.length<2)return subs[0];const st=p.estoqueId&&stById(p.estoqueId);if(st&&ehFiltroAr(st.desc))return farSub(st.desc);
           const pl=p.pid&&(e.itens||[]).find(i=>i.pid===p.pid);return pl&&farPlIt(pl)?farSubIt(pl):'Motor'};

@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const fs=require('fs');
 let html=fs.readFileSync(process.argv[2]||'/home/claude/frota.html','utf8');const fake=fs.readFileSync(__dirname+'/fakedb.js','utf8');const WD=Number(process.argv[3])||390;
 const CSV=__dirname+'/plano-pc07.csv',RUIM='/tmp/t100/ruim.csv';
 fs.mkdirSync('/tmp/t100',{recursive:true});
-fs.writeFileSync(RUIM,'TAG;Compartimento;Codigo;Descricao;Marca;Qtd;Unidade;Intervalo;Equivalente de\nXX-99;Motor;111;FILTRO X;CAT;1;un;250;\nPC-07;Motor;500-0483;FILTRO DO MOTOR;CAT;1;un;250;\nPC-07;Motor;500-0483;FILTRO DO MOTOR;CAT;1;un;250;\nPC-07;Motor;222;FILTRO Y;CAT;;un;250;\nPC-07;Motor;333;FILTRO Z;CAT;1;un;abc;\nPC-07;Motor;;OLEO 10W30;;5;L;250;\n');
+fs.writeFileSync(RUIM,'TAG;Compartimento;Codigo;Descricao;Marca;Qtd;Unidade;Intervalo;Equivalente de\nXX-99;Motor;111;FILTRO X;CAT;1;un;250;\nPC-07;Motor;500-0483;FILTRO DO MOTOR;CAT;1;un;250;\nPC-07;Motor;500-0483;FILTRO DO MOTOR;CAT;1;un;250;\nPC-07;Motor;222;FILTRO Y;CAT;;un;250;\nPC-07;Motor;333;FILTRO Z;CAT;1;un;abc;\nPC-07;Motor;;OLEO 10W30;;5;L;250;\nPC-07;Hidraulico;;OLEO 15W40;;10;L;500;\n');
 html=html.replace('const OS_ON=true;','window.__T=()=>({S,eqById,formEq,formTroca,iplAbrir,NAV,itNome,stById});const OS_ON=true;');
 const seed={'config/mecanicos':{lista:[]},'config/equivalencias':{pares:[]},
  'estoque/o1':{desc:'OLEO 15W-40',ref:'15W40',codigo:'',alm:'LUB-0001',marca:'Lubrax',qtd:200,un:'L',tipo:'oleo',cat:'LUB'},
@@ -26,12 +26,27 @@ const fit=async nm=>{const f=await p.evaluate(()=>{const b=document.querySelecto
 /* ---------- (b) importar: planilha com erros ---------- */
 const abreArq=async f=>{await p.evaluate(()=>{__T().NAV.length=0;__T().iplAbrir()});await W(500);const [fc]=await Promise.all([p.waitForEvent('filechooser'),p.evaluate(()=>document.querySelector('#ipl-esc').click())]);await fc.setFiles(f);await W(900)};
 const linhas=()=>p.evaluate(()=>[...document.querySelectorAll('#ipl-rows [data-ir]')].map(r=>({i:Number(r.dataset.ir),c:r.classList.contains('er')?'er':r.classList.contains('av')?'av':'ok',t:r.querySelector('.ipl-h b').innerText,m:r.querySelector('.ipl-m').innerText,s:(r.querySelector('.ipl-s')||{}).innerText||''})));
+await p.evaluate(async()=>{await __db.doc('estoque/o4').set({desc:'OLEO 15W40 MOBIL',ref:'15W-40',codigo:'',alm:'LUB-0004',marca:'Mobil',qtd:50,un:'L',tipo:'oleo',cat:'LUB'})});await W(500);
 await abreArq(RUIM);let L=await linhas();
 R('Vermelho: TAG inexistente',L[0],L[0].c==='er'&&/TAG nao encontrada/.test(L[0].m));
 R('Vermelho: linha repetida (2a vez)',L[2],L[2].c==='er'&&/repetida/.test(L[2].m));
 R('Vermelho: Qtd vazia / intervalo invalido',[L[3].m,L[4].m],L[3].c==='er'&&/Sem Qtd/.test(L[3].m)&&L[4].c==='er'&&/Intervalo invalido/.test(L[4].m));
 R('Amarelo: oleo sem item no estoque pede Escolher',L[5],L[5].c==='av'&&/escolha/i.test(L[5].m)&&await p.evaluate(()=>!!document.querySelector('#ipl-rows [data-ir="5"] [data-iesc]')));
+/* item 101: Escolher abre a lista visivel logo abaixo da busca, dentro da linha, ja com os candidatos */
+R('Oleo com 2 itens no estoque pede Escolher',L[6].m,L[6].c==='av'&&/2 itens servem/.test(L[6].m));
+await p.evaluate(()=>document.querySelector('#ipl-rows [data-ir="6"] [data-iesc]').click());await W(400);
+await W(2500);/* espera o aviso sumir */await p.evaluate(()=>document.querySelector('#ipl-rows [data-ir="6"] .ipl-er').scrollIntoView({block:'center'}));await W(200);
+const vis=await p.evaluate(()=>{const row=document.querySelector('#ipl-rows [data-ir="6"]'),q=row.querySelector('[data-iescq]'),l=row.querySelector('.ipl-er');const a=row.getBoundingClientRect(),b=q.getBoundingClientRect(),c=l.getBoundingClientRect();
+  const it=[...l.querySelectorAll('[data-ipk]')];const f=it[0]&&it[0].getBoundingClientRect();const hit=f&&document.elementFromPoint(f.left+f.width/2,f.top+f.height/2);
+  return {n:it.length,ids:it.map(x=>x.dataset.ipk).sort(),h:Math.round(c.height),abaixo:c.top>=b.bottom-1,dentro:c.left>=a.left-1&&c.right<=a.right+1&&c.bottom<=a.bottom+1,toca:!!hit&&l.contains(hit)}});
+R('Escolher: lista visivel abaixo da busca, dentro da linha, com os 2 candidatos',vis,vis.n===2&&vis.ids.join()==='o1,o4'&&vis.h>40&&vis.abaixo&&vis.dentro&&vis.toca);
+await p.screenshot({path:`/tmp/t100-esc-${WD}.png`});
+await p.fill('#ipl-rows [data-ir="6"] [data-iescq]','mobil');await W(300);
+R('Digitar filtra no mesmo lugar',await p.evaluate(()=>[...document.querySelectorAll('#ipl-rows [data-ir="6"] .ipl-er [data-ipk]')].map(x=>x.dataset.ipk)),await p.evaluate(()=>[...document.querySelectorAll('#ipl-rows [data-ir="6"] .ipl-er [data-ipk]')].map(x=>x.dataset.ipk).join()==='o4'));
+await p.evaluate(()=>document.querySelector('#ipl-rows [data-ir="6"] .ipl-er [data-ipk="o4"]').click());await W(400);
+L=await linhas();R('Escolher liga a linha e fecha a lista',L[6].m,/Liga a OLEO 15W40 MOBIL/.test(L[6].m)&&await p.evaluate(()=>!document.querySelector('#ipl-rows [data-ir="6"] .ipl-er')));
 await p.screenshot({path:`/tmp/t100-ruim-${WD}.png`});
+await p.evaluate(async()=>{await __db.doc('estoque/o4').delete()});await W(500);
 /* ---------- (b) importar: planilha do PC-07 (21 linhas) ---------- */
 await abreArq(CSV);L=await linhas();
 R('21 linhas na conferencia',L.length,L.length===21);

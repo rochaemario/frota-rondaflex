@@ -11,6 +11,7 @@ const seed={'config/mecanicos':{lista:[]},'config/equivalencias':{pares:[]},
  'estoque/o2':{desc:'OLEO SAE 50',ref:'SAE50',codigo:'',alm:'LUB-0002',marca:'Lubrax',qtd:100,un:'L',tipo:'oleo',cat:'LUB'},
  'estoque/o3':{desc:'LIQUIDO DE ARREFECIMENTO CAT ELC',ref:'ELC',codigo:'',alm:'LUB-0003',marca:'CAT',qtd:80,un:'L',tipo:'Fluido',cat:'LUB'},
  'estoque/f1':{desc:'FILTRO DO MOTOR',ref:'500-0483',codigo:'',alm:'FIL-0001',marca:'CAT',qtd:3,un:'un',tipo:'filtro',cat:'FIL'},
+ 'estoque/kL':{kit:true,tipo:'kit',codigo:'KIT-L120F-MAO',desc:'KIT-L120F-MAO',kTipo:'PC',kMarca:'Volvo',kModelo:'L120F',kRot:'1000H',kIv:'',qtd:0,minimo:0,un:'kit',comps:[{id:'f1',qtd:1},{id:'f2',qtd:1}],encaixe:[]},
  'estoque/f2':{desc:'FILTRO RACOR',ref:'5000481',codigo:'',alm:'FIL-0002',marca:'CAT',qtd:2,un:'un',tipo:'filtro',cat:'FIL'},
  'equipamentos/PC-07':{codigo:'PC-07',tipo:'Pa carregadeira',marca:'Caterpillar',modelo:'966L',serie:'CAT0966LJRS02224',status:'ativo',intervaloPrev:250,horimetro:5000,horimetroData:'2026-12-10',
    itens:[{pid:'a1',desc:'FILTRO DO MOTOR',tipo:'filtro',espec:'500-0483',estoqueId:'f1',qtd:1,un:'un',ivSel:500,ultimaH:4800,ultimaData:'2026-11-20',proxH:''}]}};
@@ -77,12 +78,33 @@ R('9G-5127 entra Sob avaliacao',I.find(i=>i.estoqueId===novos.find(([,v])=>v.ref
 R('Equivalencia 337-5270 x 571-5253 gravada',ST['config/equivalencias'].pares,ST['config/equivalencias'].pares.some(x=>[x.a,x.b].sort().join()===['337-5270','571-5253'].sort().join()));
 const U=ST['config/importPlano'].ult;
 const ks=U.kitSug.map(k=>[k.nome,k.comps.map(c=>(ST['estoque/'+c.id]||{}).ref+'x'+c.qtd).sort().join(' ')]);
-R('3 kits sugeridos sem oleo',ks,igual(ks,[['KIT-PC-966L-250H','290-2287x1 331-8108x1 500-0480x2 500-0483x1 5000481x1 577-1435x1'.split(' ').sort().join(' ')],['KIT-PC-966L-1000H','095-1678x1 337-5270x1 346-8340x1 369-7506x1 436-3443x1'],['KIT-PC-966L-2000H','376-1288x1 5K-1787x1']]));
+/* item 102: kit de N h = todas as pecas que vencem nessa preventiva (intervalo divide N) */
+const K250='290-2287x1 331-8108x1 500-0480x2 500-0483x1 5000481x1 577-1435x1',K1000=[K250,'095-1678x1 337-5270x1 346-8340x1 369-7506x1 436-3443x1'].join(' ').split(' ').sort().join(' '),K2000=[K1000,'376-1288x1 5K-1787x1'].join(' ').split(' ').sort().join(' ');
+R('3 kits sugeridos: 250H; 1000H = 250H + 1000 h; 2000H = 1000H + 2000 h; sem oleo, sem 3000/10000',ks,igual(ks,[['KIT-PC-966L-250H',K250.split(' ').sort().join(' ')],['KIT-PC-966L-1000H',K1000],['KIT-PC-966L-2000H',K2000]]));
 await W(400);R('Tela da ultima importacao com Criar kits e Desfazer',await p.evaluate(()=>[!!document.querySelector('#ipl-kits'),!!document.querySelector('#ipl-dz')]),await p.evaluate(()=>!!document.querySelector('#ipl-kits')&&!!document.querySelector('#ipl-dz')));
 await p.screenshot({path:`/tmp/t100-ult-${WD}.png`});await fit('ultima importacao');
 await p.evaluate(()=>document.querySelector('#ipl-kits').click());await W(1200);ST=await store();
 const kits=Object.values(ST).filter(v=>v&&v.kit).map(v=>[v.codigo,v.kTipo,v.kModelo,v.kRot,v.comps.length]).sort();
-R('Kits criados (tipo PC + modelo 966L, sem oleo)',kits,igual(kits,[['KIT-PC-966L-1000H','PC','966L','1000H',5],['KIT-PC-966L-2000H','PC','966L','2000H',2],['KIT-PC-966L-250H','PC','966L','250H',6]]));
+R('Kits criados (tipo PC + modelo 966L, sem oleo)',kits,igual(kits,[['KIT-L120F-MAO','PC','L120F','1000H',2],['KIT-PC-966L-1000H','PC','966L','1000H',11],['KIT-PC-966L-2000H','PC','966L','2000H',13],['KIT-PC-966L-250H','PC','966L','250H',6]]));
+/* item 102: kits criados pela regra antiga (v480) -> Atualizar kits pela regra nova -> Voltar kits como antes */
+const kid=nm=>Object.keys(ST).find(k=>ST[k]&&ST[k].kit&&ST[k].codigo===nm).split('/')[1];
+const antigo={};for(const [nm,rf] of [['KIT-PC-966L-1000H',['337-5270','095-1678','436-3443','369-7506','346-8340']],['KIT-PC-966L-2000H',['376-1288','5K-1787']]]){antigo[nm]=rf.map(r=>({id:Object.keys(ST).find(k=>ST[k]&&ST[k].ref===r).split('/')[1],qtd:1}))}
+await p.evaluate(async a=>{for(const [id,c] of a)await __db.doc('estoque/'+id).update({comps:c})},[[kid('KIT-PC-966L-1000H'),antigo['KIT-PC-966L-1000H']],[kid('KIT-PC-966L-2000H'),antigo['KIT-PC-966L-2000H']]]);
+await p.evaluate(async id=>{await __db.doc('estoque/'+id).update({qtd:1})},kid('KIT-PC-966L-2000H'));await W(500);
+await p.evaluate(()=>{__T().NAV.length=0;__T().iplAbrir()});await W(900);
+const kdT=await p.evaluate(()=>[...document.querySelectorAll('.ipl-kd')].map(x=>x.innerText.replace(/\s+/g,' ')));
+R('Kits antigos: mostra o que muda (1000H +250 h; 2000H +1000 h e 250 h; 250H fora; montado avisa)',kdT,kdT.length===2&&/1000H/.test(kdT[0])&&/\+ 500-0483/.test(kdT[0])&&/\+ 500-0480 x2/.test(kdT[0])&&/2000H/.test(kdT[1])&&/1 montado/.test(kdT[1])&&/\+ 337-5270/.test(kdT[1])&&!kdT.some(t=>/L120F/.test(t)));
+await p.screenshot({path:`/tmp/t102-dif-${WD}.png`,fullPage:false});await fit('kits pela regra nova');
+await p.evaluate(()=>document.querySelector('#ipl-ka').click());await W(200);
+R('Confirmacao avisa o kit montado',await p.evaluate(()=>document.querySelector('#ipl-ask').innerText),/KIT-PC-966L-2000H ja tem kit montado/.test(await p.evaluate(()=>document.querySelector('#ipl-ask').innerText)));
+await p.evaluate(()=>document.querySelector('#ipl-ask [data-yes]').click());await W(1200);ST=await store();
+const cmp=nm=>ST['estoque/'+kid(nm)].comps.map(c=>ST['estoque/'+c.id].ref+'x'+c.qtd).sort().join(' ');
+R('Atualizado: 1000H com 11 e 2000H com 13 pecas; kit feito a mao igual',[cmp('KIT-PC-966L-1000H').split(' ').length,cmp('KIT-PC-966L-2000H').split(' ').length,ST['estoque/kL'].comps.length],cmp('KIT-PC-966L-1000H')===K1000&&cmp('KIT-PC-966L-2000H')===K2000&&ST['estoque/kL'].comps.length===2);
+R('Composicao antiga guardada',ST['config/importPlano'].ult.kitsAntes.map(a=>[a.nome,a.comps.length]),igual(ST['config/importPlano'].ult.kitsAntes.map(a=>[a.nome,a.comps.length]),[['KIT-PC-966L-1000H',5],['KIT-PC-966L-2000H',2]]));
+R('Depois de atualizar: sem "Kits pela regra nova", com Voltar kits como antes',await p.evaluate(()=>[!!document.querySelector('#ipl-ka'),!!document.querySelector('#ipl-kv')]),await p.evaluate(()=>!document.querySelector('#ipl-ka')&&!!document.querySelector('#ipl-kv')));
+await p.evaluate(()=>document.querySelector('#ipl-kv').click());await W(200);await p.evaluate(()=>document.querySelector('#ipl-ask [data-yes]').click());await W(1200);ST=await store();
+R('Voltar kits como antes: composicao antiga de volta',[cmp('KIT-PC-966L-1000H').split(' ').length,cmp('KIT-PC-966L-2000H').split(' ').length],cmp('KIT-PC-966L-1000H').split(' ').length===5&&cmp('KIT-PC-966L-2000H').split(' ').length===2&&!ST['config/importPlano'].ult.kitsAntes);
+await p.evaluate(async id=>{await __db.doc('estoque/'+id).update({qtd:0})},kid('KIT-PC-966L-2000H'));await W(400);
 /* ---------- (a) compartimento no plano ---------- */
 await p.evaluate(()=>{__T().NAV.length=0;__T().formEq('PC-07')});await W(800);
 const nomes=await p.evaluate(()=>[...document.querySelectorAll('#plan [data-pn]')].map(x=>x.innerText));
@@ -115,7 +137,7 @@ await p.evaluate(()=>{__T().NAV.length=0;__T().iplAbrir()});await W(700);
 await p.evaluate(()=>document.querySelector('#ipl-dz').click());await W(200);await p.evaluate(()=>document.querySelector('#ipl-ask [data-yes]').click());await W(1500);
 ST=await store();I=await itens();
 R('Desfazer: plano volta (linha antiga como era; a linha manual Redutor fica)',I.map(i=>[i.pid==='a1'?'a1':'x',i.ivSel,i.comp||'']),I.length===2&&I.find(i=>i.pid==='a1').ivSel===500&&!I.find(i=>i.pid==='a1').comp&&I.some(i=>i.comp==='Redutor do giro'));
-const rest=Object.keys(ST).filter(k=>k.startsWith('estoque/'));R('Desfazer: itens e kits criados saem',rest.sort(),igual(rest.sort(),['estoque/f1','estoque/f2','estoque/o1','estoque/o2','estoque/o3']));
+const rest=Object.keys(ST).filter(k=>k.startsWith('estoque/'));R('Desfazer: itens e kits criados saem (kit feito a mao fica)',rest.sort(),igual(rest.sort(),['estoque/f1','estoque/f2','estoque/kL','estoque/o1','estoque/o2','estoque/o3']));
 R('Desfazer: equivalencia sai',ST['config/equivalencias'].pares,ST['config/equivalencias'].pares.length===0);
 R('Registro marcado como desfeito',!!ST['config/importPlano'].ult.desfeito,!!ST['config/importPlano'].ult.desfeito);
 R('Sem erros na pagina',errs,errs.length===0);

@@ -1790,7 +1790,7 @@ input.cat-ro{background:var(--sunk);color:var(--muted)}
 .ipl-dc button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .ipl-r [data-iesc]{margin-top:8px}.ipl-eb{margin-top:8px}
 .ipl-er{margin-top:6px;background:var(--surface);border:1px solid var(--line-2);border-radius:12px;max-height:min(46vh,380px);overflow-y:auto;padding:4px}.ipl-er:empty{display:none}.ipl-er .eqs-v{padding:10px 12px}/* item 101: lista do Escolher dentro da linha (sem .sug absoluta) */.ipl-tg{background:var(--ok-bg);color:var(--ok)}
-.ipl-ks{display:grid;gap:6px}.ipl-k{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}.ipl-k span{color:var(--muted);font-size:13px;white-space:nowrap}
+.ipl-ks{display:grid;gap:6px}.ipl-kd{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13.5px}.ipl-kd b{display:block;font-size:14px}.ipl-kd .num{color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.ipl-km{display:inline-block;font-size:12px;color:var(--warn);font-weight:600;margin-top:2px}.ipl-k{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}.ipl-k span{color:var(--muted);font-size:13px;white-space:nowrap}
 .pe-cpw select,.pe-cpw input{margin-top:6px}.pe-cpe{color:var(--bad);font-size:12.5px;font-weight:600;margin-top:4px}
 .pe-sob{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--warn-bg);color:var(--warn);font-weight:600}.pe-sob span{flex:1;min-width:0}
 .pe-esc{margin-top:8px}.pe-escr{position:static}.pe-cg{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:10px 2px 6px}
@@ -1806,9 +1806,9 @@ input.cat-ro{background:var(--sunk);color:var(--muted)}
 .bootx img{width:176px;height:auto;opacity:.92}.bootx-b{min-height:48px;padding:0 28px;font-size:16px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.__APPV='v481'</script>
-<script src="config.js?v=4f18429c70"></script>
-<script src="shim.js?v=4f18429c70"></script>
+<script>window.__APPV='v482'</script>
+<script src="config.js?v=d22d53f0fb"></script>
+<script src="shim.js?v=d22d53f0fb"></script>
 </head>
 <body>
 
@@ -5965,10 +5965,14 @@ function iplAbrir(){nav('ipl',()=>iplAbrir());if(!iplAdm()){NAV.pop();toast('So 
     mount:async sh=>{sh.querySelector('#ipl-esc').onclick=()=>iplArq();const ct=sh.querySelector('#ipl-cont');if(ct)ct.onclick=()=>iplTela();
       let u=null;try{const d=await S.db.doc('config/importPlano').get();u=d.exists&&d.data()?d.data().ult:null}catch(x){}
       const bx=sh.querySelector('#ipl-ult');if(!bx||!u)return;const R=u.res||{};
-      const ks=(u.kitSug||[]).filter(k=>!(u.kits||[]).some(x=>x.nome===k.nome));
+      const ks=iplKitSug(iplEqIds(u)).filter(k=>!(u.kits||[]).some(x=>x.nome===k.nome)),kd=u.desfeito?[]:iplKitDif(u);
       bx.innerHTML=`<div class="lbl" style="margin-top:18px">Ultima importacao</div><div class="spec"><div class="r"><span>Planilha</span><b>${esc(u.arq||'')}</b></div><div class="r"><span>Data</span><b>${fdate(String(u.data||'').slice(0,10))}</b></div><div class="r"><span>Equipamento</span><b>${esc((u.tags||[]).join(', '))}</b></div><div class="r"><span>Linhas do plano</span><b>${nf(R.novos||0)} novas · ${nf(R.trocou||0)} mudadas</b></div><div class="r"><span>Itens cadastrados</span><b>${nf((u.itens||[]).length)}</b></div><div class="r"><span>Kits criados</span><b>${nf((u.kits||[]).length)}</b></div>${u.desfeito?`<div class="r"><span>Situacao</span><b>Desfeita em ${fdate(String(u.desfeito).slice(0,10))}</b></div>`:''}</div>
         ${!u.desfeito&&ks.length?`<div class="lbl" style="margin-top:14px">Kits sugeridos</div><div class="ipl-ks">${ks.map(k=>`<div class="ipl-k"><b>${esc(k.nome)}</b><span>${k.comps.length} itens</span></div>`).join('')}</div><button type="button" class="btn pri block" id="ipl-kits" style="margin-top:8px">Criar kits sugeridos</button>`:''}
+        ${kd.length?`<div class="lbl" style="margin-top:14px">Kits pela regra nova</div><div class="ipl-ks">${kd.map(d=>`<div class="ipl-kd"><b>${esc(d.nome)}</b>${d.mont?`<span class="ipl-km">${nf(d.mont)} montado${d.mont===1?'':'s'}</span>`:''}<div class="num">${d.L.map(esc).join('<br>')}</div></div>`).join('')}</div><button type="button" class="btn pri block" id="ipl-ka" style="margin-top:8px">Atualizar kits pela regra nova</button>`:''}
+        ${!u.desfeito&&(u.kitsAntes||[]).length?`<button type="button" class="btn block" id="ipl-kv" style="margin-top:10px">Voltar kits como antes</button>`:''}
         ${!u.desfeito?`<button type="button" class="btn danger block" id="ipl-dz" style="margin-top:12px">Desfazer importacao</button>`:''}<div id="ipl-ask"></div>`;
+      const ka=bx.querySelector('#ipl-ka');if(ka)ka.onclick=()=>{const m=kd.filter(d=>d.mont>0);askConfirm(bx.querySelector('#ipl-ask'),'Atualizar',`Atualizar ${kd.length===1?'o kit':'os '+kd.length+' kits'} pela regra nova?${m.length?` ${m.map(d=>esc(d.nome)).join(', ')} ja ${m.length===1?'tem':'tem'} kit montado: os montados continuam com as pecas antigas.`:''} A composicao antiga fica guardada (Voltar kits como antes).`,async()=>{bx.querySelector('#ipl-ask').innerHTML='';await iplKitAtualiza(u,kd);iplAbrir()})};
+      const kv=bx.querySelector('#ipl-kv');if(kv)kv.onclick=()=>askConfirm(bx.querySelector('#ipl-ask'),'Voltar','Voltar os kits para a composicao de antes da atualizacao?',async()=>{bx.querySelector('#ipl-ask').innerHTML='';await iplKitVolta(u);iplAbrir()});
       const kb=bx.querySelector('#ipl-kits');if(kb)kb.onclick=async()=>{kb.disabled=true;await iplKits(u);kb.disabled=false;iplAbrir()};
       const db=bx.querySelector('#ipl-dz');if(db)db.onclick=()=>askConfirm(bx.querySelector('#ipl-ask'),'Desfazer',`Desfazer a importacao de ${esc(u.arq||'')}? Voltam as linhas do plano como estavam, saem as linhas novas, as equivalencias ligadas e os itens e kits criados que ainda nao foram usados.`,async()=>{bx.querySelector('#ipl-ask').innerHTML='';await iplDesfaz(u);iplAbrir()})}})}
 function iplArq(){const inp=document.createElement('input');inp.type='file';inp.accept='.xlsx,.xls,.csv,text/csv';
@@ -6030,18 +6034,38 @@ async function iplImporta(D){const rows=iplConf(D.rows),eu=EU()||{};const rec={i
       for(const r of pares){if(r.st||!r.marca)continue;const k2=nzB(r.cod)+'|'+nzMarca(r.marca);if(novoSt.has(k2))continue;const t=iplTipo(r),body={cat:t.cat,codigo:'',ref:r.cod,desc:r.desc||r.cod,descFab:'',marca:r.marca,aplic:'',encaixe:[],tipo:t.tipo,sub:'',un:'un',local:'',qtd:0,minimo:0,fotos:[],exemplo:false};
         const ref=S.db.collection('estoque').doc();await ref.set(body);novoSt.set(k2,{...body,id:ref.id});rec.itens.push(ref.id);if(!S.estoque.some(x=>x.id===ref.id))S.estoque.push({...body,id:ref.id})}
       if(rec.eqv.length){await S.db.doc('config/equivalencias').set({pares:L});S.equiv=L}}
-    /* 4) kits sugeridos: um por intervalo em horas, so pecas (sem L e sem Sob avaliacao), por tipo + modelo do equipamento */
-    const G=new Map();rows.forEach(r=>{if(r.cls==='er'||!r.eq||!r.st||isKit(r.st)||r.acao==='eqv'||r.acao==='decidir'||r.acao==='esc'||r.iv==='aval'||/^l$/i.test(r.un)||!(r.q>0))return;
-      const e=r.eq,nome=kitSugNome(eqSig(e),e.modelo,r.iv+'H'),k=nome;if(!G.has(k))G.set(k,{nome,kTipo:eqSig(e),kMarca:e.marca||'',kModelo:e.modelo||'',kRot:r.iv+'H',comps:[]});
-      const g=G.get(k),c=g.comps.find(x=>x.id===r.st.id);if(c)c.qtd=Math.round((c.qtd+r.q)*100)/100;else g.comps.push({id:r.st.id,qtd:r.q})});
-    rec.kitSug=[...G.values()].filter(g=>g.comps.length>=2).sort((a,b)=>parseInt(a.kRot)-parseInt(b.kRot));
+    /* 4) kits sugeridos (item 102): do plano do equipamento depois de importar */
+    rec.kitSug=iplKitSug(Object.keys(rec.eqs).length?Object.keys(rec.eqs):[...new Set(rows.filter(r=>r.eq).map(r=>r.eq.id))],new Map([...novoSt.values()].map(x=>[x.id,x])));
     await S.db.doc('config/importPlano').set({ult:rec});
     toast(`Plano importado: ${rec.res.novos} nova${rec.res.novos===1?'':'s'}, ${rec.res.trocou} mudada${rec.res.trocou===1?'':'s'}, ${rec.itens.length} cadastrado${rec.itens.length===1?'':'s'}`);return true}
   catch(err){console.error(err);/* o que ja foi gravado fica registrado para o Desfazer */
     try{if(rec.itens.length||Object.keys(rec.eqs).length)await S.db.doc('config/importPlano').set({ult:{...rec,parcial:true}})}catch(x){}
     toast('Nao foi possivel concluir a importacao. Use Desfazer importacao para voltar o que entrou.');return false}}
+/* item 102: kit sugerido de N h = TODAS as pecas do plano do equipamento que vencem nessa preventiva (intervalo que divide N), com a Qtd do plano;
+   sem oleos/litros e sem Sob avaliacao; um kit por intervalo de peca (nunca kit so com oleo). So para kits da importacao. */
+const iplEqIds=u=>Object.keys((u&&u.eqs)||{});
+function iplKitSug(eqIds,nv){const G=new Map(),stG=id=>stById(id)||(nv&&nv.get(id))||null;
+  (eqIds||[]).forEach(eid=>{const e=eqById(eid);if(!e)return;
+    const P=(e.itens||[]).filter(i=>!i.virt&&i.estoqueId&&i.ivSel!=='aval').map(i=>{const st=stG(i.estoqueId),iv=i.ivSel===''||i.ivSel==null?Number(e.intervaloPrev)||0:Number(i.ivSel)||0;return {st,iv,q:Number(i.qtd)||0}})
+      .filter(x=>x.st&&!isKit(x.st)&&!iplLub(x.st)&&!/^l$/i.test(String(x.st.un||'').trim())&&x.iv>0&&x.q>0);
+    [...new Set(P.map(x=>x.iv))].sort((a,b)=>a-b).forEach(N=>{const nome=kitSugNome(eqSig(e),e.modelo,N+'H');if(G.has(nome))return;const comps=[];
+      P.filter(x=>N%x.iv===0).forEach(x=>{const c=comps.find(y=>y.id===x.st.id);if(c)c.qtd=Math.round((c.qtd+x.q)*100)/100;else comps.push({id:x.st.id,qtd:x.q})});
+      if(comps.length>=2)G.set(nome,{nome,kTipo:eqSig(e),kMarca:e.marca||'',kModelo:e.modelo||'',kRot:N+'H',comps})})});
+  return [...G.values()].sort((a,b)=>parseInt(a.kRot)-parseInt(b.kRot))}
+const iplCompK=L=>(L||[]).map(c=>c.id+'x'+Number(c.qtd)).sort().join('|');
+const iplCodTx=id=>{const s=stById(id);return s?(s.ref||stCod(s)):'item excluido'};
+/* kits ja criados pela importacao x regra nova: o que muda em cada um */
+function iplKitDif(u){const sug=iplKitSug(iplEqIds(u));return (u.kits||[]).map(k=>{const s=stById(k.id),n=sug.find(x=>x.nome===k.nome);if(!s||!n||iplCompK(s.comps)===iplCompK(n.comps))return null;
+    const a=new Map((s.comps||[]).map(c=>[c.id,Number(c.qtd)])),b=new Map(n.comps.map(c=>[c.id,Number(c.qtd)]));
+    const L=[...[...b].filter(([id])=>!a.has(id)).map(([id,q])=>`+ ${iplCodTx(id)}${q!==1?' x'+nf(q,2):''}`),...[...a].filter(([id])=>!b.has(id)).map(([id])=>`− ${iplCodTx(id)}`),...[...b].filter(([id,q])=>a.has(id)&&a.get(id)!==q).map(([id,q])=>`${iplCodTx(id)}: ${nf(a.get(id),2)} → ${nf(q,2)}`)];
+    return {id:k.id,nome:k.nome,ant:s.comps||[],novo:n.comps,mont:kitMont(s),L}}).filter(Boolean)}
+async function iplKitAtualiza(u,D){const antes=[...(u.kitsAntes||[])];
+  for(const d of D){if(!antes.some(x=>x.id===d.id))antes.push({id:d.id,nome:d.nome,comps:d.ant});await S.db.doc('estoque/'+d.id).update({comps:d.novo});const s0=stById(d.id);if(s0)s0.comps=d.novo}
+  u.kitsAntes=antes;u.kitSug=iplKitSug(iplEqIds(u));await S.db.doc('config/importPlano').set({ult:u});toast(`${D.length} kit${D.length===1?'':'s'} atualizado${D.length===1?'':'s'}`)}
+async function iplKitVolta(u){let n=0;for(const a of (u.kitsAntes||[])){if(!stById(a.id))continue;await S.db.doc('estoque/'+a.id).update({comps:a.comps});const s0=stById(a.id);if(s0)s0.comps=a.comps;n++}
+  delete u.kitsAntes;await S.db.doc('config/importPlano').set({ult:u});toast(`${n} kit${n===1?'':'s'} de volta como antes`)}
 async function iplKits(u){const cria=[],ja=[];
-  for(const k of (u.kitSug||[])){if((u.kits||[]).some(x=>x.nome===k.nome))continue;
+  for(const k of iplKitSug(iplEqIds(u))){if((u.kits||[]).some(x=>x.nome===k.nome))continue;
     if(S.estoque.some(x=>nzM(x.codigo)===nzM(k.nome))){ja.push(k.nome);continue}
     const comps=k.comps.filter(c=>stById(c.id));if(comps.length<2)continue;
     const body={kit:true,tipo:'kit',codigo:k.nome,desc:k.nome,kTipo:k.kTipo,kMarca:k.kMarca,kModelo:k.kModelo,kRot:k.kRot,kIv:'',qtd:0,minimo:0,un:'kit',comps,encaixe:[],fotos:[]};

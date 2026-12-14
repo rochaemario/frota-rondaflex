@@ -1806,9 +1806,9 @@ input.cat-ro{background:var(--sunk);color:var(--muted)}
 .bootx img{width:176px;height:auto;opacity:.92}.bootx-b{min-height:48px;padding:0 28px;font-size:16px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.__APPV='v482'</script>
-<script src="config.js?v=d22d53f0fb"></script>
-<script src="shim.js?v=d22d53f0fb"></script>
+<script>window.__APPV='v483'</script>
+<script src="config.js?v=018af747fa"></script>
+<script src="shim.js?v=018af747fa"></script>
 </head>
 <body>
 
@@ -5965,7 +5965,7 @@ function iplAbrir(){nav('ipl',()=>iplAbrir());if(!iplAdm()){NAV.pop();toast('So 
     mount:async sh=>{sh.querySelector('#ipl-esc').onclick=()=>iplArq();const ct=sh.querySelector('#ipl-cont');if(ct)ct.onclick=()=>iplTela();
       let u=null;try{const d=await S.db.doc('config/importPlano').get();u=d.exists&&d.data()?d.data().ult:null}catch(x){}
       const bx=sh.querySelector('#ipl-ult');if(!bx||!u)return;const R=u.res||{};
-      const ks=iplKitSug(iplEqIds(u)).filter(k=>!(u.kits||[]).some(x=>x.nome===k.nome)),kd=u.desfeito?[]:iplKitDif(u);
+      const ks=iplKitSug(iplEqIds(u)).filter(k=>!(u.kits||[]).some(x=>x.nome===k.nome)&&!S.estoque.some(x=>isKit(x)&&nzM(x.codigo)===nzM(k.nome))),kd=u.desfeito?[]:iplKitDif(u);
       bx.innerHTML=`<div class="lbl" style="margin-top:18px">Ultima importacao</div><div class="spec"><div class="r"><span>Planilha</span><b>${esc(u.arq||'')}</b></div><div class="r"><span>Data</span><b>${fdate(String(u.data||'').slice(0,10))}</b></div><div class="r"><span>Equipamento</span><b>${esc((u.tags||[]).join(', '))}</b></div><div class="r"><span>Linhas do plano</span><b>${nf(R.novos||0)} novas · ${nf(R.trocou||0)} mudadas</b></div><div class="r"><span>Itens cadastrados</span><b>${nf((u.itens||[]).length)}</b></div><div class="r"><span>Kits criados</span><b>${nf((u.kits||[]).length)}</b></div>${u.desfeito?`<div class="r"><span>Situacao</span><b>Desfeita em ${fdate(String(u.desfeito).slice(0,10))}</b></div>`:''}</div>
         ${!u.desfeito&&ks.length?`<div class="lbl" style="margin-top:14px">Kits sugeridos</div><div class="ipl-ks">${ks.map(k=>`<div class="ipl-k"><b>${esc(k.nome)}</b><span>${k.comps.length} itens</span></div>`).join('')}</div><button type="button" class="btn pri block" id="ipl-kits" style="margin-top:8px">Criar kits sugeridos</button>`:''}
         ${kd.length?`<div class="lbl" style="margin-top:14px">Kits pela regra nova</div><div class="ipl-ks">${kd.map(d=>`<div class="ipl-kd"><b>${esc(d.nome)}</b>${d.mont?`<span class="ipl-km">${nf(d.mont)} montado${d.mont===1?'':'s'}</span>`:''}<div class="num">${d.L.map(esc).join('<br>')}</div></div>`).join('')}</div><button type="button" class="btn pri block" id="ipl-ka" style="margin-top:8px">Atualizar kits pela regra nova</button>`:''}
@@ -6055,7 +6055,9 @@ function iplKitSug(eqIds,nv){const G=new Map(),stG=id=>stById(id)||(nv&&nv.get(i
 const iplCompK=L=>(L||[]).map(c=>c.id+'x'+Number(c.qtd)).sort().join('|');
 const iplCodTx=id=>{const s=stById(id);return s?(s.ref||stCod(s)):'item excluido'};
 /* kits ja criados pela importacao x regra nova: o que muda em cada um */
-function iplKitDif(u){const sug=iplKitSug(iplEqIds(u));return (u.kits||[]).map(k=>{const s=stById(k.id),n=sug.find(x=>x.nome===k.nome);if(!s||!n||iplCompK(s.comps)===iplCompK(n.comps))return null;
+/* item 103: tambem o kit do estoque com exatamente o nome sugerido (mesmo feito a mao); outros nomes nao mudam */
+const iplKitsAlvo=(u,sug)=>{const L=[...(u.kits||[])];sug.forEach(n=>S.estoque.filter(x=>isKit(x)&&nzM(x.codigo)===nzM(n.nome)).forEach(x=>{if(!L.some(k=>k.id===x.id))L.push({id:x.id,nome:n.nome})}));return L};
+function iplKitDif(u){const sug=iplKitSug(iplEqIds(u));return iplKitsAlvo(u,sug).map(k=>{const s=stById(k.id),n=sug.find(x=>x.nome===k.nome);if(!s||!n||iplCompK(s.comps)===iplCompK(n.comps))return null;
     const a=new Map((s.comps||[]).map(c=>[c.id,Number(c.qtd)])),b=new Map(n.comps.map(c=>[c.id,Number(c.qtd)]));
     const L=[...[...b].filter(([id])=>!a.has(id)).map(([id,q])=>`+ ${iplCodTx(id)}${q!==1?' x'+nf(q,2):''}`),...[...a].filter(([id])=>!b.has(id)).map(([id])=>`− ${iplCodTx(id)}`),...[...b].filter(([id,q])=>a.has(id)&&a.get(id)!==q).map(([id,q])=>`${iplCodTx(id)}: ${nf(a.get(id),2)} → ${nf(q,2)}`)];
     return {id:k.id,nome:k.nome,ant:s.comps||[],novo:n.comps,mont:kitMont(s),L}}).filter(Boolean)}

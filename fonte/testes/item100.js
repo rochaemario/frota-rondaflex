@@ -105,6 +105,15 @@ R('Depois de atualizar: sem "Kits pela regra nova", com Voltar kits como antes',
 await p.evaluate(()=>document.querySelector('#ipl-kv').click());await W(200);await p.evaluate(()=>document.querySelector('#ipl-ask [data-yes]').click());await W(1200);ST=await store();
 R('Voltar kits como antes: composicao antiga de volta',[cmp('KIT-PC-966L-1000H').split(' ').length,cmp('KIT-PC-966L-2000H').split(' ').length],cmp('KIT-PC-966L-1000H').split(' ').length===5&&cmp('KIT-PC-966L-2000H').split(' ').length===2&&!ST['config/importPlano'].ult.kitsAntes);
 await p.evaluate(async id=>{await __db.doc('estoque/'+id).update({qtd:0})},kid('KIT-PC-966L-2000H'));await W(400);
+/* item 103: kits com o nome sugerido feitos a mao (fora do u.kits) tambem entram; kit com outro nome nao */
+const kitsOrig=ST['config/importPlano'].ult.kits;
+await p.evaluate(async()=>{const d=__db.doc('config/importPlano');const u=(await d.get()).data().ult;u.kits=[];await d.set({ult:u})});await W(500);
+await p.evaluate(()=>{__T().NAV.length=0;__T().iplAbrir()});await W(900);
+const kd3=await p.evaluate(()=>[...document.querySelectorAll('.ipl-kd b')].map(x=>x.innerText));
+R('Kits feitos a mao com o nome sugerido aparecem em Kits pela regra nova (L120F nao)',kd3,igual(kd3,['KIT-PC-966L-1000H','KIT-PC-966L-2000H'])&&await p.evaluate(()=>!document.querySelector('#ipl-kits')));
+await p.evaluate(()=>document.querySelector('#ipl-ka').click());await W(200);await p.evaluate(()=>document.querySelector('#ipl-ask [data-yes]').click());await W(1200);ST=await store();
+R('Kits feitos a mao atualizados (11 e 13) e antigos guardados; L120F igual',[cmp('KIT-PC-966L-1000H').split(' ').length,cmp('KIT-PC-966L-2000H').split(' ').length],cmp('KIT-PC-966L-1000H')===K1000&&cmp('KIT-PC-966L-2000H')===K2000&&ST['config/importPlano'].ult.kitsAntes.length===2&&ST['estoque/kL'].comps.length===2);
+await p.evaluate(async k=>{const d=__db.doc('config/importPlano');const u=(await d.get()).data().ult;u.kits=k;await d.set({ult:u})},kitsOrig);await W(400);
 /* ---------- (a) compartimento no plano ---------- */
 await p.evaluate(()=>{__T().NAV.length=0;__T().formEq('PC-07')});await W(800);
 const nomes=await p.evaluate(()=>[...document.querySelectorAll('#plan [data-pn]')].map(x=>x.innerText));

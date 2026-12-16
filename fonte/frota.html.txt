@@ -1985,6 +1985,8 @@ const ehOleo=it=>!!it&&!ehAdit(it)&&(it.tipo==='oleo'||(itSk(it)||{}).tipo==='ol
 function oleoRef(it){const k=itSk(it)||{},t=_na([it.desc,it.espec,k.desc,k.ref,k.codigo].join(' '));
   const m=t.match(/\b(\d{1,2})\s*W\s*-?\s*(\d{2,3})\b/);if(m)return m[1]+'W'+m[2];const s=t.match(/\bSAE\s*-?\s*(\d{2,3})\b/);if(s)return 'SAE'+s[1];
   const c=nzCod(k.codigo||k.ref||'');return c?'C:'+c:''}
+/* item 108: um oleo so substitui outro no plano com a mesma viscosidade E o mesmo compartimento (ou os dois sem compartimento) */
+const oleoSub=it=>{const r=oleoRef(it);return r?r+'|'+nzM(it.comp):''};
 /* oleo do motor: o nome diz motor ou a viscosidade e de motor (0W..25W) */
 const oleoMotor=it=>{if(!ehOleo(it))return false;if(/MOTOR/.test(_na(it.desc)))return true;const r=oleoRef(it),m=/^(\d{1,2})W/.exec(r);return !!m&&Number(m[1])<=25};
 function itemStatus(eq,it){
@@ -6795,8 +6797,8 @@ function formTroca(eqId,osId){
       const plDif=new Set(picked.filter(p=>{if(!p.man)return false;const P=e.itens.find(i=>i.pid===p.pid),x=p.estoqueId&&stById(p.estoqueId);return !x||plCmp(P,x)!=='ok'}).map(p=>p.pid));
       const cum0=p=>{if(p.man)return true;const pc=(e.itens.find(i=>i.pid===p.pid)||{}).espec;return !pc||!p.espec||nzCod(pc)===nzCod(p.espec)||eqvDec(pc,p.espec)!=='dif'};
       const oleoFora=()=>{const apl=new Set([...picked.filter(cum0).map(p=>p.pid),...avul.filter(a=>a.pid&&!a.far).map(a=>a.pid)]);
-        const nv=[...e.itens.filter(i=>apl.has(i.pid)),...avul.filter(a=>a.pid&&!a.far).map(a=>({desc:a.desc,espec:a.espec,estoqueId:a.estoqueId,tipo:a.tipo}))].filter(ehOleo),refs=new Map(nv.map(i=>[oleoRef(i),i]).filter(x=>x[0]));
-        return refs.size?e.itens.filter(i=>!apl.has(i.pid)&&ehOleo(i)&&refs.has(oleoRef(i))).map(o=>[o,refs.get(oleoRef(o))]):[]};
+        const nv=[...e.itens.filter(i=>apl.has(i.pid)),...avul.filter(a=>a.pid&&!a.far).map(a=>({desc:a.desc,espec:a.espec,estoqueId:a.estoqueId,tipo:a.tipo}))].filter(ehOleo),refs=new Map(nv.map(i=>[oleoSub(i),i]).filter(x=>x[0]));
+        return refs.size?e.itens.filter(i=>!apl.has(i.pid)&&ehOleo(i)&&refs.has(oleoSub(i))).map(o=>[o,refs.get(oleoSub(o))]):[]};
       if(!ev.plOk){const Lp=[];
         picked.filter(p=>plDif.has(p.pid)).forEach(p=>{const P=e.itens.find(i=>i.pid===p.pid),x=p.estoqueId&&stById(p.estoqueId);Lp.push(`<b>${esc(itNome(P))}</b> passa a contar a troca de ${plDm(dt)} com ${esc(x?x.desc:p.espec)}: ultima troca ${plUlt(P)} → ${nf(h,2)} h (${plDm(dt)})`)});
         avul.filter(a=>a.pid&&!a.far).forEach(a=>{const v=a.ivEsc,px=ivProx(v,h,proxV);Lp.push(`<b>${esc(a.desc)}</b> entra no plano: ultima troca ${nf(h,2)} h (${plDm(dt)}), proxima ${px===''?(v==='aval'?'quando avaliado':'pelo intervalo do equipamento'):nf(px,2)+' h'}`)});
@@ -6825,9 +6827,9 @@ function formTroca(eqId,osId){
           upd.itens.push({pid:a.pid,desc:a.desc,espec:a.espec,estoqueId:a.estoqueId,qtd:a.usado,un:a.un,tipo:a.tipo||'outro',intervalo:'',ultimaH:h,ultimaData:dt,proxH:ivProx(v,h,base),reprog:'',ivSel:v,ivDef:true})});
         /* oleo aplicado com a mesma referencia de outro oleo do plano: o novo substitui o anterior (sai do plano) */
         if(!plSem){const apl=new Set([...[...ids].filter(p=>cumpre.has(p)),...avul.filter(a=>a.pid&&!a.far).map(a=>a.pid)]);
-          const novos=upd.itens.filter(i=>apl.has(i.pid)&&ehOleo(i)),refs=new Map(novos.map(i=>[oleoRef(i),i]).filter(x=>x[0]));
-          if(refs.size){const fora=upd.itens.filter(i=>!apl.has(i.pid)&&ehOleo(i)&&refs.has(oleoRef(i)));
-            fora.forEach(o=>{const n=refs.get(oleoRef(o));if(n&&(n.ivSel===''||n.ivSel==null)&&o.ivSel!==''&&o.ivSel!=null){n.ivSel=o.ivSel;n.ivDef=true}});
+          const novos=upd.itens.filter(i=>apl.has(i.pid)&&ehOleo(i)),refs=new Map(novos.map(i=>[oleoSub(i),i]).filter(x=>x[0]));
+          if(refs.size){const fora=upd.itens.filter(i=>!apl.has(i.pid)&&ehOleo(i)&&refs.has(oleoSub(i)));
+            fora.forEach(o=>{const n=refs.get(oleoSub(o));if(n&&(n.ivSel===''||n.ivSel==null)&&o.ivSel!==''&&o.ivSel!=null){n.ivSel=o.ivSel;n.ivDef=true}});
             if(fora.length)upd.itens=upd.itens.filter(i=>!fora.includes(i))}}
         if(e.novo0)upd.novo0=false;
         if(h>(Number(e.horimetro)||0)){upd.horimetro=h;upd.horimetroData=dt;upd.horimetroReg=today()}

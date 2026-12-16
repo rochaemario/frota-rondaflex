@@ -135,7 +135,7 @@ R('Outro compartimento digitado salva (Redutor do giro)',I.filter(i=>i.estoqueId
 // cronograma / registro mostram o compartimento (itNome)
 R('Nome com compartimento (cronograma e registro)',await p.evaluate(()=>{const e=__T().eqById('PC-07');return e.itens.filter(i=>i.estoqueId==='o2').map(i=>__T().itNome(i)).sort()}),await p.evaluate(()=>{const e=__T().eqById('PC-07');return e.itens.filter(i=>i.estoqueId==='o2').map(i=>__T().itNome(i)).sort().join('|')==='OLEO SAE 50 · Eixo dianteiro|OLEO SAE 50 · Eixo traseiro|OLEO SAE 50 · Transmissao'}));
 await p.evaluate(()=>{__T().NAV.length=0;__T().formTroca('PC-07')});await W(800);
-const tp=await p.evaluate(()=>(document.querySelector('#t-plan')||{}).innerText||'');R('Registrar preventiva: itens do plano com o compartimento',tp.slice(0,200),/15W-40 · Hidraulico/.test(tp)&&/15W-40 · Motor/.test(tp));
+const tp=await p.evaluate(()=>(document.querySelector('#t-plan')||{}).innerText||'');R('Registrar preventiva: itens do plano com o compartimento',tp.slice(0,200),/Oleo hidraulico/.test(tp)&&/Oleo do motor/.test(tp));
 await p.fill('#t-q','15w40');await W(300);await p.evaluate(()=>document.querySelector('#t-qh [data-tk="o1"]').click());await W(300);
 await p.fill('#t-q','15w40');await W(300);await p.evaluate(()=>document.querySelector('#t-qh [data-tk="o1"]').click());await W(300);
 const mk=await p.evaluate(()=>[...document.querySelectorAll('#t-items input[type=checkbox][data-pid]:checked')].map(c=>__T().itNome(__T().eqById('PC-07').itens.find(i=>i.pid===c.dataset.pid))));

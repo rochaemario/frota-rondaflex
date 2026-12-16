@@ -1636,7 +1636,7 @@ textarea.os-in{resize:none;line-height:1.4}.os-in:focus{border-color:var(--accen
 .c74-r{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
 .c74-r[role]{cursor:pointer}.c74-r.op{background:#f3f6fc}
 .c74-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.c74-m b{overflow-wrap:anywhere}
-.i75{display:block;min-width:0;max-width:100%}.os-pr .d .i95l,.os-pr .d .i95r{display:block;height:auto;max-height:none;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:break-word}.i75w{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding:6px 0}.i75w>.ia-t{flex:none;padding:0}.c74-pi .i75{width:100%}.os-pr .d .i75{margin-top:1px}
+.i75{display:block;min-width:0;max-width:100%}.pl2{display:flex!important;white-space:pre}.pl2[hidden]{display:none!important}.pl2-n{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.pl2-r{flex:0 0 auto;max-width:60%;overflow:hidden;text-overflow:ellipsis}.os-pr .d .i95l,.os-pr .d .i95r{display:block;height:auto;max-height:none;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:break-word}.i75w{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding:6px 0}.i75w>.ia-t{flex:none;padding:0}.c74-pi .i75{width:100%}.os-pr .d .i75{margin-top:1px}
 .c74-m small{font-size:12.5px;color:var(--muted)}.c74-r.ok small{color:#0a7a3d;font-weight:600}.c74-r.cf{background:#fff8e8}.c74-r.cf small{color:#8a5a00;font-weight:600}
 .c74-am{align-self:flex-start;margin-top:2px;padding:1px 7px;border-radius:6px;background:#fff1c9;color:#8a5a00;font-size:12px;font-weight:600}
 .c74-q{flex:none;font-weight:600;white-space:nowrap}.c74-ch svg{width:16px;height:16px;opacity:.5;display:block}.c74-r.op .c74-ch svg{transform:rotate(90deg)}
@@ -4400,8 +4400,8 @@ function pvtBind(root){const sg=root.querySelector('.seg.pvt');if(!sg)return;pvt
     const w=root.querySelector('.pvt-w');w.style.minHeight=Math.max(0,innerHeight-sg.getBoundingClientRect().bottom)+'px';
     w.querySelectorAll('[data-pvp]').forEach(p=>p.hidden=p.dataset.pvp!==k)})}
 /* item de plano (troca) no mesmo padrao: horas em destaque, nome e codigo ao lado */
-function itRow({it,st}){const v=Math.abs(Number(st.rest)||0),cod=itCod(it);
-  return `<div class="es-r st"><span class="es-b wide ${st.cls}"><b>${nf(v)}<i>h</i></b></span><span class="es-t"><span class="es-n">${esc(itNome(it))}</span>${cod?`<span class="es-c">${esc(cod)}</span>`:''}</span></div>`}
+function itRow({it,st}){const v=Math.abs(Number(st.rest)||0),ol=plOleo(it),cod=itCod(it);
+  return `<div class="es-r st"><span class="es-b wide ${st.cls}"><b>${nf(v)}<i>h</i></b></span><span class="es-t"><span class="es-n">${esc(plNome(it))}</span>${ol?plL2(it):cod?`<span class="es-c">${esc(cod)}</span>`:''}</span></div>`}
 /* PADRAO DE LISTA DE ITENS (vale para todo o app): saldo em destaque a esquerda, nome e codigo ao lado */
 function esRow0(s,o={}){const c=stockCls(s),k=isKit(s),q=stQtd(s),btn=o.tag!=='div',eE=!o.noEqv&&e62Tem(s);
   const sub=o.sub!=null?o.sub:`${esc(k?stCod(s):stCodTx(s))} · min ${nf(s.minimo,2)}${k?` · ${kitComps(s).length} itens`:''}${s.inativo?' · inativo':''}`;
@@ -4440,6 +4440,20 @@ const i95L=s=>{if(!s||isKit(s))return i75L(s);const c=stAlm(s);let r=refSt(s);if
 const i76L=(s,fb,nome)=>i76N(nome==null?(s&&s.desc):nome,s&&!isKit(s)?i76Tk(s):s?'':(fb||''));
 const i76I=(i,nome)=>{const st=stOfIt(i);return i76N(nome==null?itNome(i):nome,st&&!isKit(st)?i76Tk(st):st?'':(i?itCodPl(i):''))};
 const i75S=t=>t&&String(t).trim()?`<small>${t}</small>`:'';
+/* item 107: so na tela (cronograma, Painel, ficha e Registrar preventiva; mini app fora). Oleo com compartimento: nome = compartimento ("Oleo do motor"),
+   linha 2 = produto · viscosidade, sem o codigo (plCod, so na linha aberta). Filtro: sem " · <compartimento>" quando o nome ja diz. Dados, busca e itNome iguais */
+const PL_OL={MOTOR:'Oleo do motor',TRANSMISSAO:'Oleo da transmissao',HIDRAULICO:'Oleo hidraulico',EIXODIANTEIRO:'Oleo do eixo dianteiro',EIXOTRASEIRO:'Oleo do eixo traseiro',CUBOS:'Oleo dos cubos'};
+const plOleo=i=>{if(!i||i.virt||!i.comp||ehMec()||ehAdit(i)||nzM(i.comp)==='ARREFECIMENTO')return false;const s=stOfIt(i);if(s&&isKit(s))return false;return (s&&s.tipo?s.tipo:i.tipo)==='oleo'&&!/ARREFEC/.test(_na(s?s.desc:i.desc))};
+const plRz=v=>_na(v).split(/[^A-Z0-9]+/).filter(Boolean).map(w=>w.length>4?w.replace(/(?:[AO]S?|S)$/,''):w);
+const plDiz=(n,c)=>{const N=plRz(n);return plRz(c).every(w=>N.includes(w))};
+const plNome=i=>{if(plOleo(i))return PL_OL[nzM(i.comp)]||'Oleo · '+i.comp;const n=itNome(i);if(!i||!i.comp||ehMec())return n;const b=itNome0(i);return (plTp(i)==='filtro'||/FILTRO|ELEMENTO/.test(_na(b)))&&plDiz(b,i.comp)?b:n};
+const plCodOk=c=>c&&!/^[A-Z]{3}-?\d{4}$/i.test(String(c).trim());
+/* u = item informado no lugar do item do plano: a linha 2 mostra sempre o item usado (item 69) */
+const plPv=(i,u)=>{const s=u||stOfIt(i);let r=s?refSt(s):(i.espec||'');if(!plCodOk(r)||(s&&nzB(r)===nzB(stAlm(s))))r='';
+  const n=i76N(s?s.desc:i.desc,r).replace(/^[o\u00f3]leo\b(?:\s+lubrificante\b)?[\s|\-·,:]*(?:(?:do|da|de|para)\s+)?/i,'').trim();return [n||(s?e64Mk(s):''),r]};
+const plTx=(i,u)=>plPv(i,u).filter(Boolean).join(' · ');
+const plL2=(i,u)=>{const [n,r]=plPv(i,u);return n||r?`<span class="es-c i75 pl2">${n?`<span class="pl2-n">${esc(n)}</span>`:''}${r?`<span class="pl2-r">${n?' · ':''}${esc(r)}</span>`:''}</span>`:''};
+const plCod=(i,u)=>{const s=u||stOfIt(i);return s?(stAlm(s)||stCod(s)):(i.espec||'')};
 const E61='<span class="e61-e" data-e61e role="button" aria-label="Equivalentes" aria-expanded="false">E</span>';
 /* item 62: item com equivalente fora do mini app (linhas que tinham a frase amarela) e marca em texto simples */
 const e62Tem=s=>!!s&&!isKit(s)&&eqvGrupo(s).length>0;
@@ -5442,8 +5456,8 @@ function itemList(e,its,empty,ctx){
 }
 /* item 63R: ctx 'ficha' = so mostra (sem Intervalo e Reprogramar); 'pd' = Painel (Reprogramar tambem no laranja, so admin e editor); 'cr' = cronograma (como antes) */
 function itemRows(e,its,ctx){
-  return `<div class="ilist">${its.map(({it,st:st0},i)=>{const st=stVis(e,st0),sk=it.estoqueId&&stById(it.estoqueId);return `<div class="ia"><button type="button" class="ia-h" data-ia aria-expanded="false"><span class="idot ${st.cls}"></span><span class="i75w"><span class="ia-t">${esc(i76I(it,itNome(it)))}</span>${i75I(it)}</span><span class="ist ${st.cls}">${st.label.toLowerCase()}</span>${I.chev}</button>
-    <div class="ia-b" hidden>${(()=>{const mec=ehMec(),tx=[sk||it.espec?'':'Sem especificacao',it.qtd!==''&&it.qtd!=null?`${nf(it.qtd,2)} ${esc(it.un||'')}`:''].filter(Boolean).join(' · ')||'—';
+  return `<div class="ilist">${its.map(({it,st:st0},i)=>{const st=stVis(e,st0),sk=it.estoqueId&&stById(it.estoqueId);return `<div class="ia"><button type="button" class="ia-h" data-ia aria-expanded="false"><span class="idot ${st.cls}"></span><span class="i75w"><span class="ia-t">${esc(i76I(it,plNome(it)))}</span>${plOleo(it)?plL2(it):i75I(it)}</span><span class="ist ${st.cls}">${st.label.toLowerCase()}</span>${I.chev}</button>
+    <div class="ia-b" hidden>${(()=>{const mec=ehMec(),tx=[plOleo(it)?esc(plCod(it)):sk||it.espec?'':'Sem especificacao',it.qtd!==''&&it.qtd!=null?`${nf(it.qtd,2)} ${esc(it.un||'')}`:''].filter(Boolean).join(' · ')||'—';
       return e62Tem(sk)?`<div class="s e61-l" data-e61r="${esc(sk.id)}" data-e61so><span class="e62-n">${tx}</span>${E61}</div>`:`<div class="s">${tx}</div>`})()}
     <div class="meter"><i style="width:${Math.round(st.pct*100)}%;background:${meterColor(st.cls)}"></i></div>
     <div class="facts"><div>Ultima troca<b>${it.ultimaH!==''&&it.ultimaH!=null?(()=>{const o=it.ultimaData?hmOrig(e.id,it.ultimaH,it.ultimaData):{v:Number(it.ultimaH),d:0};return nf(o.v,2)+' h'+(o.d?'<small class="rp-mk">relogio antigo</small>':'')})():'—'}</b>${it.ultimaData?sdate(it.ultimaData):''}</div><div>${st.cls==='bad'&&!st.sl?'Venceu em':'Proxima'}<b>${st.prox!=null?(()=>{const lt=hmTrocas(e.id).sort((a,b)=>(b.data||'').localeCompare(a.data||''))[0];
@@ -5484,7 +5498,7 @@ function formReprog(eqId,pid){
   nav('rp:'+eqId+':'+pid,()=>formReprog(eqId,pid));
   const e=eqById(eqId),it=e&&(e.itens||[]).find(i=>i.pid===pid);if(!it){goBack();return}
   const st=itemStatus(e,it),h=Number(e.horimetro)||0;
-  openSheet({title:'Reprogramar',sub:`${esc(e.codigo)} · ${esc(itNome(it))}`,
+  openSheet({title:'Reprogramar',sub:`${esc(e.codigo)} · ${esc(plNome(it))}`,
   body:`<div class="spec"><div class="r"><span>Horimetro atual</span><b class="num">${hmTxt(e)} h</b></div><div class="r"><span>${st.cls==='bad'?'Venceu em':'Proxima'}</span><b class="num">${st.prox!=null?nf(st.prox)+' h':'—'}</b></div></div>
   <form id="frp"><div class="fset" style="margin-top:12px">
     <label class="f">Nova proxima (h)<input id="rp-v" type="number" step="0.1" inputmode="decimal" required placeholder="Maior que ${nf(h,2)}"></label>
@@ -5843,7 +5857,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
    Peca do catalogo ligada ao estoque (item 93) conta como item do estoque. A peca aparece so para leitura, com os dados ATUAIS da origem.
    Itens antigos sem origem continuam valendo para o vencimento, com aviso "Sem item do estoque" + Escolher. */
 /* item 100: compartimento do item no plano (opcional; lista + outro digitado). O mesmo item entra uma vez por compartimento */
-const CMP_L=['Arrefecimento','Cabine','Eixo dianteiro','Eixo traseiro','Hidraulico','Motor','Transmissao'];
+const CMP_L=['Arrefecimento','Cabine','Cubos','Eixo dianteiro','Eixo traseiro','Hidraulico','Motor','Transmissao'];
 const cmpN=v=>{const t=String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ');if(!t)return '';const k=nzM(t),l=CMP_L.find(x=>nzM(x)===k);return l||t.charAt(0).toUpperCase()+t.slice(1)};
 const cmpSel=v=>{v=cmpN(v);const L=v&&!CMP_L.includes(v)?[...CMP_L,v].sort(_an):CMP_L;return `<option value=""${v?'':' selected'}>Nenhum</option>${L.map(x=>`<option value="${esc(x)}"${x===v?' selected':''}>${esc(x)}</option>`).join('')}<option value="__o">Outro…</option>`};
 const planCat=(it,e)=>it&&it.catK&&e?(e.catalogo||[]).find(x=>x.k===it.catK)||null:null;
@@ -6527,13 +6541,13 @@ function formTroca(eqId,osId){
       hm.value=e.horimetro||'';
       /* lista mostra so o que esta no lancamento; tocar na linha abre codigo usado, intervalo e retirar */
       const row=it=>{const s=itemStatus(e,it),st=it.estoqueId&&stById(it.estoqueId),on=false,P=esc(it.pid);return `<div class="tr-i" data-row="${P}"${on?'':' hidden'}><input type="checkbox" hidden data-pid="${P}"${on?' checked':''}>
-        <div class="tr-h" data-trh role="button" tabindex="0" aria-expanded="false"${e62Tem(st)?` data-e61r="${esc(st.id)}" data-e61so`:''}><div class="main">${e62Tem(st)?`<div class="e61-l"><b data-trn="${P}">${esc(itNome(it))}</b>${E61}</div>`:`<b data-trn="${P}">${esc(itNome(it))}</b>`}<div class="s"><span class="pill ${s.cls}">${s.label}</span><span class="num" data-cdv="${P}">${esc(it.espec||(st?stCod(st):''))}</span>${st?`<span data-trs="${P}">${isKit(st)?'disponivel':'saldo'} ${nf(stQtd(st),2)} ${esc(stUn(st))}</span>`:`<span data-trs="${P}" hidden></span>`}</div></div>
+        <div class="tr-h" data-trh role="button" tabindex="0" aria-expanded="false"${e62Tem(st)?` data-e61r="${esc(st.id)}" data-e61so`:''}><div class="main">${e62Tem(st)?`<div class="e61-l"><b data-trn="${P}">${esc(plNome(it))}</b>${E61}</div>`:`<b data-trn="${P}">${esc(plNome(it))}</b>`}${plOleo(it)?`<div data-trl="${P}">${plL2(it)}</div>`:''}<div class="s"><span class="pill ${s.cls}">${s.label}</span><span class="num" data-cdv="${P}">${esc(it.espec||(st?stCod(st):''))}</span>${st?`<span data-trs="${P}">${isKit(st)?'disponivel':'saldo'} ${nf(stQtd(st),2)} ${esc(stUn(st))}</span>`:`<span data-trs="${P}" hidden></span>`}</div></div>
         <input class="q" type="number" step="0.1" inputmode="decimal" data-q="${P}" value="${esc(it.qtd??'')}" aria-label="Quantidade usada de ${esc(it.desc)}"><span class="u">${esc(it.un||'')}</span>${I.chev}</div>
-        <div class="tr-b" hidden><label class="f">Codigo usado<input class="cd" data-cd="${P}" value="${esc(it.espec||'')}" placeholder="Codigo usado" autocapitalize="characters" aria-label="Codigo usado em ${esc(itNome(it))}"></label>${st&&isKit(st)?'':ivSelect(ivPad(e,it),e.intervaloPrev,`data-ivp="${P}"`)}${st&&isKit(st)?`<button type="button" class="btn" data-kv>Ver itens do kit</button><div class="kv-w" hidden>${kitLista(st,it.qtd||1)}</div>`:''}<button type="button" class="btn" data-trm="${P}">Retirar do lancamento</button></div></div>`};
+        <div class="tr-b" hidden>${plOleo(it)?`<div class="note num" data-trc="${P}">${esc(plCod(it))}</div>`:''}<label class="f">Codigo usado<input class="cd" data-cd="${P}" value="${esc(it.espec||'')}" placeholder="Codigo usado" autocapitalize="characters" aria-label="Codigo usado em ${esc(itNome(it))}"></label>${st&&isKit(st)?'':ivSelect(ivPad(e,it),e.intervaloPrev,`data-ivp="${P}"`)}${st&&isKit(st)?`<button type="button" class="btn" data-kv>Ver itens do kit</button><div class="kv-w" hidden>${kitLista(st,it.qtd||1)}</div>`:''}<button type="button" class="btn" data-trm="${P}">Retirar do lancamento</button></div></div>`};
       const its=e.itens||[];
       box.innerHTML=its.length?its.map(row).join('')+'<div class="empty" id="t-none">Nenhum item no lancamento. Adicione pelo kit, pelos itens do plano ou pela busca.</div>':`<div class="empty"><b>Sem oleos e filtros no plano</b>Monte o plano pelo + › Editar cadastro › Equipamento para registrar trocas.</div>`;
       box.querySelectorAll('[data-ivp]').forEach(i=>{i.onclick=ev=>ev.stopPropagation()});
-      box.querySelectorAll('[data-cd]').forEach(i=>{i.oninput=()=>{const p=i.dataset.cd,cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(p)}"]`),v=box.querySelector(`[data-cdv="${CSS.escape(p)}"]`);if(v)v.textContent=i.value.trim().toUpperCase();if(cb&&!cb.checked){cb.checked=true;box.dispatchEvent(new Event('change'))}}});
+      box.querySelectorAll('[data-cd]').forEach(i=>{i.oninput=()=>{const p=i.dataset.cd,cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(p)}"]`),v=box.querySelector(`[data-cdv="${CSS.escape(p)}"]`);if(v)v.textContent=i.value.trim().toUpperCase();trNm(i.closest('[data-row]'));if(cb&&!cb.checked){cb.checked=true;box.dispatchEvent(new Event('change'))}}});
       box.querySelectorAll('[data-trm]').forEach(b=>b.onclick=()=>{const p=b.dataset.trm,cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(p)}"]`);if(cb){cb.checked=false;delete cb.dataset.man;delete cb.dataset.sid}const r=b.closest('.tr-i');r.classList.remove('op');r.querySelector('.tr-b').hidden=true;r.querySelector('[data-trh]').setAttribute('aria-expanded','false');box.dispatchEvent(new Event('change'));toast('Retirado do lancamento')});
       extras.length=0;drawX();
       /* kits que servem neste equipamento */
@@ -6547,8 +6561,8 @@ function formTroca(eqId,osId){
     /* atalho: itens do plano (so entram quando tocados) */
     const drawPlan=()=>{const e=eqById(sel.value),pb=sh.querySelector('#t-plan');if(!e||vOS){pb.hidden=true;return}
       const fora=(e.itens||[]).filter(it=>{const cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(it.pid)}"]`);return cb&&!cb.checked});
-      pb.hidden=!fora.length;pb.innerHTML=fora.length?`<div class="ti-g">Itens do plano · toque para adicionar</div><div class="list">${fora.map(it=>{const s=itemStatus(e,it);return `<button type="button" class="kt-r" data-tp="${esc(it.pid)}"><span class="kt-n"><b>${esc(itNome(it))}</b><small class="num">${esc([it.espec||'',it.qtd?`${nf(it.qtd,2)} ${it.un||''}`:''].filter(Boolean).join(' · '))}</small></span><span class="pill ${s.cls}">${s.label}</span></button>`}).join('')}</div>`:'';
-      pb.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(b.dataset.tp)}"]`);if(cb&&!cb.checked){cb.checked=true;box.dispatchEvent(new Event('change'));const it=(e.itens||[]).find(i=>i.pid===b.dataset.tp);toast(`${itNome(it)} adicionado`)}})};
+      pb.hidden=!fora.length;pb.innerHTML=fora.length?`<div class="ti-g">Itens do plano · toque para adicionar</div><div class="list">${fora.map(it=>{const s=itemStatus(e,it);return `<button type="button" class="kt-r" data-tp="${esc(it.pid)}"><span class="kt-n"><b>${esc(plNome(it))}</b><small class="num">${esc([plOleo(it)?plTx(it):it.espec||'',it.qtd?`${nf(it.qtd,2)} ${it.un||''}`:''].filter(Boolean).join(' · '))}</small></span><span class="pill ${s.cls}">${s.label}</span></button>`}).join('')}</div>`:'';
+      pb.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(b.dataset.tp)}"]`);if(cb&&!cb.checked){cb.checked=true;box.dispatchEvent(new Event('change'));const it=(e.itens||[]).find(i=>i.pid===b.dataset.tp);toast(`${plNome(it)} adicionado`)}})};
     /* adicionar item (texto ou camera): se e do plano, marca a linha; se nao, entra como item avulso com baixa no estoque */
     const extras=[],xb=sh.querySelector('#t-extra');
     const xOpen=new Set();
@@ -6563,7 +6577,10 @@ function formTroca(eqId,osId){
     /* item 69: a linha do plano mostra o item informado (nome, saldo) e "equivalente" / "no lugar de <item do plano>" */
     const trNm=r=>{const e=eqById(sel.value),cb=r.querySelector('input[type=checkbox]'),it=e&&(e.itens||[]).find(i=>i.pid===cb.dataset.pid);if(!it)return;const P=CSS.escape(it.pid),P0=stOfIt(it),
         u=cb.checked&&cb.dataset.sid&&stById(cb.dataset.sid),ou=!!u&&(!P0||P0.id!==u.id),sh2=ou?u:P0,nb=r.querySelector(`[data-trn="${P}"]`),sb=r.querySelector(`[data-trs="${P}"]`);
-      if(nb)nb.textContent=ou?u.desc:itNome(it);if(sb){sb.hidden=!sh2;if(sh2)sb.textContent=`${isKit(sh2)?'disponivel':'saldo'} ${nf(stQtd(sh2),2)} ${stUn(sh2)}`}
+      const ol=plOleo(it);if(nb)nb.textContent=ou&&!ol?u.desc:plNome(it);
+      if(ol){const l=r.querySelector(`[data-trl="${P}"]`),c=r.querySelector(`[data-trc="${P}"]`),v=r.querySelector(`[data-cdv="${P}"]`),cd=r.querySelector(`[data-cd="${P}"]`);if(l)l.innerHTML=plL2(it,ou?u:null);if(c)c.textContent=plCod(it,ou?u:null);
+        /* o codigo so aparece na linha fechada quando foi digitado outro codigo a mao */if(v&&cd){const x=nzB(cd.value);v.hidden=!x||x===nzB(it.espec||'')||(!!sh2&&[sh2.alm,sh2.codigo,sh2.ref].some(k=>k&&nzB(k)===x))}}
+      if(sb){sb.hidden=!sh2;if(sh2)sb.textContent=`${isKit(sh2)?'disponivel':'saldo'} ${nf(stQtd(sh2),2)} ${stUn(sh2)}`}
 };
     const vis=()=>{let n=0;box.querySelectorAll('[data-row]').forEach(r=>{const on=r.querySelector('input[type=checkbox]').checked;r.hidden=!on;if(on)n++;trNm(r)});const z=box.querySelector('#t-none');if(z)z.hidden=!!(n||extras.length);drawConc()};
     /* item 22: conciliacao com o plano (so no registro vindo da OS) */
@@ -6662,7 +6679,7 @@ function formTroca(eqId,osId){
       if(!it&&!vOS){const tp=(e2.itens||[]).filter(i=>!i.virt&&!chk0(i.pid)&&plCmp(i,st)==='tp');if(tp.length===1){it=tp[0];const cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(it.pid)}"]`);if(cb)cb.dataset.man='1'}}/* item do plano sem estoque: peca do mesmo tipo (confirma ao registrar) */
       if(it){const cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(it.pid)}"]`),cdI=box.querySelector(`[data-cd="${CSS.escape(it.pid)}"]`);
         if(cb)cb.dataset.sid=st.id;if(cdI){cdI.value=stCod(st);cdI.dispatchEvent(new Event('input'))}if(cb&&!cb.checked){cb.checked=true;box.dispatchEvent(new Event('change'))}
-        const r=box.querySelector(`[data-row="${CSS.escape(it.pid)}"]`);r&&r.scrollIntoView({block:'center',behavior:'smooth'});toast(`${itNome(it)} adicionado`);return}
+        const r=box.querySelector(`[data-row="${CSS.escape(it.pid)}"]`);r&&r.scrollIntoView({block:'center',behavior:'smooth'});toast(`${plNome(it)} adicionado`);return}
       extras.push({s:st,q:1});drawX();hint();
       const r=xb.querySelector(`[data-xrow="${extras.findIndex(x=>x.s.id===st.id)}"]`);r&&r.scrollIntoView({block:'center',behavior:'smooth'});toast(`${st.desc} adicionado`)};
     /* ja esta no lancamento? (linha do plano marcada ou item adicionado; mesmo codigo com prefixo diferente conta) */
@@ -6746,7 +6763,7 @@ function formTroca(eqId,osId){
       const lastCod=pid=>{const pc=(e.itens.find(i=>i.pid===pid)||{}).espec;if(pc)return pc;const t=S.trocas.filter(t=>t.equipId===e.id&&t.tipo!=='filtro_ar'&&t.tipo!=='reprog'&&t.tipo!=='hmtroca'&&(t.itens||[]).some(i=>i.pid===pid&&i.espec)).sort((a,b)=>(b.data||'').localeCompare(a.data||''))[0];return t?t.itens.find(i=>i.pid===pid).espec:(e.itens.find(i=>i.pid===pid)||{}).espec||''};
       const pend=picked.map(p=>({p,a:lastCod(p.pid),b:p.espec})).filter(x=>x.a&&x.b&&nzCod(x.a)!==nzCod(x.b)&&!eqvDec(x.a,x.b)&&!x.p.man&&!(x.p.estoqueId&&stById(x.p.estoqueId)&&plCmp(e.itens.find(i=>i.pid===x.p.pid),stById(x.p.estoqueId))==='ok'&&nzCod(x.b)===nzCod(stCod(stById(x.p.estoqueId)))));
       if(pend.length&&!ev.eqvOk&&!vOS){const bx=sh.querySelector('#t-eqv'),dec={};
-        bx.innerHTML=`<div class="eqv-ask"><b>Confirme antes de registrar</b><p class="note" style="margin:0">O codigo usado e diferente do codigo do plano. Para efeito de preventiva, eles se equivalem? Se sim, o item fica cumprido; se nao, continua pendente.</p>${pend.map((x,i)=>`<div class="eqv" data-i="${i}"><div class="eqv-h"><b>${esc(itNome(x.p))}</b></div>
+        bx.innerHTML=`<div class="eqv-ask"><b>Confirme antes de registrar</b><p class="note" style="margin:0">O codigo usado e diferente do codigo do plano. Para efeito de preventiva, eles se equivalem? Se sim, o item fica cumprido; se nao, continua pendente.</p>${pend.map((x,i)=>`<div class="eqv" data-i="${i}"><div class="eqv-h"><b>${esc(plNome(x.p))}</b></div>
           <div class="eqv-c"><div><small>no plano</small><span class="num">${esc(x.a)}</span></div><span class="eqv-ar">→</span><div><small>agora</small><span class="num">${esc(x.b)}</span></div></div>
           <div class="eqv-b"><button type="button" class="btn sm" data-eq="eq" aria-pressed="false">Equivalentes</button><button type="button" class="btn sm" data-eq="dif" aria-pressed="false">Diferentes</button></div></div>`).join('')}
           <div class="eqv-f"><button type="button" class="btn" data-x>Revisar</button><button type="button" class="btn pri" data-go disabled>Confirmar e registrar</button></div></div>`;
@@ -6763,7 +6780,7 @@ function formTroca(eqId,osId){
       /* vencidos que ficaram sem trocar: oferece reprogramar antes de registrar */
       const ids0=new Set(picked.map(p=>p.pid)),miss=e.itens.filter(i=>!ids0.has(i.pid)&&itemStatus(e,i).cls==='bad');
       if(miss.length&&!ev.rpOk&&!vOS){const bx=sh.querySelector('#t-eqv');
-        bx.innerHTML=`<div class="eqv-ask"><b>Itens vencidos nao trocados</b><p class="note" style="margin:0">Se ficaram para depois, reprograme o vencimento. So muda neste equipamento.</p>${miss.map(i=>`<div class="eqv" data-rpi="${esc(i.pid)}"><div class="eqv-h"><b>${esc(itNome(i))}</b></div>
+        bx.innerHTML=`<div class="eqv-ask"><b>Itens vencidos nao trocados</b><p class="note" style="margin:0">Se ficaram para depois, reprograme o vencimento. So muda neste equipamento.</p>${miss.map(i=>`<div class="eqv" data-rpi="${esc(i.pid)}"><div class="eqv-h"><b>${esc(plNome(i))}</b></div>
           <label class="f">Nova proxima (h)<input type="number" step="0.1" inputmode="decimal" data-rpv placeholder="Maior que ${nf(h,2)}"></label><div class="f">Motivo${rpMotHTML(i.pid)}</div></div>`).join('')}
           <div class="eqv-f"><button type="button" class="btn" data-skip>Nao reprogramar</button><button type="button" class="btn pri" data-go disabled>Reprogramar</button></div></div>`;
         bx.scrollIntoView({block:'start',behavior:'smooth'});bindRpMot(bx);
@@ -8619,7 +8636,7 @@ function c74Modelo(v,e,dec){const ar=v.tipo==='ar',sub=v.arSub||'Motor',subs=arS
     if(x.st&&ehFiltroAr(x.st.desc)){res[x.key]={s:'far'};return}/* filtro de ar fora do plano: registro de filtro de ar, so baixa (nunca entra no plano) */
     res[x.key]={s:'conf'}});
   const due=i=>['bad','warn'].includes(itemStatus(e,i).cls);
-  const falta=plan.filter(i=>!used.has(i.pid)&&due(i)&&(ar?farPlIt(i)&&subs.includes(farSubIt(i)):!farPlIt(i))).sort((a,b)=>_an(itNome(a),itNome(b)));
+  const falta=plan.filter(i=>!used.has(i.pid)&&due(i)&&(ar?farPlIt(i)&&subs.includes(farSubIt(i)):!farPlIt(i))).sort((a,b)=>_an(plNome(a),plNome(b)));
   const plOk=i=>{const d=dec.pl[i.pid];return !!d&&(d.t!=='rep'||Number(d.para)>0)};
   const sc=osScPecas(v).length,nConf=L.filter(x=>res[x.key].s==='conf').length+falta.filter(i=>!plOk(i)).length+sc;
   return {L,res,falta,plan,plOk,sc,nConf,ar,sub}}
@@ -8641,19 +8658,20 @@ function formConc(osId){const v0=osById(osId);if(!v0){toast('OS nao encontrada')
     const guarda=()=>{S0.dt=dtI.value;S0.hm=hm.value;S0.resp=g('#c74-resp').value;S0.obs=g('#c74-obs').value};
     ['#c74-dt','#c74-hm','#c74-resp','#c74-obs'].forEach(id=>g(id).addEventListener('input',guarda));
     const scSt={open:'',q:'',aviso:false};
-    const plNm=pid=>{const i=(e.itens||[]).find(x=>x.pid===pid);return i?itNome(i):''};
+    const plNm=pid=>{const i=(e.itens||[]).find(x=>x.pid===pid);return i?(plOleo(i)?itNome0(i):plNome(i)):''};
     const ivTx=iv=>iv==='aval'?'sob avaliacao':iv===''||iv==null?(e.intervaloPrev?`a cada ${nf(e.intervaloPrev)} h (do equipamento)`:'pelo intervalo do equipamento'):`a cada ${nf(iv)} h`;
     const draw=()=>{const M=c74Modelo(vOS,e,S0.dec),conf=[],da=[];
-      const row=(k,nome,q,sit,cls,tap,am,l2)=>{const op=tap&&S0.open===k;return `<div class="c74-r ${cls}${op?' op':''}" data-c74="${esc(k)}"${tap?' role="button" tabindex="0"':''}><span class="c74-m"><b>${esc(nome)}</b>${l2||''}${i75S(sit)}${am?`<span class="c74-am">${esc(am)}</span>`:''}</span><span class="c74-q num">${q}</span>${tap?`<span class="c74-ch">${I.chev}</span>`:''}</div>${op?`<div class="c74-op">${opts(k,M)}</div>`:''}`};
+      const row=(k,nome,q,sit,cls,tap,am,l2)=>{const op=tap&&S0.open===k;return `<div class="c74-r ${cls}${op?' op':''}" data-c74="${esc(k)}"${tap?' role="button" tabindex="0"':''}><span class="c74-m"><b>${esc(nome)}</b>${l2||''}${i75S(sit)}${am?`<span class="c74-am">${esc(am)}</span>`:''}</span><span class="c74-q num">${q}</span>${tap?`<span class="c74-ch">${I.chev}</span>`:''}</div>${op?`<div class="c74-op">${olCod(k,M)}${opts(k,M)}</div>`:''}`};
+      const olCod=(k,M)=>{const x=k.startsWith('o:')&&M.L.find(y=>'o:'+y.key===k),pid=x?(M.res[x.key]||{}).pid:k.startsWith('p:')?k.slice(2):'',i=pid&&(e.itens||[]).find(y=>y.pid===pid);return i&&plOleo(i)?`<div class="note num c74-cod">${esc(plCod(i,x&&x.st))}</div>`:''};
       M.L.forEach(x=>{const r=M.res[x.key],k='o:'+x.key,q=c74Q(x.q,x.un),P=r.pid&&(e.itens||[]).find(i=>i.pid===r.pid);
         const am=P&&Number(P.qtd)>0&&Math.abs(Number(P.qtd)-x.q)>0.001?`Plano: ${nf(P.qtd,2)}${P.un||x.un?' '+(P.un||x.un):''}`:'';
         const ehAr=x.st&&ehFiltroAr(x.st.desc)&&!M.ar;
         if(r.s==='conf'){conf.push(row(k,i76L(x.st,x.cod,x.nome),q,r.dup?`${r.dup.length} itens do plano servem · escolha`:x.st?'Diferente do plano · escolha':'Sem ligacao com o estoque · escolha','cf',true,'',i75L(x.st,x.cod)));return}
         const t={ok:'Plano ✓',eq:`Plano ✓ · equivalente do ${esc(plNm(r.pid))}`,eqv:`Plano ✓ · equivalente do ${esc(plNm(r.pid))}`,novo:`Entra no plano · ${esc(ivTx(r.iv))}`,baixa:'So baixa',kit:'Kit · so baixa',far:M.ar?'Filtro de ar · fora do plano':''}[r.s]+(ehAr&&r.s!=='far'?' · registro de filtro de ar':'');
-        da.push(row(k,i76L(x.st,x.cod,x.nome),q,t,['ok','eq','eqv'].includes(r.s)?'ok':'',['eqv','novo','baixa'].includes(r.s),am,i75L(x.st,x.cod)))});
+        const ol=P&&x.st&&plOleo(P);da.push(row(k,ol?plNome(P):i76L(x.st,x.cod,x.nome),q,t,['ok','eq','eqv'].includes(r.s)?'ok':'',['eqv','novo','baixa'].includes(r.s),am,ol?plL2(P,x.st):i75L(x.st,x.cod)))});
       M.falta.forEach(i=>{const k='p:'+i.pid,d=S0.dec.pl[i.pid],s0=stOfIt(i),q=i.qtd?c74Q(i.qtd,i.un||(s0&&s0.un)||''):'',stt=itemStatus(e,i);
-        if(!M.plOk(i)){conf.push(row(k,i76I(i),q,`Do plano · nao esta na OS · ${esc(stt.label)}`,'cf',true,'',i75I(i)));return}
-        da.push(row(k,i76I(i),d.t==='trocou'?q:'',d.t==='rep'?`Reprogramado para ${nf(d.para,2)} h`:d.t==='trocou'?'Do plano · trocou, faltou lancar':'Do plano · nao trocou · continua '+esc(stt.label.toLowerCase()),d.t==='trocou'?'ok':'',true,'',i75I(i)))});
+        if(!M.plOk(i)){const l2=plOleo(i)?plL2(i):i75I(i),n2=i76I(i,plNome(i));conf.push(row(k,n2,q,`Do plano · nao esta na OS · ${esc(stt.label)}`,'cf',true,'',l2));return}
+        da.push(row(k,i76I(i,plNome(i)),d.t==='trocou'?q:'',d.t==='rep'?`Reprogramado para ${nf(d.para,2)} h`:d.t==='trocou'?'Do plano · trocou, faltou lancar':'Do plano · nao trocou · continua '+esc(stt.label.toLowerCase()),d.t==='trocou'?'ok':'',true,'',plOleo(i)?plL2(i):i75I(i)))});
       lb.innerHTML=(M.nConf?`<div class="ti-g c74-g" id="c74-cf">Conferir · falta ${M.nConf}</div><div class="c74-sc">${scgHTML(vOS,scSt)}</div><div class="list c74-l">${conf.join('')}</div>`:'')
         +(da.length?`<div class="ti-g c74-g">Da OS</div><div class="list c74-l">${da.join('')}</div>`:'')
         +(!M.L.length&&!M.falta.length&&!M.sc?'<p class="note" style="margin:10px 2px 0">Nenhuma peca na OS.</p>':'');
@@ -8681,8 +8699,8 @@ function formConc(osId){const v0=osById(osId);if(!v0){toast('OS nao encontrada')
       const x=M.L.find(y=>'o:'+y.key===k),r=x&&M.res[x.key];if(!x)return '';
       if(S0.sub==='eqv'){const usd=new Set(Object.entries(M.res).filter(([kk,rr])=>rr.pid&&kk!==x.key).map(([,rr])=>rr.pid));
         const pr=i=>(r.dup||[]).includes(i.pid)?0:x.st&&plCmp(i,x.st)!=='dif'?1:2;
-        const L=M.plan.filter(i=>!usd.has(i.pid)&&(M.ar?farPlIt(i):!farPlIt(i))).sort((a,b)=>pr(a)-pr(b)||_an(itNome(a),itNome(b)));
-        return `<div class="ti-g c74-sg">E equivalente de</div>${L.length?`<div class="c74-ls">${L.map(i=>`<button type="button" class="c74-pi" data-c74eq="${esc(i.pid)}"><b>${esc(i76I(i,itNome(i)))}</b>${i75I(i)||'<span class="es-c i75">—</span>'}</button>`).join('')}</div>`:'<p class="note">Nenhum item do plano livre.</p>'}<div class="c74-bt"><button type="button" class="btn sm" data-c74s="">‹ Voltar</button></div>`}
+        const L=M.plan.filter(i=>!usd.has(i.pid)&&(M.ar?farPlIt(i):!farPlIt(i))).sort((a,b)=>pr(a)-pr(b)||_an(plNome(a),plNome(b)));
+        return `<div class="ti-g c74-sg">E equivalente de</div>${L.length?`<div class="c74-ls">${L.map(i=>`<button type="button" class="c74-pi" data-c74eq="${esc(i.pid)}"><b>${esc(i76I(i,plNome(i)))}</b>${(plOleo(i)?plL2(i):i75I(i))||'<span class="es-c i75">—</span>'}</button>`).join('')}</div>`:'<p class="note">Nenhum item do plano livre.</p>'}<div class="c74-bt"><button type="button" class="btn sm" data-c74s="">‹ Voltar</button></div>`}
       if(S0.sub==='novo')return `<div class="ti-g c74-sg">Intervalo no plano</div><div class="c74-bt">${[['',e.intervaloPrev?`Do equipamento (${nf(e.intervaloPrev)} h)`:'Do equipamento'],...IV_OP.map(n=>[String(n),`A cada ${nf(n)} h`]),['aval','Sob avaliacao']].map(([v,t])=>`<button type="button" class="btn sm" data-c74iv="${v}">${t}</button>`).join('')}<button type="button" class="btn sm" data-c74s="">‹ Voltar</button></div>`;
       return `<div class="c74-bt"><button type="button" class="btn sm" data-c74s="eqv">E equivalente de...</button>${x.st?'<button type="button" class="btn sm" data-c74s="novo">Acrescentar no plano</button>':''}<button type="button" class="btn sm" data-c74d="baixa">So baixa</button>${dx}</div>`};
     draw();

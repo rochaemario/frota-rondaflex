@@ -28,7 +28,7 @@ for(const [nome,re,arq] of [['biblioteca do banco',/\/lib\/supabase-[^/]+\.js$/,
  await p.waitForTimeout(5500);s=await est(p);
  R(`${nome} falha: recarregou sozinho 2 vezes`,loads,loads===3);
  R(`${nome} falha: depois das tentativas, so o botao "Tentar de novo"`,[s.btn,s.txt],s.btn&&s.txt.trim()==='Tentar de novo');
- R(`${nome} falha: diagnostico guardado (3 tentativas, arquivo, versao, hora)`,s.diag.map(d=>[d.arq.slice(0,40),d.v,d.tent]),s.diag.length===3&&s.diag.every(d=>d.arq.includes(arq)&&d.v==='v473'&&d.em&&'online' in d)&&s.diag.map(d=>d.tent).join()==='1,2,3');
+ R(`${nome} falha: diagnostico guardado (3 tentativas, arquivo, versao, hora)`,s.diag.map(d=>[d.arq.slice(0,40),d.v,d.tent]),s.diag.length===3&&s.diag.every(d=>d.arq.includes(arq)&&d.v==='v489'&&d.em&&'online' in d)&&s.diag.map(d=>d.tent).join()==='1,2,3');
  await p.waitForTimeout(4000);R(`${nome} falha: sem laco infinito (parou no botao)`,loads,loads===3);
  falhar=false;await p.click('#bootx-b');await p.waitForTimeout(2500);s=await est(p);
  R(`${nome}: "Tentar de novo" com rede boa abre normal e zera as tentativas`,[s.boot,s.cl,s.bt],!s.boot&&s.cl&&!s.bt);
@@ -55,10 +55,10 @@ for(const [nome,re,arq] of [['biblioteca do banco',/\/lib\/supabase-[^/]+\.js$/,
    return r.abort()}});
  await ctx.addInitScript(([UID])=>{if(sessionStorage.getItem('pl'))return;sessionStorage.setItem('pl','1');const ses={access_token:'x.y.z',token_type:'bearer',expires_in:3600,expires_at:Math.floor(Date.now()/1000)+36000,refresh_token:'r',user:{id:UID,aud:'authenticated',role:'authenticated',email:'a@b.c'}};
    localStorage.setItem('sb-uzpoaifuxwojiomxqukf-auth-token',JSON.stringify(ses));localStorage.setItem('frota.perfil',JSON.stringify({user_id:UID,email:'a@b.c',nome:'T',papel:'admin'}));
-   localStorage.setItem('frota.diag',JSON.stringify([{arq:'supabase',v:'v473',rede:'cellular',ef:'4g',rtt:300,online:true,tent:1,em:'2026-12-10T23:00:00Z'},{arq:'shim',v:'v473',rede:'',ef:'4g',rtt:null,online:true,tent:2,em:'2026-12-10T23:00:02Z'}]))},[UID]);
+   localStorage.setItem('frota.diag',JSON.stringify([{arq:'supabase',v:'v489',rede:'cellular',ef:'4g',rtt:300,online:true,tent:1,em:'2026-12-10T23:00:00Z'},{arq:'shim',v:'v489',rede:'',ef:'4g',rtt:null,online:true,tent:2,em:'2026-12-10T23:00:02Z'}]))},[UID]);
  await p.goto(U);await p.waitForTimeout(9000);const s=await est(p);
  const lin=post.flat();
- R('Diagnostico enviado a tabela diag (2 registros, com uid e aparelho)',lin.map(x=>[x.uid===UID,x.dados.arq,x.dados.tent,!!x.dados.ua]),lin.length===2&&lin.every(x=>x.uid===UID&&x.dados.ua&&x.dados.v==='v473'));
+ R('Diagnostico enviado a tabela diag (2 registros, com uid e aparelho)',lin.map(x=>[x.uid===UID,x.dados.arq,x.dados.tent,!!x.dados.ua]),lin.length===2&&lin.every(x=>x.uid===UID&&x.dados.ua&&x.dados.v==='v489'));
  R('Depois do envio, nada fica guardado no aparelho',s.diag,s.diag.length===0);
  R('Nada do diagnostico aparece em tela',null,!(await p.evaluate(()=>/diag|supabase|shim/i.test(document.body.innerText))));
  await ctx.close()}

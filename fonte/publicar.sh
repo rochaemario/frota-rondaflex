@@ -12,6 +12,10 @@ if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
   git log --oneline HEAD..FETCH_HEAD; exit 3
 fi
 cd "$P" && python3 build.py
+# item 112: a abertura nunca depende de site de fora (item 87). Se a fonte antiga voltar por engano, PARA sem publicar
+if grep -qE '<script[^>]*src="https?://' dist/index.html || ! grep -q '__bootFalha=' dist/index.html || ! grep -q 'supabase-2' dist/sw.js || ! grep -q 'enviaDiag' dist/shim.js || [ ! -s dist/lib/supabase-2.45.4.min.js ]; then
+  echo "PARE: o app gerado perdeu a abertura silenciosa (item 87). Use fonte/pwa da ultima versao publicada."; exit 5
+fi
 cp -r "$P/dist/." "$R/"
 mkdir -p "$R/fonte/pwa"
 cp /home/claude/frota.html "$R/fonte/frota.html.txt"

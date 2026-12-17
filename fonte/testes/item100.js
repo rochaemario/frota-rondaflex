@@ -83,6 +83,7 @@ const K250='290-2287x1 331-8108x1 500-0480x2 500-0483x1 5000481x1 577-1435x1',K1
 R('3 kits sugeridos: 250H; 1000H = 250H + 1000 h; 2000H = 1000H + 2000 h; sem oleo, sem 3000/10000',ks,igual(ks,[['KIT-PC-966L-250H',K250.split(' ').sort().join(' ')],['KIT-PC-966L-1000H',K1000],['KIT-PC-966L-2000H',K2000]]));
 await W(400);R('Tela da ultima importacao com Criar kits e Desfazer',await p.evaluate(()=>[!!document.querySelector('#ipl-kits'),!!document.querySelector('#ipl-dz')]),await p.evaluate(()=>!!document.querySelector('#ipl-kits')&&!!document.querySelector('#ipl-dz')));
 await p.screenshot({path:`/tmp/t100-ult-${WD}.png`});await fit('ultima importacao');
+await p.evaluate(()=>document.querySelectorAll('[data-ipkc]').forEach(c=>c.click()));/* item 113: caixas */
 await p.evaluate(()=>document.querySelector('#ipl-kits').click());await W(1200);ST=await store();
 const kits=Object.values(ST).filter(v=>v&&v.kit).map(v=>[v.codigo,v.kTipo,v.kModelo,v.kRot,v.comps.length]).sort();
 R('Kits criados (tipo PC + modelo 966L, sem oleo)',kits,igual(kits,[['KIT-L120F-MAO','PC','L120F','1000H',2],['KIT-PC-966L-1000H','PC','966L','1000H',11],['KIT-PC-966L-2000H','PC','966L','2000H',13],['KIT-PC-966L-250H','PC','966L','250H',6]]));
@@ -117,7 +118,7 @@ await p.evaluate(async k=>{const d=__db.doc('config/importPlano');const u=(await
 /* ---------- (a) compartimento no plano ---------- */
 await p.evaluate(()=>{__T().NAV.length=0;__T().formEq('PC-07')});await W(800);
 const nomes=await p.evaluate(()=>[...document.querySelectorAll('#plan [data-pn]')].map(x=>x.innerText));
-R('Plano mostra o compartimento no nome',nomes,nomes.includes('OLEO · Hidraulico')&&nomes.includes('OLEO · Motor')&&nomes.includes('FILTRO DO MOTOR · Motor'));
+R('Plano mostra o compartimento no nome',nomes,nomes.includes('OLEO · Hidraulico')&&nomes.includes('OLEO · Motor')&&nomes.includes('FILTRO DO MOTOR'));
 await fit('plano');await p.evaluate(()=>{const r=[...document.querySelectorAll('#plan .pe2')].find(r=>r.dataset.cmp==='Hidraulico'&&r.dataset.est==='o1');r.querySelector('[data-trh]').click();r.scrollIntoView({block:'start'})});await W(300);await p.screenshot({path:`/tmp/t100-plano-${WD}.png`});
 // adicionar o 15W40 de novo: todas as linhas dele ja tem compartimento -> entra nova linha aberta
 await p.fill('#p-q','15w40');await W(300);await p.evaluate(()=>document.querySelector('#p-qh [data-pk="o1"]').click());await W(400);

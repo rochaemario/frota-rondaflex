@@ -1803,7 +1803,7 @@ input.cat-ro{background:var(--sunk);color:var(--muted)}
 .ipl-dc button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .ipl-r [data-iesc]{margin-top:8px}.ipl-eb{margin-top:8px}
 .ipl-er{margin-top:6px;background:var(--surface);border:1px solid var(--line-2);border-radius:12px;max-height:min(46vh,380px);overflow-y:auto;padding:4px}.ipl-er:empty{display:none}.ipl-er .eqs-v{padding:10px 12px}/* item 101: lista do Escolher dentro da linha (sem .sug absoluta) */.ipl-tg{background:var(--ok-bg);color:var(--ok)}
-.ipl-ks{display:grid;gap:6px}.ipl-kd{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13.5px}.ipl-kd b{display:block;font-size:14px}.ipl-kd .num{color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.ipl-km{display:inline-block;font-size:12px;color:var(--warn);font-weight:600;margin-top:2px}.ipl-k{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}.ipl-k span{color:var(--muted);font-size:13px;white-space:nowrap}
+.ipl-kc{min-height:52px}.ipl-kc .main{flex:1;min-width:0}.ipl-kc .main b{font-size:14px;font-weight:600;overflow-wrap:anywhere}.ipl-kc>span:last-child{flex:none;font-size:13px;color:var(--muted)}.ipl-ks{display:grid;gap:6px}.ipl-kd{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13.5px}.ipl-kd b{display:block;font-size:14px}.ipl-kd .num{color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.ipl-km{display:inline-block;font-size:12px;color:var(--warn);font-weight:600;margin-top:2px}.ipl-k{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}.ipl-k span{color:var(--muted);font-size:13px;white-space:nowrap}
 .pe-cpw select,.pe-cpw input{margin-top:6px}.pe-cpe{color:var(--bad);font-size:12.5px;font-weight:600;margin-top:4px}
 .pe-sob{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--warn-bg);color:var(--warn);font-weight:600}.pe-sob span{flex:1;min-width:0}
 .pe-esc{margin-top:8px}.pe-escr{position:static}.pe-cg{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:10px 2px 6px}
@@ -1818,7 +1818,7 @@ input.cat-ro{background:var(--sunk);color:var(--muted)}
 .bootx{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
 .bootx img{width:176px;height:auto;opacity:.92}.bootx-b{min-height:48px;padding:0 28px;font-size:16px}
 </style>
-<script>window.__APPV='v489';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
+<script>window.__APPV='v490';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 window.__bootErr=function(a){F.push(a)};
@@ -1830,8 +1830,8 @@ var d=rd(D)||[];d.push({arq:q.join(' | '),v:window.__APPV||'',rede:cn.type||'',e
 if(b.n<2){wr(K,{n:b.n+1,t:Date.now()});try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()}).catch(function(){})}catch(e){}
 setTimeout(function(){location.reload()},b.n?2500:1200);return R='tenta'}return R='botao'};})();</script>
 <script src="lib/supabase-2.45.4.min.js" onerror="__bootErr('supabase')"></script>
-<script src="config.js?v=0ad1f90e49" onerror="__bootErr('config')"></script>
-<script src="shim.js?v=0ad1f90e49" onerror="__bootErr('shim')"></script>
+<script src="config.js?v=1c23cac992" onerror="__bootErr('config')"></script>
+<script src="shim.js?v=1c23cac992" onerror="__bootErr('shim')"></script>
 </head>
 <body>
 
@@ -2171,7 +2171,9 @@ function openEquiv(eqId){
 }
 /* nome e codigo de um item lancado vem sempre do cadastro (pelo vinculo, codigo ou referencia) */
 const stOfIt=i=>(i&&i.estoqueId&&stById(i.estoqueId))||(i&&i.espec&&typeof findSt==='function'&&(findSt(i.espec)||eqvCods(i.espec).map(findSt).find(Boolean)))||null;
-const itNome=i=>{const s=stOfIt(i);return (s?s.desc:(i&&i.desc)||'')+(i&&i.comp?' · '+i.comp:'')};/* item 100: nome com o compartimento (plano, cronograma, registro) */
+/* item 113: " · <compartimento>" nao repete quando o nome ja termina com ele ("Junta ... | Motor" no Motor) */
+const cmpFim=(n,c)=>{if(!c)return '';const w=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean),C=w(c),N=w(n);return C.length&&N.slice(-C.length).join(' ')===C.join(' ')?'':' · '+c};
+const itNome=i=>{const s=stOfIt(i),n=(s?s.desc:(i&&i.desc)||'');return n+cmpFim(n,i&&i.comp)};/* item 100: nome com o compartimento (plano, cronograma, registro) */
 const itNome0=i=>{const s=stOfIt(i);return s?s.desc:(i&&i.desc)||''};
 const itCod=i=>{const s=stOfIt(i);return s?[s.codigo,s.ref].filter(Boolean).join(' · '):(i&&i.espec)||''};
 const stCod=s=>s?(s.codigo||s.ref||'—'):'—';
@@ -5953,7 +5955,7 @@ const osCmpLimpa=arr=>(arr||[]).forEach(p=>{if(!Array.isArray(p.cmp))return;cons
 const cmpSel=v=>{v=cmpN(v);const L=v&&!CMP_L.includes(v)?[...CMP_L,v].sort(_an):CMP_L;return `<option value=""${v?'':' selected'}>Nenhum</option>${L.map(x=>`<option value="${esc(x)}"${x===v?' selected':''}>${esc(x)}</option>`).join('')}<option value="__o">Outro…</option>`};
 const planCat=(it,e)=>it&&it.catK&&e?(e.catalogo||[]).find(x=>x.k===it.catK)||null:null;
 function planSrc(it,e){const s=it&&it.estoqueId?stById(it.estoqueId):null;if(s)return {s};const c=planCat(it,e);if(c){const cs=catEst(c);return cs?{s:cs,c}:{c}}return null}
-const planNome=(it,e)=>{const o=planSrc(it,e);return (o?o.s?(isKit(o.s)?o.s.desc:i76L(o.s)):(o.c.desc||''):(it.desc||''))+(it&&it.comp?' · '+it.comp:'')};
+const planNome=(it,e)=>{const o=planSrc(it,e),n=(o?o.s?(isKit(o.s)?o.s.desc:i76L(o.s)):(o.c.desc||''):(it.desc||''));return n+cmpFim(n,it&&it.comp)};
 const planL2=(it,e)=>{const o=planSrc(it,e);if(!o)return '<span class="pe-so">Sem item do estoque</span>';if(o.s)return isKit(o.s)?`<span class="num">${esc(stCod(o.s))}</span>`:i75L(o.s);return `<span class="num">${esc([o.c.marca,o.c.ref].filter(Boolean).join(' · '))}</span>`};
 const planUn=(it,e)=>{const o=planSrc(it,e);return o?o.s?(isKit(o.s)?'kit':o.s.un||'un'):'un':(it.un||'')};
 const planPit=it=>JSON.stringify({desc:it.desc||'',tipo:it.tipo||'',sub:it.sub||'',espec:it.espec||'',un:it.un||'',estoqueId:it.estoqueId||'',catK:it.catK||''});
@@ -5996,12 +5998,14 @@ async function iplLer(fl){let aoa;if(/\.csv$/i.test(fl.name)||fl.type==='text/cs
   else{if(!window.XLSX)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=ok;s.onerror=()=>no(new Error('xlsx'));document.head.appendChild(s)});
     const wb=XLSX.read(await fl.arrayBuffer(),{type:'array',cellDates:false});aoa=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})}
   return aoa}
+/* item 113: descricao como veio na planilha, so sem acento */
+const semAcI=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
 function iplAoa(aoa){const N=v=>nzB(v);const hi=aoa.findIndex(r=>r.some(v=>N(v)==='tag')&&r.some(v=>/^(codigo|descricao)$/.test(N(v))));
   if(hi<0)return null;const H=aoa[hi].map(N),col=re=>H.findIndex(h=>re.test(h));
   const c={tag:col(/^tag$/),comp:col(/^compart/),cod:col(/^(codigo|referencia|ref|cod)$/),desc:col(/^descri/),marca:col(/^marca/),qtd:col(/^(qtd|quantidade)$/),un:col(/^(unidade|un|und)$/),iv:col(/^intervalo/),eqv:col(/^equivalente/)};
   const g=(r,k)=>c[k]>=0?String(r[c[k]]??'').trim():'';const out=[];
   aoa.slice(hi+1).forEach((r,i)=>{if(!r.some(v=>String(v??'').trim()))return;
-    out.push({n:hi+i+2,tag:g(r,'tag').toUpperCase(),comp:cmpN(g(r,'comp')),cod:g(r,'cod').toUpperCase(),desc:g(r,'desc').toUpperCase(),marca:g(r,'marca'),qtdT:c.qtd>=0?r[c.qtd]:'',un:g(r,'un')||'un',ivT:c.iv>=0?r[c.iv]:'',eqv:g(r,'eqv').toUpperCase(),dec:'',pick:''})});
+    out.push({n:hi+i+2,tag:g(r,'tag').toUpperCase(),comp:cmpN(g(r,'comp')),cod:g(r,'cod').toUpperCase(),desc:semAcI(g(r,'desc')),marca:g(r,'marca'),qtdT:c.qtd>=0?r[c.qtd]:'',un:g(r,'un')||'un',ivT:c.iv>=0?r[c.iv]:'',eqv:g(r,'eqv').toUpperCase(),dec:'',pick:''})});
   return out}
 /* conferencia: cor, mensagem e o que vai acontecer em cada linha (recalcula a cada escolha) */
 function iplConf(rows){const seen=new Set(),pega=new Map(),eqsF=[];/* pega: linhas do plano ja usadas por uma linha da planilha */
@@ -6053,15 +6057,16 @@ function iplAbrir(){nav('ipl',()=>iplAbrir());if(!iplAdm()){NAV.pop();toast('So 
     mount:async sh=>{sh.querySelector('#ipl-esc').onclick=()=>iplArq();const ct=sh.querySelector('#ipl-cont');if(ct)ct.onclick=()=>iplTela();
       let u=null;try{const d=await S.db.doc('config/importPlano').get();u=d.exists&&d.data()?d.data().ult:null}catch(x){}
       const bx=sh.querySelector('#ipl-ult');if(!bx||!u)return;const R=u.res||{};
-      const ks=iplKitSug(iplEqIds(u)).filter(k=>!(u.kits||[]).some(x=>x.nome===k.nome)&&!S.estoque.some(x=>isKit(x)&&nzM(x.codigo)===nzM(k.nome))),kd=u.desfeito?[]:iplKitDif(u);
+      const ks=iplKitSug(iplEqIds(u)).filter(k=>!(u.kits||[]).some(x=>x.nome===k.nome&&stById(x.id))&&!S.estoque.some(x=>isKit(x)&&nzM(x.codigo)===nzM(k.nome))),kd=u.desfeito?[]:iplKitDif(u);
       bx.innerHTML=`<div class="lbl" style="margin-top:18px">Ultima importacao</div><div class="spec"><div class="r"><span>Planilha</span><b>${esc(u.arq||'')}</b></div><div class="r"><span>Data</span><b>${fdate(String(u.data||'').slice(0,10))}</b></div><div class="r"><span>Equipamento</span><b>${esc((u.tags||[]).join(', '))}</b></div><div class="r"><span>Linhas do plano</span><b>${nf(R.novos||0)} novas · ${nf(R.trocou||0)} mudadas</b></div><div class="r"><span>Itens cadastrados</span><b>${nf((u.itens||[]).length)}</b></div><div class="r"><span>Kits criados</span><b>${nf((u.kits||[]).length)}</b></div>${u.desfeito?`<div class="r"><span>Situacao</span><b>Desfeita em ${fdate(String(u.desfeito).slice(0,10))}</b></div>`:''}</div>
-        ${!u.desfeito&&ks.length?`<div class="lbl" style="margin-top:14px">Kits sugeridos</div><div class="ipl-ks">${ks.map(k=>`<div class="ipl-k"><b>${esc(k.nome)}</b><span>${k.comps.length} itens</span></div>`).join('')}</div><button type="button" class="btn pri block" id="ipl-kits" style="margin-top:8px">Criar kits sugeridos</button>`:''}
+        ${!u.desfeito&&ks.length?`<div class="lbl" style="margin-top:14px">Kits sugeridos</div><div class="list">${ks.map(k=>`<label class="chk ipl-kc"><input type="checkbox" data-ipkc="${esc(k.nome)}"><span class="box"></span><div class="main"><b>${esc(k.nome)}</b></div><span>${k.comps.length} itens</span></label>`).join('')}</div><button type="button" class="btn pri block" id="ipl-kits" style="margin-top:8px" disabled>Criar marcados (0)</button>`:''}
         ${kd.length?`<div class="lbl" style="margin-top:14px">Kits pela regra nova</div><div class="ipl-ks">${kd.map(d=>`<div class="ipl-kd"><b>${esc(d.nome)}</b>${d.mont?`<span class="ipl-km">${nf(d.mont)} montado${d.mont===1?'':'s'}</span>`:''}<div class="num">${d.L.map(esc).join('<br>')}</div></div>`).join('')}</div><button type="button" class="btn pri block" id="ipl-ka" style="margin-top:8px">Atualizar kits pela regra nova</button>`:''}
         ${!u.desfeito&&(u.kitsAntes||[]).length?`<button type="button" class="btn block" id="ipl-kv" style="margin-top:10px">Voltar kits como antes</button>`:''}
         ${!u.desfeito?`<button type="button" class="btn danger block" id="ipl-dz" style="margin-top:12px">Desfazer importacao</button>`:''}<div id="ipl-ask"></div>`;
       const ka=bx.querySelector('#ipl-ka');if(ka)ka.onclick=()=>{const m=kd.filter(d=>d.mont>0);askConfirm(bx.querySelector('#ipl-ask'),'Atualizar',`Atualizar ${kd.length===1?'o kit':'os '+kd.length+' kits'} pela regra nova?${m.length?` ${m.map(d=>esc(d.nome)).join(', ')} ja ${m.length===1?'tem':'tem'} kit montado: os montados continuam com as pecas antigas.`:''} A composicao antiga fica guardada (Voltar kits como antes).`,async()=>{bx.querySelector('#ipl-ask').innerHTML='';await iplKitAtualiza(u,kd);iplAbrir()})};
       const kv=bx.querySelector('#ipl-kv');if(kv)kv.onclick=()=>askConfirm(bx.querySelector('#ipl-ask'),'Voltar','Voltar os kits para a composicao de antes da atualizacao?',async()=>{bx.querySelector('#ipl-ask').innerHTML='';await iplKitVolta(u);iplAbrir()});
-      const kb=bx.querySelector('#ipl-kits');if(kb)kb.onclick=async()=>{kb.disabled=true;await iplKits(u);kb.disabled=false;iplAbrir()};
+      const kb=bx.querySelector('#ipl-kits');if(kb){const mk=()=>[...bx.querySelectorAll('[data-ipkc]:checked')].map(c=>c.dataset.ipkc),pt=()=>{const n=mk().length;kb.textContent=`Criar marcados (${n})`;kb.disabled=!n};
+        bx.querySelectorAll('[data-ipkc]').forEach(c=>c.onchange=pt);kb.onclick=async()=>{const L=mk();if(!L.length)return;kb.disabled=true;await iplKits(u,L);iplAbrir()}}
       const db=bx.querySelector('#ipl-dz');if(db)db.onclick=()=>askConfirm(bx.querySelector('#ipl-ask'),'Desfazer',`Desfazer a importacao de ${esc(u.arq||'')}? Voltam as linhas do plano como estavam, saem as linhas novas, as equivalencias ligadas e os itens e kits criados que ainda nao foram usados.`,async()=>{bx.querySelector('#ipl-ask').innerHTML='';await iplDesfaz(u);iplAbrir()})}})}
 function iplArq(){const inp=document.createElement('input');inp.type='file';inp.accept='.xlsx,.xls,.csv,text/csv';
   inp.onchange=async()=>{const fl=inp.files&&inp.files[0];if(!fl)return;toast('Lendo a planilha…');
@@ -6073,7 +6078,7 @@ function iplTela(){nav('ipl:c',()=>iplTela());const D=IPL.d;if(!D){goBack();retu
   let abertaEsc=-1;
   const linha=(r,i)=>{const qv=r.q!=null?`${nf(r.q,2)} ${esc(r.un)} · ${r.iv==='aval'?'Sob avaliacao':nf(r.iv)+' h'}`:'';
     const nm=r.cod?`<b class="num">${esc(r.cod)}</b>`:`<b>${esc(r.desc)}</b>`;
-    const sub=[r.cod?r.desc:'',r.comp].filter(Boolean).join(' · ');
+    const sub=r.cod&&r.desc?r.desc+cmpFim(r.desc,r.comp):r.cod||!cmpFim(r.desc,r.comp)?(r.cod?r.comp:''):r.comp;
     const dec=r.depois&&r.depois.length?`<div class="ipl-dc" role="group" aria-label="Manter ou trocar"><button type="button" data-idec="m" aria-pressed="${r.dec==='m'}">Manter</button><button type="button" data-idec="t" aria-pressed="${r.dec==='t'}">Trocar</button></div>`:'';
     const esq=r.cand!=null&&!r.cod?`<button type="button" class="btn sm" data-iesc>${r.pick?'Trocar item':'Escolher'}</button>${abertaEsc===i?`<div class="ipl-eb"><div class="search">${I.search}<input type="search" data-iescq placeholder="Codigo ou nome" autocomplete="off" aria-label="Escolher item do estoque"></div><div class="ipl-er">${(r.cand||[]).map(x=>esRow(x,{attr:`data-ipk="${esc(x.id)}"`})).join('')}</div></div>`:''}`:'';
     return `<div class="ipl-r ${r.cls==='er'?'er':r.cls==='av'?'av':'ok'}" data-ir="${i}"><div class="ipl-h">${nm}<span class="ipl-q num">${qv}</span></div>${sub?`<div class="ipl-s">${esc(sub)}</div>`:''}<div class="ipl-m">${esc(r.msg)}</div>${dec}${esq}</div>`};
@@ -6096,6 +6101,8 @@ function iplTela(){nav('ipl:c',()=>iplTela());const D=IPL.d;if(!D){goBack();retu
         if(!vai.length){toast(dz?'Escolha nas linhas amarelas antes de importar.':'Nada para importar: tudo ja esta no plano.');return}
         const go=async()=>{a.innerHTML='';const hb=sh.querySelector('.hd-pri');if(hb)hb.disabled=true;const ok=await iplImporta(D);if(hb)hb.disabled=false;if(ok){IPL.d=null;NAV.pop();NAV.pop();iplAbrir()}};
         askConfirm(a,'Importar',`${vai.length} linha${vai.length===1?'':'s'} entra${vai.length===1?'':'m'} no plano/estoque.${dz?` ${dz} amarela${dz===1?'':'s'} sem escolha fica${dz===1?'':'m'} de fora.`:''} Importar?`,go)}}})}
+/* item 113: item recem-gravado aparece na hora (stById le S.estoqueAll, com indice por lista: precisa de lista nova) */
+const iplNovoSt=x=>{if(!S.estoqueAll.some(y=>y.id===x.id))S.estoqueAll=[...S.estoqueAll,x];if(!S.estoque.some(y=>y.id===x.id))S.estoque=[...S.estoque,x]};
 /* grava: itens novos no estoque, linhas do plano, equivalencias; guarda o que fez (desfazer e kits sugeridos) */
 async function iplImporta(D){const rows=iplConf(D.rows),eu=EU()||{};const rec={id:'i'+Date.now().toString(36),data:new Date().toISOString(),arq:D.arq,por:eu.nome||'',itens:[],eqs:{},eqv:[],kits:[],kitSug:[],tags:[],res:{novos:0,trocou:0}};
   try{
@@ -6104,7 +6111,7 @@ async function iplImporta(D){const rows=iplConf(D.rows),eu=EU()||{};const rec={i
     for(const r of rows){if(!r.cad||r.cls==='er'||r.acao==='decidir'||!r.cod)continue;const k=nzB(r.cod)+'|'+nzMarca(r.marca);if(novoSt.has(k)){r.st=novoSt.get(k);continue}
       const t=iplTipo(r),body={cat:t.cat,codigo:'',ref:r.cod,desc:r.desc||r.cod,descFab:'',marca:r.marca,aplic:'',encaixe:[],tipo:t.tipo,sub:'',un:/^l$/i.test(r.un)?'L':r.un||'un',local:'',qtd:0,minimo:0,fotos:[],exemplo:false};
       const ref=S.db.collection('estoque').doc();await ref.set(body);const st={...body,id:ref.id};novoSt.set(k,st);r.st=st;rec.itens.push(ref.id);
-      if(!S.estoque.some(x=>x.id===ref.id))S.estoque.push(st)}
+      iplNovoSt(st)}
     /* 2) linhas do plano por equipamento */
     const porEq=new Map();rows.forEach(r=>{if(r.eq&&['novo','trocar'].includes(r.acao)&&r.st){if(!porEq.has(r.eq.id))porEq.set(r.eq.id,[]);porEq.get(r.eq.id).push(r)}});
     for(const [eid,L] of porEq){const e=eqById(eid);if(!e)continue;const itens=(e.itens||[]).map(i=>({...i})),reg={novos:[],antes:[]};
@@ -6120,7 +6127,7 @@ async function iplImporta(D){const rows=iplConf(D.rows),eu=EU()||{};const rec={i
 });
       /* equivalente sem cadastro: cadastra tambem */
       for(const r of pares){if(r.st||!r.marca)continue;const k2=nzB(r.cod)+'|'+nzMarca(r.marca);if(novoSt.has(k2))continue;const t=iplTipo(r),body={cat:t.cat,codigo:'',ref:r.cod,desc:r.desc||r.cod,descFab:'',marca:r.marca,aplic:'',encaixe:[],tipo:t.tipo,sub:'',un:'un',local:'',qtd:0,minimo:0,fotos:[],exemplo:false};
-        const ref=S.db.collection('estoque').doc();await ref.set(body);novoSt.set(k2,{...body,id:ref.id});rec.itens.push(ref.id);if(!S.estoque.some(x=>x.id===ref.id))S.estoque.push({...body,id:ref.id})}
+        const ref=S.db.collection('estoque').doc();await ref.set(body);novoSt.set(k2,{...body,id:ref.id});rec.itens.push(ref.id);iplNovoSt({...body,id:ref.id})}
       if(rec.eqv.length){await S.db.doc('config/equivalencias').set({pares:L});S.equiv=L}}
     /* 4) kits sugeridos (item 102): do plano do equipamento depois de importar */
     rec.kitSug=iplKitSug(Object.keys(rec.eqs).length?Object.keys(rec.eqs):[...new Set(rows.filter(r=>r.eq).map(r=>r.eq.id))],new Map([...novoSt.values()].map(x=>[x.id,x])));
@@ -6154,13 +6161,13 @@ async function iplKitAtualiza(u,D){const antes=[...(u.kitsAntes||[])];
   u.kitsAntes=antes;u.kitSug=iplKitSug(iplEqIds(u));await S.db.doc('config/importPlano').set({ult:u});toast(`${D.length} kit${D.length===1?'':'s'} atualizado${D.length===1?'':'s'}`)}
 async function iplKitVolta(u){let n=0;for(const a of (u.kitsAntes||[])){if(!stById(a.id))continue;await S.db.doc('estoque/'+a.id).update({comps:a.comps});const s0=stById(a.id);if(s0)s0.comps=a.comps;n++}
   delete u.kitsAntes;await S.db.doc('config/importPlano').set({ult:u});toast(`${n} kit${n===1?'':'s'} de volta como antes`)}
-async function iplKits(u){const cria=[],ja=[];
-  for(const k of iplKitSug(iplEqIds(u))){if((u.kits||[]).some(x=>x.nome===k.nome))continue;
+async function iplKits(u,quais){const cria=[],ja=[];/* item 113: so os marcados */
+  for(const k of iplKitSug(iplEqIds(u))){if(!quais.includes(k.nome))continue;
     if(S.estoque.some(x=>nzM(x.codigo)===nzM(k.nome))){ja.push(k.nome);continue}
     const comps=k.comps.filter(c=>stById(c.id));if(comps.length<2)continue;
     const body={kit:true,tipo:'kit',codigo:k.nome,desc:k.nome,kTipo:k.kTipo,kMarca:k.kMarca,kModelo:k.kModelo,kRot:k.kRot,kIv:'',qtd:0,minimo:0,un:'kit',comps,encaixe:[],fotos:[]};
-    const ref=S.db.collection('estoque').doc();if(await safe(()=>ref.set(body))){cria.push({id:ref.id,nome:k.nome})}}
-  const kits=[...(u.kits||[]),...cria];u.kits=kits;try{await S.db.doc('config/importPlano').set({ult:u})}catch(x){}
+    const ref=S.db.collection('estoque').doc();if(await safe(()=>ref.set(body))){cria.push({id:ref.id,nome:k.nome});iplNovoSt({...body,id:ref.id})}}
+  const kits=[...(u.kits||[]).filter(x=>stById(x.id)),...cria];u.kits=kits;try{await S.db.doc('config/importPlano').set({ult:u})}catch(x){}
   toast(`${cria.length} kit${cria.length===1?'':'s'} criado${cria.length===1?'':'s'}${ja.length?` · ja existe: ${ja.join(', ')}`:''}`)}
 async function iplDesfaz(u){let fica=0;
   try{
@@ -6258,7 +6265,7 @@ function formEq(id,mais,rasc){
     const pCmpChk=()=>{let bad=null;plan.querySelectorAll('.pe2').forEach(r=>{const er=r.querySelector('.pe-cpe');if(!er)return;const d=pDup(r);er.hidden=!d;er.textContent=d?(r.dataset.cmp?`Ja esta no plano no compartimento ${r.dataset.cmp}.`:'Ja esta no plano sem compartimento. Escolha o compartimento.'):'';if(d&&!bad)bad=r});return bad};
     const bind=()=>plan.querySelectorAll('.pe2').forEach(p=>{p.querySelector('[data-rm]').onclick=()=>{p.remove();pCmpChk();toast('Removido do plano · confirme ao salvar')};
       {const cs=p.querySelector('[data-pcs]'),co=p.querySelector('[data-pco]'),ch=p.querySelector('[data-p="comp"]');
-        if(cs&&!cs.onchange){const put=v=>{v=cmpN(v);ch.value=v;p.dataset.cmp=v;const n=p.querySelector('[data-pn]');if(n)n.textContent=(n.dataset.pnb||'')+(v?' · '+v:'');pCmpChk()};
+        if(cs&&!cs.onchange){const put=v=>{v=cmpN(v);ch.value=v;p.dataset.cmp=v;const n=p.querySelector('[data-pn]');if(n)n.textContent=(n.dataset.pnb||'')+cmpFim(n.dataset.pnb,v);pCmpChk()};
           cs.onchange=()=>{if(cs.value==='__o'){co.hidden=false;co.value='';setTimeout(()=>co.focus({preventScroll:true}),0);put('');return}co.hidden=true;put(cs.value)};
           co.oninput=()=>put(co.value)}}
       {const rb=p.querySelector('[data-perp]');if(rb&&!rb.onclick){const bx=p.querySelector('.pe-rp');bindRpMot(bx);rb.onclick=()=>{const o=bx.hidden;bx.hidden=!o;rb.setAttribute('aria-expanded',o);if(o)setTimeout(()=>bx.querySelector('[data-perv]').focus({preventScroll:true}),0)}}}

@@ -20,7 +20,7 @@ await ctx.route('http://app.test/**',r=>r.fulfill({contentType:'text/html',body:
 const W=ms=>p.waitForTimeout(ms||400);
 const rows=()=>p.evaluate(()=>[...document.querySelectorAll('#sheet .pe2')].map(r=>[r.querySelector('[data-pn]').innerText,r.querySelector('[data-pc]').innerText.replace(/\s+/g,' '),r.querySelector('[data-pq]').innerText]));
 const abre=nm=>p.evaluate(nm=>{const r=[...document.querySelectorAll('#sheet .pe2')].find(x=>x.querySelector('[data-pn]').innerText.includes(nm));r.querySelector('[data-trh]').click();r.scrollIntoView({block:'center'})},nm);
-const salvar=()=>p.evaluate(()=>document.querySelector('#sheet .hd-pri').click());
+const salvar=()=>p.evaluate(()=>{/* item 105 */document.querySelectorAll('select.ivs').forEach(s=>{if(s.value==='__'){s.value='500';s.dispatchEvent(new Event('change',{bubbles:true}))}});document.querySelector('#sheet .hd-pri').click()});
 const itens=id=>p.evaluate(id=>JSON.parse(JSON.stringify(__T().eqById(id).itens)),id);
 await p.evaluate(()=>__T().formEq('CB-14'));await W(700);
 let L=await rows();

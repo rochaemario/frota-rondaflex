@@ -116,7 +116,7 @@ await p.evaluate(()=>document.querySelector('#scrim')&&document.querySelector('#
 const add=async q=>{await p.fill('#t-q',q);await p.dispatchEvent('#t-q','input');await W(p,400);await ck(p,'#t-qh [data-tk]');await W(p,300)};
 const reg=async(eqId,hm,dt)=>{await p.evaluate(e=>__T().formTroca(e),eqId);await W(p,700)};
 await reg('EH-01');await add('LUB-0010');
-await p.fill('#t-dt','2026-12-02');await p.fill('#t-hm','520');await p.dispatchEvent('#t-hm','input');await W(p,200);
+await p.fill('#t-dt','2026-12-02');await p.fill('#t-hm','520');await p.dispatchEvent('#t-hm','input');await W(p,200);await p.evaluate(()=>{/* item 105 */document.querySelectorAll('select.ivs').forEach(s=>{if(s.value==='__'){s.value='500';s.dispatchEvent(new Event('change',{bubbles:true}))}})});
 let n0=(await col(p,'trocas')).length;await ck(p,'button[form="ft"]');await W(p,700);
 bx=await box(p,'#t-eqv');
 R('Registrar com oleo (fora do plano): aviso "entra no plano"',bx,/O plano da EH-01 vai mudar:/.test(bx)&&/Ursa Premium TDX 15W-40 entra no plano/.test(bx));

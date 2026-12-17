@@ -130,7 +130,7 @@ R('Repetido (item + compartimento) avisa na hora',av,/Ja esta no plano no compar
 await p.evaluate(()=>document.querySelector('#sheet .hd-pri').click());await W(500);
 R('Salvar bloqueado com repetido',(await itens()).length,(await itens()).length===20);
 // outro digitado
-await p.evaluate(()=>{const r=[...document.querySelectorAll('#plan .pe2')].filter(r=>r.dataset.est==='o1').pop();const s=r.querySelector('[data-pcs]');s.value='__o';s.dispatchEvent(new Event('change'));const o=r.querySelector('[data-pco]');o.value='redutor do giro';o.dispatchEvent(new Event('input',{bubbles:true}))});await W(200);
+await p.evaluate(()=>{const r=[...document.querySelectorAll('#plan .pe2')].filter(r=>r.dataset.est==='o1').pop();const s=r.querySelector('[data-pcs]');s.value='__o';s.dispatchEvent(new Event('change'));const o=r.querySelector('[data-pco]');o.value='redutor do giro';o.dispatchEvent(new Event('input',{bubbles:true}));/* item 105 */document.querySelectorAll('select.ivs').forEach(s=>{if(s.value==='__'){s.value='500';s.dispatchEvent(new Event('change',{bubbles:true}))}})});await W(200);
 await p.evaluate(()=>document.querySelector('#sheet .hd-pri').click());await W(800);I=await itens();
 R('Outro compartimento digitado salva (Redutor do giro)',I.filter(i=>i.estoqueId==='o1').map(i=>i.comp).sort(),igual(I.filter(i=>i.estoqueId==='o1').map(i=>i.comp).sort(),['Hidraulico','Motor','Redutor do giro']));
 // cronograma / registro mostram o compartimento (itNome)

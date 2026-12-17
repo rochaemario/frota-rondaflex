@@ -1287,6 +1287,8 @@ body.kb .sh-foot{display:none}
 .ivw{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12.5px;color:var(--muted)}.ivw select.ivs{flex:1;min-width:0;min-height:34px;padding:4px 30px 4px 10px;font-size:13px;border-radius:10px;width:auto}
 .enc-iv{padding:0 13px 10px}.enc-iv .ivw{margin:0}
 .ivd{display:flex;flex-direction:column;gap:10px;margin-top:10px;padding:12px;border-radius:12px;background:var(--sunk)}.ivd .ivw{margin:0;font-size:13.5px}
+/* item 105 */
+.ivw{flex-wrap:wrap}.ivw .ivq{display:block;font-weight:400;font-size:11.5px;color:var(--faint);white-space:nowrap}.ivw .ivo{flex:1 0 100%;width:100%;min-height:40px;font-size:16px}.iv-al{flex:1 0 100%;display:block;color:var(--bad);font-size:12.5px;font-weight:600}.iv-al[hidden],.iv-fl[hidden]{display:none}.iv-fl{color:var(--bad);font-size:12.5px;font-weight:600;margin-top:2px}.seg.iv-seg.iv8{grid-template-columns:repeat(4,1fr)}.f .ivco{margin-top:6px}.c74-sg .ivq{font-weight:400;font-size:11.5px;color:var(--faint);text-transform:none;letter-spacing:0;margin-left:8px}.c74-op .iv-al{margin-top:6px}
 .kl{background:var(--sunk);border-radius:14px;overflow:hidden;margin-top:12px}.kr{display:flex;align-items:center;gap:12px;padding:10px 12px}.kr+.kr{box-shadow:inset 0 1px 0 var(--line)}
 .kr .n{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.kr .n b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kr .n small{font-size:12.5px;color:var(--muted)}
 .kr input{width:68px;min-height:42px;text-align:right;flex:none}.kr .u{font-size:13px;color:var(--muted);width:22px;flex:none}.kr .x{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:var(--surface,#fff);color:var(--muted);font-weight:700;cursor:pointer}
@@ -1673,7 +1675,7 @@ textarea.os-in{resize:none;line-height:1.4}.os-in:focus{border-color:var(--accen
 .pc-pis{animation:pcPis .45s ease-in-out 3}@keyframes pcPis{50%{background:#ffe7a3;box-shadow:0 0 0 2px #f0b400 inset}}
 .pc-ja{display:block;width:fit-content;max-width:100%;margin-top:3px;padding:1px 7px;border-radius:6px;background:#fff6e3;color:#8a5a00;font-size:12px;font-weight:600;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* item 63R: Reprogramar ao lado do Intervalo no Editar equipamento */
-.pe-b .pe-iv .ivw{flex-direction:column;align-items:stretch;gap:6px;font-size:13px;font-weight:600}.pe-b .pe-iv .ivw select.ivs{width:100%}
+.pe-b .pe-iv .ivw{flex-direction:column;align-items:stretch;gap:6px;font-size:13px;font-weight:600}.pe-b .pe-iv .ivw select.ivs{width:100%}.pe-b .pe-iv .ivw{flex-wrap:nowrap}.pe-b .pe-iv .ivw .ivq{display:inline;margin-left:8px}.pe-b .pe-iv .ivw .ivo{flex:none}
 .pe-ivr{display:flex;flex-direction:row;align-items:flex-end;gap:8px}.pe-ivr .ivw{flex:1;min-width:0}.btn.pe-rpb{flex:none;min-height:40px}.btn.pe-rpb[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .pe-rp{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:12px;background:var(--sunk)}.pe-rp .f{margin:0}.pe-rpi{font-size:13px;color:var(--muted)}.pe-rpi b{color:var(--fg);font-weight:600}
 /* item 49: enquadramento (nada alem de espaco e quebra de linha) */
@@ -1818,7 +1820,7 @@ input.cat-ro{background:var(--sunk);color:var(--muted)}
 .bootx{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
 .bootx img{width:176px;height:auto;opacity:.92}.bootx-b{min-height:48px;padding:0 28px;font-size:16px}
 </style>
-<script>window.__APPV='v490';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
+<script>window.__APPV='v491';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 window.__bootErr=function(a){F.push(a)};
@@ -1830,8 +1832,8 @@ var d=rd(D)||[];d.push({arq:q.join(' | '),v:window.__APPV||'',rede:cn.type||'',e
 if(b.n<2){wr(K,{n:b.n+1,t:Date.now()});try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()}).catch(function(){})}catch(e){}
 setTimeout(function(){location.reload()},b.n?2500:1200);return R='tenta'}return R='botao'};})();</script>
 <script src="lib/supabase-2.45.4.min.js" onerror="__bootErr('supabase')"></script>
-<script src="config.js?v=1c23cac992" onerror="__bootErr('config')"></script>
-<script src="shim.js?v=1c23cac992" onerror="__bootErr('shim')"></script>
+<script src="config.js?v=502a699017" onerror="__bootErr('config')"></script>
+<script src="shim.js?v=502a699017" onerror="__bootErr('shim')"></script>
 </head>
 <body>
 
@@ -2050,11 +2052,51 @@ function itemStatus(eq,it){
   return {cls,label,rest,prox,pct,manual};
 }
 /* intervalo de troca escolhido so no momento de aplicar o item no equipamento
-   ('' = acompanha o intervalo do equipamento; numero = horas; 'aval' = Sob avaliacao, nunca vence) */
-const IV_OP=[250,300,350,400,500];
+   ('' = linha antiga, acompanha o intervalo do equipamento; numero = horas; 'aval' = Sob avaliacao, nunca vence) */
+const IV_OP=[250,300,350,400,500,1000,2000];
 const ivPad=(e,it)=>it&&it.ivSel!=null&&it.ivSel!==undefined?it.ivSel:((e&&e.ivEnc)||{})[it&&it.estoqueId]??'';
-function ivSelect(cur,eqIv,attr){cur=cur==null?'':String(cur);return `<label class="ivw"><span>Intervalo</span><select class="ivs" ${attr}><option value=""${cur===''?' selected':''}>Do equipamento${eqIv?` (${nf(eqIv)} h)`:' (sem intervalo na ficha)'}</option>${[...new Set([...IV_OP,...(cur!==''&&cur!=='aval'&&!isNaN(Number(cur))?[Number(cur)]:[])])].sort((a,b)=>a-b).map(n=>`<option value="${n}"${cur===String(n)?' selected':''}>A cada ${nf(n)} h</option>`).join('')}<option value="aval"${cur==='aval'?' selected':''}>Sob avaliacao</option></select></label>`}
-const ivVal=v=>v==='aval'?'aval':v===''||v==null?'':Number(v);
+/* item 105: o intervalo e de cada item. "Do equipamento" so aparece em linha ja gravada assim; linha nova vem com o sugerido (mesmo item em outro
+   equipamento do mesmo modelo, ou o kit em que ele esta) ou sem nada marcado ('__' = falta escolher). "Outro" = horas digitadas ('outro' = ainda sem horas validas) */
+const ivFalta=v=>v==='__'||v==='outro';
+const ivNum=t=>{t=String(t??'').trim();if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');const n=/^\d{1,6}$/.test(t)?Number(t):0;return n>0?n:0};
+const IV_INV='So horas inteiras, maior que 0',IV_ESC='Escolha o intervalo';
+function ivSug(e,it){if(!e||!it)return null;const st=it.estoqueId&&stById(it.estoqueId),cd=it.espec,cp=nzM(it.comp),md=eqMod(e);if(!st&&!cd)return null;
+  const C=[];if(md)(S.eqCtl||[]).forEach(o=>{if(o.id===e.id||eqMod(o)!==md||(eqSig(e)&&eqSig(o)&&eqSig(o)!==eqSig(e)))return;
+    (o.itens||[]).forEach(i=>{const iv=Number(i.ivSel);if(i.virt||!(iv>0))return;const t=st?(itMatchSt(i,st)?0:itEqvSt(i,st)?1:9):codeEq(itCodPl(i),cd)?0:9;if(t>1)return;
+      const c=nzM(i.comp);if(cp&&c&&c!==cp)return;C.push({iv,tag:o.codigo,t:t*2+(c===cp?0:1),c})})});
+  if(C.length){const m=Math.min(...C.map(x=>x.t)),L=C.filter(x=>x.t===m);
+    /* sem compartimento escolhido e intervalos diferentes por compartimento: nao da para sugerir */
+    if(cp||new Set(L.map(x=>x.c)).size<2||new Set(L.map(x=>x.iv)).size<2){const n=new Map();L.forEach(x=>n.set(x.iv,(n.get(x.iv)||0)+1));
+      const x=L.sort((a,b)=>n.get(b.iv)-n.get(a.iv)||_an(a.tag,b.tag))[0];return {iv:x.iv,tag:x.tag}}return null}
+  if(!st)return null;const ks=kitsDoEq(e).filter(k=>kitComps(k).some(({s})=>s.id===st.id||eqvGrupo(st).some(y=>y.id===s.id))).map(k=>parseInt(k.kRot||(/-(\d+)H$/i.exec(k.codigo||'')||[])[1])||0).filter(n=>n>0);
+  return ks.length?{iv:Math.min(...ks),tag:'kit'}:null}
+const ivSugTx=g=>`Sugerido: ${nf(g.iv)} h (${g.tag})`;
+/* valor de uma linha nova: o ja escolhido, senao o sugerido, senao falta escolher */
+const ivNovo=(v,g)=>v!=null&&v!==''&&v!=='__'?v:g?g.iv:'__';
+function ivSelect(cur,eqIv,attr,o){o=o||{};const g=o.sug;cur=String(o.novo||cur==='__'?ivNovo(cur,g):cur??'');const vg=!!g&&(o.novo||cur!==String(g.iv)),
+    L=[...new Set([...IV_OP,...(cur!==''&&!isNaN(Number(cur))?[Number(cur)]:[])])].filter(n=>!(vg&&n===Number(g.iv))).sort((a,b)=>a-b),op=(v,t,x)=>`<option value="${v}"${x||''}${cur===String(v)?' selected':''}>${esc(t)}</option>`;
+  return `<label class="ivw"><span>Intervalo${eqIv&&cur!==''?`<small class="ivq">Equipamento: ${nf(eqIv)} h</small>`:''}</span><select class="ivs" ${attr}${o.novo?' data-ivn':''}>${cur==='__'?op('__',IV_ESC,' disabled'):''}${cur===''?op('',`Do equipamento${eqIv?` (${nf(eqIv)} h)`:' (sem intervalo na ficha)'}`):''}${vg?op(g.iv,ivSugTx(g)):''}${L.map(n=>op(n,`A cada ${nf(n)} h`)).join('')}${op('outro','Outro',' data-ivout')}${op('aval','Sob avaliacao')}</select><input class="ivo" type="text" inputmode="numeric" maxlength="7" placeholder="Horas" aria-label="Outro intervalo, em horas" autocomplete="off"${cur==='outro'?'':' hidden'}></label>`}
+/* aviso na propria linha; falso quando falta escolher */
+function ivAviso(sl,m){const w=sl&&sl.closest('.ivw');if(!w)return;let a=w.querySelector('.iv-al');if(!m){if(a)a.remove();return}if(!a){a=document.createElement('small');a.className='iv-al';a.setAttribute('role','alert');w.appendChild(a)}a.textContent=m}
+function ivOk(sl){if(!sl||!ivFalta(sl.value))return true;const r=sl.closest('.tr-i'),b=r&&r.querySelector('.tr-b');if(b&&b.hidden){b.hidden=false;r.classList.add('op');const h=r.querySelector('[data-trh]');h&&h.setAttribute('aria-expanded','true')}
+  const i=sl.closest('.ivw').querySelector('.ivo');ivAviso(sl,sl.value==='outro'?(i&&i.value.trim()?IV_INV:'Digite as horas'):IV_ESC);sl.closest('.ivw').scrollIntoView({block:'center',behavior:'smooth'});toast(IV_ESC);return false}
+const ivFl=v=>`<div class="iv-fl"${ivFalta(String(v))?'':' hidden'}>${IV_ESC}</div>`;
+const ivFlPt=sl=>{const r=sl.closest('.tr-i'),f=r&&r.querySelector('.iv-fl');if(f)f.hidden=!ivFalta(sl.value)};
+document.addEventListener('change',ev=>{const sl=ev.target;if(!sl.matches||!sl.matches('select.ivs'))return;sl.dataset.ivt='1';const i=sl.closest('.ivw')&&sl.closest('.ivw').querySelector('.ivo'),o=sl.selectedOptions[0],ou=!!o&&o.hasAttribute('data-ivout');
+  ivFlPt(sl);if(!i)return;const ab=ou&&i.hidden;i.hidden=!ou;if(!ou||ab)ivAviso(sl,'');if(ab)i.focus({preventScroll:true})},true);
+document.addEventListener('input',ev=>{const i=ev.target;if(!i.matches||!i.matches('.ivw .ivo'))return;const sl=i.closest('.ivw').querySelector('select.ivs'),o=sl.querySelector('[data-ivout]'),n=ivNum(i.value);
+  o.value=n||'outro';o.selected=true;ivAviso(sl,n||!i.value.trim()?'':IV_INV);sl.dispatchEvent(new Event('change',{bubbles:true}))},true);
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches&&ev.target.matches('.ivo,.ivco')){ev.preventDefault();ev.target.blur()}},true);
+/* botoes de intervalo (Registrar e ficha do equipamento): lista + Outro (digita as horas) */
+const ivChips=(at,cur,lb)=>{cur=Number(cur)||0;return `<div class="seg iv-seg iv8" role="group" aria-label="${lb}">${[...new Set([...IV_OP,...(cur?[cur]:[])])].sort((a,b)=>a-b).map(v=>`<button type="button" ${at}="${v}" aria-pressed="${cur===v}">${nf(v)} h</button>`).join('')}<button type="button" data-ivco aria-pressed="false">Outro</button></div><input class="ivco" type="text" inputmode="numeric" maxlength="7" placeholder="Horas" aria-label="Outro intervalo, em horas" autocomplete="off" hidden><small class="iv-al" role="alert" hidden></small>`};
+/* liga os botoes; pega(n) recebe as horas (0 = nenhum). Devolve {poe(n), falta()} */
+function ivChipsLiga(f,at,pega){const B=[...f.querySelectorAll('['+at+']')],ou=f.querySelector('[data-ivco]'),i=f.querySelector('.ivco'),al=f.querySelector('.iv-al');
+  const av=m=>{al.hidden=!m;al.textContent=m||''},poe=n=>{n=Number(n)||0;const b=n&&B.find(x=>Number(x.getAttribute(at))===n);B.forEach(x=>x.setAttribute('aria-pressed',x===b));const o=!!n&&!b;ou.setAttribute('aria-pressed',o);i.hidden=!o;i.value=o?String(n):'';av('')};
+  B.forEach(b=>b.onclick=()=>{const n=b.getAttribute('aria-pressed')==='true'?0:Number(b.getAttribute(at));poe(n);pega(n)});
+  ou.onclick=()=>{const on=ou.getAttribute('aria-pressed')!=='true';poe(0);pega(0);if(on){ou.setAttribute('aria-pressed','true');i.hidden=false;i.focus({preventScroll:true})}};
+  i.oninput=()=>{const n=ivNum(i.value);av(n||!i.value.trim()?'':IV_INV);pega(n)};
+  return {poe,falta:()=>{if(ou.getAttribute('aria-pressed')!=='true'||ivNum(i.value))return false;av(i.value.trim()?IV_INV:'Digite as horas');i.scrollIntoView({block:'center',behavior:'smooth'});return true}}}
+const ivVal=v=>v==='aval'?'aval':v===''||v==null||ivFalta(v)?'':Number(v);
 const ivProx=(v,h,fb)=>v==='aval'?'':v!==''&&v!=null?Math.round((Number(h)+Number(v))*10)/10:fb;
 const novoPid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 /* item 11: equipamento sem leitura de horimetro (vazio; 0 conta como leitura). So muda o que aparece
@@ -5549,9 +5591,9 @@ function itemRows(e,its,ctx){
 /* intervalo de troca do item: pode ser mudado a qualquer momento */
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-ivd]');if(!b)return;const [eid,pid]=b.dataset.ivd.split('|');const e=eqById(eid),it=e&&(e.itens||[]).find(i=>i.pid===pid);if(!it)return;
   const box=b.closest('.ia-b').querySelector('.ivd-box');if(box.innerHTML){box.innerHTML='';return}
-  box.innerHTML=`<div class="ivd">${ivSelect(it.ivSel??'',e.intervaloPrev,'data-ivdv')}<div class="eqv-f"><button type="button" class="btn" data-ivx>Cancelar</button><button type="button" class="btn pri" data-ivok>Salvar intervalo</button></div></div>`;
+  box.innerHTML=`<div class="ivd">${ivSelect(it.ivSel??'',e.intervaloPrev,'data-ivdv',{sug:ivSug(e,it)})}<div class="eqv-f"><button type="button" class="btn" data-ivx>Cancelar</button><button type="button" class="btn pri" data-ivok>Salvar intervalo</button></div></div>`;
   box.querySelector('[data-ivx]').onclick=()=>box.innerHTML='';
-  box.querySelector('[data-ivok]').onclick=async()=>{const v=ivVal(box.querySelector('[data-ivdv]').value),e2=eqById(eid);if(!e2)return;
+  box.querySelector('[data-ivok]').onclick=async()=>{const sl=box.querySelector('[data-ivdv]');if(!ivOk(sl))return;const v=ivVal(sl.value),e2=eqById(eid);if(!e2)return;
     const its=(e2.itens||[]).map(i=>{if(i.pid!==pid)return i;const ult=Number(i.ultimaH)||0,base=e2.intervaloPrev?Math.round((ult+Number(e2.intervaloPrev))*10)/10:i.proxH;return {...i,ivSel:v,ivDef:true,proxH:ivProx(v,ult,''),reprog:''}});
     if(await safe(()=>S.db.doc('equipamentos/'+eid).update({itens:its}),v==='aval'?'Item sob avaliacao':'Intervalo definido'))refreshSheet()}});
 document.addEventListener('click',ev=>{const h=ev.target.closest&&ev.target.closest('[data-lx]');if(!h)return;const w=h.nextElementSibling;if(!w)return;w.hidden=!w.hidden;h.setAttribute('aria-expanded',!w.hidden)});
@@ -5959,17 +6001,20 @@ const planNome=(it,e)=>{const o=planSrc(it,e),n=(o?o.s?(isKit(o.s)?o.s.desc:i76L
 const planL2=(it,e)=>{const o=planSrc(it,e);if(!o)return '<span class="pe-so">Sem item do estoque</span>';if(o.s)return isKit(o.s)?`<span class="num">${esc(stCod(o.s))}</span>`:i75L(o.s);return `<span class="num">${esc([o.c.marca,o.c.ref].filter(Boolean).join(' · '))}</span>`};
 const planUn=(it,e)=>{const o=planSrc(it,e);return o?o.s?(isKit(o.s)?'kit':o.s.un||'un'):'un':(it.un||'')};
 const planPit=it=>JSON.stringify({desc:it.desc||'',tipo:it.tipo||'',sub:it.sub||'',espec:it.espec||'',un:it.un||'',estoqueId:it.estoqueId||'',catK:it.catK||''});
+const planSug=it=>ivSug({...(eqById(planRow.eqId)||planRow.eqObj||{}),...(planRow.eqF?planRow.eqF():{})},it);
 /* item do plano no Editar equipamento: linha fechada (nome; codigo · marca · referencia; quantidade); tocar abre Qtd, Intervalo, Reprogramar e Remover */
 function planRow(it,aberto,eqIv){const P=esc(it.pid||uid());const e=eqById(planRow.eqId)||planRow.eqObj||null,o=planSrc(it,e),un=planUn(it,e);
+  /* item 105: linha ainda nao gravada no plano precisa de intervalo escolhido */
+  const nv=!(e&&(e.itens||[]).some(x=>x===it||(it.pid&&x.pid===it.pid))),sug=planSug(it),ivc=nv?ivNovo(it.ivSel,sug):it.ivSel??'';
   const peca=o?(o.s?esRow(o.s,{tag:'div',noEqv:true}):catLinha(o.c)):`<div class="pe-sob"><span>Sem item do estoque</span><button type="button" class="btn sm" data-pesc>Escolher</button></div><div class="pe-esc" hidden></div>`;
-  return `<div class="tr-i pe2${aberto?' op':''}" data-pid="${P}" data-est="${esc(o&&o.s?o.s.id:it.estoqueId||'')}" data-catk="${esc(it.catK||'')}" data-cmp="${esc(cmpN(it.comp))}" data-nm="${esc(String(it.desc||'').trim().toLowerCase())}" data-un="${esc(un)}" data-pit="${esc(planPit(it))}"><div class="tr-h" data-trh role="button" tabindex="0" aria-expanded="${!!aberto}"><div class="main"><b data-pn data-pnb="${esc(planNome({...it,comp:''},e)||'Item')}">${esc(planNome(it,e)||'Item')}</b><div class="s" data-pc>${planL2(it,e)}</div></div><span class="pe-q num" data-pq>${it.qtd!==''&&it.qtd!=null?nf(it.qtd,2)+' '+esc(un):''}</span>${I.chev}</div>
+  return `<div class="tr-i pe2${aberto?' op':''}" data-pid="${P}" data-est="${esc(o&&o.s?o.s.id:it.estoqueId||'')}" data-catk="${esc(it.catK||'')}" data-cmp="${esc(cmpN(it.comp))}" data-nm="${esc(String(it.desc||'').trim().toLowerCase())}" data-un="${esc(un)}" data-pit="${esc(planPit(it))}"><div class="tr-h" data-trh role="button" tabindex="0" aria-expanded="${!!aberto}"><div class="main"><b data-pn data-pnb="${esc(planNome({...it,comp:''},e)||'Item')}">${esc(planNome(it,e)||'Item')}</b><div class="s" data-pc>${planL2(it,e)}</div>${nv?ivFl(ivc):''}</div><span class="pe-q num" data-pq>${it.qtd!==''&&it.qtd!=null?nf(it.qtd,2)+' '+esc(un):''}</span>${I.chev}</div>
   <div class="tr-b pe-b"${aberto?'':' hidden'}>
   <div class="w pe-pc">${peca}</div>
   <label class="f">Qtd${un?` (${esc(un)})`:''}<input data-p="qtd" type="number" step="0.1" inputmode="decimal" value="${esc(it.qtd??'')}"></label>
   <div class="f pe-cpw">Compartimento<select data-pcs aria-label="Compartimento">${cmpSel(it.comp)}</select><input data-pco placeholder="Qual compartimento?" hidden aria-label="Outro compartimento"><input type="hidden" data-p="comp" value="${esc(cmpN(it.comp))}"><div class="pe-cpe" hidden></div></div>
   ${(()=>{/* item 63R: Reprogramar ao lado do Intervalo (item ja gravado no plano, qualquer cor; grava so ao Salvar) */
     const e0=eqById(planRow.eqId),i0=e0&&(e0.itens||[]).find(x=>x.pid===it.pid),st=i0&&!i0.virt&&!semLeit(e0)&&itemStatus(e0,i0),ok=podeEscrever()&&!ehMec()&&st&&['ok','warn','bad'].includes(st.cls),h=e0&&(Number(e0.horimetro)||0);
-    return `<div class="f w pe-iv${ok?' pe-ivr':''}">${ivSelect(it.ivSel??'',eqIv,'data-piv')}${ok?`<button type="button" class="btn sm pe-rpb" data-perp aria-expanded="false">Reprogramar</button>`:''}</div>${ok?`<div class="w pe-rp" hidden><div class="pe-rpi">${st.cls==='bad'?'Venceu em':'Proxima'} <b class="num">${nf(st.prox)} h</b> · horimetro <b class="num">${hmTxt(e0)} h</b></div><label class="f">Nova proxima (h)<input type="number" step="0.1" inputmode="decimal" data-perv placeholder="Maior que ${nf(h,2)}"></label><div class="f">Motivo${rpMotHTML('pe'+P)}</div><label class="f">Responsavel<input data-perr placeholder="Mecanico ou oficina"></label></div>`:''}`})()}
+    return `<div class="f w pe-iv${ok?' pe-ivr':''}">${ivSelect(ivc,eqIv,'data-piv',{novo:nv,sug})}${ok?`<button type="button" class="btn sm pe-rpb" data-perp aria-expanded="false">Reprogramar</button>`:''}</div>${ok?`<div class="w pe-rp" hidden><div class="pe-rpi">${st.cls==='bad'?'Venceu em':'Proxima'} <b class="num">${nf(st.prox)} h</b> · horimetro <b class="num">${hmTxt(e0)} h</b></div><label class="f">Nova proxima (h)<input type="number" step="0.1" inputmode="decimal" data-perv placeholder="Maior que ${nf(h,2)}"></label><div class="f">Motivo${rpMotHTML('pe'+P)}</div><label class="f">Responsavel<input data-perr placeholder="Mecanico ou oficina"></label></div>`:''}`})()}
   <button type="button" class="btn danger w" data-rm>Remover do plano</button></div></div>`;
 }
 /* ---------- item 100: Importar plano de preventiva por planilha (+ › Ajustes do app › Dados › Importar plano; so admin) ----------
@@ -6189,7 +6234,7 @@ async function iplDesfaz(u){let fica=0;
     toast(fica?`Importacao desfeita · ${fica} item${fica===1?'':'s'} ja usado${fica===1?'':'s'} ficou no estoque`:'Importacao desfeita');return true}
   catch(err){console.error(err);toast('Nao foi possivel desfazer tudo. Tente de novo.');return false}}
 function formEq(id,mais,rasc){
-  planRow.eqId=id||'';planRow.eqObj=null;
+  planRow.eqId=id||'';planRow.eqObj=null;planRow.eqF=null;
   nav('fe:'+(id||'novo'),()=>formEq(id,mais));
   const e=id?eqById(id):{posse:'proprio',status:'ativo',itens:[]};
   /* item 77: implemento usa o mesmo cadastro, sem horimetro, operacao, preventivas e plano; com descricao e "Aplicado em" */
@@ -6217,11 +6262,11 @@ function formEq(id,mais,rasc){
     <label class="f" data-dm data-fw ${e.alocacao==='DM1'&&e.area!==RES?'':'hidden'}>Frente<select id="e-frente">${optList(frentesDe(e.area),e.frente||'','Escolha…')}</select></label></div>
     <label class="f">Proprietario<select id="e-locador">${optList(DONOS,e.locador||'','Escolha…')}</select></label></div>
   <div class="fset" id="fe-prev" data-noimp${imp0?' hidden':''}><h3>Preventivas</h3><div class="grid">
-    <div class="f w">Intervalo<input type="hidden" id="e-ivp" value="${esc(e.intervaloPrev??'')}"><div class="seg iv-seg ivp-seg" role="group" aria-label="Intervalo de preventivas">${[...new Set([...IV_OP,...(e.intervaloPrev&&!IV_OP.includes(Number(e.intervaloPrev))?[Number(e.intervaloPrev)]:[])])].sort((a,b)=>a-b).map(v=>`<button type="button" data-ivb="${v}" aria-pressed="${Number(e.intervaloPrev)===v}">${nf(v)} h</button>`).join('')}</div></div>
+    <div class="f w">Intervalo<input type="hidden" id="e-ivp" value="${esc(e.intervaloPrev??'')}">${ivChips('data-ivb',e.intervaloPrev,'Intervalo de preventivas')}</div>
     <p class="note ivp-n w" id="e-ivpn" style="margin:0">${e.intervaloPrev?`Preventiva a cada ${nf(e.intervaloPrev)} h de uso.`:'Escolha o intervalo: sem ele o equipamento nao entra no cronograma.'}</p>
     <label class="chk w"><input type="checkbox" id="e-kprop"${e.kitProprio?' checked':''}> Kit proprio (nao usa os kits do modelo)</label>
     ${id&&semPrev(e)?`<label class="chk w" id="e-novow"${nv85(e,e.intervaloPrev)?'':' hidden'}><input type="checkbox" id="e-novo"${e.novo0?' checked':''}> Equipamento novo (conta do zero)</label><p class="note w" id="e-novon" style="margin:-4px 0 0"${nv85(e,e.intervaloPrev)?'':' hidden'}>${nv85t(e,e.intervaloPrev,!!e.novo0)}</p>`:''}</div></div>
-  <div class="fset" data-noimp${imp0?' hidden':''}><h3>Oleos e filtros</h3><p class="note" style="margin:0">Quantidade de cada item; a troca segue o intervalo do equipamento. Os itens vem do estoque ou do catalogo deste equipamento.</p>
+  <div class="fset" data-noimp${imp0?' hidden':''}><h3>Oleos e filtros</h3><p class="note" style="margin:0">Quantidade e intervalo de cada item. Os itens vem do estoque ou do catalogo deste equipamento.</p>
     <div class="sug-w t-add p-add"><div class="search">${I.search}<input id="p-q" type="search" placeholder="Adicionar item por codigo ou nome" autocomplete="off" aria-label="Adicionar item ao plano"></div><div class="sug" id="p-qh"></div></div>
     ${rdBtn('p-cam','Adicionar item pela camera')}
     <div id="plan" class="list">${(e.itens||[]).slice().sort((a,b)=>_an(planNome(a,e),planNome(b,e))).map(it=>planRow(it,false,e.intervaloPrev)).join('')}</div>
@@ -6249,12 +6294,11 @@ function formEq(id,mais,rasc){
     sh.querySelector('#e-apl').onchange=()=>{sh.querySelector('#e-apld-w').hidden=sh.querySelector('#e-apl').value===(e.aplicadoEm||'')};
     sh.querySelector('#e-aloc').onchange=vis;
     sh.querySelector('#e-area').onchange=ev=>{vis();const f=sh.querySelector('#e-frente'),cur=f.value;f.innerHTML=optList(frentesDe(ev.target.value),frentesDe(ev.target.value).includes(cur)?cur:'','Escolha…')};
-    const ivp=sh.querySelector('#e-ivp');sh.querySelectorAll('[data-ivb]').forEach(b=>b.onclick=()=>{const v=Number(b.dataset.ivb),on=Number(ivp.value)!==v;ivp.value=on?v:'';
-      sh.querySelectorAll('[data-ivb]').forEach(x=>x.setAttribute('aria-pressed',on&&x===b));sh.querySelector('#e-ivpn').textContent=on?`Preventiva a cada ${nf(v)} h de uso.`:'Escolha o intervalo: sem ele o equipamento nao entra no cronograma.';nv85p()});
+    const ivp=sh.querySelector('#e-ivp');const ivpTx=v=>sh.querySelector('#e-ivpn').textContent=v?`Preventiva a cada ${nf(v)} h de uso.`:'Escolha o intervalo: sem ele o equipamento nao entra no cronograma.',ivpC=ivChipsLiga(ivp.closest('.f'),'data-ivb',v=>{ivp.value=v||'';ivpTx(v);nv85p()});
     /* item 85: "Equipamento novo (conta do zero)" so aqui; visivel sem preventiva registrada e com intervalo */
     const nv85p=()=>{const w=sh.querySelector('#e-novow');if(!w)return;const iv=Number(ivp.value)||0,c=sh.querySelector('#e-novo'),n=sh.querySelector('#e-novon'),ok=nv85(e,iv)||(c.checked&&iv>0);w.hidden=!ok;n.hidden=!ok;n.textContent=nv85t(e,iv,c.checked)};
     {const c=sh.querySelector('#e-novo');if(c)c.onchange=nv85p}
-    const plan=sh.querySelector('#plan');
+    const plan=sh.querySelector('#plan');planRow.eqF=()=>({id:id||'',tipo:sh.querySelector('#e-tipo').value,marca:sh.querySelector('#e-marca').value,modelo:sh.querySelector('#e-modelo').value,kitProprio:!!(sh.querySelector('#e-kprop')||{}).checked});
     const head=p=>{const q=p.querySelector('[data-p="qtd"]');p.querySelector('[data-pq]').textContent=q.value!==''?nf(Number(q.value),1)+' '+(p.dataset.un||''):''};
     plan.addEventListener('click',ev=>{const h=ev.target.closest('[data-trh]');if(!h)return;const r=h.closest('.tr-i'),b=r.querySelector('.tr-b'),o=b.hidden;b.hidden=!o;r.classList.toggle('op',o);h.setAttribute('aria-expanded',o)});
     plan.addEventListener('keydown',ev=>{const h=ev.target.closest&&ev.target.closest('[data-trh]');if(h&&ev.target===h&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();h.click()}});
@@ -6265,7 +6309,9 @@ function formEq(id,mais,rasc){
     const pCmpChk=()=>{let bad=null;plan.querySelectorAll('.pe2').forEach(r=>{const er=r.querySelector('.pe-cpe');if(!er)return;const d=pDup(r);er.hidden=!d;er.textContent=d?(r.dataset.cmp?`Ja esta no plano no compartimento ${r.dataset.cmp}.`:'Ja esta no plano sem compartimento. Escolha o compartimento.'):'';if(d&&!bad)bad=r});return bad};
     const bind=()=>plan.querySelectorAll('.pe2').forEach(p=>{p.querySelector('[data-rm]').onclick=()=>{p.remove();pCmpChk();toast('Removido do plano · confirme ao salvar')};
       {const cs=p.querySelector('[data-pcs]'),co=p.querySelector('[data-pco]'),ch=p.querySelector('[data-p="comp"]');
-        if(cs&&!cs.onchange){const put=v=>{v=cmpN(v);ch.value=v;p.dataset.cmp=v;const n=p.querySelector('[data-pn]');if(n)n.textContent=(n.dataset.pnb||'')+cmpFim(n.dataset.pnb,v);pCmpChk()};
+        if(cs&&!cs.onchange){const put=v=>{v=cmpN(v);ch.value=v;p.dataset.cmp=v;const n=p.querySelector('[data-pn]');if(n)n.textContent=(n.dataset.pnb||'')+cmpFim(n.dataset.pnb,v);pCmpChk();
+          /* item 105: linha nova sem escolha feita: a sugestao segue o compartimento */
+          const sl=p.querySelector('[data-piv]');if(sl&&sl.hasAttribute('data-ivn')&&!sl.dataset.ivt){let pit={};try{pit=JSON.parse(p.dataset.pit||'{}')}catch(_){}sl.closest('.ivw').outerHTML=ivSelect('',e.intervaloPrev,'data-piv',{novo:true,sug:planSug({...pit,estoqueId:p.dataset.est,comp:v})});ivFlPt(p.querySelector('[data-piv]'))}};
           cs.onchange=()=>{if(cs.value==='__o'){co.hidden=false;co.value='';setTimeout(()=>co.focus({preventScroll:true}),0);put('');return}co.hidden=true;put(cs.value)};
           co.oninput=()=>put(co.value)}}
       {const rb=p.querySelector('[data-perp]');if(rb&&!rb.onclick){const bx=p.querySelector('.pe-rp');bindRpMot(bx);rb.onclick=()=>{const o=bx.hidden;bx.hidden=!o;rb.setAttribute('aria-expanded',o);if(o)setTimeout(()=>bx.querySelector('[data-perv]').focus({preventScroll:true}),0)}}}
@@ -6301,11 +6347,11 @@ function formEq(id,mais,rasc){
       if(ja){const L=[...plan.querySelectorAll('.pe2')].filter(r=>r.dataset.est===st.id),sem=L.find(r=>!r.dataset.cmp);/* item 100: outra linha so em outro compartimento */
         if(sem){sem.scrollIntoView({block:'center',behavior:'smooth'});toast(`${st.desc} ja esta no plano. Para outro compartimento, escolha antes o compartimento desta linha.`);return}
         const l=addRow({...itDeSt(st),qtd:1},true);pCmpChk();toast(`${st.desc} adicionado · escolha o compartimento`);const c=l.querySelector('[data-pcs]');if(c)setTimeout(()=>c.focus({preventScroll:true}),0);return}
-      addRow({...itDeSt(st),qtd:1});toast(`${st.desc} adicionado`)};
+      addRow({...itDeSt(st),qtd:1},!planSug(itDeSt(st)));toast(`${st.desc} adicionado`)};
     const addCat=c=>{const ja=[...plan.querySelectorAll('.pe2')].find(r=>r.dataset.catk===c.k&&!r.dataset.cmp);
       if(ja){ja.scrollIntoView({block:'center',behavior:'smooth'});toast(`${c.desc} ja esta no plano. Para outro compartimento, escolha antes o compartimento desta linha.`);return}
       if([...plan.querySelectorAll('.pe2')].some(r=>r.dataset.catk===c.k)){addRow({...itDeCat(c),qtd:1},true);pCmpChk();toast(`${c.desc} adicionado · escolha o compartimento`);return}
-      addRow({...itDeCat(c),qtd:1});toast(`${c.desc} adicionado`)};
+      addRow({...itDeCat(c),qtd:1},!planSug(itDeCat(c)));toast(`${c.desc} adicionado`)};
     const pq=sh.querySelector('#p-q'),pqh=sh.querySelector('#p-qh');
     pq.oninput=()=>sugere(pq.value,pqh,(st,c)=>{pq.value='';pqh.innerHTML='';st?addSt(st):addCat(c)});
     const pc=sh.querySelector('#p-cam');if(pc)pc.onclick=()=>rdOpen({mode:'item',use:v=>{if(!v.item){toast('Peca nao encontrada no estoque.');return}addSt(v.item)}});
@@ -6333,7 +6379,7 @@ function formEq(id,mais,rasc){
           return {it:{...pit,pid:r.dataset.pid,qtd:r.querySelector('[data-p="qtd"]').value,ivSel:iv?iv.value:'',comp:r.querySelector('[data-p="comp"]').value},op:!r.querySelector('.tr-b').hidden,
             rp:bx&&!bx.hidden?{v:bx.querySelector('[data-perv]').value,m:m?m.dataset.v:'',o:bx.querySelector('[data-rpo]').value,r:bx.querySelector('[data-perr]').value}:null}})}),
       por:x=>{const F=sh.querySelector('#fe');cadrPoe(F,x.campos,['e-tipo','e-aloc','e-area']);
-        const iv=Number(ivp.value)||0;sh.querySelectorAll('[data-ivb]').forEach(b=>b.setAttribute('aria-pressed',iv>0&&Number(b.dataset.ivb)===iv));sh.querySelector('#e-ivpn').textContent=iv?`Preventiva a cada ${nf(iv)} h de uso.`:'Escolha o intervalo: sem ele o equipamento nao entra no cronograma.';
+        const iv=Number(ivp.value)||0;ivpC.poe(iv);ivpTx(iv);
         sh.querySelector('#e-apl').onchange();nv85p();
         plan.innerHTML=(x.plano||[]).map(p=>planRow(p.it,p.op,e.intervaloPrev)).join('');bind();
         (x.plano||[]).forEach((p,i)=>{const r=plan.children[i];head(r);const b=r.querySelector('[data-perp]');if(!p.rp||!b)return;b.click();const bx=r.querySelector('.pe-rp');bx.querySelector('[data-perv]').value=p.rp.v;bx.querySelector('[data-perr]').value=p.rp.r;
@@ -6341,7 +6387,8 @@ function formEq(id,mais,rasc){
         fotoNow.splice(0,fotoNow.length,...(x.fotos||[]));sh.querySelector('#e-ph').__des();
         if(x.docs){Object.assign(docNow,x.docs);DOCS.forEach(([k])=>{const n=docNow[k];if(n)[n.id,...(n.pages||[])].forEach(y=>y&&PEND.add(y))})}(x.docRm||[]).forEach(k=>docNow[k]=null);sh.querySelector('#e-docs').__des()}});
     sh.querySelector('#fe').onsubmit=ev=>{ev.preventDefault();if(!ehImpF()&&rpErr())return;
-      if(!ehImpF()){const d=pCmpChk();if(d){const b=d.querySelector('.tr-b');if(b&&b.hidden)d.querySelector('[data-trh]').click();d.scrollIntoView({block:'center',behavior:'smooth'});toast('Item repetido no plano: escolha outro compartimento ou remova a linha.');return}}
+      if(!ehImpF()){const d=pCmpChk();if(d){const b=d.querySelector('.tr-b');if(b&&b.hidden)d.querySelector('[data-trh]').click();d.scrollIntoView({block:'center',behavior:'smooth'});toast('Item repetido no plano: escolha outro compartimento ou remova a linha.');return}
+        const fi=[...plan.querySelectorAll('[data-piv]')].find(x=>ivFalta(x.value));if(fi){ivOk(fi);return}if(ivpC.falta())return}
       const keep=new Set([...plan.querySelectorAll('.pe2')].map(x=>x.dataset.pid));
       const removed=[...(e.itens||[]).filter(i=>!keep.has(i.pid)).map(i=>i.desc||'item do plano'),...fotoOrig.filter(x=>!fotoNow.includes(x)).map(()=>'foto')];
       confirmRemovals(sh.querySelector('#delbox'),removed,()=>cadrOk(sh.querySelector('#delbox'),saveEq))};
@@ -6637,7 +6684,7 @@ function formTroca(eqId,osId){
     <div class="grid"><label class="f">Data<input id="t-dt" type="date" required value="${today()}"></label>
     <label class="f">Horimetro (h)<input id="t-hm" type="number" step="0.1" inputmode="decimal" required></label></div><div id="t-dup"></div>
     <label class="f">Responsavel<input id="t-resp" placeholder="Mecanico ou oficina"></label></div>
-    <div class="fset" style="margin-top:12px"><div class="f">Intervalo <span class="hint">opcional</span><div class="seg iv-seg" role="group" aria-label="Intervalo">${[250,300,350,400,500].map(v=>`<button type="button" data-iv="${v}" aria-pressed="false">${nf(v)} h</button>`).join('')}</div></div>
+    <div class="fset" style="margin-top:12px"><div class="f" id="t-ivc">Intervalo <span class="hint">opcional</span>${ivChips('data-iv',0,'Intervalo')}</div>
     <label class="f">Proxima (h) <span class="hint">opcional</span><input id="t-prox" type="number" step="0.1" inputmode="decimal" placeholder="Automatico"></label>
     <p class="note" id="t-proxhint" style="margin:0">Em branco, a proxima e agendada sozinha pelo intervalo de cada item.</p></div>
     <div class="lbl" style="margin-top:16px">Itens trocados <span class="hint" style="text-transform:none;letter-spacing:0;font-weight:400">so entra o que voce adicionar</span></div>
@@ -6655,7 +6702,7 @@ function formTroca(eqId,osId){
       const row=it=>{const s=itemStatus(e,it),st=it.estoqueId&&stById(it.estoqueId),on=false,P=esc(it.pid);return `<div class="tr-i" data-row="${P}"${on?'':' hidden'}><input type="checkbox" hidden data-pid="${P}"${on?' checked':''}>
         <div class="tr-h" data-trh role="button" tabindex="0" aria-expanded="false"${e62Tem(st)?` data-e61r="${esc(st.id)}" data-e61so`:''}><div class="main">${e62Tem(st)?`<div class="e61-l"><b data-trn="${P}">${esc(plNome(it))}</b>${E61}</div>`:`<b data-trn="${P}">${esc(plNome(it))}</b>`}${plOleo(it)?`<div data-trl="${P}">${plL2(it)}</div>`:''}<div class="s"><span class="pill ${s.cls}">${s.label}</span><span class="num" data-cdv="${P}">${esc(it.espec||(st?stCod(st):''))}</span>${st?`<span data-trs="${P}">${isKit(st)?'disponivel':'saldo'} ${nf(stQtd(st),2)} ${esc(stUn(st))}</span>`:`<span data-trs="${P}" hidden></span>`}</div></div>
         <input class="q" type="number" step="0.1" inputmode="decimal" data-q="${P}" value="${esc(it.qtd??'')}" aria-label="Quantidade usada de ${esc(it.desc)}"><span class="u">${esc(it.un||'')}</span>${I.chev}</div>
-        <div class="tr-b" hidden>${plOleo(it)?`<div class="note num" data-trc="${P}">${esc(plCod(it))}</div>`:''}<label class="f">Codigo usado<input class="cd" data-cd="${P}" value="${esc(it.espec||'')}" placeholder="Codigo usado" autocapitalize="characters" aria-label="Codigo usado em ${esc(itNome(it))}"></label>${st&&isKit(st)?'':ivSelect(ivPad(e,it),e.intervaloPrev,`data-ivp="${P}"`)}${st&&isKit(st)?`<button type="button" class="btn" data-kv>Ver itens do kit</button><div class="kv-w" hidden>${kitLista(st,it.qtd||1)}</div>`:''}<button type="button" class="btn" data-trm="${P}">Retirar do lancamento</button></div></div>`};
+        <div class="tr-b" hidden>${plOleo(it)?`<div class="note num" data-trc="${P}">${esc(plCod(it))}</div>`:''}<label class="f">Codigo usado<input class="cd" data-cd="${P}" value="${esc(it.espec||'')}" placeholder="Codigo usado" autocapitalize="characters" aria-label="Codigo usado em ${esc(itNome(it))}"></label>${st&&isKit(st)?'':ivSelect(ivPad(e,it),e.intervaloPrev,`data-ivp="${P}"`,{sug:ivSug(e,it)})}${st&&isKit(st)?`<button type="button" class="btn" data-kv>Ver itens do kit</button><div class="kv-w" hidden>${kitLista(st,it.qtd||1)}</div>`:''}<button type="button" class="btn" data-trm="${P}">Retirar do lancamento</button></div></div>`};
       const its=e.itens||[];
       box.innerHTML=its.length?its.map(row).join('')+'<div class="empty" id="t-none">Nenhum item no lancamento. Adicione pelo kit, pelos itens do plano ou pela busca.</div>':`<div class="empty"><b>Sem oleos e filtros no plano</b>Monte o plano pelo + › Editar cadastro › Equipamento para registrar trocas.</div>`;
       box.querySelectorAll('[data-ivp]').forEach(i=>{i.onclick=ev=>ev.stopPropagation()});
@@ -6678,10 +6725,12 @@ function formTroca(eqId,osId){
     /* adicionar item (texto ou camera): se e do plano, marca a linha; se nao, entra como item avulso com baixa no estoque */
     const extras=[],xb=sh.querySelector('#t-extra');
     const xOpen=new Set();
+    /* item 105: item novo no plano: vale o escolhido, senao o sugerido; sem nenhum, falta escolher */
+    const xPl=x=>trDelPode()&&!isKit(x.s)&&!x.kit&&!ehFiltroAr(x.s.desc),xSug=x=>ivSug(eqById(sel.value),{estoqueId:x.s.id}),xIv=x=>ivNovo(x.iv??((eqById(sel.value)||{}).ivEnc||{})[x.s.id],xSug(x));
     const drawX=()=>{xb.hidden=!extras.length;xb.innerHTML=`<div class="ti-g">Itens adicionados</div>`+extras.map((x,k)=>{const st=x.s,op=xOpen.has(st.id);return `<div class="tr-i${op?' op':''}" data-xrow="${k}">
-        <div class="tr-h" data-trh role="button" tabindex="0" aria-expanded="${op}"><div class="main"><b>${esc(i76L(st,undefined,st.desc))}</b>${i75L(st)}<div class="s">${x.kit?`<span class="pill kt-tag">${esc(x.kit)}</span>`:''}<span>${isKit(st)?'disponivel':'saldo'} ${nf(stQtd(st),2)} ${esc(stUn(st))}</span></div>${vOS?scgLig((SRC.s[st.id]||[]).map(pk=>vOS.pecas.find(p=>p.pk===pk)),x.q):''}</div>
+        <div class="tr-h" data-trh role="button" tabindex="0" aria-expanded="${op}"><div class="main"><b>${esc(i76L(st,undefined,st.desc))}</b>${i75L(st)}<div class="s">${x.kit?`<span class="pill kt-tag">${esc(x.kit)}</span>`:''}<span>${isKit(st)?'disponivel':'saldo'} ${nf(stQtd(st),2)} ${esc(stUn(st))}</span></div>${vOS?scgLig((SRC.s[st.id]||[]).map(pk=>vOS.pecas.find(p=>p.pk===pk)),x.q):xPl(x)?ivFl(xIv(x)):''}</div>
         <input class="q" type="number" step="0.1" min="0" inputmode="decimal" data-xq="${k}" value="${esc(x.q)}" aria-label="Quantidade"><span class="u">${esc(isKit(st)?'kit':st.un||'un')}</span>${I.chev}</div>
-        <div class="tr-b"${op?'':' hidden'}>${isKit(st)||x.kit||vOS?'':ivSelect(x.iv??((eqById(sel.value)||{}).ivEnc||{})[st.id]??'',(eqById(sel.value)||{}).intervaloPrev,`data-xiv="${k}"`)}${isKit(st)?`<button type="button" class="btn" data-kv>Ver itens do kit</button><div class="kv-w" hidden>${kitLista(st,x.q)}</div>`:''}<button type="button" class="btn" data-xr="${k}">Retirar do lancamento</button></div></div>`}).join('');
+        <div class="tr-b"${op?'':' hidden'}>${!xPl(x)||vOS?'':ivSelect(xIv(x),(eqById(sel.value)||{}).intervaloPrev,`data-xiv="${k}"`,{novo:true,sug:xSug(x)})}${isKit(st)?`<button type="button" class="btn" data-kv>Ver itens do kit</button><div class="kv-w" hidden>${kitLista(st,x.q)}</div>`:''}<button type="button" class="btn" data-xr="${k}">Retirar do lancamento</button></div></div>`}).join('');
       xb.querySelectorAll('[data-xr]').forEach(b=>b.onclick=()=>{const x=extras.splice(Number(b.dataset.xr),1)[0];if(x)xOpen.delete(x.s.id);drawX();hint();toast('Retirado do lancamento')});
       xb.querySelectorAll('[data-xq]').forEach(q=>{q.oninput=()=>{extras[Number(q.dataset.xq)].q=q.value}});
       xb.querySelectorAll('[data-xiv]').forEach(v=>{v.onclick=ev=>ev.stopPropagation();v.onchange=()=>{extras[Number(v.dataset.xiv)].iv=v.value}});sh.querySelectorAll('[data-kit]').forEach(b=>{const on=kitTodo(stById(b.dataset.kit));b.querySelector('.kt-a').textContent=on?'Adicionado':'Adicionar kit';b.classList.toggle('on',on)});vis()};
@@ -6705,7 +6754,7 @@ function formTroca(eqId,osId){
       const fora=extras.map((x,k)=>({x,k})).filter(({x})=>!sobra.some(y=>y.x===x));
       const np=osNaoPrev(vOS,e);
       const cdOf=pid=>((box.querySelector(`[data-cd="${CSS.escape(pid)}"]`)||{}).value||'').trim().toUpperCase();
-      const ivO=x=>`<select class="ivs cc-iv" data-ccnv="${x.k}" aria-label="Intervalo de ${esc(x.x.s.desc)}"><option value="__"${x.x.ivOk?'':' selected'} disabled>Escolha o intervalo</option><option value="eqp"${x.x.ivOk&&x.x.iv===''?' selected':''}>Do equipamento${e.intervaloPrev?` (${nf(e.intervaloPrev)} h)`:''}</option>${IV_OP.map(v=>`<option value="${v}"${x.x.ivOk&&Number(x.x.iv)===v?' selected':''}>${nf(v)} h</option>`).join('')}<option value="aval"${x.x.ivOk&&x.x.iv==='aval'?' selected':''}>Quando avaliado</option></select>`;
+      const ivO=x=>{const g=xSug(x.x);if(!x.x.ivOk&&g){x.x.iv=g.iv;x.x.ivOk=true}return ivSelect(x.x.ivOk?x.x.iv:'__',e.intervaloPrev,`data-ccnv="${x.k}" aria-label="Intervalo de ${esc(x.x.s.desc)}"`,{novo:true,sug:g})};
       const pksL=k=>k.startsWith('p:')?(SRC.p[k.slice(2)]||[]):k.startsWith('s:')?(SRC.s[k.slice(2)]||[]):[k.slice(2)];
       const corrL=k=>pksL(k).some(pk=>COR[pk]);
       const eraTx=k=>pksL(k).filter(pk=>COR[pk]).map(pk=>osPcTx(vOS.pecas.find(p=>p.pk===pk))).filter(Boolean).join(', ');
@@ -6757,7 +6806,7 @@ function formTroca(eqId,osId){
       cc.querySelectorAll('[data-ccun]').forEach(b=>b.onclick=()=>{const pid=b.dataset.ccun,cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(pid)}"]`);if(!cb)return;const st=stById(cb.dataset.sid),q=(box.querySelector(`[data-q="${CSS.escape(pid)}"]`)||{}).value;
         cb.checked=false;delete cb.dataset.man;delete cb.dataset.sid;if(st)extras.push({s:st,q:q||1});if((SRC.p[pid]||[]).length)UNL.add(pid);ccOpen='';drawX();box.dispatchEvent(new Event('change'))});
       cc.querySelectorAll('[data-cceq]').forEach(b=>b.onclick=async()=>{const i=(e.itens||[]).find(x=>x.pid===b.dataset.cceq);if(!i)return;if(await eqvGrava(itCodPl(i),cdOf(i.pid),itNome(i),e.id))drawConc()});
-      cc.querySelectorAll('[data-ccnv]').forEach(v=>{v.onchange=()=>{const x=extras[Number(v.dataset.ccnv)];if(!x)return;x.iv=v.value==='eqp'?'':ivVal(v.value);x.ivOk=true}})}
+      cc.querySelectorAll('[data-ccnv]').forEach(v=>{v.onchange=()=>{const x=extras[Number(v.dataset.ccnv)];if(!x)return;x.iv=ivVal(v.value);x.ivOk=!ivFalta(v.value)}})}
     /* item 45: refaz o lancamento a partir das pecas da OS corrigidas (mantem o resto do que foi preenchido e a rolagem) */
     const reb=()=>{const e=eqById(sel.value);if(!e||!vOS)return;const bd=sh.querySelector('.sh-body'),y=bd?bd.scrollTop:0;
       const d=snap(),b=osParaTroca({...vOS,pecas:osPcCorr(vOS,COR)},e,{unl:[...UNL]}),oS=SRC,same=(x,y2)=>(x||[]).join()===(y2||[]).join();
@@ -6792,7 +6841,7 @@ function formTroca(eqId,osId){
       if(it){const cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(it.pid)}"]`),cdI=box.querySelector(`[data-cd="${CSS.escape(it.pid)}"]`);
         if(cb)cb.dataset.sid=st.id;if(cdI){cdI.value=stCod(st);cdI.dispatchEvent(new Event('input'))}if(cb&&!cb.checked){cb.checked=true;box.dispatchEvent(new Event('change'))}
         const r=box.querySelector(`[data-row="${CSS.escape(it.pid)}"]`);r&&r.scrollIntoView({block:'center',behavior:'smooth'});toast(`${plNome(it)} adicionado`);return}
-      extras.push({s:st,q:1});drawX();hint();
+      extras.push({s:st,q:1});if(!vOS&&xPl({s:st})&&ivFalta(xIv({s:st})))xOpen.add(st.id);drawX();hint();
       const r=xb.querySelector(`[data-xrow="${extras.findIndex(x=>x.s.id===st.id)}"]`);r&&r.scrollIntoView({block:'center',behavior:'smooth'});toast(`${st.desc} adicionado`)};
     /* ja esta no lancamento? (linha do plano marcada ou item adicionado; mesmo codigo com prefixo diferente conta) */
     const jaOnde=st=>{const e2=eqById(sel.value),x=extras.find(x=>x.s.id===st.id);if(x)return {x};/* item 69: so o mesmo item do estoque (outra marca com a mesma referencia e outro item) */
@@ -6823,18 +6872,18 @@ function formTroca(eqId,osId){
     const val=q=>sh.querySelector(q).value;
     const snap=()=>({eq:sel.value,dt:val('#t-dt'),hm:val('#t-hm'),resp:val('#t-resp'),obs:val('#t-obs'),prox:val('#t-prox'),iv,
       chk:[...box.querySelectorAll('input[type=checkbox][data-pid]')].map(c=>{const p=c.dataset.pid;return [p,c.checked,(box.querySelector(`[data-q="${CSS.escape(p)}"]`)||{}).value,(box.querySelector(`[data-cd="${CSS.escape(p)}"]`)||{}).value]}),
-      ex:extras.map(x=>[x.s.id,x.q,x.kit||'']),sid:[...box.querySelectorAll('input[type=checkbox][data-sid]')].map(c=>[c.dataset.pid,c.dataset.sid]),man:[...box.querySelectorAll('input[type=checkbox][data-man]')].map(c=>c.dataset.pid),kits:[...kitsAdd],src:SRC,cor:COR,unl:[...UNL]});
+      ex:extras.map(x=>[x.s.id,x.q,x.kit||'',x.iv]),sid:[...box.querySelectorAll('input[type=checkbox][data-sid]')].map(c=>[c.dataset.pid,c.dataset.sid]),man:[...box.querySelectorAll('input[type=checkbox][data-man]')].map(c=>c.dataset.pid),kits:[...kitsAdd],src:SRC,cor:COR,unl:[...UNL]});
     sh._restore=()=>{const d=formTroca.draft;formTroca.draft=null;if(!d)return;
       if(d.eq&&eqById(d.eq)){const e1=eqById(d.eq);sel.value=d.eq;fill();const ei=sh.querySelector('.eqs-in');if(ei){ei.value=`${e1.codigo} · ${e1.tipo||''}`;ei.setCustomValidity('')}}
       sh.querySelector('#t-dt').value=d.dt;hm.value=d.hm;sh.querySelector('#t-resp').value=d.resp;sh.querySelector('#t-obs').value=d.obs;sh.querySelector('#t-prox').value=d.prox;
-      if(d.iv){iv=d.iv;sh.querySelectorAll('[data-iv]').forEach(x=>x.setAttribute('aria-pressed',Number(x.dataset.iv)===iv))}
+      if(d.iv){iv=d.iv;ivC.poe(iv)}
       d.chk.forEach(([p,c,q,cd])=>{const cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(p)}"]`);if(!cb)return;cb.checked=c;const qi=box.querySelector(`[data-q="${CSS.escape(p)}"]`);if(qi&&q!=null)qi.value=q;const ci=box.querySelector(`[data-cd="${CSS.escape(p)}"]`);if(ci&&cd!=null){ci.value=cd;const v=box.querySelector(`[data-cdv="${CSS.escape(p)}"]`);if(v&&cd)v.textContent=cd}});vis();drawPlan();
       (d.sid||[]).forEach(([p,s])=>{const cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(p)}"]`);if(cb)cb.dataset.sid=s});(d.man||[]).forEach(p=>{const cb=box.querySelector(`input[type=checkbox][data-pid="${CSS.escape(p)}"]`);if(cb)cb.dataset.man='1'});
-      d.ex.forEach(([id,q,kt])=>{const st=stById(id);if(st)extras.push({s:st,q,...(kt?{kit:kt}:{})})});(d.kits||[]).forEach(k=>{if(stById(k))kitsAdd.add(k)});drawX();hint();
+      d.ex.forEach(([id,q,kt,iv1])=>{const st=stById(id);if(st)extras.push({s:st,q,...(kt?{kit:kt}:{}),...(iv1!=null?{iv:iv1}:{})})});(d.kits||[]).forEach(k=>{if(stById(k))kitsAdd.add(k)});drawX();hint();
       if(d.add){const st=stById(d.add);if(st)addPeca(st);else setTimeout(()=>{const s2=stById(d.add);if(s2)addPeca(s2)},800)}
       if(d.relig)setTimeout(()=>formTroca._sc&&formTroca._sc(),0)};
     const ph=sh.querySelector('#t-proxhint'),pin=sh.querySelector('#t-prox');
-    let iv=0;sh.querySelectorAll('[data-iv]').forEach(b=>b.onclick=()=>{const v=Number(b.dataset.iv);iv=iv===v?0:v;sh.querySelectorAll('[data-iv]').forEach(x=>x.setAttribute('aria-pressed',Number(x.dataset.iv)===iv));hint()});
+    let iv=0;const ivC=ivChipsLiga(sh.querySelector('#t-ivc'),'data-iv',v=>{iv=v;hint()});
     const hint=()=>{const e=eqById(sel.value);if(e&&iv&&!pin.value.trim()){const h=Number(hm.value)||0;ph.textContent=`Intervalo de ${nf(iv)} h: a proxima fica para ${nf(h+iv)} h.`;return}
       if(!e||pin.value.trim()){ph.textContent=pin.value.trim()?'Todos os itens marcados ficam agendados para esse horimetro.':'Em branco, a proxima e agendada sozinha pelo intervalo de cada item.';return}
       const h=Number(hm.value)||0;const ivs=[...box.querySelectorAll('input[type=checkbox]:checked')].map(c=>e.itens.find(i=>i.pid===c.dataset.pid)).filter(Boolean).map(i=>itIv(e,i));
@@ -6854,13 +6903,16 @@ function formTroca(eqId,osId){
       if(vOS&&osScPecas(vOS).length){scSt.aviso=true;drawSc();toast(osScTx(osScPecas(vOS).length));const c=sh.querySelector('#scg-w');c&&c.scrollIntoView({block:'start',behavior:'smooth'});return}
       if(vOS&&osNaoPrev(vOS,e).length){toast('Retire pelo Editar OS o que nao e preventiva');const c=sh.querySelector('#t-conc');c&&c.scrollIntoView({block:'start',behavior:'smooth'});return}
       if(vOS&&extras.some(x=>!isKit(x.s)&&!x.kit&&ehPrevSt(x.s)&&!ehFiltroAr(x.s.desc)&&!x.ivOk)){toast('Escolha o intervalo dos itens novos no plano');const c=sh.querySelector('#t-conc');c&&c.scrollIntoView({block:'start',behavior:'smooth'});return}
+      if(ivC.falta())return;
+      for(const c of box.querySelectorAll('input[type=checkbox]:checked')){const sl=box.querySelector(`[data-ivp="${CSS.escape(c.dataset.pid)}"]`);if(!ivOk(sl))return}
+      if(!vOS)for(const sl of xb.querySelectorAll('[data-xiv]'))if(!ivOk(sl))return;
       const picked=[...box.querySelectorAll('input[type=checkbox]:checked')].map(c=>{const it=e.itens.find(i=>i.pid===c.dataset.pid);const q=box.querySelector(`[data-q="${CSS.escape(it.pid)}"]`).value;const cd=box.querySelector(`[data-cd="${CSS.escape(it.pid)}"]`).value.trim().toUpperCase();const ivI=box.querySelector(`[data-ivp="${CSS.escape(it.pid)}"]`);/* item do plano sem ligacao com o estoque: liga pelo codigo (mesmo item mesmo com prefixo diferente) para dar baixa */
         /* item 69: a baixa sai sempre do item informado: o da linha (data-sid), o do plano so se o codigo usado for dele, senao o item que o codigo identifica (sem item: sem baixa) */
         const P0=it.estoqueId&&stById(it.estoqueId),cdP=x=>!cd||nzCod(cd)===nzCod(it.espec||'')||[...stCodes(x),x.alm].some(y=>y&&codeEq(cd,y));
         const lig=c.dataset.sid||(P0&&cdP(P0)?P0.id:'')||(S.estoque.find(s=>!isKit(s)&&itMatchSt({...it,estoqueId:'',espec:cd||it.espec},s))||{}).id||'';
         const U=lig&&stById(lig),ou=U&&(!P0||P0.id!==U.id);
         return {...it,...(ou?{desc:U.desc,un:isKit(U)?'kit':U.un||it.un||'un'}:{}),estoqueId:lig,usado:q===''?0:Number(q),espec:cd||it.espec||'',ivEsc:ivI?ivVal(ivI.value):undefined,man:!!c.dataset.man}});
-      const avul=extras.map(x=>({pid:isKit(x.s)||x.kit||ehFiltroAr(x.s.desc)?'':novoPid(),desc:x.s.desc,espec:stCod(x.s),usado:Number(x.q)||0,un:isKit(x.s)?'kit':x.s.un||'un',estoqueId:x.s.id,tipo:x.s.tipo||'',ivEsc:isKit(x.s)||x.kit||ehFiltroAr(x.s.desc)?undefined:ivVal(x.iv??((e.ivEnc||{})[x.s.id]??''))}));
+      const avul=extras.map(x=>({pid:isKit(x.s)||x.kit||ehFiltroAr(x.s.desc)?'':novoPid(),desc:x.s.desc,espec:stCod(x.s),usado:Number(x.q)||0,un:isKit(x.s)?'kit':x.s.un||'un',estoqueId:x.s.id,tipo:x.s.tipo||'',ivEsc:xPl(x)?ivVal(xIv(x)):undefined}));
       /* item 56: item adicionado (fora das linhas do plano) que e o mesmo ou equivalente de um filtro de ar do plano liga a esse item (nao vira item novo no plano) */
       {const us=new Set(picked.map(p=>p.pid));avul.forEach(a=>{if(!a.estoqueId)return;const st=stById(a.estoqueId);if(!st||isKit(st))return;
         const pl=(e.itens||[]).filter(i=>farPlIt(i)&&!us.has(i.pid)),p=pl.find(i=>itMatchSt(i,st))||pl.find(i=>itEqvSt(i,st));if(p){a.pid=p.pid;a.far=1;us.add(p.pid)}})}
@@ -6911,7 +6963,7 @@ function formTroca(eqId,osId){
         return refs.size?e.itens.filter(i=>!apl.has(i.pid)&&ehOleo(i)&&refs.has(oleoSub(i))).map(o=>[o,refs.get(oleoSub(o))]):[]};
       if(!ev.plOk){const Lp=[];
         picked.filter(p=>plDif.has(p.pid)).forEach(p=>{const P=e.itens.find(i=>i.pid===p.pid),x=p.estoqueId&&stById(p.estoqueId);Lp.push(`<b>${esc(itNome(P))}</b> passa a contar a troca de ${plDm(dt)} com ${esc(x?x.desc:p.espec)}: ultima troca ${plUlt(P)} → ${nf(h,2)} h (${plDm(dt)})`)});
-        avul.filter(a=>a.pid&&!a.far).forEach(a=>{const v=a.ivEsc,px=ivProx(v,h,proxV);Lp.push(`<b>${esc(a.desc)}</b> entra no plano: ultima troca ${nf(h,2)} h (${plDm(dt)}), proxima ${px===''?(v==='aval'?'quando avaliado':'pelo intervalo do equipamento'):nf(px,2)+' h'}`)});
+        avul.filter(a=>a.pid&&!a.far).forEach(a=>{const v=a.ivEsc,px=ivProx(v,h,proxV);Lp.push(`<b>${esc(a.desc)}</b> entra no plano: ultima troca ${nf(h,2)} h (${plDm(dt)}), proxima ${px===''?(v==='aval'?'quando avaliado':v===undefined?'a definir':'pelo intervalo do equipamento'):nf(px,2)+' h'}`)});
         oleoFora().forEach(([o,n])=>Lp.push(`<b>${esc(itNome(o))}</b> sai do plano (no lugar: ${esc(itNome(n))})`));
         if(Lp.length){plMudAsk(sh.querySelector('#t-eqv'),e.codigo,Lp,ok=>sh.querySelector('#ft').onsubmit({preventDefault(){},eqvOk:true,rpOk:true,rp:ev.rp,plOk:true,plSem:!ok}),{sem:'Registrar sem mudar o plano'});return}}
       const plSem=!!ev.plSem;
@@ -8815,12 +8867,13 @@ function formConc(osId){const v0=osById(osId);if(!v0){toast('OS nao encontrada')
       const sch=lb.querySelector('.c74-sc');if(sch)scgBind(sch,vOS,scSt,{draw,
         liga:async(p,st)=>{if(!await osScLiga(vOS,p,st))return;vOS=osById(osId)||vOS;scSt.open='';if(!osScPecas(vOS).length)scSt.aviso=false;draw()},
         cad:p=>{guarda();osScCad(vOS,p)}});
-      lb.querySelectorAll('[data-c74][role]').forEach(r=>{const tg=ev=>{if(ev.target.closest('button,input'))return;const k=r.dataset.c74;S0.open=S0.open===k?'':k;S0.sub='';draw()};r.onclick=tg;r.onkeydown=ev=>{if(ev.target===r&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();tg(ev)}}});
+      lb.querySelectorAll('[data-c74][role]').forEach(r=>{const tg=ev=>{if(ev.target.closest('button,input'))return;const k=r.dataset.c74;S0.open=S0.open===k?'':k;S0.sub='';S0.ivAl=false;draw()};r.onclick=tg;r.onkeydown=ev=>{if(ev.target===r&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();tg(ev)}}});
       const set=(k,d)=>{if(k.startsWith('o:')){if(d)S0.dec.os[k.slice(2)]=d;else delete S0.dec.os[k.slice(2)]}else{if(d)S0.dec.pl[k.slice(2)]=d;else delete S0.dec.pl[k.slice(2)]}S0.open='';S0.sub='';draw()};
-      lb.querySelectorAll('[data-c74s]').forEach(b=>b.onclick=()=>{S0.sub=b.dataset.c74s;draw();const i=lb.querySelector('#c74-rp');i&&i.focus({preventScroll:true})});
+      lb.querySelectorAll('[data-c74s]').forEach(b=>b.onclick=()=>{S0.sub=b.dataset.c74s;S0.ivAl=false;draw();const i=lb.querySelector('#c74-rp,#c74-ivo');i&&i.focus({preventScroll:true})});
       lb.querySelectorAll('[data-c74eq]').forEach(b=>b.onclick=()=>set(S0.open,{t:'eqv',pid:b.dataset.c74eq}));
       lb.querySelectorAll('[data-c74pe]').forEach(b=>b.onclick=()=>{const pid=S0.open.slice(2);delete S0.dec.pl[pid];S0.dec.os[b.dataset.c74pe]={t:'eqv',pid};S0.open='';S0.sub='';draw()});
       lb.querySelectorAll('[data-c74iv]').forEach(b=>b.onclick=()=>set(S0.open,{t:'novo',iv:ivVal(b.dataset.c74iv)}));
+      {const i=lb.querySelector('#c74-ivo'),u=lb.querySelector('[data-c74ivu]');if(i){const ok=()=>{const n=ivNum(i.value);if(!n){const a=lb.querySelector('#c74-iva');a.hidden=false;a.textContent=i.value.trim()?IV_INV:'Digite as horas';i.focus({preventScroll:true});return}set(S0.open,{t:'novo',iv:n})};u.onclick=ok;i.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();ok()}};i.oninput=()=>{const a=lb.querySelector('#c74-iva'),m=i.value.trim()&&!ivNum(i.value);a.hidden=!m;a.textContent=m?IV_INV:''}}}
       lb.querySelectorAll('[data-c74d]').forEach(b=>b.onclick=()=>{const t=b.dataset.c74d;if(t==='x'){set(S0.open,null);return}
         if(t==='rep'){const i=lb.querySelector('#c74-rp'),n=Number(String(i&&i.value||'').replace(',','.')),h=Number(hm.value)||0;if(!(n>h)){toast(`A nova hora precisa ser maior que ${nf(h,2)} h`);i&&i.focus();return}set(S0.open,{t:'rep',para:Math.round(n*10)/10});return}
         set(S0.open,{t})});
@@ -8838,14 +8891,19 @@ function formConc(osId){const v0=osById(osId);if(!v0){toast('OS nao encontrada')
         const pr=i=>(r.dup||[]).includes(i.pid)?0:x.st&&plCmp(i,x.st)!=='dif'?1:2;
         const L=M.plan.filter(i=>!usd.has(i.pid)&&(M.ar?farPlIt(i):!farPlIt(i))).sort((a,b)=>pr(a)-pr(b)||_an(plNome(a),plNome(b)));
         return `<div class="ti-g c74-sg">E equivalente de</div>${L.length?`<div class="c74-ls">${L.map(i=>`<button type="button" class="c74-pi" data-c74eq="${esc(i.pid)}"><b>${esc(i76I(i,plNome(i)))}</b>${(plOleo(i)?plL2(i):i75I(i))||'<span class="es-c i75">—</span>'}</button>`).join('')}</div>`:'<p class="note">Nenhum item do plano livre.</p>'}<div class="c74-bt"><button type="button" class="btn sm" data-c74s="">‹ Voltar</button></div>`}
-      if(S0.sub==='novo')return `<div class="ti-g c74-sg">Intervalo no plano</div><div class="c74-bt">${[['',e.intervaloPrev?`Do equipamento (${nf(e.intervaloPrev)} h)`:'Do equipamento'],...IV_OP.map(n=>[String(n),`A cada ${nf(n)} h`]),['aval','Sob avaliacao']].map(([v,t])=>`<button type="button" class="btn sm" data-c74iv="${v}">${t}</button>`).join('')}<button type="button" class="btn sm" data-c74s="">‹ Voltar</button></div>`;
+      /* item 105: intervalo do item novo no plano: sugerido em destaque (quando houver), lista, Outro e Sob avaliacao; o do equipamento e so referencia */
+      if(S0.sub==='novo'||S0.sub==='ivout'){const d=S0.dec.os[x.key],at=d&&d.t==='novo'?String(d.iv):'',g=ivSug(e,{estoqueId:x.st?x.st.id:'',espec:x.cod,comp:x.cmp}),mk=at||(g?String(g.iv):''),L=[...new Set([...IV_OP,...(at&&!isNaN(Number(at))?[Number(at)]:[])])].filter(n=>!g||n!==Number(g.iv)).sort((a,b)=>a-b);
+        const tt=`<div class="ti-g c74-sg">Intervalo no plano${e.intervaloPrev?`<small class="ivq">Equipamento: ${nf(e.intervaloPrev)} h</small>`:''}</div>`,al=`<small class="iv-al" id="c74-iva" role="alert"${S0.ivAl?'':' hidden'}>${S0.sub==='ivout'?'Digite as horas':IV_ESC}</small>`;
+        if(S0.sub==='ivout')return `${tt}<label class="f c74-rpf">Outro intervalo (h)<input id="c74-ivo" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="Horas"></label>${al}<div class="c74-bt"><button type="button" class="btn sm pri" data-c74ivu>Usar</button><button type="button" class="btn sm" data-c74s="novo">‹ Voltar</button></div>`;
+        return `${tt}<div class="c74-bt">${[...(g?[[String(g.iv),ivSugTx(g)]]:[]),...L.map(n=>[String(n),`A cada ${nf(n)} h`]),['',''],['aval','Sob avaliacao']].map(([v,t])=>v===''?'<button type="button" class="btn sm" data-c74s="ivout">Outro</button>':`<button type="button" class="btn sm${mk===v?' pri':''}" data-c74iv="${v}">${esc(t)}</button>`).join('')}<button type="button" class="btn sm" data-c74s="">‹ Voltar</button></div>${al}`}
       return `<div class="c74-bt"><button type="button" class="btn sm" data-c74s="eqv">E equivalente de...</button>${x.st?'<button type="button" class="btn sm" data-c74s="novo">Acrescentar no plano</button>':''}<button type="button" class="btn sm" data-c74d="baixa">So baixa</button>${dx}</div>`};
     draw();
     const hmSt={ok:false};[hm,dtI].forEach(x=>x.addEventListener('input',()=>{hmSt.ok=false;hmSt.salto=false}));
     const grps=ar?subs.map(x=>'ar:'+x):['prev'],dupB=g('#c74-dup'),dupC=()=>{let r=null;for(const gr of grps){r=dupShow(dupB,e.id,gr,hm.value,'',dtI.value);if(r)break}return r};hm.addEventListener('input',dupC);dtI.addEventListener('input',dupC);dupC();setTimeout(dupC,0);
     g('#fc74').onsubmit=async ev=>{ev.preventDefault();guarda();vOS=osById(osId)||vOS;
       if(osTr(vOS)){toast(osNum(vOS)+' ja foi registrada');return}
-      const M=draw();
+      const ivAb=['novo','ivout'].includes(S0.sub)&&S0.open&&!S0.dec.os[S0.open.slice(2)];if(ivAb)S0.ivAl=true;const M=draw();
+      if(ivAb){const a=g('#c74-iva');toast(IV_ESC);a&&a.scrollIntoView({block:'center',behavior:'smooth'});return}
       if(M.nConf){if(M.sc){scSt.aviso=true;draw()}toast(`Falta conferir ${M.nConf}`);const c=g('#c74-cf');c&&c.scrollIntoView({block:'start',behavior:'smooth'});return}
       if(dupC()){dupStop(dupB);return}
       const h0=Number(hm.value),dt=dtI.value,gd=hmGuard(g('#c74-hmg'),e,h0,dt,hmSt,()=>g('#fc74').onsubmit({preventDefault(){}}));if(!gd)return;

@@ -1350,6 +1350,8 @@ body.kb .sh-foot{display:none}
 .rdr-a,.rdr-r{display:flex;flex-direction:column;gap:8px}
 .rdr-c{background:var(--surface);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
 .rdr-k{font-size:12px;color:var(--muted)}.rdr-v{font-size:18px;word-break:break-all}
+.cmf .rdr-cam{aspect-ratio:auto;height:min(66vh,calc(100vw*4/3))}.cmf .rdr-cam video,.cmf .rdr-cam img{width:100%;height:100%;object-fit:contain;display:block}.cmf .rdr-cam [hidden]{display:none!important}
+.cmf-a{display:flex;gap:10px}.cmf-a .btn{flex:1;min-height:52px}.cmf-a .btn[hidden]{display:none!important}
 .rdr-no{padding:9px 11px;border-radius:12px;background:var(--warn-bg);color:var(--warn);font-size:13.5px}
 .rdr-l{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:var(--sunk)}
 .rdr-it{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}.rdr-it+.rdr-it{box-shadow:inset 0 1px 0 var(--line)}
@@ -4725,20 +4727,20 @@ function openSheet({title,sub='',body,foot='',mount}){
 function hdEdit(sh,fn){if(typeof ehMec==='function'&&ehMec())return;const hd=sh.querySelector('.sh-head');if(!hd||hd.querySelector('.hd-ed'))return;const b=document.createElement('button');b.type='button';b.className='hd-ed';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Editar';b.onclick=fn;hd.appendChild(b)}
 const NAV=[];
 function nav(key,fn){const i=NAV.findIndex(n=>n.key===key);if(i>=0)NAV.length=i;NAV.push({key,fn})}
-function goBack(){if(typeof osSujo==='function'&&osSujo()){osSairSem(goBack0);return}goBack0()}
-function goBack0(){dropPending();NAV.pop();const prev=NAV[NAV.length-1];if(prev)prev.fn();else closeSheet()}
+function goBack(){if(osSujo()||cadrSujo()){osSairSem(goBack0);return}goBack0()}
+function goBack0(){dropPending();NAV.pop();cadrConf();const prev=NAV[NAV.length-1];if(prev)prev.fn();else closeSheet()}
 function after(fn){NAV.pop();fn()}
 function finishReg(eqId){const i=NAV.findIndex(n=>n.key.startsWith('eq:'));const j=NAV.findIndex(n=>n.key==='reg'||n.key==='ar:esc');const cut=j>=0?j:NAV.length-1;
   if(i>=0&&i<cut){NAV.length=i+1;NAV[i].fn()}else if(cut>0){NAV.length=cut;NAV[cut-1].fn()}else closeSheet()}
 let rsT;function refreshSheet(){clearTimeout(rsT);rsT=setTimeout(()=>{const top=NAV[NAV.length-1];if(!sheetOpen||!top||!/^(eq|tr|lst|mv|pd|cr|cart|listas|alq|sp|avs|av|cat):/.test(top.key))return;const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#sheet')&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.value)return;
   const b=$('#sheet .sh-body'),y=b?b.scrollTop:0;top.fn();const nb=$('#sheet .sh-body');if(nb)nb.scrollTop=y},60)}
-function closeSheet(){dropPending();NAV.length=0;$('#scrim').hidden=true;$('#sheet').innerHTML='';sheetOpen=false;document.documentElement.style.overflow='';render();lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}
-$('#scrim').addEventListener('click',e=>{if(e.target.id!=='scrim')return;if(typeof osSujo==='function'&&osSujo()){osSairSem(closeSheet);return}closeSheet()});
+function closeSheet(){dropPending();NAV.length=0;cadrConf();$('#scrim').hidden=true;$('#sheet').innerHTML='';sheetOpen=false;document.documentElement.style.overflow='';render();lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}
+$('#scrim').addEventListener('click',e=>{if(e.target.id!=='scrim')return;if(osSujo()||cadrSujo()){osSairSem(closeSheet);return}closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetOpen)goBack()});
 /* botao/gesto voltar do celular: volta uma tela dentro do app; na tela inicial pede um segundo toque para sair */
 (function(){let armed=false,exitT=0;
   const arm=()=>{if(armed)return;try{history.pushState({frota:1},'');armed=true}catch(e){}};
-  const inner=()=>{const ms=document.querySelectorAll('.os-scr');if(ms.length){const m=ms[ms.length-1],b=m.querySelector('.os-mb')||m.querySelector('[data-x]');b?b.click():m.remove();return true}
+  const inner=()=>{if(CAMF){CAMF();return true}const ms=document.querySelectorAll('.os-scr');if(ms.length){const m=ms[ms.length-1],b=m.querySelector('.os-mb')||m.querySelector('[data-x]');b?b.click():m.remove();return true}
     if(pickPhoto.close&&document.querySelector('.pk-w')){pickPhoto.close();return true}if(document.querySelector('.rdr')){rdClose();return true}const dv=document.querySelector('.docv');
     if(dv){if(dv.classList.contains('zoom'))dv.classList.remove('zoom');else{const x=dv.querySelector('[data-x]');x?x.click():dv.remove()}return true}
     if(sheetOpen){goBack();return true}
@@ -5080,7 +5082,7 @@ async function shrink(file,modo='proc'){
         {const wb=i=>d[i]>236&&d[i+1]>236&&d[i+2]>236;let pl=-1,pr=-1,sj=0,sw=0,n=0;
           for(let Y=0;Y<H;Y+=2){let l=-1,r2=-1;for(let X=0;X<W;X++)if(!wb((Y*W+X)*4)){l=X;break}if(l<0){pl=-1;continue}for(let X=W-1;X>=0;X--)if(!wb((Y*W+X)*4)){r2=X;break}
             if(pl>=0){sj+=Math.abs(l-pl)+Math.abs(r2-pr);sw+=r2-l;n++}pl=l;pr=r2}
-          if(n>10&&sj/Math.max(1,sw)>(shrink.lim||.028))return await shrink(file,'orig')}
+          if(n>10&&sj/Math.max(1,sw)>(shrink.lim||.028)){c.width=c.height=0;img.src='';return await shrink(file,'orig')}}
         x.putImageData(id,0,0)}}
     /* original: so o quase-branco vira branco (fundo branco fica limpo e some na tela) */
     if(modo==='orig'){for(let i=0;i<d.length;i+=4){const mn=Math.min(d[i],d[i+1],d[i+2]),mx=Math.max(d[i],d[i+1],d[i+2]);if(mn>244&&mx-mn<8){d[i]=d[i+1]=d[i+2]=255}}x.putImageData(id,0,0)}
@@ -5093,7 +5095,7 @@ async function shrink(file,modo='proc'){
       if(x1>x0&&y1>y0){const w=x1-x0+1,h=y1-y0+1,m=Math.max(8,Math.round(Math.max(w,h)*.04));
         out=document.createElement('canvas');out.width=w+2*m;out.height=h+2*m;const o=out.getContext('2d');o.fillStyle='#fff';o.fillRect(0,0,out.width,out.height);o.drawImage(c,x0,y0,w,h,m,m,w,h);trim=true}}
     const png=trim&&out.width*out.height<=2600000;
-    return await new Promise(ok=>out.toBlob(b=>ok(b||file),png?'image/png':'image/jpeg',png?undefined:.92));
+    return await new Promise(ok=>out.toBlob(b=>{c.width=c.height=0;out.width=out.height=0;img.src='';ok(b||file)},png?'image/png':'image/jpeg',png?undefined:.92));/* item 111: solta a memoria */
   }catch(e){return file}finally{URL.revokeObjectURL(url)}
 }
 
@@ -5139,19 +5141,53 @@ function bindIdent(app){
 document.addEventListener('input',ev=>{const t=ev.target;if(!t||!(t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&/^(text|search|)$/.test(t.type||''))))return;
   const v=t.value,n=v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC');if(n===v)return;
   let a=null,b=null;try{a=t.selectionStart;b=t.selectionEnd}catch(e){}t.value=n;try{if(a!=null)t.setSelectionRange(Math.min(a,n.length),Math.min(b,n.length))}catch(e){}},true);
+/* item 111: camera dentro do app (a camera do celular tira o app da memoria e o Android pode fecha-lo).
+   Devolve a foto, null (desistiu) ou 'nativo' (sem permissao ou sem suporte: usa a camera do celular). */
+let CAMF=null,camfNao=false;
+function camFoto(){return new Promise(ok=>{rascJa();
+  const d=document.createElement('div');d.className='rdr cmf';d.setAttribute('role','dialog');d.setAttribute('aria-label','Tirar foto');
+  d.innerHTML=`<div class="rdr-h"><button type="button" class="backbtn" data-x aria-label="Voltar">${I.back}</button><div class="sh-tt"><h2>Tirar foto</h2></div></div>
+    <div class="rdr-b"><div class="rdr-cam"><video playsinline muted></video><img alt="Foto tirada" hidden><button type="button" class="rdr-lz" hidden aria-label="Lanterna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6l-1 6h-4zM10 8h4v12a2 2 0 0 1-4 0z"/></svg></button><div class="rdr-st">Abrindo a camera…</div></div>
+    <div class="cmf-a"><button type="button" class="btn pri" data-cf="t" disabled>Tirar</button><button type="button" class="btn" data-cf="r" hidden>Repetir</button><button type="button" class="btn pri" data-cf="u" hidden>Usar</button><button type="button" class="btn pri" data-cf="n" hidden>Usar a camera do celular</button></div></div>`;
+  document.body.appendChild(d);
+  const v=d.querySelector('video'),im=d.querySelector('img'),st=d.querySelector('.rdr-st'),lz=d.querySelector('.rdr-lz'),B=k=>d.querySelector(`[data-cf="${k}"]`);
+  let stream=null,foto=null,url='',acabou=false,vez=0;
+  const desliga=()=>{vez++;if(stream)stream.getTracks().forEach(x=>x.stop());stream=null;v.srcObject=null;lz.hidden=true};
+  const semFoto=()=>{if(url)URL.revokeObjectURL(url);url='';foto=null;im.removeAttribute('src')};
+  const fim=x=>{if(acabou)return;acabou=true;desliga();semFoto();d.remove();document.removeEventListener('visibilitychange',vis);CAMF=null;ok(x)};
+  const pinta=()=>{const f=!!foto;v.hidden=f;im.hidden=!f;B('t').hidden=f;B('r').hidden=!f;B('u').hidden=!f};
+  const liga=async()=>{const n=++vez;B('t').disabled=true;st.textContent='Abrindo a camera…';let s;
+    try{s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1920}},audio:false})}
+    catch(e){if(acabou||n!==vez)return;camfNao=true;if(navigator.userActivation&&navigator.userActivation.isActive){fim('nativo');return}
+      st.textContent='Sem acesso a camera';B('t').hidden=true;B('n').hidden=false;return}
+    if(acabou||n!==vez){s.getTracks().forEach(x=>x.stop());return}
+    stream=s;const tr=s.getVideoTracks()[0];
+    try{const c=tr.getCapabilities?tr.getCapabilities():{};if(c.focusMode&&c.focusMode.includes('continuous'))await tr.applyConstraints({advanced:[{focusMode:'continuous'}]});
+      if(c.torch){let on=false;lz.hidden=false;lz.onclick=async()=>{on=!on;try{await tr.applyConstraints({advanced:[{torch:on}]})}catch(e){}}}}catch(e){}
+    if(acabou||n!==vez)return;v.srcObject=s;await v.play().catch(()=>{});if(acabou||n!==vez)return;st.textContent='';B('t').disabled=false};
+  /* app foi para segundo plano: desliga a camera; na volta liga de novo (foto ja tirada continua) */
+  const vis=()=>{if(document.hidden)desliga();else if(!foto&&!stream&&!camfNao)liga()};document.addEventListener('visibilitychange',vis);
+  d.querySelector('[data-x]').onclick=()=>fim(null);B('n').onclick=()=>fim('nativo');
+  B('t').onclick=()=>{const w=v.videoWidth,h=v.videoHeight;if(!w||!h||B('t').disabled)return;B('t').disabled=true;
+    const k=Math.min(1,2400/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+    c.toBlob(b=>{c.width=c.height=0;if(acabou)return;if(!b){B('t').disabled=false;return}foto=new File([b],'foto.jpg',{type:'image/jpeg'});url=URL.createObjectURL(b);im.src=url;pinta();desliga()},'image/jpeg',.95)};
+  B('r').onclick=()=>{semFoto();pinta();liga()};B('u').onclick=()=>{const f=foto;fim(f)};
+  CAMF=()=>fim(null);liga()})}
+/* camera ou galeria do celular */
+function fotoNativa(kind,aoAbrir){return new Promise(ok=>{const i=document.createElement('input');i.type='file';i.accept='image/*';if(kind==='cam')i.setAttribute('capture','environment');i.style.display='none';document.body.appendChild(i);
+  i.onchange=()=>{const f=i.files&&i.files[0];i.remove();ok(f||null)};i.click();aoAbrir&&aoAbrir(i,ok)})}
 /* foto direto da camera ou da galeria */
-function pickPhotoDireto(kind){return new Promise(ok=>{const i=document.createElement('input');i.type='file';i.accept='image/*';if(kind==='cam')i.setAttribute('capture','environment');i.style.display='none';document.body.appendChild(i);
-  i.onchange=()=>{const f=i.files&&i.files[0];i.remove();ok(f||null)};i.click()})}
+async function pickPhotoDireto(kind){if(kind==='cam'&&CAM_OK&&!camfNao){const r=await camFoto();if(r!=='nativo')return r}return fotoNativa(kind)}
 /* foto: pergunta se vem da camera ou da galeria */
 function pickPhoto(){return new Promise(ok=>{
   const w=document.createElement('div');w.className='pk-w';
   w.innerHTML=`<div class="pk-c" role="dialog" aria-label="Adicionar foto"><b>Adicionar foto</b><button type="button" class="pk-o" data-pk="cam">${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'}Tirar foto com a camera</button><button type="button" class="pk-o" data-pk="gal">${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>'}Escolher da galeria</button></div>`;
   document.body.appendChild(w);const fim=f=>{w.remove();ok(f||null)};pickPhoto.close=()=>fim(null);
   w.onclick=ev=>{if(ev.target===w)fim(null)};
-  w.querySelectorAll('[data-pk="cam"],[data-pk="gal"]').forEach(b=>b.onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='image/*';if(b.dataset.pk==='cam')i.setAttribute('capture','environment');i.style.display='none';document.body.appendChild(i);
-    i.onchange=()=>{const f=i.files&&i.files[0];i.remove();fim(f)};w.style.display='none';i.click();
+  w.querySelectorAll('[data-pk="cam"],[data-pk="gal"]').forEach(b=>b.onclick=async()=>{const k=b.dataset.pk;w.style.display='none';
+    if(k==='cam'&&CAM_OK&&!camfNao){const r=await camFoto();if(r!=='nativo'){fim(r);return}}
     /* se a pessoa desistir na camera/galeria, a janela some sozinha */
-    const back=()=>{removeEventListener('focus',back);setTimeout(()=>{if(document.body.contains(w)&&!(i.files&&i.files.length)){i.remove();fim(null)}},800)};addEventListener('focus',back)})})}
+    fim(await fotoNativa(k,(i,sai)=>{const back=()=>{removeEventListener('focus',back);setTimeout(()=>{if(document.body.contains(w)&&!(i.files&&i.files.length)){i.remove();sai(null)}},800)};addEventListener('focus',back)}))})})}
 /* foto de item: mostra a Processada e a Original lado a lado; a pessoa escolhe qual vai */
 function escolheFoto(bp,bo){return new Promise(ok=>{const up=URL.createObjectURL(bp),uo=URL.createObjectURL(bo);
   const o=document.createElement('div');o.className='fe-w';o.innerHTML=`<div class="fe-c" role="dialog" aria-label="Escolha a foto"><b class="fe-t">Qual foto usar?</b>
@@ -5164,7 +5200,7 @@ async function uploadPhoto(escolha){
   if(!S.assets){toast('So quem pode editar o app consegue adicionar fotos.');return null}
   const f=await pickPhoto();if(!f)return null;
   if(!/^image\//.test(f.type||'image/')){toast('Escolha um arquivo de imagem.');return null}
-  let pre=null;if(escolha){const [bp,bo]=await Promise.all([shrink(f,'proc'),shrink(f,'orig')]);pre=await escolheFoto(bp,bo);if(!pre)return null}
+  let pre=null;if(escolha){const bp=await shrink(f,'proc'),bo=await shrink(f,'orig');/* item 111: uma de cada vez */pre=await escolheFoto(bp,bo);if(!pre)return null}
   toast('Enviando foto…');
   try{const b=pre||await shrink(f);const r=await S.assets.upload(b,{type:b.type&&/^image\/(jpeg|png|webp|gif)$/.test(b.type)?b.type:'image/jpeg'});return r.id}
   catch(e){console.error(e);toast(e&&e.code==='too_large'?'Foto grande demais.':e&&e.code==='quota_or_state'?'Espaco de fotos esgotado. Remova fotos antigas.':'Nao foi possivel enviar a foto. Tente de novo.');return null}
@@ -5279,10 +5315,10 @@ function docEditor(box,st,ctx={}){
             for(const im of rr.imgs){const u=await S.assets.upload(im,{type:'image/jpeg',priv:true});if(!ctx.eqId)PEND.add(u.id);pages.push(u.id)}
             doc={...doc,pages,...(rr.trunc?{trunc:true}:{})};st[k]=doc;if(ctx.eqId){await S.db.doc('equipamentos/'+ctx.eqId).update({[k]:doc});if(ctx.orig)ctx.orig[k]=doc}}
           catch(x){console.error(x);toast('PDF anexado. A visualizacao nao pode ser preparada neste aparelho; o Baixar PDF funciona.')}}
-        draw();toast(ctx.eqId?'Documento anexado.':'Arquivo anexado. Toque em Salvar para gravar.')}
+        draw();cadrGuarda(true);toast(ctx.eqId?'Documento anexado.':'Arquivo anexado. Toque em Salvar para gravar.')}
       catch(e){console.error(e);toast(e&&e.code==='too_large'?'Arquivo grande demais (max. 20 MB).':e&&e.code==='quota_or_state'?'Espaco de arquivos esgotado.':e&&e.code==='not_granted'?'Sem permissao para enviar arquivos.':'Nao foi possivel enviar o arquivo'+(e&&e.code?` (${e.code})`:'')+'.');draw()}});
     box.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>{st[b.dataset.dr]=null;draw()})};
-  draw();return st}
+  box.__des=draw;draw();return st}
 const PEND=new Set();
 function dropPending(){PEND.forEach(id=>dropAsset(id));PEND.clear()}
 /* editor de fotos dentro do formulario (salva junto com o cadastro) */
@@ -5291,8 +5327,8 @@ function photoEditor(box,list,max,escolha){
     ${list.length<max?(S.assets?`<button type="button" class="ph-add" data-pa>${I.plus}${max===1?'Adicionar foto':`Adicionar foto (${list.length}/${max})`}</button>`:'<p class="note" style="margin:0">So quem pode editar o app consegue adicionar fotos.</p>'):''}`;
     box.querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>{const r=box.querySelector(`[data-pr="${b.dataset.pi}"]`);const was=r.hidden;box.querySelectorAll('.ph-rm').forEach(x=>x.hidden=true);r.hidden=!was});
     box.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{list.splice(+b.dataset.pr,1);draw()});
-    const a=box.querySelector('[data-pa]');a&&(a.onclick=async()=>{const id=await uploadPhoto(escolha);if(!id)return;PEND.add(id);list.push(id);draw()});};
-  draw();return list;
+    const a=box.querySelector('[data-pa]');a&&(a.onclick=async()=>{const id=await uploadPhoto(escolha);if(!id)return;PEND.add(id);list.push(id);draw();cadrGuarda(true)});};
+  box.__des=draw;draw();return list;
 }
 function commitPhotos(orig,now){now.forEach(id=>PEND.delete(id));orig.filter(x=>!now.includes(x)).forEach(dropAsset)}
 /* ---------- item 67: catalogo de pecas do equipamento ----------
@@ -6118,7 +6154,7 @@ async function iplDesfaz(u){let fica=0;
     await S.db.doc('config/importPlano').set({ult:{...u,desfeito:new Date().toISOString(),ficou:fica}});
     toast(fica?`Importacao desfeita · ${fica} item${fica===1?'':'s'} ja usado${fica===1?'':'s'} ficou no estoque`:'Importacao desfeita');return true}
   catch(err){console.error(err);toast('Nao foi possivel desfazer tudo. Tente de novo.');return false}}
-function formEq(id,mais){
+function formEq(id,mais,rasc){
   planRow.eqId=id||'';planRow.eqObj=null;
   nav('fe:'+(id||'novo'),()=>formEq(id,mais));
   const e=id?eqById(id):{posse:'proprio',status:'ativo',itens:[]};
@@ -6256,11 +6292,25 @@ function formEq(id,mais){
     const rpErr=()=>{const hm=sh.querySelector('#e-horimetro').value.trim(),h=Math.max(Number(e.horimetro)||0,hm===''?0:Number(hm)||0);
       for(const r of plan.querySelectorAll('.pe2')){const x=rpLe(r);if(!x)continue;const m=!x.vt||!(x.v>h)?`A nova proxima precisa ser maior que ${nf(h,2)} h.`:!x.mot?'Escolha o motivo.':'';
         if(m){x.bx.scrollIntoView({block:'center',behavior:'smooth'});toast(m);return true}}return false};
+    /* item 111: rascunho no celular */
+    cadrReg({tipo:'fe',id:id||'',args:{mais},raiz:sh.querySelector('#fe'),rasc,fotos:()=>fotoNow.filter(x=>!fotoOrig.includes(x)),
+      ler:()=>({campos:cadrCampos(sh.querySelector('#fe')),fotos:fotoNow.slice(),docs:id?null:JSON.parse(JSON.stringify(docNow)),docRm:id?DOCS.map(d=>d[0]).filter(k=>docOrig[k]&&!docNow[k]):[],
+        plano:[...plan.querySelectorAll('.pe2')].map(r=>{let pit={};try{pit=JSON.parse(r.dataset.pit||'{}')}catch(_){}const iv=r.querySelector('[data-piv]'),bx=r.querySelector('.pe-rp'),m=bx&&bx.querySelector('[data-rpm][aria-pressed="true"]');
+          return {it:{...pit,pid:r.dataset.pid,qtd:r.querySelector('[data-p="qtd"]').value,ivSel:iv?iv.value:'',comp:r.querySelector('[data-p="comp"]').value},op:!r.querySelector('.tr-b').hidden,
+            rp:bx&&!bx.hidden?{v:bx.querySelector('[data-perv]').value,m:m?m.dataset.v:'',o:bx.querySelector('[data-rpo]').value,r:bx.querySelector('[data-perr]').value}:null}})}),
+      por:x=>{const F=sh.querySelector('#fe');cadrPoe(F,x.campos,['e-tipo','e-aloc','e-area']);
+        const iv=Number(ivp.value)||0;sh.querySelectorAll('[data-ivb]').forEach(b=>b.setAttribute('aria-pressed',iv>0&&Number(b.dataset.ivb)===iv));sh.querySelector('#e-ivpn').textContent=iv?`Preventiva a cada ${nf(iv)} h de uso.`:'Escolha o intervalo: sem ele o equipamento nao entra no cronograma.';
+        sh.querySelector('#e-apl').onchange();nv85p();
+        plan.innerHTML=(x.plano||[]).map(p=>planRow(p.it,p.op,e.intervaloPrev)).join('');bind();
+        (x.plano||[]).forEach((p,i)=>{const r=plan.children[i];head(r);const b=r.querySelector('[data-perp]');if(!p.rp||!b)return;b.click();const bx=r.querySelector('.pe-rp');bx.querySelector('[data-perv]').value=p.rp.v;bx.querySelector('[data-perr]').value=p.rp.r;
+          const m=[...bx.querySelectorAll('[data-rpm]')].find(y=>y.dataset.v===p.rp.m);if(m){m.click();bx.querySelector('[data-rpo]').value=p.rp.o}});pCmpChk();
+        fotoNow.splice(0,fotoNow.length,...(x.fotos||[]));sh.querySelector('#e-ph').__des();
+        if(x.docs){Object.assign(docNow,x.docs);DOCS.forEach(([k])=>{const n=docNow[k];if(n)[n.id,...(n.pages||[])].forEach(y=>y&&PEND.add(y))})}(x.docRm||[]).forEach(k=>docNow[k]=null);sh.querySelector('#e-docs').__des()}});
     sh.querySelector('#fe').onsubmit=ev=>{ev.preventDefault();if(!ehImpF()&&rpErr())return;
       if(!ehImpF()){const d=pCmpChk();if(d){const b=d.querySelector('.tr-b');if(b&&b.hidden)d.querySelector('[data-trh]').click();d.scrollIntoView({block:'center',behavior:'smooth'});toast('Item repetido no plano: escolha outro compartimento ou remova a linha.');return}}
       const keep=new Set([...plan.querySelectorAll('.pe2')].map(x=>x.dataset.pid));
       const removed=[...(e.itens||[]).filter(i=>!keep.has(i.pid)).map(i=>i.desc||'item do plano'),...fotoOrig.filter(x=>!fotoNow.includes(x)).map(()=>'foto')];
-      confirmRemovals(sh.querySelector('#delbox'),removed,saveEq)};
+      confirmRemovals(sh.querySelector('#delbox'),removed,()=>cadrOk(sh.querySelector('#delbox'),saveEq))};
     const hmStE={ok:true,salto:true};
     const saveEq=async()=>{
       const g=k=>sh.querySelector('#e-'+k).value.trim();
@@ -6292,7 +6342,7 @@ function formEq(id,mais){
       const rpD=rpL.map(r=>rpDoc({...body,id},[r],r.resp,r.data));
       if(rpL.length)body.itens=body.itens.map(i=>{const r=rpL.find(x=>x.pid===i.pid);return r?rpApply(i,r):i});
       {const c=sh.querySelector('#e-novo'),w=sh.querySelector('#e-novow');if(c&&w&&!w.hidden&&c.checked!==!!e.novo0){body.novo0=c.checked;if(c.checked)body.itens=(body.itens||[]).map(i=>i.reprog?i:{...i,ultimaH:'',ultimaData:'',proxH:''})}}
-      if(await safe(async()=>{await ref.set(body);for(const d of rpD)await S.db.collection('trocas').add(d)},id?(rpL.length?'Equipamento atualizado · reprogramado':imp?'Implemento atualizado':'Equipamento atualizado'):imp?'Implemento cadastrado':'Equipamento cadastrado')){commitPhotos(fotoOrig,fotoNow);const docIds=d=>d?[d.id,...(d.pages||[])].filter((x,i,a)=>x&&a.indexOf(x)===i):[];DOCS.forEach(([k])=>{const n=docNow[k],o=docOrig[k];docIds(n).forEach(x=>PEND.delete(x));if(o&&(!n||n.id!==o.id))docIds(o).forEach(dropAsset)});after(()=>openEq(ref.id))}
+      if(await safe(async()=>{await ref.set(body);for(const d of rpD)await S.db.collection('trocas').add(d)},id?(rpL.length?'Equipamento atualizado · reprogramado':imp?'Implemento atualizado':'Equipamento atualizado'):imp?'Implemento cadastrado':'Equipamento cadastrado')){cadrFim();commitPhotos(fotoOrig,fotoNow);const docIds=d=>d?[d.id,...(d.pages||[])].filter((x,i,a)=>x&&a.indexOf(x)===i):[];DOCS.forEach(([k])=>{const n=docNow[k],o=docOrig[k];docIds(n).forEach(x=>PEND.delete(x));if(o&&(!n||n.id!==o.id))docIds(o).forEach(dropAsset)});after(()=>openEq(ref.id))}
     };
   }});
 }
@@ -7334,7 +7384,7 @@ function openAviso(id){
       sh.querySelector('#av-send').onclick=send}}});
 }
 /* escrever: para quem, mensagem e anexos (item, equipamento ou foto) */
-function formAviso(pre){
+function formAviso(pre,rasc){
   if(!podeEscrever()){toast('So quem pode editar o app envia avisos.');return}
   const u=EU(),key='avn:'+Date.now();
   const D={para:new Set(pre.para||[]),texto:pre.texto??'',anexos:(pre.anexos||[]).slice(),busca:''};
@@ -7373,10 +7423,10 @@ function formAviso(pre){
           h.innerHTML=m.length?m.map(e=>`<button type="button" class="tq eqs-o" data-pe="${esc(e.id)}"><span class="tq-c">${esc(e.codigo)}</span><span class="tq-m">${esc([e.tipo,e.modelo].filter(Boolean).join(' · '))}</span></button>`).join(''):'<div class="eqs-v">Nenhum equipamento encontrado.</div>';
           h.querySelectorAll('[data-pe]').forEach(b=>b.onclick=()=>add({t:'eq',id:b.dataset.pe}))}};
       const cm=sb.querySelector('#avn-cam');if(cm)cm.onclick=()=>rdOpen({mode:'item',use:v=>{if(v.item)add({t:'item',id:v.item.id});else toast('Item nao encontrado no estoque.')}})});
-    drawAx();
+    drawAx();cadrReg({tipo:'avn',id:'',raiz:ta,jaPosto:!!rasc,fotos:()=>[],ler:()=>({para:[...D.para].sort(),texto:ta.value,anexos:D.anexos.slice()})});
     go.onclick=async()=>{if(go.disabled)return;go.disabled=true;
       const ok=await safe(()=>S.db.collection('avisos').add({de:u.uid,para:[...D.para],texto:ta.value.trim(),anexos:D.anexos,ts:Date.now(),estado:{},resp:[]}),'Aviso enviado');
-      if(ok)goBack();else upd()}}})};
+      if(ok){cadrFim();goBack()}else upd()}}})};
   show();
 }
 /* item do estoque pelo codigo exato (codigo, referencia ou codigo de barras) */
@@ -7425,7 +7475,7 @@ function openTroca(id){
 const nzMarca=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,'');
 const stRefIguais=(v,sem)=>{const k=nzCod(v);if(!k)return [];return S.estoqueAll.filter(x=>x.id!==sem&&!isKit(x)&&(nzCod(x.ref)===k||nzCod(x.codigo)===k)).sort((a,b)=>_an(stCodTx(a),stCodTx(b)))};
 const stRefLista=L=>`<div class="rf-l">${L.map(x=>`<button type="button" class="rf-r" data-sx="${esc(x.id)}"><b class="num">${esc(stAlm(x)||stCodTx(x))}</b> · ${esc(x.desc||'')} · ${x.marca?esc(x.marca):'Sem marca'} · saldo <span class="num">${nf(x.qtd,2)} ${esc(x.un||'')}</span></button>`).join('')}</div>`;
-function formStock(id,preset,onSaved){
+function formStock(id,preset,onSaved,rasc){
   nav('fs:'+(id||'novo'),()=>formStock(id,preset,onSaved));
   const s=id?stById(id):{tipo:'filtro',un:'un',qtd:0,minimo:2,...(preset||{})};
   /* item novo: primeiro identifica (digitando ou pela camera); se ja existir, mostra; senao abre o resto do cadastro */
@@ -7451,9 +7501,9 @@ function formStock(id,preset,onSaved){
     ${atBox('st',id?stById(id):null)}<div id="s-rfbox"></div><div id="delbox"></div></form>`,
   foot:`<button class="btn pri" form="fs">Salvar</button>`,
   mount:sh=>{if(id)atBind(sh,'st',id);
-    let refOk=id?nzCod(s.ref||s.codigo):'';
+    let refOk=id?nzCod(s.ref||s.codigo):'',segF=null,semRf=null;
     if(idStep){const ft=sh.querySelector('.sh-foot');if(ft)ft.hidden=true;const iq=sh.querySelector('#s-idq'),ih=sh.querySelector('#s-idh');
-      const seguir=v=>{const V=v.trim().toUpperCase();if(V)sh.querySelector('#s-ref').value=V;sh.querySelector('#s-idf').remove();sh.querySelector('#fs').hidden=false;if(ft)ft.hidden=false;setTimeout(()=>sh.querySelector('#s-desc').focus(),60)};
+      const seguir=(v,q)=>{const V=v.trim().toUpperCase();if(V)sh.querySelector('#s-ref').value=V;sh.querySelector('#s-idf').remove();sh.querySelector('#fs').hidden=false;if(ft)ft.hidden=false;if(!q)setTimeout(()=>sh.querySelector('#s-desc').focus(),60)};segF=seguir;
       const busca=()=>{const v=iq.value.trim(),k=nzB(v);if(!k){ih.innerHTML='';return}
         /* item 26: referencia (ou codigo) IGUAL a de itens ja cadastrados: aviso ja aqui, com marca e saldo */
         const ig=stRefIguais(v,null);
@@ -7465,9 +7515,9 @@ function formStock(id,preset,onSaved){
           +`<button type="button" class="btn ${m.length?'':'pri '}block" id="s-go" style="margin-top:${m.length?8:0}px">Cadastrar ${esc(v.toUpperCase())}${m.length?' como novo':''}</button>`;
         ih.querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>formMov(b.dataset.sx));ih.querySelector('#s-go').onclick=()=>seguir(v)};
       /* Sem referencia: so mangueiras -> categoria Mangueiras e referencia travadas */
-      sh.querySelector('#s-sr').onclick=()=>{seguir('');const c=sh.querySelector('#s-cat'),r=sh.querySelector('#s-ref');
+      semRf=q=>{seguir('',q);const c=sh.querySelector('#s-cat'),r=sh.querySelector('#s-ref');
         if(c.querySelector('option[value="MAN"]')){c.value='MAN';c.disabled=true;c.dispatchEvent(new Event('change'))}else toast('Categoria Mangueiras nao encontrada. Veja + › Ajustes do app › Categorias do estoque.');
-        r.value='';r.placeholder='Sem referencia';r.disabled=true};
+        r.value='';r.placeholder='Sem referencia';r.disabled=true};sh.querySelector('#s-sr').onclick=()=>semRf();
       iq.oninput=busca;iq.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();const b=ih.querySelector('#s-go');b&&b.click()}};setTimeout(()=>iq.focus(),60);
       const scm=sh.querySelector('#s-cam');if(scm)scm.onclick=()=>rdOpen({mode:'raw',use:v=>{iq.value=v.text||'';busca()}})}
 
@@ -7488,6 +7538,14 @@ function formStock(id,preset,onSaved){
     const tpUpd=()=>{const c=sh.querySelector('#s-cat').value,t=tpEf();sh.querySelector('#s-tpw').hidden=c!=='LUB';sh.querySelector('#s-subw').hidden=t!=='Aditivo';const u=sh.querySelector('#s-un');if(UNS_AUTO().includes(u.value.trim()))u.value=catUn(t)};
     sh.querySelector('#s-tipo').onchange=tpUpd;sh.querySelector('#s-cat').onchange=tpUpd;
     sh.querySelectorAll('textarea.ag').forEach(t=>{const g=()=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};t.oninput=()=>{if(/\n/.test(t.value))t.value=t.value.replace(/\s*\n\s*/g,' ');g()};requestAnimationFrame(g)});
+    /* item 111: rascunho no celular (inclusive a etapa da referencia) */
+    cadrReg({tipo:'fs',id:id||'',raiz:sh.querySelector('#fs'),rasc,vol:['qtd','s-qtd'],fotos:()=>fotoNow.filter(x=>!fotoOrig.includes(x)),
+      args:{preset:preset||null,volta:!!onSaved,kd:onSaved&&formKit.draft&&NAV.some(n=>n.key==='fk:'+formKit.draft.key)?formKit.draft:null},
+      ler:()=>{const q=sh.querySelector('#s-idq');return {idq:q?q.value.trim():'',passo:q?1:2,semRef:!id&&sh.querySelector('#s-ref').disabled,campos:cadrCampos(sh.querySelector('#fs')),enc:enc.slice(),encIv:{...encIv},fotos:fotoNow.slice(),refOk}},
+      por:x=>{if(x.passo===2&&segF)x.semRef?semRf(1):segF('',1);
+        if(x.passo===1){const q=sh.querySelector('#s-idq');if(q){q.value=x.idq||'';q.oninput()}return}
+        const F=sh.querySelector('#fs');cadrPoe(F,x.campos,['s-cat','s-tipo']);F.querySelectorAll('textarea.ag').forEach(y=>y.oninput());
+        enc=(x.enc||[]).filter(eqById);Object.assign(encIv,x.encIv||{});drawEnc();refOk=x.refOk||refOk;fotoNow.splice(0,fotoNow.length,...(x.fotos||[]));sh.querySelector('#s-ph').__des()}});
     sh.querySelector('#fs').onsubmit=ev=>{ev.preventDefault();
       /* com o Ajuste ligado o saldo nao pode ser mexido pelo cadastro */
       if(S.ajuste&&(Number(sh.querySelector('#s-qtd').value)||0)!==(id?Number(s.qtd)||0:0)){
@@ -7495,7 +7553,7 @@ function formStock(id,preset,onSaved){
         let bx=sh.querySelector('#aj-ask');if(!bx){sh.querySelector('#s-qtd').closest('.fset').insertAdjacentHTML('afterend','<div class="banner aj-b" id="aj-ask" style="margin-top:12px"><div>Desative o Ajuste para alterar o saldo.</div><button type="button" class="btn sm" id="aj-off">Desativar</button></div>');bx=sh.querySelector('#aj-ask');
           bx.querySelector('#aj-off').onclick=()=>{setAjuste(false);bx.remove()}}
         bx.scrollIntoView({block:'center',behavior:'smooth'});return}
-      const rem=[...fotoOrig.filter(x=>!fotoNow.includes(x)).map((x,i,a)=>a.length>1?`foto ${i+1}`:'foto'),...(s.encaixe||[]).filter(x=>!enc.includes(x)&&eqById(x)).map(x=>`encaixe em ${eqById(x).codigo}`)];confirmRemovals(sh.querySelector('#delbox'),rem,saveSt)};
+      const rem=[...fotoOrig.filter(x=>!fotoNow.includes(x)).map((x,i,a)=>a.length>1?`foto ${i+1}`:'foto'),...(s.encaixe||[]).filter(x=>!enc.includes(x)&&eqById(x)).map(x=>`encaixe em ${eqById(x).codigo}`)];confirmRemovals(sh.querySelector('#delbox'),rem,()=>cadrOk(sh.querySelector('#delbox'),saveSt))};
     const saveSt=async()=>{const g=k=>sh.querySelector('#s-'+k).value.trim();
       const cat=g('cat'),tpN=tpEf();
       if(!cat){toast('Escolha a categoria');sh.querySelector('#s-cat').focus();return}
@@ -7513,7 +7571,7 @@ function formStock(id,preset,onSaved){
       const body={cat,...(id&&s.alm&&acOf(s)===cat?{alm:s.alm}:{}),...(id&&s.almAnt&&s.almAnt.length?{almAnt:s.almAnt}:{}),codigo:String(s.codigo||'').toUpperCase(),ref:g('ref').toUpperCase(),desc:g('desc'),descFab:g('dfab'),marca:g('marca'),aplic:g('aplic'),encaixe:enc,tipo:tpN,sub:tpN==='Aditivo'?sh.querySelector('#s-sub').value:'',un:g('un')||'un',local:g('local'),qtd:Number(g('qtd'))||0,minimo:Number(g('min'))||0,fotos:fotoNow.slice(0,3),exemplo:!!s.exemplo,...(s.eans&&s.eans.length?{eans:s.eans}:{}),...((id&&stById(id)||s).inativo?{inativo:true}:{})};
       const ref=id?S.db.doc('estoque/'+id):S.db.collection('estoque').doc();
       if(await safe(async()=>{await ref.set(body);if(onSaved)await onSaved(ref.id,body);
-          for(const [eid,v] of Object.entries(encIv)){if(v===''||!enc.includes(eid))continue;const eq=eqById(eid);if(eq)await S.db.doc('equipamentos/'+eid).update({ivEnc:{...(eq.ivEnc||{}),[ref.id]:ivVal(v)}})}},onSaved?(onSaved.msg||'Item cadastrado e entrada lancada'):'Item salvo')){commitPhotos(fotoOrig,fotoNow);id||onSaved?goBack():closeSheet()}}}});
+          for(const [eid,v] of Object.entries(encIv)){if(v===''||!enc.includes(eid))continue;const eq=eqById(eid);if(eq)await S.db.doc('equipamentos/'+eid).update({ivEnc:{...(eq.ivEnc||{}),[ref.id]:ivVal(v)}})}},onSaved?(onSaved.msg||'Item cadastrado e entrada lancada'):'Item salvo')){cadrFim();commitPhotos(fotoOrig,fotoNow);id||onSaved?goBack():closeSheet()}}}});
 }
 function movLine(m,un){const e=m.equipId&&eqById(m.equipId);const ent=m.tipo==='entrada';
   return `<div class="r"><span>${sdate(m.data)} · ${m.origem==='conferencia'?'Conferencia':ent?(m.origem==='estorno'?'Devolucao':'Entrada'):m.origem==='preventiva'?'Preventiva':'Saida'}${e?' · '+esc(e.codigo):''}${m.ajuste?AJS:''}${m.obs?`<small class="mv-o">${esc(m.obs)}</small>`:''}</span><b class="num ${ent?'mv-in':'mv-out'}">${ent?'+':'−'}${nf(m.qtd,2)} ${esc(un)}</b></div>`}
@@ -8259,8 +8317,11 @@ function formKit(id,pre){
       qh.innerHTML=(m.length?`<div class="tsec-l">${m.map(x=>esRow(x,{attr:`data-kp="${esc(x.id)}"`})).join('')}</div>`:'<div class="eqs-v">Nenhum item encontrado no estoque.</div>')+`<button type="button" class="et-fora" id="k-cad" style="color:var(--accent,#0033a0)">Cadastrar item ${esc(v)}</button>`;
       qh.querySelectorAll('[data-kp]').forEach(b=>b.onclick=()=>{q.value='';qh.innerHTML='';add(stById(b.dataset.kp))});
       qh.querySelector('#k-cad').onclick=()=>{const d={key:id||'novo',ap:apS.value,tp:tpS.value,mod:modS.value,iv:ivH.value,nome:nmI.value,auto,comps:C.map(c=>({...c})),enc:enc.slice(),fotos:fotoNow.slice(),min:sh.querySelector('#k-min').value};
-        q.value='';qh.innerHTML='';formKit.draft=d;const cb=async sid=>{d.comps.push({id:sid,qtd:1})};cb.msg='Item cadastrado';formStock(null,{ref:v},cb)}};
+        q.value='';qh.innerHTML='';d.fotos.forEach(x=>PEND.delete(x));formKit.draft=d;const cb=async sid=>{d.comps.push({id:sid,qtd:1})};cb.msg='Item cadastrado';formStock(null,{ref:v},cb)}};
     draw();
+    /* item 111: rascunho no celular (volta pelo mesmo formKit.draft) */
+    cadrReg({tipo:'fk',id:id||'',args:{pre:pre||null},raiz:sh.querySelector('#fk'),jaPosto:!!dr,fotos:()=>fotoNow.filter(x=>!fotoOrig.includes(x)),
+      ler:()=>({key:id||'novo',ap:apS.value,tp:tpS.value,mod:modS.value,iv:ivH.value,nome:nmI.value,auto,comps:C.map(c=>({...c})),enc:enc.slice(),fotos:fotoNow.slice(),min:sh.querySelector('#k-min').value})});
     const kc=sh.querySelector('#k-cam');if(kc)kc.onclick=()=>rdOpen({mode:'item',use:v=>{if(!v.item){toast('Item nao encontrado no estoque.');return}add(v.item)}});
     sh.querySelector('#fk').onsubmit=ev=>{ev.preventDefault();
       {const c=cur();if(apS.value==='mod'&&!c.kTipo){toast('Escolha o tipo do kit');tpS.focus();return}if(apS.value==='mod'&&!c.kModelo){toast('Escolha o modelo do kit');modS.focus();return}if(apS.value==='eq'&&!enc.length){toast('Escolha o equipamento do kit proprio');sh.querySelector('#k-encq').focus();return}if(!c.kRot){toast('Escolha o intervalo do kit');return}if(!nmI.value.trim()){toast('Informe o nome do kit');nmI.focus();return}}
@@ -8269,13 +8330,13 @@ function formKit(id,pre){
       if(comps.length<2){toast('Um kit precisa de pelo menos 2 itens com quantidade.');return}
       const keep=new Set(comps.map(c=>c.id));
       const rem=[...(k.comps||[]).filter(c=>!keep.has(c.id)).map(c=>{const s=stById(c.id);return s?`${stCod(s)} do kit`:'item do kit'}),...fotoOrig.filter(x=>!fotoNow.includes(x)).map(()=>'foto'),...(k.encaixe||[]).filter(x=>!(apS.value==='eq'?enc:[]).includes(x)&&eqById(x)).map(x=>`encaixe em ${eqById(x).codigo}`)];
-      confirmRemovals(sh.querySelector('#delbox'),rem,()=>save(comps))};
+      confirmRemovals(sh.querySelector('#delbox'),rem,()=>cadrOk(sh.querySelector('#delbox'),()=>save(comps)))};
     const save=async comps=>{const c0=cur(),nm=nmI.value.trim().toUpperCase().replace(/\s+/g,' ');
       if(S.estoque.some(x=>x.id!==id&&nzM(x.codigo)===nzM(nm))){toast('Ja existe um item ou kit com esse nome.');nmI.focus();return}
       const body={kit:true,tipo:'kit',codigo:nm,desc:nm,kTipo:c0.kTipo,kMarca:c0.kMarca,kModelo:c0.kModelo,kRot:c0.kRot,kIv:'',qtd:kitMont(k),minimo:Number(sh.querySelector('#k-min').value)||0,un:'kit',comps,encaixe:c0.encaixe,fotos:fotoNow.slice(0,3),
         ...(k.inativo?{inativo:true}:{}),...(k.kConv?{kConv:k.kConv}:velho&&id?{kConv:{ant:kitSnap(k),ts:Date.now()}}:{}),...(k.kJunt?{kJunt:k.kJunt}:{})};
       const ref=id?S.db.doc('estoque/'+id):S.db.collection('estoque').doc();
-      if(await safe(()=>ref.set(body),id?'Kit atualizado':'Kit montado')){commitPhotos(fotoOrig,fotoNow);id?goBack():closeSheet()}}}});
+      if(await safe(()=>ref.set(body),id?'Kit atualizado':'Kit montado')){cadrFim();commitPhotos(fotoOrig,fotoNow);id?goBack():closeSheet()}}}});
 }
 
 /* ---------- exemplos ---------- */
@@ -8940,7 +9001,7 @@ function osBindPecas(sh,d,redraw,opt){opt=opt||{};
     if(it){const np=osPcDoIt(e,it);if(d.pecas.some(p=>pcMesmo(p,np)))jaAdd(np,1);else jaAdd(np,np.qtd);return}if(!st)return;
     const it2=(e.itens||[]).find(i=>!i.virt&&!d.pecas.some(p=>p.pid===i.pid)&&itMatchSt(i,st));
     jaAdd({k:'est',id:st.id,pid:it2?it2.pid:'',nome:st.desc,cod:stCod(st),un:st.un||'',qtd:1},1)});
-  const fa=sh.querySelector('[data-fadd]');if(fa)fa.onclick=async()=>{const id=await osFoto();if(id){d.fotos.push(id);redraw()}};
+  const fa=sh.querySelector('[data-fadd]');if(fa)fa.onclick=async()=>{const id=await osFoto();if(id){d.fotos.push(id);redraw();osrGuarda()}};
   sh.querySelectorAll('[data-fv]').forEach(b=>b.onclick=()=>viewPhoto(d.fotos[+b.dataset.fv],async()=>{d.fotos.splice(+b.dataset.fv,1);redraw()}))}
 async function osFoto(){return await uploadPhoto(false)}
 /* janelas por cima do formulario (nao perdem o que ja foi digitado) */
@@ -8990,8 +9051,9 @@ function osrGuarda(){if(!osrPronto||!S.db||window.__frotaSemEstado)return;try{
   if(!k){if(!ant)return osrFaixa();tipo=ant.tipo}
   const d=osrDe(tipo);
   if(!osrCombina(tipo,d)){if(k||!d)osrLimpa();return osrFaixa()}
-  if(k){if(!osSujo()){osrLimpa();return osrFaixa()}osrLeTela(tipo,d)}
-  localStorage.setItem(OSR_K(),JSON.stringify({t:Date.now(),tipo,aberto,d}))}catch(e){console.error(e)}osrFaixa()}
+  const sc=k&&osScT&&(osScT.nome||osScT.foto)?osScT:null;
+  if(k){if(!osSujo()&&!sc){osrLimpa();return osrFaixa()}osrLeTela(tipo,d)}
+  localStorage.setItem(OSR_K(),JSON.stringify({t:Date.now(),tipo,aberto,d,...(sc?{sc}:{})}))}catch(e){console.error(e)}osrFaixa()}
 let osrT=0;const osrLogo=()=>{clearTimeout(osrT);osrT=setTimeout(osrGuarda,250)};
 document.addEventListener('input',osrLogo,true);document.addEventListener('change',osrLogo,true);document.addEventListener('click',osrLogo,true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)osrGuarda()});addEventListener('pagehide',osrGuarda);setInterval(osrGuarda,3000);
@@ -9021,24 +9083,93 @@ function osrRestaura(){const r=osrLe();if(!r||!r.d||!r.tipo){osrPronto=true;retu
     return !!eqById(d.eq)};
   const segue=()=>{if(!valida()){osrLimpa();osrPronto=true;toast('A OS em digitacao foi descartada: a OS mudou enquanto o app estava fechado');return}
     if(r.tipo.startsWith('ose:'))S.osEd=r.d;else S.osDraft=r.d;
-    if(r.aberto){try{localStorage.removeItem(EST_K)}catch(e){}osrAbre(r)}
+    if(r.aberto){try{localStorage.removeItem(EST_K)}catch(e){}osrAbre(r);
+      /* item 111: a janela Peca sem cadastro estava aberta (foto): volta aberta */
+      if(r.sc){const b=document.querySelector('#sheet [data-psc]');if(b){osScR=r.sc;b.click()}}}
     osrPronto=true;osrFaixa(true)};
   if(!precisaOS){segue();return !!r.aberto}
   const t0=Date.now(),ti=setInterval(()=>{if((S.osL1&&S.osL2)||Date.now()-t0>10000){clearInterval(ti);if(S.osL1&&S.osL2)segue();else osrPronto=true}},150);
   return !!r.aberto}
+/* ---------- item 111: rascunho de cadastro no celular ----------
+   Item do estoque, equipamento, kit e aviso (os que tem foto ou documento). Guarda ao digitar, ao esconder a pagina e antes de abrir camera, galeria ou arquivo.
+   So existe enquanto o formulario esta aberto: Salvar ou sair apaga. Se o celular fechar o app, ao reabrir volta nele, preenchido. Nada vai ao banco sem Salvar. */
+const CADR_K=()=>'frota.cadRasc.'+(window.__frotaNS||'')+((EU()||{}).uid||'');
+let CADR=null,cadrPronto=false,cadrUlt='',cadrEm=0,cadrT=0;
+/* campos com id (o plano do equipamento tem leitura propria) */
+const cadrEls=raiz=>[...raiz.querySelectorAll('input[id],select[id],textarea[id]')].filter(x=>x.type!=='file'&&x.type!=='search'&&x.id!=='p-src');
+const cadrCampos=raiz=>Object.fromEntries(cadrEls(raiz).map(x=>[x.id,x.type==='checkbox'?x.checked:x.value]));
+function cadrPoe(raiz,c,antes){c=c||{};const put=(x,v)=>{if(x.type==='checkbox')x.checked=!!v;else x.value=v};
+  (antes||[]).forEach(id=>{const x=raiz.querySelector('#'+id);if(x&&id in c){put(x,c[id]);x.dispatchEvent(new Event('change',{bubbles:true}))}});
+  cadrEls(raiz).forEach(x=>{if(x.id in c)put(x,c[x.id])})}
+const cadrDoc=(tipo,id)=>!id?null:(tipo==='fe'?eqById(id):stById(id))||null;
+/* assinatura do cadastro gravado: so para saber se mudou (saldo, horimetro e documentos andam sozinhos e ficam fora) */
+const CADR_FORA=['id','qtd','horimetro','horimetroData','horimetroReg','usoDiario','docVeiculo','notaFiscal','ultEnt'];
+const cadrOrd=v=>Array.isArray(v)?v.map(cadrOrd):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,cadrOrd(v[k])])):v;
+function cadrAss(tipo,id){const d=cadrDoc(tipo,id);if(!d)return '';const o={...d};CADR_FORA.forEach(k=>delete o[k]);const s=JSON.stringify(cadrOrd(o));let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h+':'+s.length}
+const CADR_VOL={fe:['horimetro','e-horimetro'],fs:['qtd','s-qtd']};
+const cadrVol=(tipo,id)=>{const d=cadrDoc(tipo,id),v=CADR_VOL[tipo];return d&&v?String(d[v[0]]??''):''};
+const cadrSig=x=>JSON.stringify({...x,idq:'',passo:0});
+function cadrReg(o){const top=NAV[NAV.length-1],c={...o,k:top?top.key:''};c.ini=o.jaPosto?'*':cadrSig(o.ler());c.vb=cadrVol(o.tipo,o.id);CADR=c;cadrUlt='';
+  if(o.jaPosto)o.fotos().forEach(x=>PEND.add(x));
+  if(o.rasc){o.por(o.rasc.x);o.fotos().forEach(x=>PEND.add(x));c.volto=true;c.base0=o.rasc.base}}
+const cadrTela=()=>{const t=NAV[NAV.length-1];return !!(CADR&&sheetOpen&&t&&t.key===CADR.k&&CADR.raiz.isConnected)};
+function cadrSujo(){return cadrTela()&&cadrSig(CADR.ler())!==CADR.ini}
+function cadrLimpa(){cadrUlt='';try{localStorage.removeItem(CADR_K())}catch(e){}}
+function cadrFim(){CADR=null;cadrLimpa()}
+/* o formulario saiu do caminho (saiu ou fechou): o rascunho acaba */
+function cadrConf(){if(CADR&&!NAV.some(n=>n.key===CADR.k))cadrFim()}
+function cadrGuarda(ja){if(!cadrPronto||!S.db||window.__frotaSemEstado||!CADR)return;try{cadrConf();if(!cadrTela())return;
+  const c=CADR,x=c.ler();if(cadrSig(x)===c.ini&&!x.idq){if(cadrUlt||localStorage.getItem(CADR_K()))cadrLimpa();return}
+  const sb=$('#sheet .sh-body'),b={tipo:c.tipo,id:c.id||'',args:c.args||{},foco:S.focus||'',rol:sb?sb.scrollTop:0,vb:c.vb,base:c.volto?c.base0:cadrAss(c.tipo,c.id),x},s=JSON.stringify(b);
+  if(!ja&&s===cadrUlt&&Date.now()-cadrEm<15000)return;cadrUlt=s;cadrEm=Date.now();localStorage.setItem(CADR_K(),JSON.stringify({t:cadrEm,...b}))}catch(e){console.error(e)}}
+function rascJa(){osrGuarda();cadrGuarda(true)}
+{const logo=()=>{clearTimeout(cadrT);cadrT=setTimeout(cadrGuarda,250)};['input','change','click'].forEach(n=>document.addEventListener(n,logo,true));
+  /* sempre antes de abrir camera, galeria ou arquivo */
+  document.addEventListener('click',ev=>{const a=ev.target;if(a&&a.matches&&a.matches('input[type=file]'))rascJa()},true);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)cadrGuarda(true)});addEventListener('pagehide',()=>cadrGuarda(true));setInterval(cadrGuarda,3000)}
+/* Salvar um cadastro recuperado que mudou em outro celular: nunca por cima sem perguntar */
+function cadrOk(box,segue){const c=CADR;if(!c||!c.volto||!c.id){segue();return}
+  let mudou=cadrAss(c.tipo,c.id)!==c.base0;const v=CADR_VOL[c.tipo],f=v&&c.raiz.querySelector('#'+v[1]),agora=cadrVol(c.tipo,c.id);
+  if(f&&agora!==c.vb){if(f.value===c.vb){f.value=agora;c.vb=agora}else mudou=true}
+  if(!mudou){segue();return}
+  askConfirm(box,'Salvar','Este cadastro mudou em outro celular. Salvar por cima?',()=>{box.innerHTML='';segue()})}
+/* ao abrir o app: volta direto no formulario que estava aberto */
+function cadrRestaura(){let r=null;try{r=JSON.parse(localStorage.getItem(CADR_K())||'null')}catch(e){}cadrPronto=true;
+  if(!r||!r.x||!r.tipo)return false;if(!podeEscrever()){cadrLimpa();return false}
+  const {tipo,id,x}=r,A=r.args||{};
+  try{localStorage.removeItem(EST_K)}catch(e){}
+  try{if(r.foco){S.focus=r.foco;render()}
+    if(id){const d=cadrDoc(tipo,id),v=CADR_VOL[tipo];let mudou=!d||cadrAss(tipo,id)!==r.base;
+      if(d&&v&&x.campos&&cadrVol(tipo,id)!==r.vb){if(String(x.campos[v[1]]??'')===r.vb)delete x.campos[v[1]];else mudou=true}
+      if(mudou){const tem=d?[...(d.fotos||[]),d.foto]:[];(x.fotos||[]).filter(f=>!tem.includes(f)).forEach(dropAsset);cadrLimpa();
+        if(d)tipo==='fe'?formEq(id,A.mais):tipo==='fk'?formKit(id):formStock(id);
+        toast(d?'O cadastro mudou enquanto o app estava fechado. Confira e preencha de novo.':'O cadastro foi excluido enquanto o app estava fechado.');return !!d}}
+    if(tipo==='fe')formEq(id||undefined,A.mais,r);
+    else if(tipo==='fk'){formKit.draft=x;formKit(id||undefined,A.pre||undefined)}
+    else if(tipo==='avn')formAviso({para:x.para,texto:x.texto,anexos:x.anexos},true);
+    else{let cb;if(A.kd){const kd=A.kd,kid=kd.key==='novo'?undefined:kd.key;NAV.length=0;NAV.push({key:'fk:'+kd.key,fn:()=>formKit(kid)});formKit.draft=kd;cb=async sid=>{kd.comps.push({id:sid,qtd:1})};cb.msg='Item cadastrado'}
+      /* veio de um lancamento que nao da para recuperar: o item salva, o lancamento precisa ser refeito */
+      else if(A.volta){cb=async()=>{};cb.msg='Item cadastrado. Refaca o lancamento.'}
+      formStock(id||undefined,A.preset||undefined,cb,r)}
+    if(CADR){CADR.volto=true;CADR.base0=r.base}
+    const rola=()=>{const sb=$('#sheet .sh-body');if(sb)sb.scrollTop=r.rol||0};rola();requestAnimationFrame(rola);setTimeout(rola,200);
+    toast(tipo==='avn'?'Aviso recuperado':'Cadastro recuperado');return true}
+  catch(e){console.error(e);cadrFim();NAV.length=0;closeSheet();return false}}
 function osPickEst(cb){const lst=q=>{const k=nzM(q||''),L=bOrdSt(S.estoque.filter(s=>!isKit(s)&&(!k||nzM([s.desc,s.alm,s.codigo,s.ref,s.marca].join(' ')).includes(k)||bTodas(q,[s.desc,s.alm,s.codigo,s.ref,s.marca]))).sort(byCode),q||'').slice(0,60);
     return L.length?L.map(s=>ehMec()?`<button type="button" class="os-lk" data-st="${esc(s.id)}"${e62Tem(s)?` data-e61r="${esc(s.id)}"`:''}><span class="os-st">${e62Tem(s)?`<span class="e61-l"><b>${esc(i76L(s))}</b>${E61}</span>`:`<b>${esc(i76L(s))}</b>`}${i75L(s)}<small>saldo ${nf(stQtd(s),2)} ${esc(s.un||'')}</small></span></button>`:`<div class="e61-os">${esRow(s,{attr:`data-st="${esc(s.id)}"`})}</div>`).join(''):'<div class="os-vz">Nenhum item com esse nome. Use "Sem cadastro".</div>'};
   osModal(`<h2>Peca do estoque</h2><input class="os-in os-busca" id="pe-q" type="search" placeholder="Digite o nome ou codigo" autocomplete="off">${CAM_OK?`<button type="button" class="os-dash" id="pe-cam">${I.cam||''}Ler pela camera</button>`:''}<div class="os-ls" id="pe-l">${lst('')}</div><button type="button" class="os-op" data-x>Cancelar</button>`,(o,close)=>{
     const q=o.querySelector('#pe-q'),l=o.querySelector('#pe-l'),bd=()=>l.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{close();cb(stById(b.dataset.st))});q.oninput=()=>{l.innerHTML=lst(q.value);bd()};bd();o.querySelector('[data-x]').onclick=close;setTimeout(()=>q.focus(),60);
     const cm=o.querySelector('#pe-cam');if(cm)cm.onclick=()=>rdOpen({mode:'item',use:v=>{if(v.item&&!isKit(v.item)){close();cb(v.item)}else toast('Item nao encontrado no estoque')}})})}
-function osPickSc(cb){const p={k:'sc',nome:'',qtd:1,foto:''};
-  osModal(`<h2>Peca sem cadastro</h2><label class="os-f"><span>Nome da peca (do jeito que voce conhece)</span><input class="os-in" id="sc-n" placeholder="Ex.: abracadeira do mangote" autocomplete="off"></label>
+let osScT=null,osScR=null;
+function osPickSc(cb){const p={k:'sc',nome:'',qtd:1,foto:'',...(osScR||{})};osScR=null;
+  osModal(`<h2>Peca sem cadastro</h2><label class="os-f"><span>Nome da peca (do jeito que voce conhece)</span><input class="os-in" id="sc-n" placeholder="Ex.: abracadeira do mangote" autocomplete="off" value="${esc(p.nome)}"></label>
     <div id="sc-ph"></div><button type="button" class="os-dash" id="sc-f">${I.cam||''}Tirar foto da peca</button>
-    <div class="os-f"><span>Quantidade</span><div class="os-qty"><button type="button" class="os-qb" data-q="-1" aria-label="Diminuir">−</button><span class="os-qn" id="sc-q">1</span><button type="button" class="os-qb" data-q="1" aria-label="Aumentar">+</button></div></div>
-    <div class="os-g2"><button type="button" class="os-op" data-x>Cancelar</button><button type="button" class="os-op on" id="sc-ok">Adicionar</button></div>`,(o,close)=>{
-    const n=o.querySelector('#sc-n');setTimeout(()=>n.focus(),60);o.querySelector('[data-x]').onclick=close;
+    <div class="os-f"><span>Quantidade</span><div class="os-qty"><button type="button" class="os-qb" data-q="-1" aria-label="Diminuir">−</button><span class="os-qn" id="sc-q">${p.qtd}</span><button type="button" class="os-qb" data-q="1" aria-label="Aumentar">+</button></div></div>
+    <div class="os-g2"><button type="button" class="os-op" data-x>Cancelar</button><button type="button" class="os-op on" id="sc-ok">Adicionar</button></div>`,(o,close0)=>{const close=()=>{osScT=null;close0()};osScT=p;
+    const n=o.querySelector('#sc-n');setTimeout(()=>n.focus(),60);n.oninput=()=>{p.nome=n.value};o.addEventListener('click',e=>{if(e.target===o)osScT=null});
+    const fv=()=>{o.querySelector('#sc-ph').innerHTML=`<span class="os-ftg">${imgTag(p.foto)}</span>`;o.querySelector('#sc-f').lastChild.textContent='Trocar foto'};if(p.foto)fv();o.querySelector('[data-x]').onclick=close;
     o.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{p.qtd=Math.max(1,p.qtd+Number(b.dataset.q));o.querySelector('#sc-q').textContent=p.qtd});
-    o.querySelector('#sc-f').onclick=async()=>{const id=await osFoto();if(id){p.foto=id;o.querySelector('#sc-ph').innerHTML=`<span class="os-ftg">${imgTag(id)}</span>`;o.querySelector('#sc-f').lastChild.textContent='Trocar foto'}};
+    o.querySelector('#sc-f').onclick=async()=>{const id=await osFoto();if(id){p.foto=id;fv();osrGuarda()}};
     o.querySelector('#sc-ok').onclick=()=>{p.nome=n.value.trim();if(!p.nome){n.classList.add('bad');n.focus();toast('Escreva o nome da peca');return}close();cb(p)}})}
 
 /* ---------- formulario: nova OS e concluir OS aberta ---------- */
@@ -9588,9 +9719,10 @@ function estRestaura(){let E=null;try{E=JSON.parse(localStorage.getItem(EST_K)||
 /* toque numa notificacao: abre a tela do aviso, equipamento ou item */
 function abrirLink(k){if(!k)return;try{const p=String(k).split(':'),f=NAV_RE[p[0]];if(!f)return;if(sheetOpen)closeSheet();NAV.length=0;f(p.slice(1))}catch(e){console.error(e)}}
 if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',ev=>{if(ev.data&&'abrir' in ev.data&&S.db)abrirLink(ev.data.abrir)});
-{const t0=Date.now(),ti=setInterval(()=>{if(S.db&&S.loaded.e&&S.loaded.t&&S.loaded.s&&S.loaded.c){clearInterval(ti);
+{/* item 111: o prazo so conta depois do desbloqueio (antes, demorar na digital perdia a volta a tela) */
+let t0=0;const ti=setInterval(()=>{if(S.db&&!t0)t0=Date.now();if(S.db&&S.loaded.e&&S.loaded.t&&S.loaded.s&&S.loaded.c){clearInterval(ti);
   let ab='';try{ab=new URLSearchParams(location.search).get('abrir')||'';if(ab)history.replaceState(null,'',location.pathname)}catch(e){}
-  setTimeout(()=>{if(ab){try{localStorage.removeItem(EST_K)}catch(e){}osrRestaura();abrirLink(ab)}else if(!osrRestaura())estRestaura()},60)}else if(Date.now()-t0>20000)clearInterval(ti)},100)}
+  setTimeout(()=>{if(ab){try{localStorage.removeItem(EST_K)}catch(e){}const o=osrRestaura();if(!cadrRestaura()||o)abrirLink(ab)}else{const o=osrRestaura();if(o)cadrPronto=true;else if(!cadrRestaura())estRestaura()}},60)}else if(t0&&Date.now()-t0>20000)clearInterval(ti)},100)}
 })();
 
 /* AJUSTE AUTOMATICO DE CAIXAS (vale para todo o app): numero ou texto que nao cabe na caixa de tamanho fixo

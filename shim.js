@@ -343,6 +343,8 @@
   const DGK='frota.dg',b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
     unb64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((t.length+3)%4)),c=>c.charCodeAt(0)),rnd=()=>crypto.getRandomValues(new Uint8Array(32));
   const dgLer=uid=>{try{const d=JSON.parse(localStorage.getItem(DGK)||'null');return d&&d.uid===uid?d:null}catch(e){return null}};
+  /* item 111: o celular fechou o app com um formulario aberto ha menos de 5 min: nao pede a digital de novo (so a digital; e-mail e senha nunca sao pulados) */
+  const rascRec=uid=>{try{return ['frota.cadRasc.','frota.osRasc.'].some(p=>{const r=JSON.parse(localStorage.getItem(p+NS+uid)||'null'),d=r?Date.now()-(+r.t||0):-1;return !!r&&r.aberto!==false&&d>=0&&d<300000})}catch(e){return false}};
   const dgPode=async()=>{try{return !!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}};
   async function dgCriar(u){const c=await navigator.credentials.create({publicKey:{challenge:rnd(),rp:{name:'Controle de Frota'},
       user:{id:new TextEncoder().encode(u.user_id).slice(0,64),name:u.email||'frota',displayName:u.nome||u.email||'Frota'},
@@ -399,9 +401,9 @@
     if(!session&&acabouDeEntrar){try{({data:{session}}=await sb.auth.getSession())}catch(e){}}
     /* sem sessao e sem internet: se este aparelho ja foi usado, abre com os dados guardados (login volta a ser pedido quando houver internet) */
     if(!session&&!navigator.onLine&&!started){let pf0=null;try{pf0=JSON.parse(localStorage.getItem('frota.perfil')||'null')}catch(e){}
-      if(pf0&&await dbInit()){window.__frotaEu={uid:pf0.user_id,nome:pf0.nome||'',email:pf0.email||'',papel:pf0.papel};const dg0=dgLer(pf0.user_id);if(dg0){travaP=travaP||travar(dg0);await travaP}perfil=pf0;document.body.classList.add('papel-'+perfil.papel);closeScreen();started=true;semSessao=true;resolveReady();setTimeout(updSync,300);return}}
+      if(pf0&&await dbInit()){window.__frotaEu={uid:pf0.user_id,nome:pf0.nome||'',email:pf0.email||'',papel:pf0.papel};const dg0=!rascRec(pf0.user_id)&&dgLer(pf0.user_id);if(dg0){travaP=travaP||travar(dg0);await travaP}perfil=pf0;document.body.classList.add('papel-'+perfil.papel);closeScreen();started=true;semSessao=true;resolveReady();setTimeout(updSync,300);return}}
     if(!session){loginForm();return}
-    const dg=!acabouDeEntrar&&!started&&dgLer(session.user.id);if(dg){travaP=travaP||travar(dg);await travaP}
+    const dg=!acabouDeEntrar&&!started&&(travaP||!rascRec(session.user.id))&&dgLer(session.user.id);if(dg){travaP=travaP||travar(dg);await travaP}
     let pf=null;try{pf=JSON.parse(localStorage.getItem('frota.perfil')||'null')}catch(e){}if(pf&&pf.user_id!==session.user.id)pf=null;
     const buscaPerfil=async()=>{let d=null,e=null;try{({data:d,error:e}=await sb.from('perfis').select('user_id,email,nome,papel').eq('user_id',session.user.id).maybeSingle())}catch(x){e=x}return {d,e}};
     let data=null;
@@ -426,7 +428,7 @@
   sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){if(recuperando!=='exp')recuperando='ok';newPassword();return}if(recuperando)return;if(ev==='SIGNED_IN'){if(!started)start();else{const era=semSessao;semSessao=false;closeScreen();era?sincronizar():syncDepois()}return}
     /* sessao perdida sem o usuario pedir (ex.: senha trocada): pede login de novo, sem apagar o que esta guardado */
     if(ev==='SIGNED_OUT'&&!saindo){if(started)loginForm('Entre de novo para enviar o que esta guardado neste aparelho.');return}
-    if(ev==='SIGNED_OUT'){window.__frotaSemEstado=true;try{sessionStorage.clear();localStorage.removeItem('frota.perfil');localStorage.removeItem('frota.estado');Object.keys(localStorage).filter(k=>k.startsWith('frota.osRasc.')).forEach(k=>localStorage.removeItem(k))}catch(e){}try{IDBH&&IDBH.close();const r=indexedDB.deleteDatabase(NS?'frota-teste':'frota');try{indexedDB.deleteDatabase(NS?'frota':'frota-teste')}catch(e){}r.onsuccess=r.onerror=r.onblocked=()=>location.reload();setTimeout(()=>location.reload(),1500)}catch(e){location.reload()}}});
+    if(ev==='SIGNED_OUT'){window.__frotaSemEstado=true;try{sessionStorage.clear();localStorage.removeItem('frota.perfil');localStorage.removeItem('frota.estado');Object.keys(localStorage).filter(k=>k.startsWith('frota.osRasc.')||k.startsWith('frota.cadRasc.')).forEach(k=>localStorage.removeItem(k))}catch(e){}try{IDBH&&IDBH.close();const r=indexedDB.deleteDatabase(NS?'frota-teste':'frota');try{indexedDB.deleteDatabase(NS?'frota':'frota-teste')}catch(e){}r.onsuccess=r.onerror=r.onblocked=()=>location.reload();setTimeout(()=>location.reload(),1500)}catch(e){location.reload()}}});
 
   /* ---------- conta e equipe (toque em "Sincronizado") ---------- */
   const PAPEL={admin:'Administrador',editor:'Editor',consulta:'Consulta',mecanico:'Mecanico'};

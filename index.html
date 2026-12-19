@@ -1162,6 +1162,7 @@ body.focus .tsec-h{top:calc(var(--hdr,52px) + var(--subh,47px))}
 .kb-mt{display:flex;gap:8px;align-items:flex-end;margin-top:12px}.kb-mt .f{flex:0 0 96px;margin:0}.kb-mt .btn{flex:1}
 .kb-ac{display:flex;gap:8px;margin-top:12px}.kb-ac .btn{flex:1}
 .km-l{display:flex;flex-direction:column;gap:8px}
+.kc98-n{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px;margin:4px 0 12px}.kc98-n>span{font-weight:600;color:var(--ink)}.kc98-q{width:56px;border:0;background:none;padding:0;min-height:0;height:38px;box-shadow:none;-moz-appearance:textfield}.kc98-q::-webkit-inner-spin-button,.kc98-q::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.kc98-op .km-c:disabled{opacity:.45;cursor:default}
 .km-c,.km-k{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;color:inherit;cursor:pointer}
 .km-k.vz{border-style:dashed;background:transparent}
 .km-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.km-t b{color:var(--ink);font-size:15px}.km-t small{color:var(--muted);font-size:12.5px}
@@ -1820,7 +1821,7 @@ input.cat-ro{background:var(--sunk);color:var(--muted)}
 .bootx{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
 .bootx img{width:176px;height:auto;opacity:.92}.bootx-b{min-height:48px;padding:0 28px;font-size:16px}
 </style>
-<script>window.__APPV='v491';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
+<script>window.__APPV='v492';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 window.__bootErr=function(a){F.push(a)};
@@ -1832,8 +1833,8 @@ var d=rd(D)||[];d.push({arq:q.join(' | '),v:window.__APPV||'',rede:cn.type||'',e
 if(b.n<2){wr(K,{n:b.n+1,t:Date.now()});try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()}).catch(function(){})}catch(e){}
 setTimeout(function(){location.reload()},b.n?2500:1200);return R='tenta'}return R='botao'};})();</script>
 <script src="lib/supabase-2.45.4.min.js" onerror="__bootErr('supabase')"></script>
-<script src="config.js?v=502a699017" onerror="__bootErr('config')"></script>
-<script src="shim.js?v=502a699017" onerror="__bootErr('shim')"></script>
+<script src="config.js?v=263b925b38" onerror="__bootErr('config')"></script>
+<script src="shim.js?v=263b925b38" onerror="__bootErr('shim')"></script>
 </head>
 <body>
 
@@ -4786,7 +4787,7 @@ function openSheet({title,sub='',body,foot='',mount}){
   $('#scrim').hidden=false;sheetOpen=true;document.documentElement.style.overflow='hidden';
   /* acao principal de formulario (Salvar, Registrar...) vai para o topo, ao lado do titulo: o teclado nao cobre */
   {const sh=$('#sheet'),ft=sh.querySelector('.sh-foot'),hd=sh.querySelector('.sh-head');
-    if(ft&&hd)ft.querySelectorAll('.btn.pri[form],#lt-go,#li-go,#lr-save,#avn-go,#ln-go,#etq-go').forEach(b=>{const t=b.textContent.trim();b.classList.add('hd-pri');b.title=t;b.setAttribute('aria-label',t);
+    if(ft&&hd)ft.querySelectorAll('.btn.pri[form],#lt-go,#li-go,#lr-save,#avn-go,#ln-go,#etq-go,#ct-ok').forEach(b=>{const t=b.textContent.trim();b.classList.add('hd-pri');b.title=t;b.setAttribute('aria-label',t);
       const w=t.split(/\s+/)[0];if(w&&w!==t)b.textContent=w;b.style.flex='';hd.appendChild(b)});
     if(ft&&!ft.querySelector('button,input,textarea,select,a,label'))ft.remove()}
   $('#sheet').querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheet);
@@ -7794,7 +7795,7 @@ const cartKeyIt=it=>{const st=stOfIt(it);return st?'s:'+st.id:'f:'+nzCod(it.espe
 const inCart=k=>S.cart.some(c=>c.k===k);
 /* kit na lista de compra vira os itens que o compoem (qtd do kit × qtd de cada item) */
 const kitExpand=list=>{const out=[];list.forEach(c=>{const k=c.estoqueId&&stById(c.estoqueId);
-  if(k&&isKit(k)){const n=Math.max(1,Number(c.qtd)||1);kitComps(k).forEach(({c:cc,s:x})=>{const q=Math.max(1,Math.ceil(n*(Number(cc.qtd)||1)));const j=out.findIndex(o=>o.k==='s:'+x.id);
+  if(k&&isKit(k)&&!c.kitPronto){const n=Math.max(1,Number(c.qtd)||1);kitComps(k).forEach(({c:cc,s:x})=>{const q=Math.max(1,Math.ceil(n*(Number(cc.qtd)||1)));const j=out.findIndex(o=>o.k==='s:'+x.id);
     if(j>=0)out[j]={...out[j],qtd:Math.max(Number(out[j].qtd)||0,q)};else out.push({...c,k:'s:'+x.id,estoqueId:x.id,qtd:q,un:x.un||'un',kit:k.id})})}
   else out.push(c)});return out};
 const inCartSt=x=>isKit(x)?kitComps(x).length>0&&kitComps(x).every(({s:y})=>inCart('s:'+y.id)):inCart('s:'+x.id);
@@ -7813,7 +7814,7 @@ async function addCart(list,ja){if(!list.length){toast('Nada para adicionar a li
 function cartBtn(){const b=$('#cartb');if(!b)return;b.hidden=!S.cart.length;$('#cartn').textContent=S.cart.length;if(typeof etqBtn==='function')etqBtn()}
 function openCart(){
   nav('cart:',()=>openCart());
-  if(S.cart.some(c=>{const k=c.estoqueId&&stById(c.estoqueId);return k&&isKit(k)})){const m=[];kitExpand(S.cart).forEach(c=>{const j=m.findIndex(o=>o.k===c.k);if(j>=0)m[j]={...m[j],qtd:Math.max(Number(m[j].qtd)||0,Number(c.qtd)||0)};else m.push(c)});saveCart(m)}
+  if(S.cart.some(c=>{const k=c.estoqueId&&stById(c.estoqueId);return k&&isKit(k)&&!c.kitPronto})){const m=[];kitExpand(S.cart).forEach(c=>{const j=m.findIndex(o=>o.k===c.k);if(j>=0)m[j]={...m[j],qtd:Math.max(Number(m[j].qtd)||0,Number(c.qtd)||0)};else m.push(c)});saveCart(m)}
   const its=S.cart;
   const row=(c,i)=>`<div class="ct-r" data-i="${i}"><div class="ct-i"><b>${esc(cartNome(c))}</b><span><span class="num">${esc(cartCod(c)==='—'?'':cartCod(c))}</span>${cartCod(c)==='—'?'':' · '}${cartMarca(c)?esc(cartMarca(c))+' · ':''}${c.equipId&&eqById(c.equipId)?'para '+esc(eqById(c.equipId).codigo):c.estoqueId?'reposicao de estoque':'item avulso'}</span></div>
     <div class="ct-st"><button type="button" class="ct-b" data-d="-1" aria-label="Diminuir"${(Number(c.qtd)||0)<=1?' disabled':''}>−</button><span class="ct-v num">${nf(c.qtd,2)}<small>${esc(c.un||'')}</small></span><button type="button" class="ct-b" data-d="1" aria-label="Aumentar">+</button></div><button type="button" class="ct-x" data-rm="${i}" aria-label="Tirar da lista">✕</button></div>`;
@@ -8208,8 +8209,28 @@ function kitView(k){
       askConfirm(cf,'Desmontar',`Desmontar <b>${n}</b> ${n===1?'kit':'kits'}? Os itens voltam ao estoque.`,()=>{cf.innerHTML='';mexe(n,false)})};
     
     sh.querySelector('#km-c').onclick=()=>formKit(null,{comps:(k.comps||[]).map(x=>({...x})),minimo:k.minimo,kTipo:k.kTipo||'',kMarca:k.kMarca||'',kModelo:k.kModelo||''});
-    sh.querySelector('#km-l').onclick=()=>{const f=kitComps(stById(id)||k).filter(({c:x,s:st})=>(Number(st.qtd)||0)<Number(x.qtd)).map(({c:x,s:st})=>({id:st.id,qtd:Math.round(((Number(x.qtd)||0)-(Number(st.qtd)||0))*10)/10}));
-      if(!f.length){toast('Nada falta para montar 1 kit.');return}addCart(f)}}});
+    sh.querySelector('#km-l').onclick=()=>kitComprar(id)}});
+}
+/* item 98/99: Comprar do kit com quantidade de kits. "Kit pronto" = 1 linha do kit (kitPronto, nao vira itens);
+   "Itens para montar" = cada item que falta (qtd por kit x N - estoque), com nome, codigo, marca e unidade (cartFromSt) */
+function kitComprar(id){
+  nav('kitbuy:'+id,()=>kitComprar(id));
+  const k=stById(id);if(!k){goBack();return}let n=1;
+  const falta=n=>kitComps(stById(id)||k).map(({c:x,s:st})=>({st,q:Math.round((n*(Number(x.qtd)||0)-(Number(st.qtd)||0))*10)/10})).filter(o=>o.q>0);
+  openSheet({title:'Comprar',sub:esc(k.desc),
+  body:`<div class="kc98-n"><span>Quantos kits?</span><div class="ct-st"><button type="button" class="ct-b" data-d="-1" aria-label="Um kit a menos" disabled>−</button><input class="ct-v num kc98-q" id="kc-q" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="Quantos kits"><button type="button" class="ct-b" data-d="1" aria-label="Um kit a mais">+</button></div></div>
+  <div class="km-l kc98-op"><button type="button" class="km-c" id="kc-kit"><span class="km-t"><b>Kit pronto</b><small id="kc-kl"></small></span>${I.chev}</button><button type="button" class="km-c" id="kc-its"><span class="km-t"><b>Itens para montar</b><small id="kc-il"></small></span>${I.chev}</button></div>`,
+  mount:sh=>{const q=sh.querySelector('#kc-q'),bi=sh.querySelector('#kc-its'),bm=sh.querySelector('.ct-b[data-d="-1"]');
+    const up=()=>{bm.disabled=n<=1;sh.querySelector('#kc-kl').textContent=`${n} × ${k.desc}`;const f=falta(n);bi.disabled=!f.length;sh.querySelector('#kc-il').textContent=f.length?`${f.length} ${f.length===1?'item faltando':'itens faltando'}`:'Nada faltando'};
+    const setN=v=>{n=Math.max(1,Math.floor(Number(v)||1));q.value=n;up()};
+    sh.querySelectorAll('.kc98-n .ct-b').forEach(b=>b.onclick=()=>setN(n+Number(b.dataset.d)));
+    q.oninput=()=>{const v=Math.floor(Number(q.value));if(v>=1){n=v;up()}};q.onblur=()=>setN(q.value);q.onfocus=()=>q.select();up();
+    /* poe na lista; linha que ja esta sobe para a quantidade nova (nunca desce) */
+    const poe=async list=>{const cur=[...S.cart];let a=0;list.forEach(c=>{const j=cur.findIndex(x=>x.k===c.k);if(j<0){cur.push({...c,add:today()});a++}else if((Number(cur[j].qtd)||0)<c.qtd){cur[j]={...cur[j],qtd:c.qtd};a++}});
+      if(!a){toast(list.length>1?'Esses itens ja estao na lista de compra.':'Este item ja esta na lista de compra.');return}
+      if(await saveCart(cur)){toast(a===1?'Adicionado a lista de compra':`${a} itens adicionados a lista de compra`);const b=$('#cartb');if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}goBack()}};
+    sh.querySelector('#kc-kit').onclick=()=>{const k1=stById(id)||k;poe([{k:'s:'+k1.id,estoqueId:k1.id,qtd:n,un:k1.un||'un',kitPronto:true}])};
+    bi.onclick=()=>{const f=falta(n);if(!f.length)return;poe(f.map(o=>({...cartFromSt(o.st),qtd:o.q,kit:id})))}}});
 }
 /* equipamentos que usam o kit: os do tipo + modelo (menos os de kit proprio) e os ligados pela TAG */
 const kitEqs=k=>S.eqCtl.filter(e=>kitServe(k,e)).sort(byCode);

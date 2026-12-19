@@ -1828,7 +1828,7 @@ input.cat-ro{background:var(--sunk);color:var(--muted)}
 .bootx{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
 .bootx img{width:176px;height:auto;opacity:.92}.bootx-b{min-height:48px;padding:0 28px;font-size:16px}
 </style>
-<script>window.__APPV='v493';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
+<script>window.__APPV='v494';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 window.__bootErr=function(a){F.push(a)};
@@ -1840,8 +1840,8 @@ var d=rd(D)||[];d.push({arq:q.join(' | '),v:window.__APPV||'',rede:cn.type||'',e
 if(b.n<2){wr(K,{n:b.n+1,t:Date.now()});try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()}).catch(function(){})}catch(e){}
 setTimeout(function(){location.reload()},b.n?2500:1200);return R='tenta'}return R='botao'};})();</script>
 <script src="lib/supabase-2.45.4.min.js" onerror="__bootErr('supabase')"></script>
-<script src="config.js?v=e4afcbd1b3" onerror="__bootErr('config')"></script>
-<script src="shim.js?v=e4afcbd1b3" onerror="__bootErr('shim')"></script>
+<script src="config.js?v=974fac5ae1" onerror="__bootErr('config')"></script>
+<script src="shim.js?v=974fac5ae1" onerror="__bootErr('shim')"></script>
 </head>
 <body>
 
@@ -3727,9 +3727,11 @@ const etqTamTx=(w,h)=>{const p=ETQ_TAM.find(t=>t[0]===`${w}x${h}`);return p?p[1]
 let etqTamM='';const etqLS={get:()=>{try{return localStorage.getItem('frota.etq.tam')||etqTamM||'100x60'}catch(e){return etqTamM||'100x60'}},set:v=>{etqTamM=v;try{localStorage.setItem('frota.etq.tam',v)}catch(e){}}};
 /* item do estoque que pode virar etiqueta: tem codigo almoxarifado dado pelo servidor e nao e kit */
 const etqPode=s=>!!s&&!isKit(s)&&/^[A-Z]{3}-\d+$/.test(String(s.alm||''));
-const etqDados=s=>{const man=String(s.alm||'').startsWith('MAN-');if(!man)return {cod:etqTx(s.alm),desc:etqTx(s.desc),ref:etqTx(s.ref||s.codigo||'')};
+/* item 115: na etiqueta o nome sai sem a "|", so com um espaco entre as palavras (cadastro, telas e QR iguais) */
+const etqNm=v=>etqTx(String(v||'').replace(/\|/g,' '));
+const etqDados=s=>{const man=String(s.alm||'').startsWith('MAN-');if(!man)return {cod:etqTx(s.alm),desc:etqNm(s.desc),ref:etqTx(s.ref||s.codigo||'')};
   /* so etiqueta de mangueira: equipamentos do Encaixe no lugar da referencia */
-  const enc=(s.encaixe||[]).map(eqById).filter(Boolean).map(e=>e.codigo).sort(_an);return {cod:etqTx(s.alm),desc:etqTx(s.desc),ref:enc.length?'ENCAIXE: '+enc.join(', '):'',man:true,semEnc:!enc.length}};
+  const enc=(s.encaixe||[]).map(eqById).filter(Boolean).map(e=>e.codigo).sort(_an);return {cod:etqTx(s.alm),desc:etqNm(s.desc),ref:enc.length?'ENCAIXE: '+enc.join(', '):'',man:true,semEnc:!enc.length}};
 /* item 17: aplicacoes do item (Encaixe) por sigla do tipo + modelos; nunca TAG; equipamento sem modelo nao entra; mangueira fica de fora.
    item 19: escolha por linha da fila (e.apl), comeca desmarcada */
 const etqModTx=mo=>etqTx(mo).split(' ').filter(x=>x&&!/^[A-Z]?\d+X\d+$/.test(x)).join(' ');

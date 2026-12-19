@@ -3700,9 +3700,11 @@ const etqTamTx=(w,h)=>{const p=ETQ_TAM.find(t=>t[0]===`${w}x${h}`);return p?p[1]
 let etqTamM='';const etqLS={get:()=>{try{return localStorage.getItem('frota.etq.tam')||etqTamM||'100x60'}catch(e){return etqTamM||'100x60'}},set:v=>{etqTamM=v;try{localStorage.setItem('frota.etq.tam',v)}catch(e){}}};
 /* item do estoque que pode virar etiqueta: tem codigo almoxarifado dado pelo servidor e nao e kit */
 const etqPode=s=>!!s&&!isKit(s)&&/^[A-Z]{3}-\d+$/.test(String(s.alm||''));
-const etqDados=s=>{const man=String(s.alm||'').startsWith('MAN-');if(!man)return {cod:etqTx(s.alm),desc:etqTx(s.desc),ref:etqTx(s.ref||s.codigo||'')};
+/* item 115: na etiqueta o nome sai sem a "|", so com um espaco entre as palavras (cadastro, telas e QR iguais) */
+const etqNm=v=>etqTx(String(v||'').replace(/\|/g,' '));
+const etqDados=s=>{const man=String(s.alm||'').startsWith('MAN-');if(!man)return {cod:etqTx(s.alm),desc:etqNm(s.desc),ref:etqTx(s.ref||s.codigo||'')};
   /* so etiqueta de mangueira: equipamentos do Encaixe no lugar da referencia */
-  const enc=(s.encaixe||[]).map(eqById).filter(Boolean).map(e=>e.codigo).sort(_an);return {cod:etqTx(s.alm),desc:etqTx(s.desc),ref:enc.length?'ENCAIXE: '+enc.join(', '):'',man:true,semEnc:!enc.length}};
+  const enc=(s.encaixe||[]).map(eqById).filter(Boolean).map(e=>e.codigo).sort(_an);return {cod:etqTx(s.alm),desc:etqNm(s.desc),ref:enc.length?'ENCAIXE: '+enc.join(', '):'',man:true,semEnc:!enc.length}};
 /* item 17: aplicacoes do item (Encaixe) por sigla do tipo + modelos; nunca TAG; equipamento sem modelo nao entra; mangueira fica de fora.
    item 19: escolha por linha da fila (e.apl), comeca desmarcada */
 const etqModTx=mo=>etqTx(mo).split(' ').filter(x=>x&&!/^[A-Z]?\d+X\d+$/.test(x)).join(' ');

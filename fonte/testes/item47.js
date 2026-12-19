@@ -70,7 +70,7 @@ await p.evaluate(()=>document.querySelector('#t-conc').scrollIntoView({block:'st
 await ck(p,'.scg-r');await W(p,300);
 R('A 2a peca: busca com o nome, nada encontrado',await txt(p,'.scg-res'),/Nenhum item encontrado/.test(await txt(p,'.scg-res')));
 await ck(p,'[data-scgcad]');await W(p,700);
-R('A abre o cadastro (Novo item do estoque)',await txt(p,'#sheet .sh-tt'),/Novo item do estoque/.test(await txt(p,'#sheet .sh-tt')));
+R('A abre o cadastro (Novo item)',await txt(p,'#sheet .sh-tt'),/Novo item/.test(await txt(p,'#sheet .sh-tt')));
 await p.evaluate(()=>{const i=document.querySelector('#s-idq');i.value='SEP-123';i.dispatchEvent(new Event('input'))});await W(p,500);
 await ck(p,'#s-go');await W(p,300);
 R('A descricao preenchida com o nome da OS',await p.evaluate(()=>document.querySelector('#s-desc').value),await p.evaluate(()=>document.querySelector('#s-desc').value)==='Filtro separador agua');

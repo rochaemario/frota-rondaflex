@@ -35,8 +35,8 @@ for(const w of [390,360]){const t=w+'px ';
   // ---- item novo completo, antes da foto
   await p.selectOption('#s-cat','FIL');await p.fill('#s-desc','Filtro secundario');await p.fill('#s-dfab','Nome longo do catalogo');await p.fill('#s-aplic','Ar da cabine');await p.fill('#s-marca','Cat');await p.fill('#s-un','un');await p.fill('#s-qtd','3');await p.fill('#s-min','1');await p.fill('#s-local','A1');
   await p.fill('#s-encq','MT-01');await W(p);await ck(p,'[data-encadd]');await p.evaluate(()=>{const b=document.querySelector('#sheet .sh-body');b.scrollTop=300});
-  const y0=await p.evaluate(()=>document.querySelector('#sheet .sh-body').scrollTop);
   await foto(p); /* camera aberta: app morre aqui, sem nenhuma espera */
+  const y0=await p.evaluate(()=>document.querySelector('#sheet .sh-body').scrollTop);
   if(w===360||w===390)await p.screenshot({path:`/tmp/camera_${w}.png`});
   const cx=await p.evaluate(()=>{const r=document.querySelector('.cmf').getBoundingClientRect(),a=document.querySelector('.cmf [data-cf="t"]').getBoundingClientRect();return {fora:document.querySelector('.cmf').scrollWidth>innerWidth,tirarEmb:a.bottom<=innerHeight,h:a.height}});R(t+'camera: botao Tirar visivel sem rolar',cx,!cx.fora&&cx.tirarEmb);
   await mata(p);p=await abre(ctx);

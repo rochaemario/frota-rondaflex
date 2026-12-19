@@ -1441,6 +1441,13 @@ textarea.os-in{resize:none;line-height:1.4}.os-in:focus{border-color:var(--accen
 .eqv-av{display:block;margin-top:3px;padding:3px 8px;border-radius:8px;background:#fff4d6;color:#5c4300;font-size:12px;font-weight:600;line-height:1.35;width:fit-content;max-width:100%}
 .lbl-x .lx-ic{display:inline-flex;color:var(--accent)}.lbl-x .lx-ic svg{width:18px;height:18px}.lbl-x .lx-t{margin-right:auto}
 .eqv-r{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer}.eqv-r>span{display:flex;flex-direction:column}.eqv-r small{font-size:12px;color:var(--muted)}/* item 70 */.spec .r.eqv-r{align-items:center}.eqv-r>.eqv-t{flex:1;min-width:0;gap:3px;color:var(--fg)}.eqv-n{font-size:14.5px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:left}.eqv-t>.es-c{text-align:left}.spec .r.eqv-r>b{flex:none}.eqv-ok{color:#1d7a3a}.eqv-z{color:#c8202f}
+/* item 114: cadastro de item em blocos, equivalente de e tela Item cadastrado */
+.fset>h3.h114{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.h114>small{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--faint)}
+.g114{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.g114 input{padding:0 10px}
+.fset .search{margin:0}.eq114{display:flex;flex-direction:column;gap:6px}.eq114[hidden]{display:none}.eq114 .es-r{background:var(--sunk);border-radius:12px;border:0}.av114 b{font-weight:600;white-space:nowrap}.eq114 .es-r .btn.sm{flex:none;min-height:34px;padding:0 10px}.eq114 .g114t{flex:none;font-size:12px;color:var(--muted)}
+.eq114 .confirm{margin:0}.av114{background:#fff4d6;border:1px solid #e8c766;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.35;color:#6b4e00}.fset>.ct-add{margin-top:0}
+.ok114{display:flex;align-items:center;gap:8px;background:var(--ok-bg);color:var(--ok);border-radius:12px;padding:11px 14px;font-weight:600;font-size:14.5px}.ok114 svg{width:20px;height:20px;flex:none}
+.et114{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:16px;padding:12px 14px}.et114 .btn{flex:1;min-width:0}.et114 .ct-st{flex:none}
 .cp-b{margin:10px 0 8px}.cp-b.warn{background:#fff4d6;color:#5c4300}.cp-b.err{background:#fde4e6;color:#8a1520}.cp-b span{display:block;font-size:13px}.cp-l{max-height:34vh;overflow:auto;border:1px solid #cdd5e1;border-radius:12px;padding:4px 10px;margin-bottom:8px}.cp-r{padding:7px 0;font-size:13px;border-top:1px solid #e3e8ef}.cp-r:first-child{border-top:0}
 #cp-st:empty{display:none}#cp-bt{margin-top:12px}
 .os-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.os-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -1821,7 +1828,7 @@ input.cat-ro{background:var(--sunk);color:var(--muted)}
 .bootx{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
 .bootx img{width:176px;height:auto;opacity:.92}.bootx-b{min-height:48px;padding:0 28px;font-size:16px}
 </style>
-<script>window.__APPV='v492';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
+<script>window.__APPV='v493';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 window.__bootErr=function(a){F.push(a)};
@@ -1833,8 +1840,8 @@ var d=rd(D)||[];d.push({arq:q.join(' | '),v:window.__APPV||'',rede:cn.type||'',e
 if(b.n<2){wr(K,{n:b.n+1,t:Date.now()});try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()}).catch(function(){})}catch(e){}
 setTimeout(function(){location.reload()},b.n?2500:1200);return R='tenta'}return R='botao'};})();</script>
 <script src="lib/supabase-2.45.4.min.js" onerror="__bootErr('supabase')"></script>
-<script src="config.js?v=263b925b38" onerror="__bootErr('config')"></script>
-<script src="shim.js?v=263b925b38" onerror="__bootErr('shim')"></script>
+<script src="config.js?v=e4afcbd1b3" onerror="__bootErr('config')"></script>
+<script src="shim.js?v=e4afcbd1b3" onerror="__bootErr('shim')"></script>
 </head>
 <body>
 
@@ -5396,7 +5403,7 @@ function dropPending(){PEND.forEach(id=>dropAsset(id));PEND.clear()}
 /* editor de fotos dentro do formulario (salva junto com o cadastro) */
 function photoEditor(box,list,max,escolha){
   const draw=()=>{box.innerHTML=`${list.length?`<div class="ph-grid">${list.map((id,i)=>`<div class="ph-ed"><button type="button" class="ph-th" data-pi="${i}">${imgTag(id)}</button><button type="button" class="btn sm danger ph-rm" data-pr="${i}" hidden>Remover</button></div>`).join('')}</div>`:''}
-    ${list.length<max?(S.assets?`<button type="button" class="ph-add" data-pa>${I.plus}${max===1?'Adicionar foto':`Adicionar foto (${list.length}/${max})`}</button>`:'<p class="note" style="margin:0">So quem pode editar o app consegue adicionar fotos.</p>'):''}`;
+    ${list.length<max?(S.assets?`<button type="button" class="ph-add" data-pa>${I.plus}${max===1||box.__n?'Adicionar foto':`Adicionar foto (${list.length}/${max})`}</button>`:'<p class="note" style="margin:0">So quem pode editar o app consegue adicionar fotos.</p>'):''}`;if(box.__n)box.__n(list.length);
     box.querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>{const r=box.querySelector(`[data-pr="${b.dataset.pi}"]`);const was=r.hidden;box.querySelectorAll('.ph-rm').forEach(x=>x.hidden=true);r.hidden=!was});
     box.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{list.splice(+b.dataset.pr,1);draw()});
     const a=box.querySelector('[data-pa]');a&&(a.onclick=async()=>{const id=await uploadPhoto(escolha);if(!id)return;PEND.add(id);list.push(id);draw();cadrGuarda(true)});};
@@ -7567,24 +7574,28 @@ function formStock(id,preset,onSaved,rasc){
   const s=id?stById(id):{tipo:'filtro',un:'un',qtd:0,minimo:2,...(preset||{})};
   /* item novo: primeiro identifica (digitando ou pela camera); se ja existir, mostra; senao abre o resto do cadastro */
   const idStep=!id&&!(preset&&(preset.ref||preset.codigo));
-  openSheet({title:id?'Editar item':'Novo item do estoque',sub:id?esc(stCodTx(s)):'',
-  body:`${idStep?`<div class="fset" id="s-idf"><div class="sug-w"><label class="f">Codigo ou referencia<input id="s-idq" autocomplete="off" autocapitalize="characters" placeholder="Ex.: 222-9021" style="font-family:var(--mono);font-size:19px;min-height:52px"></label><div class="sug" id="s-idh" aria-live="polite"></div></div>${rdBtn('s-cam')}<button type="button" class="s-sr" id="s-sr">Sem referencia (so mangueiras da oficina)</button></div>`:''}<form id="fs"${idStep?' hidden':''}><div class="fset"><div class="grid">
-    <label class="f">Categoria<select id="s-cat">${acOpts(acOf(s))}</select></label>
-    <label class="f">Referencia <span class="hint">codigo de fabrica</span><input id="s-ref" value="${esc(s.ref||'')}" placeholder="Ex.: WIX 51515" autocapitalize="characters"></label>
-    <label class="f w">Descricao<input id="s-desc" required value="${esc(s.desc||'')}" placeholder="Ex.: Filtro oleo motor"></label>
-    <label class="f w">Descricao do fabricante<textarea id="s-dfab" class="ag" rows="1" placeholder="Nome completo do catalogo (opcional)">${esc(s.descFab||'')}</textarea></label>
-    <label class="f w">Aplicacao<textarea id="s-aplic" class="ag" rows="1" placeholder="Ex.: Ar da cabine">${esc(s.aplic||'')}</textarea></label>
-    <label class="f">Marca<input id="s-marca" required value="${esc(s.marca||'')}" placeholder="Ex.: Cat, Fleetguard"></label>
+  /* item 114: Equivalente de so no cadastro pelo + (atalhos da OS, Nova entrada e leitor ficam sem) */
+  const eqOn=!onSaved&&podeEscrever()&&!isKit(s);
+  openSheet({title:id?'Editar item':'Novo item',sub:id?esc(stCodTx(s)):'',
+  body:`${idStep?`<div class="fset" id="s-idf"><div class="sug-w"><label class="f">Codigo ou referencia<input id="s-idq" autocomplete="off" autocapitalize="characters" placeholder="Ex.: 222-9021" style="font-family:var(--mono);font-size:19px;min-height:52px"></label><div class="sug" id="s-idh" aria-live="polite"></div></div>${rdBtn('s-cam')}<button type="button" class="s-sr" id="s-sr">Sem referencia (so mangueiras da oficina)</button></div>`:''}<form id="fs"${idStep?' hidden':''}><div class="fset"><h3>Item</h3><div class="grid">
+    <label class="f w">Categoria<select id="s-cat">${acOpts(acOf(s))}</select></label>
     <label class="f" id="s-tpw"${acOf(s)==='LUB'?'':' hidden'}>Tipo<select id="s-tipo">${LUB_T.map(([v,t])=>`<option value="${v}"${s.tipo===v?' selected':''}>${t}</option>`).join('')}</select></label>
     <label class="f" id="s-subw"${acOf(s)==='LUB'&&s.tipo==='Aditivo'?'':' hidden'}>Subcategoria<select id="s-sub"><option value="">Escolha…</option>${AD_SUB.map(o=>`<option${s.sub===o?' selected':''}>${o}</option>`).join('')}</select></label>
-    <label class="f">Unidade<input id="s-un" value="${esc(s.un||'')}" placeholder="un, L, kg, m"></label>
+    <label class="f" style="grid-column-start:1">Referencia<input id="s-ref" value="${esc(s.ref||'')}" placeholder="Codigo de fabrica" autocapitalize="characters"></label>
+    <label class="f">Marca<input id="s-marca" required value="${esc(s.marca||'')}" placeholder="Cat, Fleetguard"></label>
+    <label class="f w">Descricao<input id="s-desc" required value="${esc(s.desc||'')}" placeholder="Ex.: Filtro oleo motor"></label>
+    <label class="f w">Descricao do fabricante<textarea id="s-dfab" class="ag" rows="1" placeholder="Opcional">${esc(s.descFab||'')}</textarea></label>
+    <label class="f w">Aplicacao<textarea id="s-aplic" class="ag" rows="1" placeholder="Ex.: Ar da cabine">${esc(s.aplic||'')}</textarea></label></div></div>
+    <div class="fset"><h3>Estoque</h3><div class="g114">
+    <label class="f">Unidade<input id="s-un" value="${esc(s.un||'')}" placeholder="un, L, kg"></label>
     <label class="f">Saldo atual<input id="s-qtd" type="number" step="0.1" inputmode="decimal" value="${esc(s.qtd??0)}"></label>
-    <label class="f">Minimo<input id="s-min" type="number" step="0.1" inputmode="decimal" value="${esc(s.minimo??0)}"></label>
-    <label class="f">Local<input id="s-local" value="${esc(s.local||'')}" placeholder="Almoxarifado"></label></div></div>
-    <div class="fset" style="margin-top:12px"><h3>Encaixe de fabrica</h3><p class="note" style="margin:0">Equipamentos da frota em que este item encaixa.</p>
+    <label class="f">Minimo<input id="s-min" type="number" step="0.1" inputmode="decimal" value="${esc(s.minimo??0)}"></label></div>
+    <label class="f">Local<input id="s-local" value="${esc(s.local||'')}" placeholder="Almoxarifado"></label></div>
+    ${eqOn?`<div class="fset" id="s-eqb"><h3 class="h114">Equivalente de<small>opcional</small></h3><div class="eq114" id="s-eql" hidden></div><div class="av114" id="s-eqav" hidden></div>${id?`<button type="button" class="ct-add" id="s-eqad">${I.plus}Adicionar equivalente</button>`:''}<div id="s-eqpk"${id?' hidden':''}></div></div>`:''}
+    <div class="fset"><h3>Encaixe de fabrica</h3>
       <div class="tsec-l enc-sel" id="s-enc"></div>
-      <div class="search">${I.search}<input id="s-encq" type="search" placeholder="Adicionar: TAG, modelo ou nº de serie" autocomplete="off" aria-label="Buscar equipamento"></div><div class="tsec-l enc-res" id="s-encr" hidden></div></div>
-    <div class="fset" style="margin-top:12px"><h3>Fotos (opcional, ate 3)</h3><div id="s-ph"></div></div>
+      <div class="search">${I.search}<input id="s-encq" type="search" placeholder="TAG, modelo ou serie" autocomplete="off" aria-label="Buscar equipamento"></div><div class="tsec-l enc-res" id="s-encr" hidden></div></div>
+    <div class="fset"><h3 class="h114">Fotos<small id="s-phn"></small></h3><div id="s-ph"></div></div>
     ${atBox('st',id?stById(id):null)}<div id="s-rfbox"></div><div id="delbox"></div></form>`,
   foot:`<button class="btn pri" form="fs">Salvar</button>`,
   mount:sh=>{if(id)atBind(sh,'st',id);
@@ -7604,10 +7615,11 @@ function formStock(id,preset,onSaved,rasc){
       /* Sem referencia: so mangueiras -> categoria Mangueiras e referencia travadas */
       semRf=q=>{seguir('',q);const c=sh.querySelector('#s-cat'),r=sh.querySelector('#s-ref');
         if(c.querySelector('option[value="MAN"]')){c.value='MAN';c.disabled=true;c.dispatchEvent(new Event('change'))}else toast('Categoria Mangueiras nao encontrada. Veja + › Ajustes do app › Categorias do estoque.');
-        r.value='';r.placeholder='Sem referencia';r.disabled=true};sh.querySelector('#s-sr').onclick=()=>semRf();
+        r.value='';r.placeholder='Sem referencia';r.disabled=true;const eb=sh.querySelector('#s-eqb');if(eb)eb.remove()/* item 114: sem referencia e sem codigo ainda nao da para ligar; depois pelo Editar */};sh.querySelector('#s-sr').onclick=()=>semRf();
       iq.oninput=busca;iq.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();const b=ih.querySelector('#s-go');b&&b.click()}};setTimeout(()=>iq.focus(),60);
       const scm=sh.querySelector('#s-cam');if(scm)scm.onclick=()=>rdOpen({mode:'raw',use:v=>{iq.value=v.text||'';busca()}})}
 
+    sh.querySelector('#s-ph').__n=n=>{sh.querySelector('#s-phn').textContent=`${n} de 3`};
     const fotoOrig=[...(s.fotos||[])],fotoNow=photoEditor(sh.querySelector('#s-ph'),[...fotoOrig],3,true);
     let enc=[...(s.encaixe||[])].filter(eqById);const encBox=sh.querySelector('#s-enc'),encQ=sh.querySelector('#s-encq'),encR=sh.querySelector('#s-encr');
     const eqLine=e=>[e.marca,e.modelo].filter(Boolean).join(' ');
@@ -7625,14 +7637,48 @@ function formStock(id,preset,onSaved,rasc){
     const tpUpd=()=>{const c=sh.querySelector('#s-cat').value,t=tpEf();sh.querySelector('#s-tpw').hidden=c!=='LUB';sh.querySelector('#s-subw').hidden=t!=='Aditivo';const u=sh.querySelector('#s-un');if(UNS_AUTO().includes(u.value.trim()))u.value=catUn(t)};
     sh.querySelector('#s-tipo').onchange=tpUpd;sh.querySelector('#s-cat').onchange=tpUpd;
     sh.querySelectorAll('textarea.ag').forEach(t=>{const g=()=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};t.oninput=()=>{if(/\n/.test(t.value))t.value=t.value.replace(/\s*\n\s*/g,' ');g()};requestAnimationFrame(g)});
+    /* item 114: Equivalente de. eqA = escolhidos agora; eqT = tirados (so grava no Salvar) */
+    let eqA=[],eqT=[];const eqB=id&&eqOn?eqvGrupo(s).map(x=>x.id):[],eqMr=x=>{const k=nzCod(s.ref);return !!k&&(nzCod(x.ref)===k||nzCod(x.codigo)===k)};
+    const eqGr=()=>{const v=new Set([...eqB,...eqA,id]),o=[];eqA.forEach(i=>eqvGrupo(stById(i)).forEach(x=>{if(!v.has(x.id)){v.add(x.id);o.push(x.id)}}));return o};
+    const eqCd=x=>stAlm(x)||refSt(x),eqJu=l=>l.length>1?l.slice(0,-1).join(', ')+' e '+l[l.length-1]:l[0]||'';
+    /* quem sai junto: mesma referencia do tirado (a mesma referencia liga sozinha) */
+    const eqJt=i=>{const x=stById(i),k=x&&nzCod(x.ref);return eqB.filter(j=>!eqT.includes(j)&&(j===i||(k&&stById(j)&&nzCod(stById(j).ref)===k)))};
+    const drawEq=()=>{if(!eqOn||!sh.querySelector('#s-eqb'))return;const L=sh.querySelector('#s-eql'),av=sh.querySelector('#s-eqav'),gr=eqGr();
+      const ln=(i,end)=>{const x=stById(i);return x?`<div data-eqw="${esc(i)}">${esRow(x,{tag:'div',noEqv:true,end})}</div>`:''},bt=i=>`<button type="button" class="btn sm" data-eqt="${esc(i)}">Tirar</button>`;
+      const h=eqB.filter(i=>!eqT.includes(i)).map(i=>ln(i,stById(i)&&eqMr(stById(i))?'<span class="g114t">mesma referencia</span>':bt(i))).join('')+eqA.map(i=>ln(i,bt(i))).join('')+gr.map(i=>ln(i,'<span class="g114t">ja do grupo</span>')).join('');
+      L.innerHTML=h;L.hidden=!h;const nv=[...eqA,...gr].map(stById).filter(Boolean).map(eqCd);av.hidden=!nv.length;av.innerHTML=nv.length?`Ao salvar, este item fica equivalente de ${eqJu(nv.map(c=>`<b>${esc(c)}</b>`))}`:'';
+      L.querySelectorAll('[data-eqt]').forEach(b=>b.onclick=()=>{const i=b.dataset.eqt;if(eqA.includes(i)){eqA=eqA.filter(x=>x!==i);drawEq();cadrGuarda();return}
+        const w=b.closest('[data-eqw]'),J=eqJt(i);L.querySelectorAll('.confirm').forEach(x=>x.remove());
+        w.insertAdjacentHTML('beforeend',`<div class="confirm" style="margin-top:6px"><span>Tirar ${esc(eqJu(J.map(j=>eqCd(stById(j)))))}? O plano deixa de aceitar um pelo outro.</span><div class="b"><button type="button" class="btn sm" data-no>Cancelar</button><button type="button" class="btn sm danger" data-yes>Tirar</button></div></div>`);
+        w.querySelector('[data-no]').onclick=()=>w.querySelector('.confirm').remove();w.querySelector('[data-yes]').onclick=()=>{eqT=[...eqT,...J];drawEq();cadrGuarda()}})};
+    if(eqOn){const pk=sh.querySelector('#s-eqpk'),ad=sh.querySelector('#s-eqad');
+      pk.innerHTML=`<div class="sug-w"><div class="search">${I.search}<input class="eq114q" type="search" autocomplete="off" autocapitalize="characters" placeholder="Codigo, referencia ou nome" aria-label="Buscar item equivalente"></div><div class="sug"></div></div>`;
+      const q=pk.querySelector('input'),hit=pk.querySelector('.sug');
+      q.oninput=()=>{if(!nzB(q.value)){hit.innerHTML='';return}const fora=new Set([id,...eqB.filter(i=>!eqT.includes(i)),...eqA,...eqGr()]);
+        const m=S.estoque.filter(x=>!isKit(x)&&!fora.has(x.id)&&eqvK1(x)&&bScSt(x,q.value)<9).sort(bCmpSt(q.value)).slice(0,8);
+        hit.innerHTML=m.length?`<div class="tsec-l">${m.map(x=>esRow(x,{attr:`data-eqp="${esc(x.id)}"`,noEqv:true})).join('')}</div>`:'<p class="note" style="margin:6px 8px">Nenhum item encontrado.</p>';
+        hit.querySelectorAll('[data-eqp]').forEach(b=>b.onclick=()=>{const i=b.dataset.eqp;if(eqT.includes(i)){const k=nzCod(stById(i).ref);eqT=eqT.filter(j=>j!==i&&!(k&&stById(j)&&nzCod(stById(j).ref)===k))}else eqA=[...eqA,i];q.value='';hit.innerHTML='';if(ad){pk.hidden=true;ad.hidden=false}drawEq();cadrGuarda()})};
+      q.onkeydown=ev=>{if(ev.key==='Enter')ev.preventDefault()};
+      if(ad)ad.onclick=()=>{ad.hidden=true;pk.hidden=false;q.focus()};drawEq()}
+    /* pares novos de config/equivalencias; null = nada muda. Item sem codigo almoxarifado ainda (novo): liga pela referencia */
+    const eqPares=b=>{let P=(S.equiv||[]).slice(),mud=false;const nk=[b.ref,b.codigo,b.alm].map(nzCod).filter(Boolean),K=nzCod(b.alm)||nzCod(b.codigo)||nzCod(b.ref);if(!K)return null;
+      const tem=(x,y)=>P.some(p=>p.status==='eq'&&eqvKey(p.a,p.b)===eqvKey(x,y)),liga=(y,d)=>{if(!y||nk.includes(nzCod(y))||tem(K,y))return;const k=eqvKey(K,y);P=[...P.filter(p=>eqvKey(p.a,p.b)!==k),{a:K,b:y,desc:d||b.desc,status:'eq',data:today(),item:true}];mud=true};
+      /* liga so quem ainda nao e alcancado pelos pares */
+      const lg=x=>{const C=new Set(nk);let ch=true;while(ch){ch=false;P.forEach(p=>{if(p.status!=='eq')return;const a=nzCod(p.a),c=nzCod(p.b);if(C.has(a)!==C.has(c)){C.add(a).add(c);ch=true}})}if(!eqvKs(x).some(k=>C.has(k)))liga(eqvK1(x))};
+      /* referencia ou categoria trocada: as ligacoes feitas pelo codigo antigo continuam com o item */
+      if(id){const vk=eqvKs(s).filter(k=>!nk.includes(k));if(vk.length)P.slice().forEach(p=>{if(p.status!=='eq')return;const x=nzCod(p.a),y=nzCod(p.b);if(vk.includes(x))liga(p.b,p.desc);else if(vk.includes(y))liga(p.a,p.desc)})}
+      const fica=eqB.filter(i=>!eqT.includes(i)).map(stById).filter(Boolean);
+      if(eqT.length){const kx=new Set(eqT.map(stById).filter(Boolean).flatMap(eqvKs));P=P.filter(p=>!(p.status==='eq'&&(kx.has(nzCod(p.a))||kx.has(nzCod(p.b)))));mud=true;
+        fica.forEach(lg)}
+      [...eqA,...eqGr()].map(stById).filter(Boolean).forEach(lg);return mud?P:null};
     /* item 111: rascunho no celular (inclusive a etapa da referencia) */
     cadrReg({tipo:'fs',id:id||'',raiz:sh.querySelector('#fs'),rasc,vol:['qtd','s-qtd'],fotos:()=>fotoNow.filter(x=>!fotoOrig.includes(x)),
       args:{preset:preset||null,volta:!!onSaved,kd:onSaved&&formKit.draft&&NAV.some(n=>n.key==='fk:'+formKit.draft.key)?formKit.draft:null},
-      ler:()=>{const q=sh.querySelector('#s-idq');return {idq:q?q.value.trim():'',passo:q?1:2,semRef:!id&&sh.querySelector('#s-ref').disabled,campos:cadrCampos(sh.querySelector('#fs')),enc:enc.slice(),encIv:{...encIv},fotos:fotoNow.slice(),refOk}},
+      ler:()=>{const q=sh.querySelector('#s-idq');return {idq:q?q.value.trim():'',passo:q?1:2,semRef:!id&&sh.querySelector('#s-ref').disabled,campos:cadrCampos(sh.querySelector('#fs')),enc:enc.slice(),encIv:{...encIv},fotos:fotoNow.slice(),refOk,...(eqA.length||eqT.length?{eqA:eqA.slice(),eqT:eqT.slice()}:{})}},
       por:x=>{if(x.passo===2&&segF)x.semRef?semRf(1):segF('',1);
         if(x.passo===1){const q=sh.querySelector('#s-idq');if(q){q.value=x.idq||'';q.oninput()}return}
         const F=sh.querySelector('#fs');cadrPoe(F,x.campos,['s-cat','s-tipo']);F.querySelectorAll('textarea.ag').forEach(y=>y.oninput());
-        enc=(x.enc||[]).filter(eqById);Object.assign(encIv,x.encIv||{});drawEnc();refOk=x.refOk||refOk;fotoNow.splice(0,fotoNow.length,...(x.fotos||[]));sh.querySelector('#s-ph').__des()}});
+        enc=(x.enc||[]).filter(eqById);Object.assign(encIv,x.encIv||{});drawEnc();eqA=(x.eqA||[]).filter(i=>stById(i)&&!eqB.includes(i));eqT=(x.eqT||[]).filter(i=>eqB.includes(i));drawEq();refOk=x.refOk||refOk;fotoNow.splice(0,fotoNow.length,...(x.fotos||[]));sh.querySelector('#s-ph').__des()}});
     sh.querySelector('#fs').onsubmit=ev=>{ev.preventDefault();
       /* com o Ajuste ligado o saldo nao pode ser mexido pelo cadastro */
       if(S.ajuste&&(Number(sh.querySelector('#s-qtd').value)||0)!==(id?Number(s.qtd)||0:0)){
@@ -7657,8 +7703,33 @@ function formStock(id,preset,onSaved,rasc){
           rfBx.querySelector('#s-rfok').onclick=()=>{refOk=nzCod(g('ref'));rfBx.innerHTML='';saveSt()};rfBx.scrollIntoView({block:'center',behavior:'smooth'});return}}
       const body={cat,...(id&&s.alm&&acOf(s)===cat?{alm:s.alm}:{}),...(id&&s.almAnt&&s.almAnt.length?{almAnt:s.almAnt}:{}),codigo:String(s.codigo||'').toUpperCase(),ref:g('ref').toUpperCase(),desc:g('desc'),descFab:g('dfab'),marca:g('marca'),aplic:g('aplic'),encaixe:enc,tipo:tpN,sub:tpN==='Aditivo'?sh.querySelector('#s-sub').value:'',un:g('un')||'un',local:g('local'),qtd:Number(g('qtd'))||0,minimo:Number(g('min'))||0,fotos:fotoNow.slice(0,3),exemplo:!!s.exemplo,...(s.eans&&s.eans.length?{eans:s.eans}:{}),...((id&&stById(id)||s).inativo?{inativo:true}:{})};
       const ref=id?S.db.doc('estoque/'+id):S.db.collection('estoque').doc();
-      if(await safe(async()=>{await ref.set(body);if(onSaved)await onSaved(ref.id,body);
-          for(const [eid,v] of Object.entries(encIv)){if(v===''||!enc.includes(eid))continue;const eq=eqById(eid);if(eq)await S.db.doc('equipamentos/'+eid).update({ivEnc:{...(eq.ivEnc||{}),[ref.id]:ivVal(v)}})}},onSaved?(onSaved.msg||'Item cadastrado e entrada lancada'):'Item salvo')){cadrFim();commitPhotos(fotoOrig,fotoNow);id||onSaved?goBack():closeSheet()}}}});
+      if(await safe(async()=>{await ref.set(body);if(onSaved)await onSaved(ref.id,body);const eP=id||eqOn?eqPares(body):null;if(eP){await S.db.doc('config/equivalencias').set({pares:eP});S.equiv=eP}
+          for(const [eid,v] of Object.entries(encIv)){if(v===''||!enc.includes(eid))continue;const eq=eqById(eid);if(eq)await S.db.doc('equipamentos/'+eid).update({ivEnc:{...(eq.ivEnc||{}),[ref.id]:ivVal(v)}})}},onSaved?(onSaved.msg||'Item cadastrado e entrada lancada'):id?'Item salvo':'')){cadrFim();commitPhotos(fotoOrig,fotoNow);if(id||onSaved)goBack();else{NAV.length=0;itemFeito(ref.id,body)}}}}});
+}
+/* item 114: tela complementar, so logo depois do Salvar de um item novo feito pelo +. Sem voltar: segue para Concluir ou Proximo cadastro */
+function itemFeito(id,b0){
+  nav('sfeito:'+id,()=>itemFeito(id,b0));
+  const at=()=>stById(id)||{id,...b0},s=at(),eqv=eqvGrupo(s),enc=(s.encaixe||[]).map(eqById).filter(Boolean).sort(byCode).map(e=>e.codigo);
+  const r=(k,v,x)=>`<div class="r"><span>${k}</span><b${x||''}>${v?esc(v):'—'}</b></div>`;
+  openSheet({title:'Item cadastrado',sub:esc(stAlm(s)||'Cod. pendente'),
+  body:`<div class="ok114"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Salvo no estoque</div>
+  <div class="lbl">Confira</div><div class="spec">${r('Nome',s.desc)}${r('Codigo almoxarifado',stAlm(s)||'Cod. pendente',' class="num" id="sf-alm"')}${r('Referencia',s.ref,' class="num"')}${r('Marca',s.marca)}${r('Categoria',acNm(acOf(s)))}${r('Unidade',s.un)}${r('Minimo',nf(s.minimo,2),' class="num"')}${r('Local',s.local)}${r('Encaixe',enc.join(', '))}</div>
+  ${eqv.length?`<div class="lbl">Equivalentes</div><div class="spec">${eqv.map(x=>`<div class="r eqv-r" style="cursor:default"><span class="eqv-t"><span class="eqv-n">${esc(i76L(x))}</span>${e61Sub(x,e61Cod(x))}</span><b class="num ${stQtd(x)>0?'eqv-ok':'eqv-z'}">${nf(stQtd(x),2)} ${esc(x.un||'un')}</b></div>`).join('')}</div>`:''}
+  <div class="lbl">Etiqueta</div><div class="et114"><div class="ct-st"><button type="button" class="ct-b" data-d="-1" aria-label="Uma etiqueta a menos">−</button><input class="ct-v num kc98-q" id="sf-q" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="Quantas etiquetas"><button type="button" class="ct-b" data-d="1" aria-label="Uma etiqueta a mais">+</button></div><button type="button" class="btn pri" id="sf-et">Por na fila</button></div>`,
+  foot:`<button type="button" class="btn" id="sf-ok">Concluir</button><button type="button" class="btn pri" id="sf-px">Proximo cadastro ›</button>`,
+  mount:sh=>{const bk=sh.querySelector('[data-back]');bk.hidden=true;
+    const q=sh.querySelector('#sf-q'),et=sh.querySelector('#sf-et'),mn=sh.querySelector('.ct-b[data-d="-1"]');let n=1,fila=0,ocup=false;
+    const pinta=()=>{mn.disabled=n<=1;et.className=fila?'btn cart-on':'btn pri';et.textContent=fila?`✓ ${fila} na fila`:'Por na fila';et.disabled=!!fila||ocup||!etqPode(at())};
+    /* na fila: mudar a quantidade acerta a propria linha da fila */
+    const acerta=async()=>{if(!fila||fila===n)return;const d=n-fila,L=(S.etq||[]).map(e=>({...e})),e=L.find(e=>e.id===id&&e.w===100&&e.h===60&&!e.band);if(!e){fila=0;return}e.q=Math.max(1,(Number(e.q)||1)+d);fila=n;pinta();await saveEtq(L)};
+    const poe=v=>{n=Math.max(1,Math.floor(Number(v)||1));q.value=n;acerta();pinta()};
+    sh.querySelectorAll('.et114 .ct-b').forEach(b=>b.onclick=()=>poe(n+Number(b.dataset.d)));q.oninput=()=>{const v=Math.floor(Number(q.value));if(v>=1){n=v;acerta();pinta()}};q.onblur=()=>poe(q.value);q.onfocus=()=>q.select();
+    et.onclick=async()=>{if(fila||ocup)return;ocup=true;pinta();const k=n,ok=await etqAdd([{id,w:100,h:60,q:k}]);ocup=false;if(ok)fila=k;if(ok&&n!==k)await acerta();pinta()};
+    /* o codigo almoxarifado vem do servidor: entra sozinho, sem redesenhar a tela */
+    const cod=()=>{const a=stAlm(at());if(sh.querySelector('#sf-alm').textContent!==a&&a){sh.querySelector('#sf-alm').textContent=a;sh.querySelector('.sh-head .sub').textContent=a;pinta()}};
+    pinta();const ti=setInterval(()=>{if(!q.isConnected){clearInterval(ti);return}cod()},400);
+    sh.querySelector('#sf-ok').onclick=()=>{closeSheet();if(S.focus!=='estoque')abreCard('estoque')};
+    sh.querySelector('#sf-px').onclick=()=>{NAV.length=0;formStock()}}});
 }
 function movLine(m,un){const e=m.equipId&&eqById(m.equipId);const ent=m.tipo==='entrada';
   return `<div class="r"><span>${sdate(m.data)} · ${m.origem==='conferencia'?'Conferencia':ent?(m.origem==='estorno'?'Devolucao':'Entrada'):m.origem==='preventiva'?'Preventiva':'Saida'}${e?' · '+esc(e.codigo):''}${m.ajuste?AJS:''}${m.obs?`<small class="mv-o">${esc(m.obs)}</small>`:''}</span><b class="num ${ent?'mv-in':'mv-out'}">${ent?'+':'−'}${nf(m.qtd,2)} ${esc(un)}</b></div>`}

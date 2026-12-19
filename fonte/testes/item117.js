@@ -28,7 +28,7 @@ const cort=()=>E(()=>[...document.querySelectorAll('#app .es-n,#app .es-c,#app .
 const doc=id=>E(id=>__store['baterias/'+id],id);
 const esc=async(c,v)=>{await p.click(c);await p.fill(c,v);await W(80);await p.keyboard.press('Tab');await W(80)};
 // ---- principal
-R('Ordem dos cartoes',await E(()=>[...document.querySelectorAll('#app [data-acc] h2')].map(x=>x.textContent)),['Frota','Estoque','Bateria','Identificar']);await foto('home');
+R('Ordem dos cartoes',await E(()=>[...document.querySelectorAll('#app [data-acc] h2')].map(x=>x.textContent)),['Frota','Estoque','Bateria','Extras']);await foto('home');
 await p.click('[data-acc="bat"]');await W();
 if(PAP==='consulta'){R('Consulta: so Dashboard, sem Alertas',await E(()=>[[...document.querySelectorAll('.sb-rel-t')].map(x=>x.textContent),!!document.querySelector('[data-bav]')]),[['Dashboard'],false]);
  await p.click('[data-bat="bat-003"]');await W();R('Consulta: ficha sem Editar/Mover',await E(()=>document.querySelectorAll('#sheet .sh-head button').length),1);R('Sem erros',errs,[]);console.log(`\n${nok} ok, ${nfa} falha(s)`);await b.close();process.exit(nfa?1:0)}

@@ -1860,7 +1860,7 @@ body.f-bat .cartb,body.f-bat .fab{display:none!important}
 .bootx{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
 .bootx img{width:176px;height:auto;opacity:.92}.bootx-b{min-height:48px;padding:0 28px;font-size:16px}
 </style>
-<script>window.__APPV='v495';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
+<script>window.__APPV='v496';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 window.__bootErr=function(a){F.push(a)};
@@ -1872,8 +1872,8 @@ var d=rd(D)||[];d.push({arq:q.join(' | '),v:window.__APPV||'',rede:cn.type||'',e
 if(b.n<2){wr(K,{n:b.n+1,t:Date.now()});try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()}).catch(function(){})}catch(e){}
 setTimeout(function(){location.reload()},b.n?2500:1200);return R='tenta'}return R='botao'};})();</script>
 <script src="lib/supabase-2.45.4.min.js" onerror="__bootErr('supabase')"></script>
-<script src="config.js?v=bc66f70863" onerror="__bootErr('config')"></script>
-<script src="shim.js?v=bc66f70863" onerror="__bootErr('shim')"></script>
+<script src="config.js?v=e0d4ac1633" onerror="__bootErr('config')"></script>
+<script src="shim.js?v=e0d4ac1633" onerror="__bootErr('shim')"></script>
 </head>
 <body>
 
@@ -2035,7 +2035,7 @@ const frentesDe=a=>a===RES?[]:a==='Mina'?['Geral','UG']:FRENTES.filter(f=>f!=='U
 const hmTxt=e=>e.horimetro===''||e.horimetro==null?'—':nf(e.horimetro,2);
 const alocTxt=e=>[e.alocacao,e.alocacao==='DM1'?e.area:'',e.frente].filter(Boolean).join(' · ');
 const optList=(list,val,ph)=>`<option value="">${ph}</option>`+[...list,...(val&&!list.includes(val)?[val]:[])].map(o=>`<option${o===val?' selected':''}>${esc(o)}</option>`).join('');
-const TABS=[['painel','Painel'],['frota','Frota'],['equip','Equipamentos'],['aloc','Alocacao'],['manut','Preventivas'],['estoque','Estoque'],['bat','Bateria'],['ident','Identificar'],['comb','Combustivel'],['os','Corretiva'],['mnt','Manutencoes'],['far','Filtros de ar']];
+const TABS=[['painel','Painel'],['frota','Frota'],['equip','Equipamentos'],['aloc','Alocacao'],['manut','Preventivas'],['estoque','Estoque'],['bat','Bateria'],['extras','Extras'],['ident','Identificar'],['comb','Combustivel'],['os','Corretiva'],['mnt','Manutencoes'],['far','Filtros de ar']];
 
 /* ---------- regras ---------- */
 /* base do equipamento: horimetro da ultima preventiva registrada (no relogio de hoje); sem nenhuma, zero.
@@ -4212,12 +4212,12 @@ function render(){
     const bb=$('#bootx-b');if(bb)bb.onclick=()=>{try{localStorage.removeItem('frota.boot')}catch(_){}location.reload()};return}
   /* item 44: fora do mini app o + volta a aparecer (Ver o app como mecanico › Voltar a admin escondia de vez) */
   {const fb=$('#fab');if(fb)fb.hidden=S.focus==='bat'}document.body.classList.toggle('f-bat',S.focus==='bat');
-  const subT=()=>{const n=(TABS.find(t=>t[0]===S.focus)||[])[1]||'';const pf=FROTA_KIDS.includes(S.focus)?'<span>Frota › </span>':MNT_KIDS.includes(S.focus)?'<span>Manutencoes › </span>':'';if(S.focus==='bat'&&S.batV)return `<span>Bateria › </span>${BAT_VT[S.batV]}`;if(S.focus!=='aloc'||!S.alocSite)return pf+esc(n);
+  const subT=()=>{const n=(TABS.find(t=>t[0]===S.focus)||[])[1]||'';const pf=FROTA_KIDS.includes(S.focus)?'<span>Frota › </span>':MNT_KIDS.includes(S.focus)?'<span>Manutencoes › </span>':EXTRAS_KIDS.includes(S.focus)?'<span>Extras › </span>':'';if(S.focus==='bat'&&S.batV)return `<span>Bateria › </span>${BAT_VT[S.batV]}`;if(S.focus!=='aloc'||!S.alocSite)return pf+esc(n);
     const a=S.alocSel?(S.alocSel==='_'?'Sem area':S.alocSel):'';return `${esc(n)} <span>› ${esc(S.alocSite)}${a?' › '+esc(a):''}</span>`};
   document.body.classList.toggle('focus',!!S.focus);
   TB_SUB='';
-  const cards=[['frota',vFrota],['equip',vEquip],['mnt',vMnt],['far',vFar],['manut',vManut],['estoque',vEstoque],['bat',vBat],['comb',vComb],['aloc',vAloc],['ident',vIdent],...(OS_ON?[['os',vOSFocus]]:[])].filter(([k])=>S.focus?S.focus===k:!FROTA_KIDS.includes(k)&&!MNT_KIDS.includes(k)).map(([k,f])=>{const o=S.focus===k,n=TABS.find(t=>t[0]===k)[1];
-      return `<section class="card acc${o?' open':''}" id="sec-${k}">${o?'':`<button class="acc-h" data-acc="${k}" aria-expanded="${o}" aria-controls="b-${k}"><span class="ic">${k==='bat'?BAT_IC:I[k]}</span><h2>${n}</h2><span class="tg">${I.chev}</span></button>`}
+  const cards=[['frota',vFrota],['equip',vEquip],['mnt',vMnt],['far',vFar],['manut',vManut],['estoque',vEstoque],['bat',vBat],['comb',vComb],['aloc',vAloc],['ident',vIdent],...(OS_ON?[['os',vOSFocus]]:[]),['extras',vExtras]].filter(([k])=>S.focus?S.focus===k:!FROTA_KIDS.includes(k)&&!MNT_KIDS.includes(k)&&!EXTRAS_KIDS.includes(k)).map(([k,f])=>{const o=S.focus===k,n=TABS.find(t=>t[0]===k)[1];
+      return `<section class="card acc${o?' open':''}" id="sec-${k}">${o?'':`<button class="acc-h" data-acc="${k}" aria-expanded="${o}" aria-controls="b-${k}"><span class="ic">${k==='bat'?BAT_IC:k==='extras'?EXT_IC:I[k]}</span><h2>${n}</h2><span class="tg">${I.chev}</span></button>`}
       <div class="acc-b" id="b-${k}"${o?'':' hidden'}>${o?f():''}</div></section>`}).join('');
   $('#app').innerHTML=(S.focus?`<div class="subbar"><button class="homebar" data-a="up" aria-label="Voltar" title="Voltar">${I.back}</button><h2>${subT()}</h2>${TB_SUB?`<span class="sb-sub">${TB_SUB}</span>`:''}${SB_REL[S.focus]?`<button type="button" class="sb-rel" data-a="${SB_REL[S.focus]}" aria-label="Relatorio" title="Relatorio"><span class="sb-rel-c">${RG_IC}</span><span class="sb-rel-t">Relatorio</span></button>`:''}${S.focus==='bat'?batSb():''}</div>`:osTesteBar()+exBanner()+`<section class="card" id="sec-painel" aria-label="Painel">${vPainel()}</section>`)+cards+(S.focus?'':`<div class="brandmark"><img src="${LOGO}" alt="Rondaflex" width="132" height="17"></div>`);
   const sb=document.querySelector('.subbar');document.documentElement.style.setProperty('--subh',(sb?sb.offsetHeight:0)+'px');
@@ -4802,6 +4802,7 @@ function bindView(){
     if(S.focus==='bat'&&S.batV){batVai('');return}
     if(MNT_KIDS.includes(S.focus)){abreCard('mnt');return}
     if(FROTA_KIDS.includes(S.focus)){abreCard('frota');return}
+    if(EXTRAS_KIDS.includes(S.focus)){abreCard('extras');return}
     goHome()});
   app.querySelectorAll('[data-fr]').forEach(b=>b.onclick=()=>abreCard(b.dataset.fr));
   app.querySelectorAll('[data-a="home"]').forEach(b=>b.onclick=()=>{S.focus='';S.esQ='';S.farQ='';S.esFoc=false;S.esAll=false;S.esFil=false;S.alocSite='';S.alocSel='';S.mf.equip='';S.showAllSched=false;S.showAllHist=false;S.pv={};try{localStorage.setItem('frota.focus','')}catch(e){}render();SCR().scrollTo(0,0)});
@@ -5484,7 +5485,13 @@ async function batEtq(st){st=st||batEtq.st||{m:'prox',s:[],q:''};batEtq.st=st;na
 /* ---------- ficha do equipamento: so consulta ---------- */
 function batFichaEq(e){if(ehImpl(e)||ehMec())return '';const k='e:'+e.id,L=batNoK(k);return `<button type="button" class="lbl lbl-x" data-lx aria-expanded="false">Baterias <span class="c">${L.length} de ${batLeva(k)}</span>${I.chev}</button><div class="lx-b" hidden>${L.length?batL(L.map(b=>`<button type="button" class="es-r" data-bat="${esc(b.id)}">${batTag(b)}<span class="es-t"><span class="es-n">${esc(batMA(b)||'Sem marca')}</span><span class="es-c">${esc(b.serie||'')}</span></span>${batFimUso(b)}</button>`)):'<div class="empty">Nenhuma bateria.</div>'}</div>`}
 
-/* ===================== Cartao Identificar =====================
+/* ===================== Cartao Extras (item 116) =====================
+   So ferramenta de uso esporadico; nunca cadastro (fica no +) nem relatorio (fica na tela do assunto).
+   Sempre o ultimo cartao da tela principal; botoes em ordem alfabetica. */
+const EXTRAS_KIDS=['ident'];
+const EXT_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75h6.5"/></svg>';
+function vExtras(){return `<div class="fr-g">${EXTRAS_KIDS.map(k=>[k,TABS.find(t=>t[0]===k)[1]]).sort((a,b)=>_an(a[1],b[1])).map(([k,n])=>frB(k,I[k],n)).join('')}</div>`}
+/* ===================== Cartao Identificar (dentro do Extras) =====================
    Peca desconhecida: tira a foto ou escolhe da galeria e o app abre o Google Lens com ela.
    A foto sobe so para o Lens conseguir abrir; e apagada na proxima vez que o app abrir. */
 const IDL='frota.lensFotos';

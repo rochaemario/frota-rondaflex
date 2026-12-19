@@ -1815,6 +1815,38 @@ input.cat-ro{background:var(--sunk);color:var(--muted)}
 .ipl-er{margin-top:6px;background:var(--surface);border:1px solid var(--line-2);border-radius:12px;max-height:min(46vh,380px);overflow-y:auto;padding:4px}.ipl-er:empty{display:none}.ipl-er .eqs-v{padding:10px 12px}/* item 101: lista do Escolher dentro da linha (sem .sug absoluta) */.ipl-tg{background:var(--ok-bg);color:var(--ok)}
 .ipl-kc{min-height:52px}.ipl-kc .main{flex:1;min-width:0}.ipl-kc .main b{font-size:14px;font-weight:600;overflow-wrap:anywhere}.ipl-kc>span:last-child{flex:none;font-size:13px;color:var(--muted)}.ipl-ks{display:grid;gap:6px}.ipl-kd{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13.5px}.ipl-kd b{display:block;font-size:14px}.ipl-kd .num{color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.ipl-km{display:inline-block;font-size:12px;color:var(--warn);font-weight:600;margin-top:2px}.ipl-k{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}.ipl-k span{color:var(--muted);font-size:13px;white-space:nowrap}
 .pe-cpw select,.pe-cpw input{margin-top:6px}.pe-cpe{color:var(--bad);font-size:12.5px;font-weight:600;margin-top:4px}
+/* item 117: cartao Bateria */
+body.f-bat .cartb,body.f-bat .fab{display:none!important}
+.sb-rel+.sb-rel{margin-left:2px}
+.bt-d{padding-bottom:70px}.bt-d .pn-tabs{margin:0 0 10px;border:1px solid var(--line)}.bt-d .pn-tabs b{font-size:12.5px}
+.bt-s .search{margin-bottom:0}.bt-s{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}.bt-s.c{grid-template-columns:1fr auto}.bt-s .rd-row{width:46px;min-height:46px;padding:0;margin:0;font-size:0;gap:0}
+.bt-al{width:100%;border:0;font:600 14px var(--body);margin-bottom:10px;min-height:46px;text-align:left;cursor:pointer}.bt-al .chev,.bt-r .chev{width:18px;height:18px;color:var(--faint);flex:none}
+.bt-l{margin-bottom:12px}.bt-l>.es-r+.es-r{box-shadow:inset 0 1px 0 var(--line)}
+.bt-tag{display:grid;place-items:center;width:80px;box-sizing:border-box;font:600 14px var(--mono);color:#0f2a66}.bt-tag.p{width:64px}
+.bt-l .es-n{font-weight:600}.bt-l>.es-r{gap:12px}.fset .bt-l>.es-r{padding-left:0;padding-right:0}.fset .bt-l{border-radius:0}
+@media(max-width:380px){.bt-l>.es-r{gap:9px;padding-left:10px;padding-right:10px}.bt-tag{width:74px;padding:0 2px}.bt-l .es-c{font-size:12px!important}}
+.bt-w{display:flex;flex-direction:column;gap:12px}.bt-w>.fset{margin:0!important}.bt-l .es-r:not(button){cursor:default}
+.bt-e{flex:none;text-align:right;font-size:12px;color:var(--muted)}.bt-e b{display:block;font-weight:600;font-size:14px;color:var(--fg)}.bt-e .av{color:var(--warn)}.bt-e .ve{color:var(--bad)}
+.bt-dias{flex:none;font-weight:600;font-size:14px;white-space:nowrap}
+.bt-h{margin:4px 2px 8px}
+.bt-dsc{position:fixed;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:6;height:32px;min-height:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;font:600 13px var(--body);color:var(--muted);background:var(--surface);border:1px solid var(--line-2);border-radius:9px;cursor:pointer}
+.bt-dsc::after{content:'';position:absolute;inset:-6px 0}
+.bt-i+.bt-i{border-top:1px solid var(--line)}.bt-i>.es-r{min-height:52px;background:var(--surface)}.bt-i .bt-c{flex:1;min-width:0;font-weight:600;font-size:15px}
+.bat-ab{background:var(--surface);padding:2px 14px 14px;display:flex;flex-direction:column;gap:12px}.bat-ab .bt-l{margin:0;border:1px solid var(--line)}
+.bt-sep{border-top:1px solid var(--line);padding-top:12px}
+.bt-q{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}.bt-q>span{flex:1}.bt-q .kc98-q,.bt-qe .kc98-q{height:38px;min-height:38px}
+.bt-qe .ct-st{height:46px;box-sizing:border-box;background:var(--sunk)}.bt-qe .ct-v{flex:1;min-width:0}.bt-qe .kc98-q{width:100%;min-width:0}
+.bcb{position:relative}.bcb>svg{position:absolute;right:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--faint);pointer-events:none}.bcb.ab>svg{transform:translateY(-50%) rotate(180deg)}.bcb input{padding-right:36px}
+.bcb-l{background:var(--surface);border:1px solid var(--line-2);border-radius:12px;box-shadow:var(--shadow);overflow:auto;max-height:min(38vh,300px)}.bcb-l[hidden]{display:none}
+.bcb-l button{display:block;width:100%;min-height:44px;padding:11px 14px;border:0;background:none;text-align:left;font:500 14.5px var(--body);color:var(--fg);cursor:pointer}.bcb-l button+button{border-top:1px solid var(--line)}.bcb-l small{color:var(--muted);font-size:12.5px;margin-left:6px}
+.bt-av{font-size:13px;font-weight:600;color:var(--warn);background:var(--warn-bg);border-radius:10px;padding:9px 12px}.bt-av.bad{color:var(--bad);background:var(--bad-bg)}.bt-av[hidden]{display:none}
+.bt-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.bt-top>div{min-width:0}.bt-top>div+div{text-align:right;flex:none}.bt-top span{font-size:13px;color:var(--muted);display:block}.bt-top b{font:700 28px var(--display);overflow-wrap:anywhere}.bt-top b.m{font-size:20px}
+.spec .r>span>small{display:block;font-size:12px}.fset .spec{padding:0}.fset .spec .r:first-child{padding-top:2px}.fset .spec .r:last-child{padding-bottom:0}
+.bt-bar{display:grid;grid-template-columns:74px 1fr 30px;gap:10px;align-items:center;font-size:14px}.bt-bar i{height:14px;border-radius:5px;background:var(--accent);min-width:3px}.bt-bar b{text-align:right}.bt-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt-mes{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:end;text-align:center;font-size:12.5px;color:var(--muted)}.bt-mes b{color:var(--fg)}.bt-mes i{display:block;background:var(--accent);border-radius:5px 5px 0 0;margin:4px 0}
+.sh-head .hd-pri.bt-mv::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4'/%3E%3C/svg%3E")}
+.bt-ft img{display:block;max-width:100%;max-height:260px;margin:0 auto;border-radius:10px}.bt-ser{font-family:var(--mono)}
+.bt-ck{flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:14px;font-weight:700;color:transparent}.es-r[aria-pressed="true"] .bt-ck{background:var(--accent);border-color:var(--accent);color:#fff}
 .pe-sob{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--warn-bg);color:var(--warn);font-weight:600}.pe-sob span{flex:1;min-width:0}
 .pe-esc{margin-top:8px}.pe-escr{position:static}.pe-cg{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:10px 2px 6px}
 .cat-del{margin-top:18px;width:100%}
@@ -1828,7 +1860,7 @@ input.cat-ro{background:var(--sunk);color:var(--muted)}
 .bootx{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
 .bootx img{width:176px;height:auto;opacity:.92}.bootx-b{min-height:48px;padding:0 28px;font-size:16px}
 </style>
-<script>window.__APPV='v494';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
+<script>window.__APPV='v495';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 window.__bootErr=function(a){F.push(a)};
@@ -1840,8 +1872,8 @@ var d=rd(D)||[];d.push({arq:q.join(' | '),v:window.__APPV||'',rede:cn.type||'',e
 if(b.n<2){wr(K,{n:b.n+1,t:Date.now()});try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()}).catch(function(){})}catch(e){}
 setTimeout(function(){location.reload()},b.n?2500:1200);return R='tenta'}return R='botao'};})();</script>
 <script src="lib/supabase-2.45.4.min.js" onerror="__bootErr('supabase')"></script>
-<script src="config.js?v=974fac5ae1" onerror="__bootErr('config')"></script>
-<script src="shim.js?v=974fac5ae1" onerror="__bootErr('shim')"></script>
+<script src="config.js?v=bc66f70863" onerror="__bootErr('config')"></script>
+<script src="shim.js?v=bc66f70863" onerror="__bootErr('shim')"></script>
 </head>
 <body>
 
@@ -2003,7 +2035,7 @@ const frentesDe=a=>a===RES?[]:a==='Mina'?['Geral','UG']:FRENTES.filter(f=>f!=='U
 const hmTxt=e=>e.horimetro===''||e.horimetro==null?'—':nf(e.horimetro,2);
 const alocTxt=e=>[e.alocacao,e.alocacao==='DM1'?e.area:'',e.frente].filter(Boolean).join(' · ');
 const optList=(list,val,ph)=>`<option value="">${ph}</option>`+[...list,...(val&&!list.includes(val)?[val]:[])].map(o=>`<option${o===val?' selected':''}>${esc(o)}</option>`).join('');
-const TABS=[['painel','Painel'],['frota','Frota'],['equip','Equipamentos'],['aloc','Alocacao'],['manut','Preventivas'],['estoque','Estoque'],['ident','Identificar'],['comb','Combustivel'],['os','Corretiva'],['mnt','Manutencoes'],['far','Filtros de ar']];
+const TABS=[['painel','Painel'],['frota','Frota'],['equip','Equipamentos'],['aloc','Alocacao'],['manut','Preventivas'],['estoque','Estoque'],['bat','Bateria'],['ident','Identificar'],['comb','Combustivel'],['os','Corretiva'],['mnt','Manutencoes'],['far','Filtros de ar']];
 
 /* ---------- regras ---------- */
 /* base do equipamento: horimetro da ultima preventiva registrada (no relogio de hoje); sem nenhuma, zero.
@@ -2451,7 +2483,7 @@ async function backupAll(btn){if(backupAll.busy)return;
   const dl=await claude.use('downloads').catch(()=>null);if(!dl){toast('Baixar arquivos nao esta disponivel aqui.');return}
   backupAll.busy=true;const tx=btn&&btn.querySelector('.tx span'),t0=tx&&tx.textContent;if(tx)tx.textContent='Preparando o arquivo…';
   try{const col=async p=>{const q=await S.db.collection(p).get();const r={};q.docs.forEach(d=>{r[d.id]=d.data()});return r};
-    const dados={};for(const c of ['equipamentos','trocas','estoque','movs','listas','config'])dados[c]=await col(c);
+    const dados={};for(const c of ['equipamentos','trocas','estoque','baterias','movs','listas','config'])dados[c]=await col(c);
     const comb=await col('comb');dados.combustivel={};for(const m of Object.keys(comb).sort())dados.combustivel[m]={resumo:comb[m],abastecimentos:await col('comb/'+m+'/abast'),entradas:await col('comb/'+m+'/ent')};
     const n=Object.values(dados).reduce((a,o)=>a+Object.keys(o).length,0);
     const json=JSON.stringify({app:'Controle de Frota',formato:1,geradoEm:new Date().toISOString(),dados},null,1);
@@ -4171,6 +4203,7 @@ async function cbxAjustes(){
 }
 
 function render(){
+  if(batOcup())return;
   if(S.db&&!(S.loaded.e&&S.loaded.t&&S.loaded.s&&S.loaded.c)) return;
   if(S.db&&ehMec()){document.body.classList.add('mec');$('#app').innerHTML=osTesteBar()+vMec();bindMec();const fb=$('#fab');if(fb)fb.hidden=true;return}
   document.body.classList.remove('mec');
@@ -4178,15 +4211,15 @@ function render(){
   if(!S.db){const r=window.__bootFalha?window.__bootFalha():'botao';$('#app').innerHTML=`<div class="bootx"><img src="${LOGO}" alt="Rondaflex" width="176" height="23">${r==='botao'?'<button type="button" class="btn pri bootx-b" id="bootx-b">Tentar de novo</button>':''}</div>`;
     const bb=$('#bootx-b');if(bb)bb.onclick=()=>{try{localStorage.removeItem('frota.boot')}catch(_){}location.reload()};return}
   /* item 44: fora do mini app o + volta a aparecer (Ver o app como mecanico › Voltar a admin escondia de vez) */
-  {const fb=$('#fab');if(fb)fb.hidden=false}
-  const subT=()=>{const n=(TABS.find(t=>t[0]===S.focus)||[])[1]||'';const pf=FROTA_KIDS.includes(S.focus)?'<span>Frota › </span>':MNT_KIDS.includes(S.focus)?'<span>Manutencoes › </span>':'';if(S.focus!=='aloc'||!S.alocSite)return pf+esc(n);
+  {const fb=$('#fab');if(fb)fb.hidden=S.focus==='bat'}document.body.classList.toggle('f-bat',S.focus==='bat');
+  const subT=()=>{const n=(TABS.find(t=>t[0]===S.focus)||[])[1]||'';const pf=FROTA_KIDS.includes(S.focus)?'<span>Frota › </span>':MNT_KIDS.includes(S.focus)?'<span>Manutencoes › </span>':'';if(S.focus==='bat'&&S.batV)return `<span>Bateria › </span>${BAT_VT[S.batV]}`;if(S.focus!=='aloc'||!S.alocSite)return pf+esc(n);
     const a=S.alocSel?(S.alocSel==='_'?'Sem area':S.alocSel):'';return `${esc(n)} <span>› ${esc(S.alocSite)}${a?' › '+esc(a):''}</span>`};
   document.body.classList.toggle('focus',!!S.focus);
   TB_SUB='';
-  const cards=[['frota',vFrota],['equip',vEquip],['mnt',vMnt],['far',vFar],['manut',vManut],['estoque',vEstoque],['comb',vComb],['aloc',vAloc],['ident',vIdent],...(OS_ON?[['os',vOSFocus]]:[])].filter(([k])=>S.focus?S.focus===k:!FROTA_KIDS.includes(k)&&!MNT_KIDS.includes(k)).map(([k,f])=>{const o=S.focus===k,n=TABS.find(t=>t[0]===k)[1];
-      return `<section class="card acc${o?' open':''}" id="sec-${k}">${o?'':`<button class="acc-h" data-acc="${k}" aria-expanded="${o}" aria-controls="b-${k}"><span class="ic">${I[k]}</span><h2>${n}</h2><span class="tg">${I.chev}</span></button>`}
+  const cards=[['frota',vFrota],['equip',vEquip],['mnt',vMnt],['far',vFar],['manut',vManut],['estoque',vEstoque],['bat',vBat],['comb',vComb],['aloc',vAloc],['ident',vIdent],...(OS_ON?[['os',vOSFocus]]:[])].filter(([k])=>S.focus?S.focus===k:!FROTA_KIDS.includes(k)&&!MNT_KIDS.includes(k)).map(([k,f])=>{const o=S.focus===k,n=TABS.find(t=>t[0]===k)[1];
+      return `<section class="card acc${o?' open':''}" id="sec-${k}">${o?'':`<button class="acc-h" data-acc="${k}" aria-expanded="${o}" aria-controls="b-${k}"><span class="ic">${k==='bat'?BAT_IC:I[k]}</span><h2>${n}</h2><span class="tg">${I.chev}</span></button>`}
       <div class="acc-b" id="b-${k}"${o?'':' hidden'}>${o?f():''}</div></section>`}).join('');
-  $('#app').innerHTML=(S.focus?`<div class="subbar"><button class="homebar" data-a="up" aria-label="Voltar" title="Voltar">${I.back}</button><h2>${subT()}</h2>${TB_SUB?`<span class="sb-sub">${TB_SUB}</span>`:''}${SB_REL[S.focus]?`<button type="button" class="sb-rel" data-a="${SB_REL[S.focus]}" aria-label="Relatorio" title="Relatorio"><span class="sb-rel-c">${RG_IC}</span><span class="sb-rel-t">Relatorio</span></button>`:''}</div>`:osTesteBar()+exBanner()+`<section class="card" id="sec-painel" aria-label="Painel">${vPainel()}</section>`)+cards+(S.focus?'':`<div class="brandmark"><img src="${LOGO}" alt="Rondaflex" width="132" height="17"></div>`);
+  $('#app').innerHTML=(S.focus?`<div class="subbar"><button class="homebar" data-a="up" aria-label="Voltar" title="Voltar">${I.back}</button><h2>${subT()}</h2>${TB_SUB?`<span class="sb-sub">${TB_SUB}</span>`:''}${SB_REL[S.focus]?`<button type="button" class="sb-rel" data-a="${SB_REL[S.focus]}" aria-label="Relatorio" title="Relatorio"><span class="sb-rel-c">${RG_IC}</span><span class="sb-rel-t">Relatorio</span></button>`:''}${S.focus==='bat'?batSb():''}</div>`:osTesteBar()+exBanner()+`<section class="card" id="sec-painel" aria-label="Painel">${vPainel()}</section>`)+cards+(S.focus?'':`<div class="brandmark"><img src="${LOGO}" alt="Rondaflex" width="132" height="17"></div>`);
   const sb=document.querySelector('.subbar');document.documentElement.style.setProperty('--subh',(sb?sb.offsetHeight:0)+'px');
   bindView();quickHm();if(S.focus==='os')bindOSFocus();
 }
@@ -4692,11 +4725,11 @@ function vEstoque(){S.esAll=false;S.esFil=false;
 }
 function bindView(){
   const app=$('#app');
-  app.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const k=b.dataset.acc;S.focus=S.focus===k?'':k;S.esQ='';S.farQ='';S.esFoc=false;S.esAll=false;S.esFil=false;S.alocSite='';S.alocSel='';S.mf.equip='';S.showAllSched=false;S.showAllHist=false;S.pv={};
+  app.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const k=b.dataset.acc;Object.assign(S,{batV:'',batQ:'',batTab:'apl',batAb:'',batMex:false});S.focus=S.focus===k?'':k;S.esQ='';S.farQ='';S.esFoc=false;S.esAll=false;S.esFil=false;S.alocSite='';S.alocSel='';S.mf.equip='';S.showAllSched=false;S.showAllHist=false;S.pv={};
     try{localStorage.setItem('frota.focus',S.focus)}catch(e){}
     render();SCR().scrollTo(0,0);const h=document.querySelector(`[data-acc="${k}"]`);h&&h.focus({preventScroll:true})});
   const topAloc=()=>{const h=document.querySelector('[data-acc="aloc"]');h&&h.scrollIntoView({block:'start'})};
-  bindIdent(app);
+  bindIdent(app);if(S.focus==='bat')bindBat(app);
   app.querySelectorAll('[data-cbe]').forEach(b=>b.onclick=()=>{NAV.length=0;openCombEq(b.dataset.cbe)});
   cbxBind(app);
   app.querySelectorAll('[data-site]').forEach(b=>b.onclick=()=>{S.alocSite=b.dataset.site;S.alocSel='';render();topAloc()});
@@ -4766,6 +4799,7 @@ function bindView(){
     if(S.focus==='aloc'&&S.alocSel){S.alocSel='';render();SCR().scrollTo(0,0);return}
     if(S.focus==='aloc'&&S.alocSite){S.alocSite='';render();SCR().scrollTo(0,0);return}
     /* dentro da Frota: volta para a Frota */
+    if(S.focus==='bat'&&S.batV){batVai('');return}
     if(MNT_KIDS.includes(S.focus)){abreCard('mnt');return}
     if(FROTA_KIDS.includes(S.focus)){abreCard('frota');return}
     goHome()});
@@ -4774,6 +4808,7 @@ function bindView(){
   const on=(k,fn)=>app.querySelectorAll(`[data-a="${k}"]`).forEach(b=>b.onclick=fn);
   on('new-tr',()=>{NAV.length=0;formTroca(S.mf.equip)});on('rel-pv',()=>{NAV.length=0;pvRel.st=null;pvRel()});
   on('new-far',()=>{NAV.length=0;formFiltroAr('')});on('rel-far',()=>{NAV.length=0;farRel.st=null;farRel()});
+  on('bat-nova',()=>{NAV.length=0;formBat()});on('bat-dash',()=>batVai('dash'));on('bat-etq',()=>{NAV.length=0;batEtq.st=null;batEtq()});
   on('clear-ex',clearExamples);
   on('more-sched',()=>{S.showAllSched=!S.showAllSched;render()});on('more-hist',()=>{S.showAllHist=!S.showAllHist;render()});
   const pq=$('#pq');if(pq){const box=$('#pq-r');
@@ -4813,7 +4848,7 @@ function goBack0(){dropPending();NAV.pop();cadrConf();const prev=NAV[NAV.length-
 function after(fn){NAV.pop();fn()}
 function finishReg(eqId){const i=NAV.findIndex(n=>n.key.startsWith('eq:'));const j=NAV.findIndex(n=>n.key==='reg'||n.key==='ar:esc');const cut=j>=0?j:NAV.length-1;
   if(i>=0&&i<cut){NAV.length=i+1;NAV[i].fn()}else if(cut>0){NAV.length=cut;NAV[cut-1].fn()}else closeSheet()}
-let rsT;function refreshSheet(){clearTimeout(rsT);rsT=setTimeout(()=>{const top=NAV[NAV.length-1];if(!sheetOpen||!top||!/^(eq|tr|lst|mv|pd|cr|cart|listas|alq|sp|avs|av|cat):/.test(top.key))return;const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#sheet')&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.value)return;
+let rsT;function refreshSheet(){clearTimeout(rsT);rsT=setTimeout(()=>{const top=NAV[NAV.length-1];if(!sheetOpen||!top||!/^(eq|tr|lst|mv|pd|cr|cart|listas|alq|sp|avs|av|cat|bat):/.test(top.key))return;const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#sheet')&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.value)return;
   const b=$('#sheet .sh-body'),y=b?b.scrollTop:0;top.fn();const nb=$('#sheet .sh-body');if(nb)nb.scrollTop=y},60)}
 function closeSheet(){dropPending();NAV.length=0;cadrConf();$('#scrim').hidden=true;$('#sheet').innerHTML='';sheetOpen=false;document.documentElement.style.overflow='';render();lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}
 $('#scrim').addEventListener('click',e=>{if(e.target.id!=='scrim')return;if(osSujo()||cadrSujo()){osSairSem(closeSheet);return}closeSheet()});
@@ -5072,7 +5107,7 @@ paintAj();
 (()=>{let mx=innerHeight;const chk=()=>{if(innerHeight>mx)mx=innerHeight;document.body.classList.toggle('kb',innerHeight<mx*0.8)};
   addEventListener('resize',chk);addEventListener('orientationchange',()=>{mx=0;setTimeout(chk,300)})})();
 /* barra do topo com o nome do app = inicio */
-function goHome(){S.esQ='';S.farQ='';S.esFoc=false;S.esAll=false;S.esFil=false;if(sheetOpen){NAV.length=0;closeSheet()}S.focus='';S.alocSite='';S.alocSel='';S.mf.equip='';S.showAllSched=false;S.showAllHist=false;S.pv={};try{localStorage.setItem('frota.focus','')}catch(e){}render();SCR().scrollTo(0,0)}
+function goHome(){S.batV='';S.batQ='';S.batAb='';S.batMex=false;S.esQ='';S.farQ='';S.esFoc=false;S.esAll=false;S.esFil=false;if(sheetOpen){NAV.length=0;closeSheet()}S.focus='';S.alocSite='';S.alocSel='';S.mf.equip='';S.showAllSched=false;S.showAllHist=false;S.pv={};try{localStorage.setItem('frota.focus','')}catch(e){}render();SCR().scrollTo(0,0)}
 document.querySelector('header').onclick=goHome;
 /* as telas que sobem de baixo param logo abaixo da barra do topo, que continua visivel e tocavel */
 const setHdr=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hdr',h.getBoundingClientRect().bottom+'px')};setHdr();addEventListener('resize',setHdr);
@@ -5098,6 +5133,7 @@ function openEq(id){
   ${docsHTML(e)}
   <button type="button" class="lbl lbl-x" data-lx aria-expanded="false">Oleos e filtros <span class="c">${(e.itens||[]).length}</span>${I.chev}</button>
   <div class="lx-b" hidden>${itemList(e,eqItens(e).map(it=>({it,st:itemStatus(e,it)})),'<div class="empty">Sem oleos e filtros. Monte o plano pelo + › Editar cadastro.</div>','ficha')}</div>
+  ${batFichaEq(e)}
   ${(()=>{const pc=encaixeDe(id);return pc.length?`<button type="button" class="lbl lbl-x" data-lx aria-expanded="false">Pecas com encaixe <span class="c">${pc.length}</span>${I.chev}</button><div class="lx-b" hidden><div class="es-l">${pc.map(s=>esRow(s,{attr:`data-encst="${esc(s.id)}"`})).join('')}</div></div>`:''})()}
   ${catFicha(e)}
   <div class="lbl">Historico <span class="c">${hist.length}</span></div>
@@ -5105,7 +5141,7 @@ function openEq(id){
   ${OS_ON?osFichaHTML(e):''}
   ${fotoEqHTML(e)}`,
   foot:avisarFoot('eq',id),
-  mount:sh=>{bindFotoEq(sh);bindDocs(sh,e);novoBind(sh,e);
+  mount:sh=>{bindFotoEq(sh);bindDocs(sh,e);novoBind(sh,e);sh.querySelectorAll('[data-bat]').forEach(b=>b.onclick=()=>openBat(b.dataset.bat));
     sh.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>openTroca(b.dataset.tr));sh.querySelectorAll('[data-encst]').forEach(b=>b.onclick=()=>formMov(b.dataset.encst));
     sh.querySelectorAll('[data-eqi]').forEach(b=>b.onclick=()=>openEq(b.dataset.eqi))}});
 }
@@ -5193,6 +5229,261 @@ function abreCard(k){S.focus=k;S.esQ='';S.farQ='';S.esFoc=false;S.esAll=false;S.
 function vFrota(){
   const b=frB;
   return `<div class="fr-g">${b('equip',I.equip,'Equipamentos')}${b('mnt',I.manut,'Manutencoes')}${b('comb',I.comb,'Combustivel')}${b('aloc',I.aloc,'Alocacao')}</div>`}
+/* ===================== Cartao Bateria (item 117) =====================
+   baterias/<id>: {cod (BAT-NNN, dado pelo servidor), serie, marca, modelo, amp, compra, gar (meses), forn, fotos, obs,
+     sit: 'apl' aplicada | 'grd' guardada | 'dsc' descartada | '' sem local, desde, dsc:{data,mot},
+     perc: [{eq, loc, de, ate, hm, hmf, mot}]}  (por onde passou; a ultima sem "fim" e onde esta agora)
+   config/baterias {locais:{NOME:quantas}} e config/batSeq {n} (ultimo numero usado, gravado pelo servidor).
+   Bateria nao e item do estoque: sem saldo, sem baixa, fora da OS e do mini app. Cadastro e edicao so aqui dentro. */
+Object.assign(S,{bat:[],batCfg:{},batSeq:0,batTab:'apl',batV:'',batQ:'',batAb:'',batMex:false});
+const BAT_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V4.5M17 7V4.5M6.5 13h4M13.5 13h4M15.5 11v4"/></svg>';
+const BAT_I={etq:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9v6M12 9v6M16 9v6"/></svg>',
+  dash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>',
+  ed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+  dn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>'};
+const BAT_MARCAS=['ACDelco','Bosch','Cral','Heliar','Moura','Pioneiro','Tudor','Zetta'],BAT_FORN=['Baterias Rainha','Fotbras Autopecas','Posto Mais','Radar Auto Center'],BAT_MOT=['Acidente','Defeito','Fim de vida','Garantia','Rodizio'];
+/* quantas baterias leva: padrao 2; estes comecam com 1 (e todos os veiculos leves). Muda em + › Editar equipamento; local digitado muda nos Alertas */
+const BAT_UMA=['CP04','CL01','CB15','MT01'],BAT_LUMA=['ACCELO','TRATOR','MOTORMSE'];
+const batPode=()=>podeEscrever()&&!ehMec();
+const batById=id=>S.bat.find(b=>b.id===id);
+const batN=b=>{const m=/^BAT-(\d+)$/.exec(b.cod||'');return m?Number(m[1]):Infinity};
+const batCod=b=>b.cod||'BAT-…';
+const batFmt=n=>'BAT-'+String(n).padStart(3,'0');
+const batOrd=(a,b)=>{const x=batN(a),y=batN(b);return x===y?_an(a.serie,b.serie):x-y};
+const batProx=()=>Math.max(Number(S.batSeq)||0,...S.bat.map(b=>batN(b)).filter(isFinite),0)+1;
+const batDias=(a,b)=>Math.max(0,Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5));
+const batDT=d=>nf(d)+(d===1?' dia':' dias');
+const batAt=b=>{const p=(b.perc||[])[(b.perc||[]).length-1];return b.sit==='apl'&&p&&!p.ate?p:null};
+const batLocN=p=>p?(p.eq?(eqById(p.eq)||{}).codigo||p.loc||'?':p.loc||'?'):'';
+const batOnde=b=>b.sit==='apl'?batLocN(batAt(b)):b.sit==='grd'?'Guardada':b.sit==='dsc'?'Descartada':'Sem local';
+/* tempo de uso: so dias aplicada, desde a data de aplicacao (nunca da compra); null = falta a data */
+const batUso=b=>{const a=batAt(b);if(a&&!a.de)return null;const L=(b.perc||[]).filter(p=>p.de&&(p.ate||p===a));return L.length?L.reduce((t,p)=>t+batDias(p.de,p.ate||today()),0):null};
+const batVence=b=>{const g=Number(b.gar);if(!b.compra||!(g>0))return '';const [y,m,d]=b.compra.split('-').map(Number),t=new Date(y,m-1+g,1,12),u=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(d,u));return iso(t)};
+const batMA=b=>[b.marca,b.amp?`${b.amp} Ah`:''].filter(Boolean).join(' ');
+const batKey=p=>p.eq?'e:'+p.eq:'l:'+nzM(p.loc);
+const batNoK=(k,fora)=>S.bat.filter(b=>{const p=batAt(b);return p&&b.id!==fora&&batKey(p)===k}).sort(batOrd);
+const batPad=e=>ehVL(e)||BAT_UMA.includes(nzM(e.codigo))?1:2;
+const batLeva=k=>{if(k.startsWith('e:')){const e=eqById(k.slice(2));return e?Number(e.batQtd)||batPad(e):2}const n=k.slice(2);return Number(((S.batCfg||{}).locais||{})[n])||(BAT_LUMA.includes(n)?1:2)};
+/* texto digitado -> TAG do app ou nome livre */
+const batLocal=t=>{const k=nzM(t);if(!k)return null;const e=S.equips.find(x=>!ehImpl(x)&&nzM(x.codigo)===k);return e?{eq:e.id,loc:e.codigo}:{eq:'',loc:String(t).trim().replace(/\s+/g,' ').toUpperCase()}};
+const batDig=()=>{const m=new Map();S.bat.forEach(b=>(b.perc||[]).forEach(p=>{if(!p.eq&&p.loc&&!m.has(nzM(p.loc)))m.set(nzM(p.loc),p.loc)}));return [...m.values()]};
+/* listas: as da planilha mais o que ja foi digitado, sem repetir por maiuscula, espaco ou simbolo */
+const batOps=(base,ext)=>{const m=new Map();[...base,...ext].forEach(x=>{const t=String(x||'').trim(),k=nzM(t);if(k&&!m.has(k))m.set(k,t)});return [...m.values()].sort(_an)};
+const batOpM=()=>batOps(BAT_MARCAS,S.bat.map(b=>b.marca)),batOpF=()=>batOps(BAT_FORN,S.bat.map(b=>b.forn)),
+  batOpT=()=>batOps(BAT_MOT,S.bat.flatMap(b=>[...(b.perc||[]).map(p=>p.mot),b.dsc&&b.dsc.mot])),
+  batOpE=()=>[...S.equips.filter(e=>!ehImpl(e)).map(e=>({v:e.codigo,s:e.tipo||''})),...batDig().filter(n=>!S.equips.some(e=>nzM(e.codigo)===nzM(n))).map(n=>({v:n,s:''}))].sort((a,b)=>_an(a.v,b.v));
+/* marca pela serie: 11 numeros = Heliar; G + 6 numeros + letra + numeros = Moura (pode ser Zetta: trocar na lista) */
+const batMarcaDe=s=>{const k=nzM(s);return /^\d{11}$/.test(k)?'Heliar':/^G\d{6}[A-Z]\d+$/.test(k)?'Moura':''};
+const batAcha=t=>{const m=/^BAT0*(\d+)$/.exec(nzM(t));return m?S.bat.find(b=>batN(b)===Number(m[1])):null};
+function batBate(b,q){const k=nzM(q);if(!k)return true;const m=/^BAT0*(\d+)$/.exec(k);if(m&&batN(b)===Number(m[1]))return true;const F=[b.cod,b.serie,batAt(b)?batLocN(batAt(b)):''];return F.some(x=>nzM(x).includes(k))||bTodas(q,F)}
+const batAcham=(L,q)=>{const R=L.filter(b=>batBate(b,q)).sort(batOrd);if(!nzM(q))return R;const a=batAcha(q);return bOrdena(R,q,b=>[b.cod,b.serie,batAt(b)?batLocN(batAt(b)):''],b=>batOnde(b),batOrd).sort((x,y)=>(y===a)-(x===a))};
+/* o que falta: baterias sem local ou sem data; equipamentos ativos com baterias a mais (primeiro) ou a menos. Fora: implementos, inativos e PQ */
+function batAlertas(){const B=S.bat.filter(b=>!b.sit||(batAt(b)&&!batAt(b).de)).sort(batOrd).map(b=>({b,m:b.sit?'data':'local'})),E=[];
+  const n={};S.bat.forEach(b=>{const p=batAt(b);if(p){const k=batKey(p);n[k]=n[k]||{n:0,loc:p.loc};n[k].n++}});
+  S.equips.forEach(e=>{if(ehImpl(e)||e.alocacao==='PQ')return;const k='e:'+e.id;E.push({k,nome:e.codigo,n:(n[k]||{}).n||0,q:batLeva(k)})});
+  Object.keys(n).filter(k=>k.startsWith('l:')).forEach(k=>E.push({k,nome:n[k].loc,n:n[k].n,q:batLeva(k)}));
+  const eqs=E.filter(x=>x.n!==x.q).sort((a,b)=>(b.n>b.q)-(a.n>a.q)||_an(a.nome,b.nome));return {B,E:eqs,n:B.length+eqs.length}}
+const batTag=(b,p)=>`<span class="xb-tag bt-tag${p?' p':''}">${esc(p||batCod(b))}</span>`;
+const batRow=(b,fim,nome)=>`<button type="button" class="es-r" data-bat="${esc(b.id)}">${batTag(b)}<span class="es-t"><span class="es-n">${esc(nome||batOnde(b))}</span><span class="es-c">${esc(b.serie||'')}</span></span>${fim||''}</button>`;
+const batFimUso=b=>{const d=batUso(b);return d==null?'<span class="pill warn">sem data</span>':`<span class="num bt-dias">${batDT(d)}</span>`};
+const batFimGar=b=>{const v=batVence(b),h=today();if(!v)return '';const d=batDias(h,v),ve=v<h;return `<span class="bt-e"><b class="num">${fdate(v)}</b><span class="${ve?'ve':d<=30?'av':''}">${ve?'vencida':d===0?'vence hoje':d===1?'falta 1 dia':`faltam ${nf(d)} dias`}</span></span>`};
+const batRowP=b=>batRow(b,b.sit==='apl'?batFimUso(b):b.sit==='dsc'&&b.dsc&&b.dsc.data?`<span class="bt-e num">${fdate(b.dsc.data)}</span>`:'',b.sit==='apl'?'':b.sit==='grd'?batMA(b):'');
+const batL=r=>r.length?`<div class="tsec-l bt-l">${r.join('')}</div>`:'';
+function batCorpo(){const q=S.batQ,tem=!!nzM(q),viv=S.bat.filter(b=>b.sit!=='dsc'),G=L=>L.filter(b=>batVence(b));
+  const T={apl:batAcham(S.bat.filter(b=>b.sit==='apl'),q),grd:batAcham(S.bat.filter(b=>b.sit==='grd'),q),gar:batAcham(G(tem?S.bat:viv),q)},t=T[S.batTab]?S.batTab:'apl',h=today();
+  const tab=(k,n)=>`<button type="button" role="tab" data-btt="${k}" aria-selected="${t===k}">${n} <b class="num">${T[k].length}</b></button>`;let L='';
+  if(t==='gar'){const v=T.gar.slice().sort((a,b)=>batVence(a).localeCompare(batVence(b))||batOrd(a,b)),ok=v.filter(b=>batVence(b)>=h),ve=v.filter(b=>batVence(b)<h);
+    L=batL(ok.map(b=>batRow(b,batFimGar(b))))+(ve.length?`<div class="lbl bt-h">Vencidas <span class="c">${ve.length}</span></div>${batL(ve.map(b=>batRow(b,batFimGar(b))))}`:'')}
+  else L=batL(T[t].map(batRowP));
+  const ou=tem?batAcham(S.bat.filter(b=>!T[t].includes(b)),q):[],al=t==='apl'&&!tem&&batPode()?batAlertas().n:0;
+  return `<div class="pn-tabs" role="tablist">${tab('apl','Aplicadas')}${tab('grd','Guardadas')}${tab('gar','Garantias')}</div>
+    ${al?`<button type="button" class="pe-sob bt-al" data-bav><span>Alertas ${al}</span>${I.chev}</button>`:''}${L||(ou.length?'':`<div class="empty">${tem?'Nenhuma bateria encontrada.':'Nenhuma bateria.'}</div>`)}
+    ${ou.length?`<div class="lbl bt-h">Outras <span class="c">${ou.length}</span></div>${batL(ou.map(b=>batRow(b,b.sit==='apl'?batFimUso(b):'')))}`:''}`}
+function vBat(){const ae=document.activeElement;S.batFoc=ae&&ae.id==='bat-q'?[ae.selectionStart,ae.selectionEnd]:null;
+  if(S.batV==='alertas')return vBatAl();if(S.batV==='dash')return vBatDash();
+  if(S.batV==='dsc')return batL(S.bat.filter(b=>b.sit==='dsc').sort(batOrd).map(b=>batRow(b,b.dsc&&b.dsc.data?`<span class="bt-e num">${fdate(b.dsc.data)}</span>`:'',batMA(b))))||'<div class="empty">Nenhuma bateria descartada.</div>';
+  return `<div class="bt-d"><div class="bt-s${CAM_OK?' c':''}"><div class="search">${I.search}<input id="bat-q" type="search" data-nodeb placeholder="TAG, BAT ou serie" autocomplete="off" enterkeyhint="search" aria-label="Buscar bateria" value="${esc(S.batQ)}"></div>${rdBtn('bat-cam','Ler etiqueta')}</div><div id="bat-c">${batCorpo()}</div></div>
+    <button type="button" class="bt-dsc" data-bdsc><span>Descartadas</span><b class="num">${S.bat.filter(b=>b.sit==='dsc').length}</b></button>`}
+const BAT_VT={alertas:'Alertas',dash:'Dashboard',dsc:'Descartadas'};
+const batSb=()=>{const b=(a,ic,t)=>`<button type="button" class="sb-rel" data-a="${a}" aria-label="${t}" title="${t}"><span class="sb-rel-c">${ic}</span><span class="sb-rel-t">${t}</span></button>`;
+  return S.batV?'':(batPode()?b('bat-etq',BAT_I.etq,'Etiquetas'):'')+b('bat-dash',BAT_I.dash,'Dashboard')+(batPode()?b('bat-nova',I.plus,'Nova'):'')};
+/* redesenha sem a tela pular */
+function batRend(topo){S.batMex=false;const sc=SCR(),y=sc===window?scrollY:sc.scrollTop;render();const z=topo?0:y;sc===window?scrollTo(0,z):sc.scrollTop=z}
+function batVai(v){S.batV=v;S.batAb='';batRend(true)}
+/* alerta aberto com algo digitado: a chegada de dados de outro celular nao apaga o que esta sendo preenchido */
+const batOcup=()=>S.batMex&&S.focus==='bat'&&S.batV==='alertas'&&!!document.querySelector('.bat-ab');
+function bindBat(app){
+  const abre=r=>r.querySelectorAll('[data-bat]').forEach(b=>b.onclick=()=>{NAV.length=0;openBat(b.dataset.bat)});abre(app);
+  app.querySelectorAll('[data-bdsc]').forEach(b=>b.onclick=()=>batVai('dsc'));
+  const corpo=r=>{r.querySelectorAll('[data-btt]').forEach(b=>b.onclick=()=>{S.batTab=b.dataset.btt;batRend(true)});r.querySelectorAll('[data-bav]').forEach(b=>b.onclick=()=>batVai('alertas'))};corpo(app);
+  const q=app.querySelector('#bat-q');if(q){q.oninput=()=>{S.batQ=q.value;const c=app.querySelector('#bat-c');c.innerHTML=batCorpo();abre(c);corpo(c)};if(S.batFoc){q.focus({preventScroll:true});try{q.setSelectionRange(...S.batFoc)}catch(e){}}}
+  const cm=app.querySelector('#bat-cam');if(cm)cm.onclick=()=>rdOpen({mode:'bat',tit:'Ler bateria',sub:'Etiqueta BAT ou serie',use:v=>{if(v.bat){NAV.length=0;openBat(v.bat.id)}else{S.batQ=v.text||'';batRend(true)}}});
+  batAlBind(app)}
+/* ---------- Alertas: a linha abre so o campo que resolve ---------- */
+function vBatAl(){const A=batAlertas();if(!A.n)return '<div class="empty">Nenhum alerta.</div>';
+  const li=(k,nome,cls,tx,dentro)=>{const ab=S.batAb===k;return `<div class="bt-i"><button type="button" class="es-r bt-r" data-bal="${esc(k)}" aria-expanded="${ab}"><span class="num bt-c">${esc(nome)}</span><span class="pill ${cls}">${tx}</span>${I.chev}</button>${ab?`<div class="bat-ab">${dentro()}</div>`:''}</div>`};
+  const grp=(t,L)=>L.length?`<div class="lbl bt-h">${t} <span class="c">${L.length}</span></div><div class="tsec-l bt-l">${L.join('')}</div>`:'';
+  const salvar=(a,t)=>`<button type="button" class="btn pri" data-bas="${a}">${t||'Salvar'}</button>`;
+  return grp('Baterias',A.B.map(({b,m})=>li('b:'+b.id,batCod(b),'warn',m==='data'?'Sem data de aplicacao':'Sem local',()=>m==='data'
+      ?`<div class="note">${esc(batOnde(b))} · ${esc(b.serie||'')}</div><label class="f">Data de aplicacao<input type="date" id="ba-d" max="${today()}"></label><div class="bt-av bad" id="ba-e" hidden></div>${salvar('data')}`
+      :`<div class="note">${esc([batMA(b),b.serie,b.obs].filter(Boolean).join(' · '))}</div>${batSeg('ba-p',[['grd','Guardada'],['apl','Equipamento']],'')}<div id="ba-x" hidden>${batCb('ba-eq','Equipamento','','TAG ou nome')}<label class="f" style="margin-top:12px">Data de aplicacao<input type="date" id="ba-d" max="${today()}"></label></div><div class="bt-av" id="ba-a" hidden></div><div class="bt-av bad" id="ba-e" hidden></div>${salvar('local')}`)))
+  +grp('Equipamentos',A.E.map(x=>{const mais=x.n>x.q,f=x.q-x.n;return li(x.k,x.nome,mais?'bad':'warn',mais?`${x.n} baterias, leva ${x.q}`:f===1?'Falta 1 bateria':`Faltam ${f} baterias`,()=>{const no=batNoK(x.k);
+      const qt=`<div class="bt-q"><span>Leva quantas?</span>${batCt('ba-q',x.q)}<button type="button" class="btn" data-bas="qtd">Salvar</button></div>`;
+      return mais?`<div class="tsec-l bt-l">${no.map(b=>`<div class="es-r">${batTag(b)}<span class="es-t"><span class="es-c">${esc(b.serie||'')}</span></span><button type="button" class="btn sm" data-bam="${esc(b.id)}">Mover</button></div>`).join('')}</div>${qt}`
+        :`${batCb('ba-b','Instalar bateria','','BAT ou serie')}<label class="f">Data de aplicacao<input type="date" id="ba-d" value="${today()}" max="${today()}"></label><div class="bt-av bad" id="ba-e" hidden></div>${salvar('inst','Instalar')}<div class="bt-sep">${qt}</div>`})}))}
+const batSeg=(id,ops,v)=>`<div class="seg" id="${id}" style="grid-template-columns:repeat(${ops.length},1fr)">${ops.map(([k,t])=>`<button type="button" data-v="${k}" aria-pressed="${k===v}" style="font-size:14px;padding:0 4px">${t}</button>`).join('')}</div>`;
+const batCt=(id,v)=>`<div class="ct-st" data-bct><button type="button" class="ct-b" data-d="-1" aria-label="Uma a menos"${v<=1?' disabled':''}>−</button><input class="ct-v num kc98-q" id="${id}" type="number" inputmode="numeric" min="1" step="1" value="${v}" aria-label="Quantas baterias"><button type="button" class="ct-b" data-d="1" aria-label="Uma a mais">+</button></div>`;
+function batCtBind(r){r.querySelectorAll('[data-bct]').forEach(c=>{const i=c.querySelector('input'),m=c.querySelector('[data-d="-1"]'),poe=v=>{i.value=Math.max(1,Math.floor(Number(v)||1));m.disabled=Number(i.value)<=1;i.dispatchEvent(new Event('input',{bubbles:true}))};
+  c.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>poe(Number(i.value||1)+Number(b.dataset.d)));i.onfocus=()=>i.select();i.onchange=()=>poe(i.value)})}
+/* campo de escolher ou digitar */
+const batCb=(id,rot,v,ph)=>`<div class="f">${rot}<div class="bcb"><input id="${id}" value="${esc(v||'')}" placeholder="${ph||'Escolha ou digite'}" autocomplete="off" aria-label="${rot||ph}">${BAT_I.dn}</div><div class="bcb-l" hidden></div></div>`;
+function batCbBind(inp,ops,livre=true){const w=inp.parentElement,l=w.nextElementSibling,fecha=()=>{l.hidden=true;w.classList.remove('ab')};
+  const draw=f=>{const O=ops().map(o=>typeof o==='string'?{v:o,s:''}:o),k=nzM(f),L=k?O.filter(o=>nzM(o.v).includes(k)||nzM(o.s).includes(k)||nzM(o.b).includes(k)).sort((a,b)=>nzM(b.v).startsWith(k)-nzM(a.v).startsWith(k)):O;
+    l.innerHTML=L.slice(0,80).map(o=>`<button type="button" data-v="${esc(o.v)}">${esc(o.v)}${o.s?`<small>${esc(o.s)}</small>`:''}</button>`).join('');const v=!L.length;l.hidden=v;w.classList.toggle('ab',!v);
+    l.querySelectorAll('button').forEach(b=>b.onclick=()=>{inp.value=b.dataset.v;fecha();inp.dispatchEvent(new Event('escolha',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))})};
+  const abre=()=>{if(l.hidden)draw('')};inp.addEventListener('click',abre);inp.addEventListener('focus',abre);inp.addEventListener('input',()=>draw(inp.value));
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fecha();inp.blur()}else if(e.key==='Tab')fecha()});
+  /* o mesmo nome escrito diferente vira o da lista */
+  inp.addEventListener('change',()=>{const o=ops().map(x=>typeof x==='string'?x:x.v).find(x=>nzM(x)===nzM(inp.value));if(o)inp.value=o});
+  const fora=e=>{if(!inp.isConnected){document.removeEventListener('pointerdown',fora,true);return}if(!w.parentElement.contains(e.target))fecha()};document.addEventListener('pointerdown',fora,true)}
+const batMsg=(el,t)=>{if(!el)return;el.textContent=t||'';el.hidden=!t};
+const batLivres=()=>S.bat.filter(b=>b.sit==='grd'||!b.sit).sort(batOrd);
+const batAnt=b=>{const L=(b.perc||[]).filter(p=>p!==batAt(b)&&p.ate);return L.length?L.map(p=>p.ate).sort().pop():''};
+/* data de aplicacao: nao pode ser futura nem antes da ultima saida */
+const batErD=(b,d)=>!d?'Informe a data.':d>today()?'A data nao pode ser futura.':batAnt(b)&&d<batAnt(b)?`Ela saiu do ultimo equipamento em ${fdate(batAnt(b))}. Use uma data depois.`:'';
+function batAlBind(app){
+  app.querySelectorAll('[data-bal]').forEach(b=>b.onclick=()=>{const k=b.dataset.bal;S.batAb=S.batAb===k?'':k;batRend()});
+  const bx=app.querySelector('.bat-ab');if(!bx)return;const k=S.batAb,q=s=>bx.querySelector(s);bx.addEventListener('input',()=>{S.batMex=true});bx.addEventListener('escolha',()=>{S.batMex=true});
+  batCtBind(bx);const eq=q('#ba-eq'),er=q('#ba-e');let para='';
+  if(eq)batCbBind(eq,batOpE);if(q('#ba-b'))batCbBind(q('#ba-b'),()=>batLivres().map(b=>({v:batCod(b),s:[b.serie,batOnde(b)].join(' · '),b:b.serie})));
+  bx.querySelectorAll('#ba-p [data-v]').forEach(b=>b.onclick=()=>{S.batMex=true;para=b.dataset.v;bx.querySelectorAll('#ba-p [data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));q('#ba-x').hidden=para!=='apl'});
+  if(eq)eq.addEventListener('change',()=>{const l=batLocal(eq.value);if(!l){batMsg(q('#ba-a'));return}const n=batNoK(batKey(l)).length,m=batLeva(batKey(l));batMsg(q('#ba-a'),n>=m?`${l.loc} ja tem ${n} ${n===1?'bateria':'baterias'}.`:'')});
+  bx.querySelectorAll('[data-bam]').forEach(b=>b.onclick=()=>{S.batMex=false;NAV.length=0;batMover(b.dataset.bam)});
+  bx.querySelectorAll('[data-bas]').forEach(b=>b.onclick=async()=>{const a=b.dataset.bas,d=(q('#ba-d')||{}).value||'';batMsg(er);b.disabled=true;let ok=false;
+    const bt=k.startsWith('b:')?batById(k.slice(2)):null;
+    if(a==='data'){const p=batAt(bt),e=batErD(bt,d);if(e)batMsg(er,e);else ok=await safe(()=>S.db.doc('baterias/'+bt.id).update({perc:[...bt.perc.slice(0,-1),{...p,de:d}],desde:d}),'Data salva')}
+    else if(a==='local'){const l=para==='apl'?batLocal(eq.value):null,e=!para?'Escolha onde ela esta.':para==='apl'?(!l?'Informe o equipamento.':d?batErD(bt,d):''):'';
+      if(e)batMsg(er,e);else ok=await safe(()=>S.db.doc('baterias/'+bt.id).update(para==='grd'?{sit:'grd',desde:today()}:{sit:'apl',desde:d,perc:[...(bt.perc||[]),{...l,de:d,ate:''}]}),'Local salvo')}
+    else if(a==='inst'){const x=batLivres().find(z=>nzM(batCod(z))===nzM(q('#ba-b').value)||(z.serie&&nzM(z.serie)===nzM(q('#ba-b').value)))||batLivres().find(z=>z===batAcha(q('#ba-b').value)),e=!nzM(q('#ba-b').value)?'Escolha a bateria.':!x?'So entra bateria guardada ou sem local. Para trazer de outro equipamento, use Mover na ficha dela.':batErD(x,d);
+      if(e)batMsg(er,e);else{const l=k.startsWith('e:')?{eq:k.slice(2),loc:(eqById(k.slice(2))||{}).codigo||''}:{eq:'',loc:(batAlertas().E.find(z=>z.k===k)||{}).nome||k.slice(2)};ok=await safe(()=>S.db.doc('baterias/'+x.id).update({sit:'apl',desde:d,perc:[...(x.perc||[]),{...l,de:d,ate:''}]}),'Bateria instalada')}}
+    else if(a==='qtd'){const n=Math.max(1,Math.floor(Number(q('#ba-q').value)||1));ok=await safe(()=>k.startsWith('e:')?S.db.doc('equipamentos/'+k.slice(2)).update({batQtd:n}):S.db.doc('config/baterias').set({...S.batCfg,locais:{...((S.batCfg||{}).locais||{}),[k.slice(2)]:n}}),'Quantidade salva')}
+    b.disabled=false;if(ok){S.batAb='';S.batMex=false;setTimeout(batRend,30)}})}
+/* ---------- Dashboard ---------- */
+function vBatDash(){const ap=S.bat.filter(b=>b.sit==='apl'),cards=[];
+  const top=ap.filter(b=>batUso(b)!=null).sort((a,b)=>batUso(b)-batUso(a)||batOrd(a,b)).slice(0,5);
+  const bar=(L,un)=>{const m=Math.max(1,...L.map(x=>x[1]));return L.map(([n,v])=>`<div class="bt-bar"${un?' style="grid-template-columns:74px 1fr 62px"':''}><span>${esc(n)}</span><i style="width:${v/m*100}%"></i><b class="num">${nf(v)}${un||''}</b></div>`).join('')};
+  cards.push(['Mais tempo em uso',top.length?`<div class="tsec-l bt-l" style="margin:0">${top.map(b=>`<button type="button" class="es-r" data-bat="${esc(b.id)}">${batTag(b,batOnde(b))}<span class="es-t"><span class="es-n">${esc(batCod(b))}</span><span class="es-c">${esc(b.serie||'')}</span></span><span class="num bt-dias">${batDT(batUso(b))}</span></button>`).join('')}</div>`:'<div class="note">Nenhuma com data de aplicacao.</div>']);
+  const cont=(L,f)=>{const o={};L.forEach(x=>{const k=f(x);if(k)o[k]=(o[k]||0)+1});return Object.entries(o)};
+  const ma=cont(ap,b=>b.marca||'Sem marca').sort((a,b)=>_an(a[0],b[0]));if(ma.length)cards.push(['Aplicadas por marca',bar(ma)]);
+  const M=[],h=new Date();for(let i=5;i>=0;i--){const d=new Date(h.getFullYear(),h.getMonth()-i,1,12);M.push([iso(d).slice(0,7),['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][d.getMonth()]])}
+  const c=M.map(([k,t])=>[t,S.bat.filter(b=>String(b.compra||'').slice(0,7)===k).length]),mx=Math.max(1,...c.map(x=>x[1]));
+  cards.push(['Compradas por mes',`<div class="bt-mes">${c.map(([t,n])=>`<div><b class="num">${n}</b><i style="height:${Math.round(n/mx*88)}px"></i>${t}</div>`).join('')}</div>`]);
+  const tr=cont(S.bat.flatMap(b=>(b.perc||[]).filter(p=>p.ate)),batLocN).sort((a,b)=>b[1]-a[1]||_an(a[0],b[0])).slice(0,5);if(tr.length)cards.push(['Equipamentos que mais trocam',bar(tr)]);
+  const du={};S.bat.filter(b=>b.sit==='dsc'&&batUso(b)!=null).forEach(b=>{const k=b.marca||'Sem marca';(du[k]=du[k]||[]).push(batUso(b))});
+  const dl=Object.entries(du).map(([k,v])=>[k,Math.round(v.reduce((a,b)=>a+b,0)/v.length)]).sort((a,b)=>_an(a[0],b[0]));if(dl.length)cards.push(['Duracao por marca',bar(dl,' dias')]);
+  return `<div class="bt-w" style="padding-bottom:20px">${cards.map(([t,b])=>`<div class="fset"><h3>${t}</h3>${b}</div>`).join('')}</div>`}
+/* ---------- ficha ---------- */
+function openBat(id){nav('bat:'+id,()=>openBat(id));const b=batById(id);if(!b){openSheet({title:'Bateria',body:'<div class="empty">Bateria nao encontrada.</div>'});return}
+  const u=batUso(b),v=batVence(b),on=batOnde(b),r=(k,x)=>x?`<div class="r"><span>${k}</span><b>${x}</b></div>`:'',P=(b.perc||[]).slice().reverse();
+  openSheet({title:esc(batCod(b)),sub:b.cod?'':'Recebe o numero ao conectar',
+  body:`<div class="bt-w"><div class="fset"><div class="bt-top"><div><span>Esta em</span><b class="${on.length>9?'m':''}">${esc(on)}</b></div><div><span>Tempo de uso</span><b>${u==null?(b.sit==='apl'?'sem data':'—'):batDT(u)}</b></div></div>${b.sit==='dsc'&&b.dsc?`<div class="note">${esc([b.dsc.data?fdate(b.dsc.data):'',b.dsc.mot].filter(Boolean).join(' · '))}</div>`:''}</div>
+    ${P.length?`<div class="fset"><h3>Por onde passou</h3><div class="spec">${P.map(p=>`<div class="r"><span>${esc(batLocN(p))}<small>${p.ate?`${p.de?fdate(p.de):'sem data'} a ${fdate(p.ate)}`:p.de?'desde '+fdate(p.de):'sem data de aplicacao'}${p.mot?' · '+esc(p.mot):''}</small>${p.hm||p.hmf?`<small class="num">${[p.hm?nf(p.hm,1)+' h':'',p.hmf?nf(p.hmf,1)+' h':''].filter(Boolean).join(' a ')}</small>`:''}</span><b>${p.de?batDT(batDias(p.de,p.ate||today())):'—'}</b></div>`).join('')}</div></div>`:''}
+    <div class="fset"><h3>Dados</h3><div class="spec">${r('Marca',esc(b.marca))}${r('Amperes',b.amp?esc(b.amp)+' Ah':'')}${r('Modelo',esc(b.modelo))}${r('Serie',b.serie?`<button type="button" class="cp num" data-copy="${esc(b.serie)}" aria-label="Copiar serie">${esc(b.serie)}</button>`:'')}${r('Compra',b.compra?fdate(b.compra):'')}${r('Fornecedor',esc(b.forn))}${r('Garantia',v?`${v<today()?'venceu em':'ate'} ${fdate(v)}`:'')}${r('Observacao',esc(b.obs))}</div></div>${(b.fotos||[]).length?`<div class="fset"><h3>Cartao de garantia</h3>${fotoStHTML(b)}</div>`:''}</div>`,
+  mount:sh=>{bindFotoEq(sh);if(!batPode())return;const hd=sh.querySelector('.sh-head');
+    hd.insertAdjacentHTML('beforeend',`<button type="button" class="os110-i" data-be title="Editar" aria-label="Editar"><span class="os110-ic">${BAT_I.ed}</span><span>Editar</span></button><button type="button" class="hd-pri bt-mv" data-bm title="Mover" aria-label="Mover">Mover</button>`);
+    hd.querySelector('[data-be]').onclick=()=>formBat(id);hd.querySelector('[data-bm]').onclick=()=>batMover(id)}})}
+/* ---------- troca: equipamento completo pergunta qual sai, para onde vai e o motivo ----------
+   D: {para, eq (texto), data, hm, sai (undefined = nao respondeu; '' = nenhuma; id), saiPara, mot} */
+const batTrHTML='<div class="fset" id="bt-tr" hidden></div><div class="fset" id="bt-gv" hidden></div><div class="fset" id="bt-mt" hidden><h3>Motivo da troca</h3>'+batCb('bt-mot','','')+'</div>';
+function batTroca(sh,D,b){const q=s=>sh.querySelector(s),at=b?batAt(b):null;
+  const loc=()=>D.para==='apl'?batLocal(D.eq):null;
+  const cheio=()=>{const l=loc();if(!l)return null;const k=batKey(l);if(at&&batKey(at)===k)return null;const L=batNoK(k,b&&b.id);return L.length>=batLeva(k)?{l,L}:null};
+  const sai=()=>{const c=cheio();return c&&D.sai?c.L.find(x=>x.id===D.sai)||null:null};
+  const mesma=()=>{const l=loc();return !!(at&&l&&batKey(at)===batKey(l))};
+  const precisa=()=>!!((at&&!mesma())||D.para==='dsc'&&!(b&&b.sit==='dsc')||sai());
+  let ult='';const draw=()=>{const c=cheio(),s=sai(),sig=JSON.stringify([c&&batKey(c.l),c&&c.L.map(x=>x.id),D.sai,D.saiPara]);
+    if(sig!==ult){ult=sig;const t=q('#bt-tr');t.hidden=!c;t.innerHTML=c?`<h3>${esc(c.l.loc)} ja tem ${c.L.length}. Sai alguma?</h3><div class="tsec-l bt-l" style="margin:0">${c.L.map(x=>`<button type="button" class="es-r" data-sai="${esc(x.id)}"><span class="es-t"><span class="es-n">${esc(batCod(x))}</span><span class="es-c">${esc(x.serie||'')}</span></span><span class="pill ${D.sai===x.id?'warn':'mut'}">${D.sai===x.id?'Sai':'Fica'}</span></button>`).join('')}<button type="button" class="es-r" data-sai=""><span class="es-t"><span class="es-n">Nenhuma</span></span>${D.sai===''?'<span class="pill warn">Nenhuma sai</span>':''}</button></div>${s?`<div class="f">${esc(batCod(s))} vai para${batSeg('bt-sp',[['grd','Guardar'],['dsc','Descartar']],D.saiPara)}</div>`:''}`:'';
+      t.querySelectorAll('[data-sai]').forEach(x=>x.onclick=()=>{D.sai=x.dataset.sai;draw()});t.querySelectorAll('#bt-sp [data-v]').forEach(x=>x.onclick=()=>{D.saiPara=x.dataset.v;draw()})}
+    const G=[D.para==='dsc'&&b,s&&D.saiPara==='dsc'&&s].filter(x=>x&&x.sit!=='dsc'&&batVence(x)>=today()),g=q('#bt-gv'),gs=G.map(x=>x.id).join();
+    if(g.dataset.g!==gs){g.dataset.g=gs;g.hidden=!G.length;g.innerHTML=G.map(x=>`<div class="bt-av">${esc(batCod(x))} ainda esta na garantia, ate ${fdate(batVence(x))}</div>${(x.fotos||[]).map(f=>`<div class="bt-ft">${imgTag(f)}</div>`).join('')}`).join('')}
+    q('#bt-mt').hidden=!precisa()};
+  const m=q('#bt-mot');m.value=D.mot||'';batCbBind(m,batOpT);m.addEventListener('change',()=>{D.mot=m.value.trim()});m.addEventListener('input',()=>{D.mot=m.value.trim()});
+  const erro=()=>{const l=loc(),s=sai(),c=cheio();if(D.para==='apl'&&!l)return 'Informe o equipamento.';if(mesma())return `Ela ja esta em ${batLocN(at)}.`;if(c&&D.sai===undefined)return `Responda qual sai de ${c.l.loc}.`;
+    if(D.data>today())return 'A data nao pode ser futura.';
+    if(D.data&&at&&at.de&&D.data<at.de)return `Ela foi aplicada em ${fdate(at.de)}. Use uma data depois.`;
+    if(D.data&&b&&batAnt(b)&&D.data<batAnt(b))return `Ela saiu do ultimo equipamento em ${fdate(batAnt(b))}. Use uma data depois.`;
+    if(D.data&&s&&batAt(s).de&&D.data<batAt(s).de)return `${batCod(s)} foi aplicada em ${fdate(batAt(s).de)}. Use uma data depois.`;
+    if(precisa()&&!D.mot)return 'Informe o motivo da troca.';return ''};
+  return {draw,erro,loc,sai,precisa}}
+/* fecha o periodo atual e poe a bateria no destino; devolve so o que muda */
+function batPatch(b,para,l,D){const at=batAt(b),d=D.data||'',hm=D.hm===''||D.hm==null?'':Number(D.hm),perc=(b.perc||[]).map(p=>p===at?{...p,ate:d||today(),mot:D.mot||'',...(hm!==''?{hmf:hm}:{})}:p);
+  if(para==='apl')perc.push({...l,de:d,ate:'',...(hm!==''?{hm}:{})});
+  return {sit:para,desde:d||today(),perc,dsc:para==='dsc'?{data:d||today(),mot:D.mot||''}:null}}
+function batMover(id){nav('btm:'+id,()=>batMover(id));const b=batById(id);if(!b){goBack();return}
+  const D={para:b.sit==='apl'||b.sit==='dsc'?'':'apl',eq:'',data:today(),hm:'',saiPara:'grd',mot:''};
+  openSheet({title:'Mover '+esc(batCod(b)),sub:esc(batOnde(b)),
+  body:`<form id="btm" class="bt-w"><div class="fset"><h3>Para onde vai</h3>${batSeg('bt-p',[['apl','Equipamento'],['grd','Guardar'],['dsc','Descartar']],D.para)}<div id="bt-ex"${D.para==='apl'?'':' hidden'}>${batCb('bt-eq','Equipamento','','TAG ou nome')}</div></div>
+    ${batTrHTML}<div class="fset"><h3>Quando</h3><div class="grid"><label class="f">Data<input type="date" id="bt-d" value="${D.data}" max="${today()}"></label><label class="f">Horimetro<input id="bt-h" type="number" step="0.1" min="0" inputmode="decimal" placeholder="Opcional"></label></div></div><div class="bt-av bad" id="bt-e" hidden></div></form>`,
+  foot:'<button class="btn pri" form="btm">Salvar</button>',
+  mount:sh=>{const q=s=>sh.querySelector(s),T=batTroca(sh,D,b);batCbBind(q('#bt-eq'),batOpE);
+    q('#bt-p').querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{D.para=x.dataset.v;D.sai=undefined;q('#bt-p').querySelectorAll('[data-v]').forEach(y=>y.setAttribute('aria-pressed',y===x));q('#bt-ex').hidden=D.para!=='apl';batMsg(q('#bt-e'));T.draw()});
+    const le=()=>{const v=q('#bt-eq').value;if(nzM(v)!==nzM(D.eq))D.sai=undefined;D.eq=v;batMsg(q('#bt-e'));T.draw()};q('#bt-eq').addEventListener('input',le);q('#bt-eq').addEventListener('change',le);q('#bt-d').onchange=()=>{D.data=q('#bt-d').value;batMsg(q('#bt-e'))};T.draw();
+    q('#btm').onsubmit=async ev=>{ev.preventDefault();D.data=q('#bt-d').value;D.hm=q('#bt-h').value;D.eq=q('#bt-eq').value;T.draw();const e=!D.para?'Escolha para onde ela vai.':!D.data?'Informe a data.':T.erro();if(e){batMsg(q('#bt-e'),e);q('#bt-e').scrollIntoView({block:'nearest'});return}
+      const bt=sh.querySelector('.hd-pri');bt.disabled=true;const s=T.sai(),l=T.loc();
+      if(await safe(async()=>{await S.db.doc('baterias/'+b.id).update(batPatch(b,D.para,l,D));if(s)await S.db.doc('baterias/'+s.id).update(batPatch(s,D.saiPara,null,D))},D.para==='apl'?`${batCod(b)} em ${l.loc}`:D.para==='grd'?`${batCod(b)} guardada`:`${batCod(b)} descartada`))goBack();else bt.disabled=false}}})}
+/* ---------- Nova / Editar ---------- */
+function formBat(id,rasc){nav('fbt:'+(id||'novo'),()=>formBat(id));const b=id?batById(id):{};if(!b){goBack();return}const at=batAt(b),dsc=b.sit==='dsc';
+  const D={para:at?'apl':id?b.sit||'':'grd',eq:at?batLocN(at):'',data:at?at.de||'':today(),hm:'',saiPara:'grd',mot:''},orig=b.fotos||[],fotos=orig.slice();
+  openSheet({title:id?'Editar bateria':'Nova bateria',sub:id?esc(batCod(b)):'',
+  body:`<form id="fbt" class="bt-w"><div class="fset"><h3>Bateria</h3><label class="f">Serie<input id="bt-serie" class="bt-ser" value="${esc(b.serie||'')}" autocapitalize="characters" autocomplete="off"></label><div class="bt-av bad" id="bt-dup" hidden></div>
+      ${batCb('bt-marca','Marca',b.marca)}<div class="grid"><label class="f">Modelo<input id="bt-modelo" value="${esc(b.modelo||'')}" autocapitalize="characters" autocomplete="off"></label><label class="f">Amperes<input id="bt-amp" type="number" inputmode="numeric" min="1" value="${esc(b.amp||'')}"></label></div></div>
+    <div class="fset"><h3>Compra</h3><div class="grid"><label class="f">Data<input type="date" id="bt-compra" value="${esc(b.compra||(id?'':today()))}" max="${today()}"></label><label class="f">Garantia (meses)<input id="bt-gar" type="number" inputmode="numeric" min="1" value="${esc(b.gar||'')}"></label></div>${batCb('bt-forn','Fornecedor',b.forn)}</div>
+    ${dsc?'':`<div class="fset"><h3>Onde esta</h3>${at?'':batSeg('bt-p',[['grd','Guardada'],['apl','Equipamento']],D.para)}<div id="bt-ex" style="display:${D.para==='apl'?'flex':'none'};flex-direction:column;gap:12px">${batCb('bt-eq','Equipamento',D.eq,'TAG ou nome')}<label class="f">Data de aplicacao<input type="date" id="bt-d" value="${esc(D.data)}" max="${today()}"></label></div></div>`}${batTrHTML}
+    <div class="fset"><h3 class="h114">Cartao de garantia<small id="bt-phn"></small></h3><div id="bt-ph"></div></div>
+    <div class="bt-av bad" id="bt-e" hidden></div><div id="bt-cf"></div>${id&&!(b.perc||[]).length?'<button type="button" class="btn danger" id="bt-del">Excluir bateria</button>':''}</form>`,
+  foot:'<button class="btn pri" form="fbt">Salvar</button>',
+  mount:sh=>{const q=s=>sh.querySelector(s),g=s=>q('#bt-'+s).value.trim(),F=q('#fbt'),ph=q('#bt-ph');
+    /* na edicao da aplicada, Equipamento e Data corrigem o periodo atual (mudanca de verdade e pelo Mover): sem motivo nem troca */
+    const T=at||dsc?null:batTroca(sh,D,b.id?b:null);batCbBind(q('#bt-marca'),batOpM);batCbBind(q('#bt-forn'),batOpF);if(!dsc)batCbBind(q('#bt-eq'),batOpE);
+    ph.__n=n=>{q('#bt-phn').textContent=`${n} de 2`};photoEditor(ph,fotos,2,'orig');
+    const dup=()=>{const k=nzM(g('serie'));return k?S.bat.find(x=>x.id!==id&&nzM(x.serie)===k):null};let auto=id?'':'*';
+    const serie=()=>{const d=dup();batMsg(q('#bt-dup'),d?`Ja cadastrada: ${batCod(d)} · ${batOnde(d)}`:'');const m=batMarcaDe(g('serie')),i=q('#bt-marca');if(auto&&(!i.value||i.value===auto)&&m!==i.value){i.value=m;auto=m||'*'}};
+    q('#bt-serie').addEventListener('input',serie);const mao=()=>{if(q('#bt-marca').value!==auto)auto=q('#bt-marca').value?'':'*'};q('#bt-marca').addEventListener('input',mao);q('#bt-marca').addEventListener('change',mao);
+    const pin=()=>{const s=q('#bt-p');if(s)s.querySelectorAll('[data-v]').forEach(y=>y.setAttribute('aria-pressed',y.dataset.v===D.para));if(!dsc)q('#bt-ex').style.display=D.para==='apl'?'flex':'none';if(T)T.draw()};
+    if(q('#bt-p'))q('#bt-p').querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{D.para=x.dataset.v;D.sai=undefined;pin()});
+    if(!dsc){const le=()=>{const v=q('#bt-eq').value;if(nzM(v)!==nzM(D.eq))D.sai=undefined;D.eq=v;if(T)T.draw()};q('#bt-eq').addEventListener('input',le);q('#bt-eq').addEventListener('change',le);q('#bt-d').onchange=()=>{D.data=q('#bt-d').value}}pin();
+    cadrReg({tipo:'bat',id:id||'',raiz:F,rasc,fotos:()=>fotos.filter(x=>!orig.includes(x)),ler:()=>({campos:cadrCampos(F),fotos:fotos.slice(),D:{...D},auto}),
+      por:x=>{cadrPoe(F,x.campos);Object.assign(D,x.D||{});auto=x.auto??auto;fotos.splice(0,fotos.length,...(x.fotos||[]));ph.__des();serie();pin()}});
+    const er=(t,s)=>{batMsg(q('#bt-e'),t);const el=(s&&q(s))||q('#bt-e');el.scrollIntoView({block:'center'});if(s)el.focus({preventScroll:true})};
+    const del=q('#bt-del');if(del)del.onclick=()=>askDelete(q('#bt-cf'),`Excluir ${esc(batCod(b))}? O numero nao volta a ser usado.`,async()=>{if(await safe(()=>S.db.doc('baterias/'+id).delete(),'Bateria excluida')){cadrFim();orig.forEach(dropAsset);closeSheet()}});
+    F.onsubmit=ev=>{ev.preventDefault();batMsg(q('#bt-e'));if(!nzM(g('serie')))return er('Informe a serie.','#bt-serie');const d=dup();if(d)return er(`Serie ja cadastrada em ${batCod(d)}.`,'#bt-serie');if(!g('marca'))return er('Informe a marca.','#bt-marca');if(g('compra')>today())return er('A data da compra nao pode ser futura.','#bt-compra');
+      if(!dsc){D.data=q('#bt-d').value;D.eq=q('#bt-eq').value;if(at){const e=!batLocal(D.eq)?'Informe o equipamento.':D.data?batErD(b,D.data):'';if(e)return er(e)}else{T.draw();const e=T.erro();if(e)return er(e)}}
+      cadrOk(q('#bt-cf'),async()=>{const bt=sh.querySelector('.hd-pri');bt.disabled=true;
+        const body={serie:g('serie').toUpperCase(),marca:g('marca'),modelo:g('modelo').toUpperCase(),amp:g('amp')?Number(g('amp')):'',compra:g('compra'),gar:g('gar')?Number(g('gar')):'',forn:g('forn'),fotos:fotos.slice()};let s=null;
+        if(at){const l=batLocal(D.eq);if(batKey(l)!==batKey(at)||(at.de||'')!==D.data)Object.assign(body,{perc:[...b.perc.slice(0,-1),{...at,...l,de:D.data}],desde:D.data})}
+        else if(!dsc&&D.para&&(D.para!==(b.sit||'')||!id)){Object.assign(body,batPatch(b,D.para,T.loc(),{...D,data:D.para==='apl'?D.data:today()}));s=T.sai()}
+        const ref=id?S.db.doc('baterias/'+id):S.db.collection('baterias').doc();
+        if(await safe(async()=>{await (id?ref.update(body):ref.set({...body,perc:body.perc||[],ts:Date.now()}));if(s)await S.db.doc('baterias/'+s.id).update(batPatch(s,D.saiPara,null,{...D,data:D.data||today()}))},id?'Bateria salva':'Bateria cadastrada')){cadrFim();commitPhotos(orig,fotos);if(id)goBack();else{NAV.length=0;setTimeout(()=>openBat(ref.id),40)}}else bt.disabled=false})}}})}
+/* ---------- etiquetas 6 x 3 cm: QR de 2,5 cm com o BAT-NNN; folha A4 com 27 ---------- */
+const BATE={w:60,h:30,c:3,l:9,gx:3,gy:1};
+function batFolhas(L){const E=BATE,n=E.c*E.l,mx=(ETQ_W-E.c*E.w-(E.c-1)*E.gx)/2,my=(ETQ_H-E.l*E.h-(E.l-1)*E.gy)/2,P=[];
+  for(let i=0;i<L.length;i+=n){const ops=[];L.slice(i,i+n).forEach((t,j)=>{const x=mx+(j%E.c)*(E.w+E.gx),y=my+Math.floor(j/E.c)*(E.h+E.gy),m=etqQrM(t),u=25/m.length;ops.push({k:'c',x,y,w:E.w,h:E.h});
+      m.forEach((r,ry)=>{for(let a=0;a<r.length;a++)if(r[a]){let z=a;while(z<r.length&&r[z])z++;ops.push({k:'r',x:x+2.5+a*u,y:y+2.5+ry*u,w:(z-a)*u,h:u});a=z}});
+      const s=Math.min(8,27/etqMed(t,1,1)),tw=etqMed(t,1,s);ops.push({k:'t',x:x+30+(27.5-tw)/2,y:y+15+s*.36,s,b:1,t})});P.push({n:Math.min(n,L.length-i),ops})}return P}
+async function batEtq(st){st=st||batEtq.st||{m:'prox',s:[],q:''};batEtq.st=st;nav('bte',()=>batEtq(st));
+  if(!window.qrcode){try{await qrLib()}catch(e){toast('Para gerar o QR o app precisa de internet na primeira vez.','','Sem internet');NAV.pop();return}}
+  const px=batProx(),L=()=>st.m==='prox'?Array.from({length:BATE.c*BATE.l},(_,i)=>batFmt(px+i)):S.bat.filter(b=>b.cod&&st.s.includes(b.id)).sort(batOrd).map(b=>b.cod);
+  openSheet({title:'Etiquetas BAT',body:`<div class="bt-w"><div class="fset"><h3>O que imprimir</h3>${batSeg('be-m',[['prox','Proximas'],['re','Reimprimir']],st.m)}${st.m==='prox'?`<div class="spec"><div class="r"><span>Folha A4</span><b class="num">${batFmt(px)} a ${batFmt(px+BATE.c*BATE.l-1)}</b></div></div>`:`<div class="search">${I.search}<input id="be-q" type="search" data-nodeb placeholder="TAG, BAT ou serie" autocomplete="off" value="${esc(st.q)}"></div><div id="be-l" style="max-height:44vh;overflow:auto"></div>`}</div>
+    <div class="fset" id="be-pw"><h3>Pre-visualizacao</h3><div class="etq-pv" id="be-p" style="margin:0"></div></div></div>`,
+  mount:sh=>{const q=s=>sh.querySelector(s);let sv=[];sh.querySelector('.sh-head').insertAdjacentHTML('beforeend',`<button type="button" class="os110-i" id="be-go" title="Imprimir" aria-label="Imprimir"><span class="os110-ic">${PRT_IC}</span><span>Imprimir</span></button>`);const go=q('#be-go');
+    const pv=()=>{const l=L();sv=batFolhas(l).map(p=>etqSvg(p.ops));q('#be-pw').hidden=!sv.length;go.disabled=!sv.length;go.style.opacity=sv.length?'':'.45';q('#be-p').innerHTML=sv.map((s,i)=>`<div class="etq-pg">${s}<small>Folha ${i+1} de ${sv.length}</small></div>`).join('')};
+    q('#be-m').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(st.m===b.dataset.v)return;st.m=b.dataset.v;batEtq(st)});
+    const li=()=>{const R=batAcham(S.bat.filter(b=>b.cod),st.q);q('#be-l').innerHTML=R.length?`<div class="tsec-l bt-l" style="margin:0">${R.map(b=>`<button type="button" class="es-r" data-bes="${esc(b.id)}" aria-pressed="${st.s.includes(b.id)}">${batTag(b)}<span class="es-t"><span class="es-n">${esc(batOnde(b))}</span><span class="es-c">${esc(b.serie||'')}</span></span><span class="bt-ck">✓</span></button>`).join('')}</div>`:'<div class="empty">Nenhuma bateria encontrada.</div>';
+      q('#be-l').querySelectorAll('[data-bes]').forEach(b=>b.onclick=()=>{const i=b.dataset.bes;st.s=st.s.includes(i)?st.s.filter(x=>x!==i):[...st.s,i];b.setAttribute('aria-pressed',st.s.includes(i));pv()})};
+    if(st.m==='re'){li();q('#be-q').oninput=()=>{st.q=q('#be-q').value;li()}}pv();go.onclick=()=>{if(sv.length)etqImprimir(sv)}}})}
+/* ---------- ficha do equipamento: so consulta ---------- */
+function batFichaEq(e){if(ehImpl(e)||ehMec())return '';const k='e:'+e.id,L=batNoK(k);return `<button type="button" class="lbl lbl-x" data-lx aria-expanded="false">Baterias <span class="c">${L.length} de ${batLeva(k)}</span>${I.chev}</button><div class="lx-b" hidden>${L.length?batL(L.map(b=>`<button type="button" class="es-r" data-bat="${esc(b.id)}">${batTag(b)}<span class="es-t"><span class="es-n">${esc(batMA(b)||'Sem marca')}</span><span class="es-c">${esc(b.serie||'')}</span></span>${batFimUso(b)}</button>`)):'<div class="empty">Nenhuma bateria.</div>'}</div>`}
+
 /* ===================== Cartao Identificar =====================
    Peca desconhecida: tira a foto ou escolhe da galeria e o app abre o Google Lens com ela.
    A foto sobe so para o Lens conseguir abrir; e apagada na proxima vez que o app abrir. */
@@ -5281,7 +5572,7 @@ async function uploadPhoto(escolha){
   if(!S.assets){toast('So quem pode editar o app consegue adicionar fotos.');return null}
   const f=await pickPhoto();if(!f)return null;
   if(!/^image\//.test(f.type||'image/')){toast('Escolha um arquivo de imagem.');return null}
-  let pre=null;if(escolha){const bp=await shrink(f,'proc'),bo=await shrink(f,'orig');/* item 111: uma de cada vez */pre=await escolheFoto(bp,bo);if(!pre)return null}
+  let pre=null;if(escolha==='orig')pre=await shrink(f,'orig');else if(escolha){const bp=await shrink(f,'proc'),bo=await shrink(f,'orig');/* item 111: uma de cada vez */pre=await escolheFoto(bp,bo);if(!pre)return null}
   toast('Enviando foto…');
   try{const b=pre||await shrink(f);const r=await S.assets.upload(b,{type:b.type&&/^image\/(jpeg|png|webp|gif)$/.test(b.type)?b.type:'image/jpeg'});return r.id}
   catch(e){console.error(e);toast(e&&e.code==='too_large'?'Foto grande demais.':e&&e.code==='quota_or_state'?'Espaco de fotos esgotado. Remova fotos antigas.':'Nao foi possivel enviar a foto. Tente de novo.');return null}
@@ -6267,6 +6558,7 @@ function formEq(id,mais,rasc){
     <label class="f w" id="e-apld-w" hidden>Data da troca<input id="e-apld" type="date" value="${today()}" max="${today()}"></label></div></div>
   <div class="fset" data-noimp${imp0?' hidden':''}><h3>Operacao</h3><div class="grid">
     <label class="f">Horimetro (h)<input id="e-horimetro" type="number" step="0.1" inputmode="decimal" value="${esc(e.horimetro??'')}"></label>
+    <div class="f bt-qe">Baterias${batCt('e-bat',Number(e.batQtd)||batPad(e))}</div>
     <label class="f w">Alocado em<select id="e-aloc">${optList(LOCAIS,e.alocacao||'','Escolha…')}</select></label>
     <label class="f" data-dm ${e.alocacao==='DM1'?'':'hidden'}>Area<select id="e-area">${optList(AREAS_DM(),e.area||'','Escolha…')}</select></label>
     <label class="f" data-dm data-fw ${e.alocacao==='DM1'&&e.area!==RES?'':'hidden'}>Frente<select id="e-frente">${optList(frentesDe(e.area),e.frente||'','Escolha…')}</select></label></div>
@@ -6382,6 +6674,7 @@ function formEq(id,mais,rasc){
     const rpErr=()=>{const hm=sh.querySelector('#e-horimetro').value.trim(),h=Math.max(Number(e.horimetro)||0,hm===''?0:Number(hm)||0);
       for(const r of plan.querySelectorAll('.pe2')){const x=rpLe(r);if(!x)continue;const m=!x.vt||!(x.v>h)?`A nova proxima precisa ser maior que ${nf(h,2)} h.`:!x.mot?'Escolha o motivo.':'';
         if(m){x.bx.scrollIntoView({block:'center',behavior:'smooth'});toast(m);return true}}return false};
+    batCtBind(sh.querySelector('#fe'));{const i=sh.querySelector('#e-bat');let mx=!!id;i.addEventListener('input',()=>{mx=true});/* item 117: equipamento novo: acompanha a TAG e o tipo ate mexer */const ac=()=>{if(!mx)i.value=batPad({codigo:sh.querySelector('#e-codigo').value,tipo:sh.querySelector('#e-tipo').value})};sh.querySelector('#e-codigo').addEventListener('change',ac);sh.querySelector('#e-tipo').addEventListener('change',ac)}
     /* item 111: rascunho no celular */
     cadrReg({tipo:'fe',id:id||'',args:{mais},raiz:sh.querySelector('#fe'),rasc,fotos:()=>fotoNow.filter(x=>!fotoOrig.includes(x)),
       ler:()=>({campos:cadrCampos(sh.querySelector('#fe')),fotos:fotoNow.slice(),docs:id?null:JSON.parse(JSON.stringify(docNow)),docRm:id?DOCS.map(d=>d[0]).filter(k=>docOrig[k]&&!docNow[k]):[],
@@ -6422,6 +6715,8 @@ function formEq(id,mais,rasc){
         horimetro:hm===''?'':Number(hm),intervaloPrev:g('ivp')===''?'':Number(g('ivp')),kitProprio:!!(sh.querySelector('#e-kprop')||{}).checked,...(e.usoDiario!=null?{usoDiario:e.usoDiario}:{}),alocacao:g('aloc'),area:g('aloc')==='DM1'?g('area'):'',frente:g('aloc')==='DM1'&&g('area')!==RES?g('frente'):'',motor:g('motor'),posse:'Rondaflex Ltda',locador:g('locador'),obs:g('obs'),itens,foto:fotoNow[0]||'',docVeiculo:docNow.docVeiculo||null,notaFiscal:docNow.notaFiscal||null,
         horimetroData:(id&&Number(hm)===Number(e.horimetro))?(e.horimetroData||''):today(),horimetroReg:(hm!==''&&(!id||Number(hm)>(Number(e.horimetro)||0)))?today():(e.horimetroReg||''),exemplo:!!e.exemplo};
       if(S.equipsAll.some(x=>x.id!==id&&String(x.codigo).toLowerCase()===body.codigo.toLowerCase())){toast('Ja existe um equipamento com essa TAG.');return}
+      /* item 117: quantas baterias leva (so grava quando difere do padrao ou ja estava gravada) */
+      if(!imp){const n=Math.max(1,Math.floor(Number(g('bat'))||1));if(e.batQtd||n!==batPad(body))body.batQtd=n}
       /* item 77: implemento grava descricao e "Aplicado em" (com historico de cada troca) */
       if(imp){body.desc=g('desc');body.descFab=g('descfab');const ap=g('apl'),ap0=e.aplicadoEm||'';body.aplicadoEm=ap;body.aplicHist=(e.aplicHist||[]).slice();
         if(ap!==ap0)body.aplicHist.push({data:g('apld')||today(),de:ap0,para:ap,ts:Date.now()})}
@@ -8555,7 +8850,7 @@ function rdRef(txt){const t=String(txt);let m=t.match(/\b(\d{3})-?(\d{4})\b/);if
 let RD=null;
 function rdOpen(o){if(RD)return;RD={...o,last:'',lastCode:0,busy:false,stopped:false};
   const d=document.createElement('div');d.className='rdr';d.setAttribute('role','dialog');d.setAttribute('aria-label','Ler item');
-  d.innerHTML=`<div class="rdr-h"><button type="button" class="backbtn" data-x aria-label="Voltar">${I.back}</button><div class="sh-tt"><h2>Ler item</h2><div class="sub">Codigo de barras ou QR</div></div></div>
+  d.innerHTML=`<div class="rdr-h"><button type="button" class="backbtn" data-x aria-label="Voltar">${I.back}</button><div class="sh-tt"><h2>${o.tit||'Ler item'}</h2><div class="sub">${o.sub||'Codigo de barras ou QR'}</div></div></div>
     <div class="rdr-b"><div class="rdr-cam"><video playsinline muted></video><div class="rdr-fr"></div><button type="button" class="rdr-lz" hidden aria-label="Lanterna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6l-1 6h-4zM10 8h4v12a2 2 0 0 1-4 0z"/></svg></button><div class="rdr-st">Abrindo a camera…</div></div>
     <div class="rdr-r" hidden></div><div class="rdr-a"><button type="button" class="btn ghost" data-x>Digitar em vez de ler</button></div></div>`;
   document.body.appendChild(d);RD.el=d;d.querySelectorAll('[data-x]').forEach(b=>b.onclick=rdClose);
@@ -8588,6 +8883,11 @@ async function rdStart(){const r=RD,v=r.el.querySelector('video'),st=r.el.queryS
   if(!r.det)st.textContent='Este celular nao le codigos pela camera. Use Digitar em vez de ler.'}
 function rdShow(txt,tipo){const r=RD;if(!r)return;r.paused=true;const fr=r.el.querySelector('.rdr-fr'),st=r.el.querySelector('.rdr-st'),box=r.el.querySelector('.rdr-r'),act=r.el.querySelector('.rdr-a');
   try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
+  /* item 117: etiqueta de bateria abre a ficha dela; dentro de formulario so avisa (nao perde o que foi digitado) */
+  {const bm=r.mode==='bat',eb=/^BAT-?\d+$/i.test(String(txt).trim());if(bm||(eb&&r.mode==='item')){const b=batAcha(txt)||(bm?S.bat.find(x=>x.serie&&nzM(x.serie)===nzM(txt)):null),fm=!bm&&sheetOpen&&document.querySelector('#sheet form');
+    if(b&&!fm){const u=r.use;rdClose();if(bm)u({bat:b});else{NAV.length=0;openBat(b.id)}return}
+    if(bm&&!eb){const u=r.use;rdClose();u({text:txt});return}
+    st.textContent=b?`${txt} e bateria, nao e item do estoque`:`${txt} ainda nao foi cadastrada`;setTimeout(()=>{if(RD===r&&!r.stopped){r.paused=false;r.last='';r.lastCode=performance.now();st.textContent='Aponte para o codigo'}},2500);return}}
   const f=rdFind(txt),ref=rdRef(txt),lido=f.lista.length===1&&!f.aprox?stCod(f.lista[0]):(ref||txt);fr.classList.add('ok');
   const again=()=>{r.paused=false;r.last='';box.hidden=true;act.hidden=false;fr.classList.remove('ok');st.textContent='Aponte para o codigo';r.lastCode=performance.now()};
   const done=v=>{const u=r.use;rdClose();u(v)};
@@ -9287,9 +9587,9 @@ const cadrCampos=raiz=>Object.fromEntries(cadrEls(raiz).map(x=>[x.id,x.type==='c
 function cadrPoe(raiz,c,antes){c=c||{};const put=(x,v)=>{if(x.type==='checkbox')x.checked=!!v;else x.value=v};
   (antes||[]).forEach(id=>{const x=raiz.querySelector('#'+id);if(x&&id in c){put(x,c[id]);x.dispatchEvent(new Event('change',{bubbles:true}))}});
   cadrEls(raiz).forEach(x=>{if(x.id in c)put(x,c[x.id])})}
-const cadrDoc=(tipo,id)=>!id?null:(tipo==='fe'?eqById(id):stById(id))||null;
+const cadrDoc=(tipo,id)=>!id?null:(tipo==='fe'?eqById(id):tipo==='bat'?batById(id):stById(id))||null;
 /* assinatura do cadastro gravado: so para saber se mudou (saldo, horimetro e documentos andam sozinhos e ficam fora) */
-const CADR_FORA=['id','qtd','horimetro','horimetroData','horimetroReg','usoDiario','docVeiculo','notaFiscal','ultEnt'];
+const CADR_FORA=['id','cod','qtd','horimetro','horimetroData','horimetroReg','usoDiario','docVeiculo','notaFiscal','ultEnt'];
 const cadrOrd=v=>Array.isArray(v)?v.map(cadrOrd):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,cadrOrd(v[k])])):v;
 function cadrAss(tipo,id){const d=cadrDoc(tipo,id);if(!d)return '';const o={...d};CADR_FORA.forEach(k=>delete o[k]);const s=JSON.stringify(cadrOrd(o));let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h+':'+s.length}
 const CADR_VOL={fe:['horimetro','e-horimetro'],fs:['qtd','s-qtd']};
@@ -9328,10 +9628,11 @@ function cadrRestaura(){let r=null;try{r=JSON.parse(localStorage.getItem(CADR_K(
     if(id){const d=cadrDoc(tipo,id),v=CADR_VOL[tipo];let mudou=!d||cadrAss(tipo,id)!==r.base;
       if(d&&v&&x.campos&&cadrVol(tipo,id)!==r.vb){if(String(x.campos[v[1]]??'')===r.vb)delete x.campos[v[1]];else mudou=true}
       if(mudou){const tem=d?[...(d.fotos||[]),d.foto]:[];(x.fotos||[]).filter(f=>!tem.includes(f)).forEach(dropAsset);cadrLimpa();
-        if(d)tipo==='fe'?formEq(id,A.mais):tipo==='fk'?formKit(id):formStock(id);
+        if(d)tipo==='fe'?formEq(id,A.mais):tipo==='fk'?formKit(id):tipo==='bat'?formBat(id):formStock(id);
         toast(d?'O cadastro mudou enquanto o app estava fechado. Confira e preencha de novo.':'O cadastro foi excluido enquanto o app estava fechado.');return !!d}}
     if(tipo==='fe')formEq(id||undefined,A.mais,r);
     else if(tipo==='fk'){formKit.draft=x;formKit(id||undefined,A.pre||undefined)}
+    else if(tipo==='bat')formBat(id||undefined,r);
     else if(tipo==='avn')formAviso({para:x.para,texto:x.texto,anexos:x.anexos},true);
     else{let cb;if(A.kd){const kd=A.kd,kid=kd.key==='novo'?undefined:kd.key;NAV.length=0;NAV.push({key:'fk:'+kd.key,fn:()=>formKit(kid)});formKit.draft=kd;cb=async sid=>{kd.comps.push({id:sid,qtd:1})};cb.msg='Item cadastrado'}
       /* veio de um lancamento que nao da para recuperar: o item salva, o lancamento precisa ser refeito */
@@ -9866,6 +10167,8 @@ function abrirCopia(){
     db.collection('os').onSnapshot(sn=>{S.os=sn.docs.map(d=>({id:d.id,...d.data()}));S.osL1=1;osRd()},err=>console.error(err));
     db.collection('ose').onSnapshot(sn=>{S.ose=sn.docs.map(d=>({id:d.id,...d.data()}));S.osL2=1;osRd()},err=>console.error(err));
     db.doc('config/mecanicos').onSnapshot(d=>{S.mecs=(d.exists&&d.data().lista)||[];if(!sheetOpen)render()},err=>console.error(err))}
+  if(!ehMec()){db.collection('baterias').onSnapshot(sn=>{S.bat=sn.docs.map(d=>({id:d.id,...d.data()}));if(!sheetOpen)render();else refreshSheet()},err=>console.error(err));
+    db.doc('config/baterias').onSnapshot(d=>{S.batCfg=(d.exists&&d.data())||{};if(!sheetOpen)render()},err=>console.error(err));db.doc('config/batSeq').onSnapshot(d=>{S.batSeq=(d.exists&&Number(d.data().n))||0},err=>console.error(err))}
   sub('equipamentos','equips','e');sub('trocas','trocas','t');sub('estoque','estoque','s');sub('listas','listas','l');
   if(window.__frotaEu){$('#bell').hidden=false;fitTop();
     db.collection('avisos').onSnapshot(sn=>{S.avisos=sn.docs.map(d=>({id:d.id,...d.data()}));pintaSino();avEntrega();const tk=(NAV[NAV.length-1]||{}).key||'';if(sheetOpen&&/^av:/.test(tk)&&window.__avAtualiza)window.__avAtualiza();else if(sheetOpen&&/^avs:/.test(tk))refreshSheet()},err=>console.error(err));
@@ -9877,7 +10180,7 @@ function abrirCopia(){
    Se o celular encerrar o app em segundo plano, ao reabrir em ate 30 min ele volta exatamente ali. Nada e salvo no sistema: so os campos voltam preenchidos.
    Sair (menu da conta) apaga. */
 const EST_K='frota.estado',EST_MAX=30*60000;
-const NAV_RE={ab:()=>formAbast(),alocar:p=>formAlocar(p[0],p[1],p[2]==='~'?null:p[2]),alq:p=>openAlocEq(p[0]),ar:p=>p[0]==='esc'?formFiltroAr():formFiltroAr(undefined,p.join(':')),
+const NAV_RE={bat:p=>openBat(p[0]),fbt:p=>formBat(p[0]==='novo'?undefined:p[0]),btm:p=>batMover(p[0]),bte:()=>batEtq(),ab:()=>formAbast(),alocar:p=>formAlocar(p[0],p[1],p[2]==='~'?null:p[2]),alq:p=>openAlocEq(p[0]),ar:p=>p[0]==='esc'?formFiltroAr():formFiltroAr(undefined,p.join(':')),
   av:p=>openAviso(p.join(':')),avs:p=>openAvisos(p[0]||'r'),card:p=>openCartao(p.join(':')),cart:()=>openCart(),cbq:p=>openCombEq(p[0]),cr:p=>openPend(p[0],true),pd:p=>openPend(p[0]),
   del:p=>openDelete(p[0],p.slice(1).join(':')),dl:()=>openDelAbast(),edtr:p=>formEditTroca(p[0]),eq:p=>openEq(p[0]),eqv:p=>openEquiv(p[0]||undefined),esf:()=>esFilSheet(),
   fe:p=>formEq(p[0]==='novo'?undefined:p[0],1),fk:p=>formKit(p[0]==='novo'?undefined:p[0]),kits:()=>openKits(),mest:()=>openMecEst(),mit:p=>openMecItem(p[0]),osdet:p=>openOSDet(p[0]),osinf:p=>openOSInf(p[0],p[1]),osl:()=>openOSLista(),os:p=>openOS(p[0]),osx:p=>openOS(p[0],true),mecs:()=>openMecs(),mecf:p=>openMecFicha(p[0]),mecfe:p=>openMecForm(p[0]),kmod:p=>openKitGrupo(p.join(':')),kconv:()=>openKitConv(),fp:()=>formTroca(),fs:p=>formStock(p[0]==='novo'?undefined:p[0]),gr:p=>formGerir(p[0]),
@@ -9887,12 +10190,12 @@ const NAV_RE={ab:()=>formAbast(),alocar:p=>formAlocar(p[0],p[1],p[2]==='~'?null:
 const estCampos=()=>{const sh=$('#sheet');if(!sheetOpen||!sh)return [];return [...sh.querySelectorAll('input,textarea,select')].map((el,i)=>{if(el.type==='file'||el.type==='password'||el.type==='hidden')return null;
   return {k:el.id?'#'+el.id:'i'+i,v:el.type==='checkbox'||el.type==='radio'?(el.checked?'1':''):el.value,c:el.type==='checkbox'||el.type==='radio'}}).filter(Boolean)};
 function estGuarda(){try{if(!S.db||window.__frotaSemEstado)return;const sb=document.querySelector('#sheet .sh-body');
-  localStorage.setItem(EST_K,JSON.stringify({t:Date.now(),focus:S.focus,ui:{alocSite:S.alocSite,alocSel:S.alocSel,esQ:S.esQ,esAll:S.esAll,esFil:S.esFil,esSel:S.esSel,pnTab:S.pnTab,pv:S.pv,mfEquip:S.mf&&S.mf.equip,showAllSched:S.showAllSched,showAllHist:S.showAllHist},
+  localStorage.setItem(EST_K,JSON.stringify({t:Date.now(),focus:S.focus,ui:{alocSite:S.alocSite,alocSel:S.alocSel,esQ:S.esQ,esAll:S.esAll,esFil:S.esFil,esSel:S.esSel,bat:[S.batV,S.batTab,S.batQ],pnTab:S.pnTab,pv:S.pv,mfEquip:S.mf&&S.mf.equip,showAllSched:S.showAllSched,showAllHist:S.showAllHist},
     scroll:(SCR()===window?scrollY:SCR().scrollTop)||0,nav:sheetOpen?NAV.map(n=>n.key):[],sheetScroll:sb?sb.scrollTop:0,campos:estCampos()}))}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)estGuarda()});addEventListener('pagehide',estGuarda);
 function estRestaura(){let E=null;try{E=JSON.parse(localStorage.getItem(EST_K)||'null');localStorage.removeItem(EST_K)}catch(e){}
   if(!E||!E.t||Date.now()-E.t>EST_MAX)return;
-  try{S.focus=E.focus||'';const u=E.ui||{};Object.assign(S,{alocSite:u.alocSite||'',alocSel:u.alocSel||'',esQ:u.esQ||'',esAll:!!u.esAll,esFil:!!u.esFil,esSel:u.esSel||S.esSel,pnTab:u.pnTab||S.pnTab,pv:u.pv||{},showAllSched:!!u.showAllSched,showAllHist:!!u.showAllHist});if(S.mf)S.mf.equip=u.mfEquip||'';
+  try{S.focus=E.focus||'';const u=E.ui||{};Object.assign(S,{alocSite:u.alocSite||'',alocSel:u.alocSel||'',esQ:u.esQ||'',esAll:!!u.esAll,esFil:!!u.esFil,esSel:u.esSel||S.esSel,pnTab:u.pnTab||S.pnTab,pv:u.pv||{},showAllSched:!!u.showAllSched,showAllHist:!!u.showAllHist});if(Array.isArray(u.bat))[S.batV,S.batTab,S.batQ]=u.bat;if(S.mf)S.mf.equip=u.mfEquip||'';
     render();requestAnimationFrame(()=>{const sc=SCR();sc===window?scrollTo(0,E.scroll||0):sc.scrollTop=E.scroll||0})}catch(e){console.error(e)}
   if(!(E.nav||[]).length)return;
   try{NAV.length=0;for(const k of E.nav){const p=k.split(':'),f=NAV_RE[p[0]];if(!f)break;f(p.slice(1));const top=NAV[NAV.length-1];if(!top||top.key!==k)break}}catch(e){console.error(e)}

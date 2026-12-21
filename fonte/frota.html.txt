@@ -1158,6 +1158,14 @@ body.focus .tsec-h{top:calc(var(--hdr,52px) + var(--subh,47px))}
 .km-iv{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.km-iv em{font:600 11.5px var(--mono);font-style:normal;padding:2px 7px;border-radius:6px;background:var(--bg);color:var(--faint)}.km-iv em.on{background:#e6ecf8;color:var(--accent)}
 .km-v{font:700 21px var(--display);color:var(--accent);min-width:62px}.km-k.vz .km-v{color:var(--faint)}
 .km-eq{margin:0 2px 10px;font-size:12.5px;color:var(--muted)}
+/* item 104 */
+.kq-l{display:flex;flex-direction:column;gap:6px}.kq-r{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.kq-r:not(.on){border-style:dashed;background:transparent}
+.kq-c{display:flex;align-items:center;gap:8px;flex:none;cursor:pointer}.kq-c input{-webkit-appearance:checkbox;appearance:auto;width:22px;height:22px;min-height:0;margin:0;padding:0;border:0;box-shadow:none;background:none;accent-color:var(--accent);flex:none}.kq-v{font:700 15px var(--display);min-width:56px}.kq-r:not(.on) .kq-v{color:var(--muted)}
+.kq-k{flex:1;min-width:0;display:flex;flex-direction:column}.kq-k b{color:var(--accent);font-size:14px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}.kq-k small{font-size:11.5px;color:var(--muted)}.kq-sem{color:var(--muted);font-size:13.5px}
+.kq-o{flex:none;border:0;background:none;color:var(--accent);font:600 13.5px var(--body);min-height:44px;padding:0 2px;cursor:pointer;white-space:nowrap}
+.kq-p{margin:-2px 0 4px;padding:10px;border-radius:12px;background:var(--sunk);display:flex;flex-direction:column;gap:8px}.kq-p .km-l{max-height:min(46vh,360px);overflow:auto}.kq-pi{padding:8px 12px}
+.kq-add{align-self:flex-start;border:0;background:none;color:var(--accent);font:600 14px var(--body);min-height:44px;padding:0 2px;cursor:pointer}.kq-out{display:flex;gap:8px;align-items:center}.kq-out input{flex:1;min-width:0;min-height:40px;font-size:16px}
+.km-k.kq-vz{cursor:default}
 .k-nome{font:700 15px var(--body);color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .hmcard{background:var(--ink);color:var(--ink-fg);border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .hmcard .k{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-muted)}
@@ -2265,7 +2273,14 @@ const kitModCod=mo=>String(mo||'').split(/\s+/).map(nzM).filter(t=>t&&!/^[A-Z]?\
 const kitSugNome=(s,mo,r)=>['KIT',s,kitModCod(mo),r].filter(Boolean).join('-');
 const kitProp=k=>!!k&&!k.kTipo&&!k.kModelo&&(k.encaixe||[]).length>0;
 const kitVelho=k=>isKit(k)&&!k.kTipo&&!!(k.kModelo||Number(k.kIv));
-const kitServe=(k,e)=>(k.encaixe||[]).includes(e.id)||(!e.kitProprio&&!!kitMod(k)&&kitMod(k)===eqMod(e)&&(!k.kTipo||k.kTipo===eqSig(e)));
+/* item 104: kits por equipamento. e.kitsEq = {'500H':'' (kit do modelo naquele intervalo) ou '<id>' (outro kit, so deste equipamento: "proprio")}.
+   Equipamento com algo marcado usa so os kits marcados (mais os ligados pela TAG); sem nada marcado, como antes */
+const kitRotN=r=>parseInt(r)||0,kitRotS=(a,b)=>kitRotN(a)-kitRotN(b);
+const kitsEqM=e=>{const o=e&&e.kitsEq;const L=o&&typeof o==='object'?Object.keys(o).filter(r=>kitRotN(r)>0):[];return L.length?L.sort(kitRotS):null};
+const kitDoMod=(sg,md,rot)=>sg&&md?S.estoque.filter(k=>isKit(k)&&!k.inativo&&k.kTipo===sg&&kitMod(k)===md&&k.kRot===rot).sort(byKit)[0]||null:null;
+const kitEqEf=(e,rot,o)=>{o=o||e.kitsEq||{};const id=o[rot];if(id){const k=stById(id);return k&&isKit(k)?{k,prop:true}:{k:null,prop:true}}const k=kitDoMod(eqSig(e),eqMod(e),rot);return k?{k,prop:false}:null};
+const kitServe=(k,e)=>{const M=kitsEqM(e);if(M)return (k.encaixe||[]).includes(e.id)||M.some(rt=>{const x=kitEqEf(e,rt);return !!x&&!!x.k&&x.k.id===k.id});
+  return (k.encaixe||[]).includes(e.id)||(!e.kitProprio&&!!kitMod(k)&&kitMod(k)===eqMod(e)&&(!k.kTipo||k.kTipo===eqSig(e)))};
 const byKit=(a,b)=>String(a.codigo||a.desc||'').localeCompare(String(b.codigo||b.desc||''),'pt',{numeric:true});
 const kitsDoEq=e=>S.estoque.filter(k=>isKit(k)&&kitServe(k,e)).sort(byKit);
 function kitDisp(k){const cs=kitComps(k).filter(x=>Number(x.c.qtd)>0);if(!cs.length)return 0;return Math.max(0,Math.min(...cs.map(x=>Math.floor((Number(x.s.qtd)||0)/Number(x.c.qtd)+1e-9))))}
@@ -5102,7 +5117,7 @@ function openEq(id){
   const f=(k,v)=>`<div class="r"><span>${k}</span><b>${v||'<span style="color:var(--faint)">—</span>'}</b></div>`;
   openSheet({title:`<span class="code" style="font-size:16px">${esc(e.codigo)}</span><span class="tt-x">${esc(e.tipo)}</span>`,sub:esc([e.marca,e.modelo,e.ano].filter(Boolean).join(' · ')),
   body:`${ehInativo('eq',e)?`<div class="nv-b on" style="margin:0 0 12px"><div><b>Equipamento inativo</b><span>Fora das listas, buscas e do cronograma. Para reativar: + › Editar.</span></div></div>`:''}<div class="lbl">Ficha do equipamento</div>
-  <div class="spec">${f('TAG',`<span class="num">${esc(e.codigo)}</span>`)}${f('Tipo',esc(e.tipo))}${f('Marca',esc(e.marca))}${f('Modelo',esc(e.modelo))}${(()=>{const n=kitsDoEq(e).length,key=eqSig(e)&&eqMod(e)?eqSig(e)+'|'+eqMod(e):'';return key||n?f('Kits',`<button type="button" class="btn sm" data-ekits="${esc(e.kitProprio||!key?'':key)}" data-ekit1="${esc(e.id)}">${n?`${n} ${n===1?'kit':'kits'}${e.kitProprio?' (proprio)':' do modelo'}`:'Sem kit · ver'}</button>`):''})()}${f('Ano',esc(e.ano))}
+  <div class="spec">${f('TAG',`<span class="num">${esc(e.codigo)}</span>`)}${f('Tipo',esc(e.tipo))}${f('Marca',esc(e.marca))}${f('Modelo',esc(e.modelo))}${(()=>{const M=kitsEqM(e),key=eqSig(e)&&eqMod(e);if(!M&&!key)return '';const n=M?M.length:0,pr=!!M&&M.some(rt=>(e.kitsEq||{})[rt]);return f('Kits',`<button type="button" class="btn sm" data-ekq="${esc(e.id)}">${n?`${n} ${n===1?'kit':'kits'}${pr?' (proprio)':''}`:'Sem kit · ver'}</button>`)})()}${f('Ano',esc(e.ano))}
     ${f('Nº de serie / chassi',e.serie?`<button type="button" class="cp num" data-copy="${esc(e.serie)}" aria-label="Copiar numero de serie">${esc(e.serie)}</button>`:'')}${f('Nº do motor',e.motor?`<button type="button" class="cp num" data-copy="${esc(e.motor)}" aria-label="Copiar numero do motor">${esc(e.motor)}</button>`:'')}${f('Motorista',esc(e.motorista||''))}${f('Placa',e.placa?`<button type="button" class="cp num" data-copy="${esc(e.placa)}" aria-label="Copiar placa">${esc(e.placa)}</button>`:'')}
     ${ultBox(e)?`<div class="r" style="display:block">${ultBox(e)}</div>`:''}
     ${(()=>{const L=implsEm(e.id);return L.length?f('Implementos',L.map(x=>`<button type="button" class="imp-lk num" data-eqi="${esc(x.id)}">${esc(x.codigo)}</button>`).join(' ')):''})()}${f('Proprietario',esc(e.locador))}${f('Posse','Rondaflex Ltda')}${f('Alocado em',esc(e.alocacao))}${e.alocacao==='DM1'?f('Area',e.area===RES?'Reserva (compartilhada no DM1)':esc(e.area))+(e.area===RES?'':f('Frente',esc(e.frente))):''}
@@ -6289,6 +6304,7 @@ function formHm(id){
 }
 function stockOpts(sel){const o=s=>`<option value="${esc(s.id)}"${sel===s.id?' selected':''}>${esc(stCod(s))} · ${esc(s.desc)}</option>`,its=S.estoque.filter(s=>!isKit(s)).sort(byCode),kits=S.estoque.filter(isKit).sort(byCode);
   return `<option value="">Nao ligar ao estoque</option>`+(kits.length?`<optgroup label="Itens">${its.map(o).join('')}</optgroup><optgroup label="Kits">${kits.map(o).join('')}</optgroup>`:its.map(o).join(''))}
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-ekq]');if(b)openKitEq(b.dataset.ekq)});
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-ekits]');if(!b)return;if(b.dataset.ekits)openKitGrupo(b.dataset.ekits);else{const e=eqById(b.dataset.ekit1),l=e?kitsDoEq(e):[];l.length===1?formMov(l[0].id):openKits()}});
 /* item 94: o plano so mexe em preventiva. Origem obrigatoria: item do estoque (estoqueId) ou peca do catalogo DESTE equipamento (catK).
    Peca do catalogo ligada ao estoque (item 93) conta como item do estoque. A peca aparece so para leitura, com os dados ATUAIS da origem.
@@ -6580,8 +6596,8 @@ function formEq(id,mais,rasc){
   <div class="fset" id="fe-prev" data-noimp${imp0?' hidden':''}><h3>Preventivas</h3><div class="grid">
     <div class="f w">Intervalo<input type="hidden" id="e-ivp" value="${esc(e.intervaloPrev??'')}">${ivChips('data-ivb',e.intervaloPrev,'Intervalo de preventivas')}</div>
     <p class="note ivp-n w" id="e-ivpn" style="margin:0">${e.intervaloPrev?`Preventiva a cada ${nf(e.intervaloPrev)} h de uso.`:'Escolha o intervalo: sem ele o equipamento nao entra no cronograma.'}</p>
-    <label class="chk w"><input type="checkbox" id="e-kprop"${e.kitProprio?' checked':''}> Kit proprio (nao usa os kits do modelo)</label>
     ${id&&semPrev(e)?`<label class="chk w" id="e-novow"${nv85(e,e.intervaloPrev)?'':' hidden'}><input type="checkbox" id="e-novo"${e.novo0?' checked':''}> Equipamento novo (conta do zero)</label><p class="note w" id="e-novon" style="margin:-4px 0 0"${nv85(e,e.intervaloPrev)?'':' hidden'}>${nv85t(e,e.intervaloPrev,!!e.novo0)}</p>`:''}</div></div>
+  <div class="fset" data-noimp${imp0?' hidden':''}><h3>Kits</h3><input type="hidden" id="e-kitsj" value="${esc(JSON.stringify(e.kitsEq||{}))}"><div id="e-kits" class="kq-l"></div></div>
   <div class="fset" data-noimp${imp0?' hidden':''}><h3>Oleos e filtros</h3><p class="note" style="margin:0">Quantidade e intervalo de cada item. Os itens vem do estoque ou do catalogo deste equipamento.</p>
     <div class="sug-w t-add p-add"><div class="search">${I.search}<input id="p-q" type="search" placeholder="Adicionar item por codigo ou nome" autocomplete="off" aria-label="Adicionar item ao plano"></div><div class="sug" id="p-qh"></div></div>
     ${rdBtn('p-cam','Adicionar item pela camera')}
@@ -6614,7 +6630,29 @@ function formEq(id,mais,rasc){
     /* item 85: "Equipamento novo (conta do zero)" so aqui; visivel sem preventiva registrada e com intervalo */
     const nv85p=()=>{const w=sh.querySelector('#e-novow');if(!w)return;const iv=Number(ivp.value)||0,c=sh.querySelector('#e-novo'),n=sh.querySelector('#e-novon'),ok=nv85(e,iv)||(c.checked&&iv>0);w.hidden=!ok;n.hidden=!ok;n.textContent=nv85t(e,iv,c.checked)};
     {const c=sh.querySelector('#e-novo');if(c)c.onchange=nv85p}
-    const plan=sh.querySelector('#plan');planRow.eqF=()=>({id:id||'',tipo:sh.querySelector('#e-tipo').value,marca:sh.querySelector('#e-marca').value,modelo:sh.querySelector('#e-modelo').value,kitProprio:!!(sh.querySelector('#e-kprop')||{}).checked});
+    /* item 104: parte Kits (estado no campo escondido #e-kitsj, que tambem vai no rascunho) */
+    const kj=sh.querySelector('#e-kitsj'),kb=sh.querySelector('#e-kits');let kqAb='',kqOut=false,kqQ='';
+    const kqG=()=>{try{const o=JSON.parse(kj.value||'{}');return o&&typeof o==='object'?o:{}}catch(_){return {}}},kqS=o=>{kj.value=JSON.stringify(o)};
+    const kqE=()=>({id:id||'',codigo:sh.querySelector('#e-codigo')?sh.querySelector('#e-codigo').value:e.codigo,tipo:sh.querySelector('#e-tipo').value,marca:sh.querySelector('#e-marca').value,modelo:sh.querySelector('#e-modelo').value});
+    const kqProp=()=>{const o=kqG(),M=Object.keys(o).filter(rt=>kitRotN(rt)>0);return M.length?M.some(rt=>o[rt]):kitsEqM(e)?false:!!e.kitProprio};
+    const kqDraw=()=>{const o=kqG(),E=kqE(),rots=[...new Set([...KIT_ROT,...Object.keys(o).filter(rt=>kitRotN(rt)>0)])].sort(kitRotS);
+      kb.innerHTML=rots.map(rt=>{const on=Object.prototype.hasOwnProperty.call(o,rt),x=on?kitEqEf(E,rt,o):null,ab=on&&kqAb===rt;
+        return `<div class="kq-r${on?' on':''}"><label class="kq-c"><input type="checkbox" data-kqr="${rt}"${on?' checked':''}><span class="kq-v">${nf(kitRotN(rt))} h</span></label>${on?`<span class="kq-k">${x&&x.k?`<b>${esc(x.k.desc||x.k.codigo)}</b><small>${x.prop?'proprio':'do modelo'}</small>`:'<span class="kq-sem">Sem kit</span>'}</span><button type="button" class="kq-o" data-kqo="${rt}" aria-expanded="${ab}">${o[rt]?'Trocar':'Outro kit'} ›</button>`:''}</div>${ab?kqPick(rt,o):''}`}).join('')
+        +(kqOut?`<div class="kq-out"><input id="kq-iv" type="text" inputmode="numeric" maxlength="6" placeholder="Horas" aria-label="Outro intervalo, em horas" autocomplete="off"><button type="button" class="btn sm pri" id="kq-ivok">Usar</button><button type="button" class="btn sm" id="kq-ivx">Cancelar</button></div><small class="iv-al" id="kq-ival" hidden></small>`:'<button type="button" class="kq-add" id="kq-add">+ Outro intervalo</button>');
+      kb.querySelectorAll('[data-kqr]').forEach(c=>c.onchange=()=>{const o2=kqG(),rt=c.dataset.kqr;if(c.checked)o2[rt]='';else{delete o2[rt];if(kqAb===rt)kqAb=''}kqS(o2);kqDraw()});
+      kb.querySelectorAll('[data-kqo]').forEach(b=>b.onclick=()=>{kqAb=kqAb===b.dataset.kqo?'':b.dataset.kqo;kqQ='';kqDraw();const q=kb.querySelector('#kq-q');q&&q.focus({preventScroll:true})});
+      kb.querySelectorAll('[data-kqk]').forEach(b=>b.onclick=()=>{const o2=kqG();o2[kqAb]=b.dataset.kqk;kqS(o2);kqAb='';kqDraw()});
+      const q=kb.querySelector('#kq-q');if(q)q.oninput=()=>{kqQ=q.value;const l=kb.querySelector('#kq-pl');l.innerHTML=kqLista(kqAb,kqG());l.querySelectorAll('[data-kqk]').forEach(b=>b.onclick=()=>{const o2=kqG();o2[kqAb]=b.dataset.kqk;kqS(o2);kqAb='';kqDraw()})};
+      const ad=kb.querySelector('#kq-add');if(ad)ad.onclick=()=>{kqOut=true;kqDraw();kb.querySelector('#kq-iv').focus({preventScroll:true})};
+      const iv=kb.querySelector('#kq-iv');if(iv){const ok=()=>{const n=ivNum(iv.value);if(!n){const a=kb.querySelector('#kq-ival');a.hidden=false;a.textContent=iv.value.trim()?IV_INV:'Digite as horas';return}const o2=kqG();if(!Object.prototype.hasOwnProperty.call(o2,n+'H'))o2[n+'H']='';kqS(o2);kqOut=false;kqDraw()};
+        kb.querySelector('#kq-ivok').onclick=ok;iv.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();ok()}};kb.querySelector('#kq-ivx').onclick=()=>{kqOut=false;kqDraw()}}};
+    /* lista do "Outro kit": kits do estoque; com um escolhido, "Do modelo" volta ao kit do modelo */
+    const kqLista=(rt,o)=>{const v=nzM(kqQ),L=S.estoque.filter(k=>isKit(k)&&!k.inativo&&k.id!==o[rt]&&(!v||nzM([k.desc,k.codigo].join(' ')).includes(v)||bTodas(kqQ,[k.desc,k.codigo]))).sort(byKit).slice(0,30);
+      return L.length?L.map(k=>`<button type="button" class="km-k kq-pi" data-kqk="${esc(k.id)}"><span class="km-t"><b>${esc(k.desc||k.codigo)}</b><small>${kitComps(k).length} itens</small></span></button>`).join(''):'<p class="note" style="margin:6px 2px">Nenhum kit encontrado.</p>'};
+    const kqPick=(rt,o)=>{const md=kitDoMod(eqSig(kqE()),eqMod(kqE()),rt);
+      return `<div class="kq-p">${o[rt]?`<button type="button" class="km-k kq-pi" data-kqk=""><span class="km-t"><b>${md?esc(md.desc||md.codigo):'Sem kit'}</b><small>do modelo</small></span></button>`:''}<div class="search">${I.search}<input id="kq-q" type="search" placeholder="Buscar kit" autocomplete="off" aria-label="Buscar kit" value="${esc(kqQ)}"></div><div id="kq-pl" class="km-l">${kqLista(rt,o)}</div></div>`};
+    ['#e-tipo','#e-marca','#e-modelo'].forEach(x=>{const el=sh.querySelector(x);if(el)el.addEventListener(el.tagName==='SELECT'?'change':'input',kqDraw)});kqDraw();
+    const plan=sh.querySelector('#plan');planRow.eqF=()=>({id:id||'',tipo:sh.querySelector('#e-tipo').value,marca:sh.querySelector('#e-marca').value,modelo:sh.querySelector('#e-modelo').value,kitProprio:kqProp()});
     const head=p=>{const q=p.querySelector('[data-p="qtd"]');p.querySelector('[data-pq]').textContent=q.value!==''?nf(Number(q.value),1)+' '+(p.dataset.un||''):''};
     plan.addEventListener('click',ev=>{const h=ev.target.closest('[data-trh]');if(!h)return;const r=h.closest('.tr-i'),b=r.querySelector('.tr-b'),o=b.hidden;b.hidden=!o;r.classList.toggle('op',o);h.setAttribute('aria-expanded',o)});
     plan.addEventListener('keydown',ev=>{const h=ev.target.closest&&ev.target.closest('[data-trh]');if(h&&ev.target===h&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();h.click()}});
@@ -6695,7 +6733,7 @@ function formEq(id,mais,rasc){
         plano:[...plan.querySelectorAll('.pe2')].map(r=>{let pit={};try{pit=JSON.parse(r.dataset.pit||'{}')}catch(_){}const iv=r.querySelector('[data-piv]'),bx=r.querySelector('.pe-rp'),m=bx&&bx.querySelector('[data-rpm][aria-pressed="true"]');
           return {it:{...pit,pid:r.dataset.pid,qtd:r.querySelector('[data-p="qtd"]').value,ivSel:iv?iv.value:'',comp:r.querySelector('[data-p="comp"]').value},op:!r.querySelector('.tr-b').hidden,
             rp:bx&&!bx.hidden?{v:bx.querySelector('[data-perv]').value,m:m?m.dataset.v:'',o:bx.querySelector('[data-rpo]').value,r:bx.querySelector('[data-perr]').value}:null}})}),
-      por:x=>{const F=sh.querySelector('#fe');cadrPoe(F,x.campos,['e-tipo','e-aloc','e-area']);
+      por:x=>{const F=sh.querySelector('#fe');cadrPoe(F,x.campos,['e-tipo','e-aloc','e-area']);kqDraw();
         const iv=Number(ivp.value)||0;ivpC.poe(iv);ivpTx(iv);
         sh.querySelector('#e-apl').onchange();nv85p();
         plan.innerHTML=(x.plano||[]).map(p=>planRow(p.it,p.op,e.intervaloPrev)).join('');bind();
@@ -6726,9 +6764,11 @@ function formEq(id,mais,rasc){
       if(id&&hm!==''&&!imp){let gb=sh.querySelector('#e-hmg');if(!gb){sh.querySelector('#e-horimetro').closest('label').insertAdjacentHTML('afterend','<div id="e-hmg" class="w"></div>');gb=sh.querySelector('#e-hmg')}
         if(!hmGuard(gb,eqById(id)||e,Number(hm),today(),hmStE,()=>saveEq()))return;gb.innerHTML=''}
       const body={codigo:g('codigo').toUpperCase(),tipo:g('tipo'),marca:g('marca'),modelo:g('modelo'),ano:g('ano'),serie:g('serie'),placa:g('placa').toUpperCase(),status:(id&&eqById(id)||e).status||'ativo',
-        horimetro:hm===''?'':Number(hm),intervaloPrev:g('ivp')===''?'':Number(g('ivp')),kitProprio:!!(sh.querySelector('#e-kprop')||{}).checked,...(e.usoDiario!=null?{usoDiario:e.usoDiario}:{}),alocacao:g('aloc'),area:g('aloc')==='DM1'?g('area'):'',frente:g('aloc')==='DM1'&&g('area')!==RES?g('frente'):'',motor:g('motor'),posse:'Rondaflex Ltda',locador:g('locador'),obs:g('obs'),itens,foto:fotoNow[0]||'',docVeiculo:docNow.docVeiculo||null,notaFiscal:docNow.notaFiscal||null,
+        horimetro:hm===''?'':Number(hm),intervaloPrev:g('ivp')===''?'':Number(g('ivp')),kitProprio:kqProp(),...(e.usoDiario!=null?{usoDiario:e.usoDiario}:{}),alocacao:g('aloc'),area:g('aloc')==='DM1'?g('area'):'',frente:g('aloc')==='DM1'&&g('area')!==RES?g('frente'):'',motor:g('motor'),posse:'Rondaflex Ltda',locador:g('locador'),obs:g('obs'),itens,foto:fotoNow[0]||'',docVeiculo:docNow.docVeiculo||null,notaFiscal:docNow.notaFiscal||null,
         horimetroData:(id&&Number(hm)===Number(e.horimetro))?(e.horimetroData||''):today(),horimetroReg:(hm!==''&&(!id||Number(hm)>(Number(e.horimetro)||0)))?today():(e.horimetroReg||''),exemplo:!!e.exemplo};
       if(S.equipsAll.some(x=>x.id!==id&&String(x.codigo).toLowerCase()===body.codigo.toLowerCase())){toast('Ja existe um equipamento com essa TAG.');return}
+      /* item 104: kits marcados (implemento nao tem) */
+      if(!imp){const o=kqG(),k2={};Object.keys(o).filter(rt=>kitRotN(rt)>0).sort(kitRotS).forEach(rt=>k2[rt]=o[rt]||'');if(Object.keys(k2).length||e.kitsEq)body.kitsEq=k2}
       /* item 117: quantas baterias leva (so grava quando difere do padrao ou ja estava gravada) */
       if(!imp){const n=Math.max(1,Math.floor(Number(g('bat'))||1));if(e.batQtd||n!==batPad(body))body.batQtd=n}
       /* item 77: implemento grava descricao e "Aplicado em" (com historico de cada troca) */
@@ -8646,11 +8686,12 @@ function openKits(){
     const nv=sh.querySelector('#km-novo');if(nv)nv.onclick=()=>formKit();
     const q=sh.querySelector('#km-q');q.oninput=()=>{const v=nzM(q.value);sh.querySelectorAll('.km-c').forEach(c=>c.hidden=!!v&&!c.dataset.q.includes(v)&&!bTodas(q.value,c.textContent));sh.querySelectorAll('.km-l').forEach(l=>bDom(l,q.value,c=>c.classList.contains('km-c'),c=>[],c=>{const b=c.querySelector('b');return b?b.textContent:''},(a,b)=>_an(a.textContent,b.textContent)));sh.querySelectorAll('.km-l').forEach(l=>{l.hidden=![...l.children].some(c=>!c.hidden);const h=l.previousElementSibling;if(h&&h.classList.contains('lbl'))h.hidden=l.hidden})}}});
 }
+const kitCard=(k,prop,rt)=>`<button type="button" class="km-k" data-kk="${esc(k.id)}"><span class="km-v">${rt?nf(kitRotN(rt))+' h':k.kRot?esc(k.kRot.replace('H',' h')):'—'}</span><span class="km-t"><b>${esc(k.desc)}</b><small>${prop?'proprio · ':''}${kitComps(k).length} itens · ${kitDisp(k)?`da para montar ${nf(kitDisp(k))}`:(()=>{const f=kitComps(k).filter(({c,s})=>(Number(s.qtd)||0)<Number(c.qtd));return f.length===1?'falta '+esc(f[0].s.desc):f.length?`faltam ${f.length} itens`:'sem itens'})()}</small></span>${kitMont(k)?`<span class="pill ok">${nf(kitMont(k))} ${kitMont(k)===1?'montado':'montados'}</span>`:''}</button>`;
 function openKitGrupo(key){
   nav('kmod:'+key,()=>openKitGrupo(key));
   const g=kitGrupos().find(x=>x.key===key);if(!g){toast('Modelo nao encontrado');return}
   const prop=g.eqs.filter(e=>e.kitProprio).map(e=>e.codigo),outros=g.kits.filter(k=>!KIT_ROT.includes(k.kRot));
-  const kc=k=>`<button type="button" class="km-k" data-kk="${esc(k.id)}"><span class="km-v">${k.kRot?esc(k.kRot.replace('H',' h')):'—'}</span><span class="km-t"><b>${esc(k.desc)}</b><small>${kitComps(k).length} itens · ${kitDisp(k)?`da para montar ${nf(kitDisp(k))}`:(()=>{const f=kitComps(k).filter(({c,s})=>(Number(s.qtd)||0)<Number(c.qtd));return f.length===1?'falta '+esc(f[0].s.desc):f.length?`faltam ${f.length} itens`:'sem itens'})()}</small></span>${kitMont(k)?`<span class="pill ok">${nf(kitMont(k))} ${kitMont(k)===1?'montado':'montados'}</span>`:''}</button>`;
+  const kc=k=>kitCard(k);
   openSheet({title:`${esc(g.s)} · ${esc([g.marca,g.modelo].filter(Boolean).join(' '))}`,sub:`${esc(kitTipoN(g.s))} · ${g.eqs.length} ${g.eqs.length===1?'equipamento':'equipamentos'}`,
   body:`<p class="km-eq num">${esc(g.eqs.map(e=>e.codigo).join(' · ')||'Nenhum equipamento ativo')}</p>${prop.length?`<p class="note" style="margin:-4px 2px 10px">Kit proprio (nao usa os kits do modelo): ${esc(prop.join(', '))}</p>`:''}
   <div class="km-l">${KIT_ROT.map(r=>{const l=g.kits.filter(k=>k.kRot===r);return l.length?l.map(kc).join(''):`<button type="button" class="km-k vz" data-kn="${r}"${podeEscrever()?'':' disabled'}><span class="km-v">${r.replace('H',' h')}</span><span class="km-t"><small>Sem kit${podeEscrever()?' · toque para montar':''}</small></span></button>`}).join('')}${outros.map(kc).join('')}</div>`,
@@ -8659,6 +8700,14 @@ function openKitGrupo(key){
     sh.querySelectorAll('[data-kk]').forEach(b=>b.onclick=()=>formMov(b.dataset.kk));
     sh.querySelectorAll('[data-kn]').forEach(b=>b.onclick=()=>formKit(null,pre(b.dataset.kn)));
     const nv=sh.querySelector('#km-novo');if(nv)nv.onclick=()=>formKit(null,pre(''))}});
+}
+/* item 104: Ficha do equipamento › Kit: mesma tela do modelo, so os intervalos marcados para este equipamento, sem "Novo kit deste modelo" */
+function openKitEq(id){
+  nav('kmeq:'+id,()=>openKitEq(id));const e=eqById(id);if(!e){toast('Equipamento nao encontrado');return}
+  const sg=eqSig(e),M=kitsEqM(e)||[],nm=[e.marca,e.modelo].filter(Boolean).join(' ');
+  openSheet({title:sg?`${esc(sg)} · ${esc(nm)}`:esc(e.codigo),sub:sg?`${esc(kitTipoN(sg))} · ${esc(e.codigo)}`:esc(nm||e.tipo||''),
+  body:`<p class="km-eq num">${esc(e.codigo)}</p>${M.length?`<div class="km-l">${M.map(rt=>{const x=kitEqEf(e,rt);return x&&x.k?kitCard(x.k,x.prop,rt):`<div class="km-k vz kq-vz"><span class="km-v">${nf(kitRotN(rt))} h</span><span class="km-t"><small>Sem kit</small></span></div>`}).join('')}</div>`:'<p class="note">Nenhum kit marcado. Marque em + › Editar equipamento › Kits.</p>'}`,
+  mount:sh=>sh.querySelectorAll('[data-kk]').forEach(b=>b.onclick=()=>formMov(b.dataset.kk))});
 }
 /* kit antigo: tipo mais comum entre os equipamentos do modelo, intervalo antigo como rotulo */
 function kitConvSug(k){const eqs=S.eqCtl.filter(e=>(k.encaixe||[]).includes(e.id)||(!!kitMod(k)&&kitMod(k)===eqMod(e))).sort(byCode);
@@ -10206,7 +10255,7 @@ const EST_K='frota.estado',EST_MAX=30*60000;
 const NAV_RE={bat:p=>openBat(p[0]),fbt:p=>formBat(p[0]==='novo'?undefined:p[0]),btm:p=>batMover(p[0]),bte:()=>batEtq(),ab:()=>formAbast(),alocar:p=>formAlocar(p[0],p[1],p[2]==='~'?null:p[2]),alq:p=>openAlocEq(p[0]),ar:p=>p[0]==='esc'?formFiltroAr():formFiltroAr(undefined,p.join(':')),
   av:p=>openAviso(p.join(':')),avs:p=>openAvisos(p[0]||'r'),card:p=>openCartao(p.join(':')),cart:()=>openCart(),cbq:p=>openCombEq(p[0]),cr:p=>openPend(p[0],true),pd:p=>openPend(p[0]),
   del:p=>openDelete(p[0],p.slice(1).join(':')),dl:()=>openDelAbast(),edtr:p=>formEditTroca(p[0]),eq:p=>openEq(p[0]),eqv:p=>openEquiv(p[0]||undefined),esf:()=>esFilSheet(),
-  fe:p=>formEq(p[0]==='novo'?undefined:p[0],1),fk:p=>formKit(p[0]==='novo'?undefined:p[0]),kits:()=>openKits(),mest:()=>openMecEst(),mit:p=>openMecItem(p[0]),osdet:p=>openOSDet(p[0]),osinf:p=>openOSInf(p[0],p[1]),osl:()=>openOSLista(),os:p=>openOS(p[0]),osx:p=>openOS(p[0],true),mecs:()=>openMecs(),mecf:p=>openMecFicha(p[0]),mecfe:p=>openMecForm(p[0]),kmod:p=>openKitGrupo(p.join(':')),kconv:()=>openKitConv(),fp:()=>formTroca(),fs:p=>formStock(p[0]==='novo'?undefined:p[0]),gr:p=>formGerir(p[0]),
+  fe:p=>formEq(p[0]==='novo'?undefined:p[0],1),fk:p=>formKit(p[0]==='novo'?undefined:p[0]),kits:()=>openKits(),mest:()=>openMecEst(),mit:p=>openMecItem(p[0]),osdet:p=>openOSDet(p[0]),osinf:p=>openOSInf(p[0],p[1]),osl:()=>openOSLista(),os:p=>openOS(p[0]),osx:p=>openOS(p[0],true),kmeq:p=>openKitEq(p[0]),mecs:()=>openMecs(),mecf:p=>openMecFicha(p[0]),mecfe:p=>openMecForm(p[0]),kmod:p=>openKitGrupo(p.join(':')),kconv:()=>openKitConv(),fp:()=>formTroca(),fs:p=>formStock(p[0]==='novo'?undefined:p[0]),gr:p=>formGerir(p[0]),
   hm:p=>formHm(p[0]),hq:p=>openHistEq(p[0],p[1]),leit:()=>formLeituras(),lst:p=>formLista(p[0],p[1]),menu:p=>openMenu(p.length?p.join(':'):undefined),mot:p=>formMotorista(p[0]),mv:p=>formMov(p[0]),
   mve:p=>formMovEst(p[0]),pk:p=>formPickEdit(p[0]),pkd:p=>formPickDel(p[0]),pktr:()=>formPickTr(),ral:p=>formRealocar(p[0]),reg:()=>formRegistrar('',true),rel:p=>openRelEstoque(p[0]||undefined),
   rp:p=>formReprog(p[0],p[1]),ulp:p=>formUltPrev(p[0],p[1]),sp:p=>openSemPrev(p[0]),thm:p=>formTrocaHm(p[0]||undefined),thmx:()=>openDesfazHm(),tr:p=>openTroca(p[0])};

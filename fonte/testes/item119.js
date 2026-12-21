@@ -1,0 +1,40 @@
+// Item 119: botao Descartadas rola com a lista. Uso: node item117.js [frota.html] [largura]
+const {chromium}=require('playwright');const fs=require('fs');
+let html=fs.readFileSync(process.argv[2]||'/home/claude/frota.html','utf8');const fake=fs.readFileSync('/home/claude/frota-rondaflex/fonte/testes'+'/fakedb.js','utf8');const WD=Number(process.argv[3])||390;
+const SD=JSON.parse(fs.readFileSync('/home/claude/frota-rondaflex/fonte/testes'+'/item117_seed.json','utf8'));
+html=html.replace('const OS_ON=true;','window.__T=()=>({S,NAV,render,openBat,formBat,batMover,batEtq,openEq,formEq,goBack,closeSheet,batAlertas,batVence,batUso,batById,batMarcaDe,etqQrM,rdShow,setRD:v=>{RD=v},batFolhas});const OS_ON=true;');
+const TG={'CB-06':1,'MN-02':1,'CB-03':1,'VL-05':2,'RC-01':1,'CB-11':1,'CB-09':1,'EH-02':1,'CB-10':1,'RC-02':1,'CP-04':1,'CB-16':1,'CB-15':1,'MT-01':1,'PC-03':1,'EH-05':1,'PC-05':1,'VL-02':2,'VL-03':2,'CB-08':1,'CB-01':1,'PC-07':1,'CL-01':1,'VL-01':2,'PQ-01':3,'RHD-01':4,'CB-99':5};
+const seed={'config/batSeq':{n:58},'config/categorias':{}};
+Object.entries(TG).forEach(([c,t])=>{seed['equipamentos/'+c]={codigo:c,tipo:t===2?'Veiculo leve':t===4?'Rompedor hidraulico':'Caminhao basculante',marca:'M',modelo:'X',status:t===5?'inativo':'ativo',horimetro:100,itens:[],alocacao:t===3?'PQ':'DM1',area:'Mina',frente:'Geral'}});
+Object.entries(SD).forEach(([p,b])=>{const {loc,de,...r}=b;seed[p]={...r,desde:de,perc:loc?[{eq:TG[loc]?loc:'',loc,de,ate:''}]:[]}});
+const PAP=process.env.PAPEL||'admin';
+const page=q=>`<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>[hidden]{display:none!important}body{margin:0}</style><script>${q};${fake};window.__PWA=true;window.__db=__mkdb(${JSON.stringify(seed)});window.__srv=true;
+let sq=58;setInterval(()=>{if(window.__srv)Object.entries(__store).forEach(([p,d])=>{if(/^baterias\\//.test(p)&&!d.cod){__db.doc(p).update({cod:'BAT-'+String(++sq).padStart(3,'0')});__db.doc('config/batSeq').set({n:sq})}})},150);
+window.claude={use:async n=>n==="db"?window.__db:n==="assets"?{upload:async()=>({id:'f'+(++window.__nf)}),delete:async()=>{}}:null};window.__nf=0;window.__frotaEu={uid:'adm',papel:'${PAP}',nome:'Mario'}</script></head><body>${html}</body></html>`;
+let nok=0,nfa=0;const R=(k,v,exp)=>{const ok=exp===undefined?v===true:JSON.stringify(v)===JSON.stringify(exp);ok?nok++:nfa++;console.log((ok?'ok   ':'FALHA ')+k.padEnd(66),ok?'':JSON.stringify(v)+'  esperado '+JSON.stringify(exp))};
+const OUT='/tmp/t119';fs.mkdirSync(OUT,{recursive:true});
+const FIX=new Date('2026-12-19T14:00:00-04:00').getTime();
+const qrjs=(()=>{for(const p of ['/tmp/qrcode.js'])try{return fs.readFileSync(p,'utf8')}catch(e){}return ''})();
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});const errs=[];
+const ctx=await b.newContext({viewport:{width:WD,height:844},deviceScaleFactor:2,hasTouch:true,timezoneId:'America/Manaus',locale:'pt-BR'});
+const rel=`{const D=Date,o=${FIX}-D.now();window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+o)}static now(){return D.now()+o}}}`;
+await ctx.route('**/*',r=>{const u=r.request().url();return u.includes('qrcode')?r.fulfill({contentType:'text/javascript',body:qrjs}):u.startsWith('http://app.test')?r.fulfill({contentType:'text/html',body:page(rel)}):r.abort()});
+const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.addInitScript(()=>addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='.toast{visibility:hidden}';document.head.appendChild(s)}));await p.goto('http://app.test/');await p.waitForTimeout(1500);
+const W=t=>p.waitForTimeout(t||250),E=(f,a)=>p.evaluate(f,a),foto=n=>p.screenshot({path:`${OUT}/${n}-${WD}.png`});
+const alto=async(n,h)=>{await p.setViewportSize({width:WD,height:h||1500});await W(200);await foto(n);await p.setViewportSize({width:WD,height:844});await W(120);await E(()=>document.body.classList.remove('kb'))};
+const tx=s=>E(s=>{const e=document.querySelector(s);return e?e.textContent.trim():null},s);
+const fora=s=>E(s=>[...document.querySelectorAll(s+' *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>innerWidth+1||r.left<-1)}).length,s||'#app');
+const cort=()=>E(()=>[...document.querySelectorAll('#app .es-n,#app .es-c,#app .pill,#app h2,#app .sb-rel-t,#app .pn-tabs button')].filter(e=>e.offsetParent&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent.trim()));
+const doc=id=>E(id=>__store['baterias/'+id],id);
+const esc=async(c,v)=>{await p.click(c);await p.fill(c,v);await W(80);await p.keyboard.press('Tab');await W(80)};
+// ---- principal
+
+const B=()=>E(()=>{const b=document.querySelector('.bt-dsc').getBoundingClientRect(),l=[...document.querySelectorAll('#bat-c [data-bat]')].pop(),r=l?l.getBoundingClientRect().bottom:null;return {top:Math.round(b.top),bot:Math.round(b.bottom),vh:innerHeight,ult:r&&Math.round(r),pos:getComputedStyle(document.querySelector('.bt-dsc')).position,w:Math.round(b.width),left:Math.round(b.left)}});
+await p.click('[data-acc="bat"]');await W();
+const a=await B();R('Lista longa: no rodape da tela',a.bot<=a.vh&&a.bot>=a.vh-40&&a.pos==='sticky',true);console.log(JSON.stringify(a));await foto('longa-topo');
+await E(()=>[...document.querySelectorAll('#bat-c [data-bat]')].pop().scrollIntoView({block:'end'}));await E(()=>{const e=document.querySelector('.bt-dsc');let n=e.parentElement;while(n){if(n.scrollHeight>n.clientHeight+5&&/auto|scroll/.test(getComputedStyle(n).overflowY)){n.scrollTop=n.scrollHeight;break}n=n.parentElement}scrollTo(0,1e6)});await W(300);const c=await B();R('Fim da lista: logo abaixo da ultima linha',c.top>=c.ult&&c.top-c.ult<=30&&c.bot<=c.vh,true);console.log(JSON.stringify(c));await foto('longa-fim');
+await E(()=>document.querySelectorAll('#bat-c [data-bat]')[12].scrollIntoView({block:'start'}));await W(300);const m=await B();R('Meio: nunca acima do rodape',m.bot<=m.vh&&m.bot>=m.vh-40,true);
+await p.click('[data-btt="grd"]');await W();const g=await B();R('Lista curta: logo abaixo da lista, nao no rodape',g.bot<g.vh-100,true);console.log(JSON.stringify(g));await foto('curta');
+R('Largura igual a lista',a.left>=10&&a.left<=20,true);
+await p.click('.bt-dsc');await W();R('Abre Descartadas',await tx('.subbar h2'),'Baterias › Descartadas');
+R('Sem erros',errs,[]);console.log(nok+' ok, '+nfa+' falha(s)');await b.close();process.exit(nfa?1:0)})();

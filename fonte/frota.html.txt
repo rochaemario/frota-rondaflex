@@ -1807,7 +1807,7 @@ input.cat-ro{background:var(--sunk);color:var(--muted)}
 /* item 117: cartao Bateria */
 body.f-bat .cartb,body.f-bat .fab{display:none!important}
 .sb-rel+.sb-rel{margin-left:2px}
-.bt-d{padding-bottom:70px}.bt-d .pn-tabs{margin:0 0 10px;border:1px solid var(--line)}.bt-d .pn-tabs b{font-size:12.5px}
+.bt-d{padding-bottom:0}.bt-d .pn-tabs{margin:0 0 10px;border:1px solid var(--line)}.bt-d .pn-tabs b{font-size:12.5px}
 .bt-s .search{margin-bottom:0}.bt-s{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}.bt-s.c{grid-template-columns:1fr auto}.bt-s .rd-row{width:46px;min-height:46px;padding:0;margin:0;font-size:0;gap:0}
 .bt-al{width:100%;border:0;font:600 14px var(--body);margin-bottom:10px;min-height:46px;text-align:left;cursor:pointer}.bt-al .chev,.bt-r .chev{width:18px;height:18px;color:var(--faint);flex:none}
 .bt-l{margin-bottom:12px}.bt-l>.es-r+.es-r{box-shadow:inset 0 1px 0 var(--line)}
@@ -1818,7 +1818,8 @@ body.f-bat .cartb,body.f-bat .fab{display:none!important}
 .bt-e{flex:none;text-align:right;font-size:12px;color:var(--muted)}.bt-e b{display:block;font-weight:600;font-size:14px;color:var(--fg)}.bt-e .av{color:var(--warn)}.bt-e .ve{color:var(--bad)}
 .bt-dias{flex:none;font-weight:600;font-size:14px;white-space:nowrap}
 .bt-h{margin:4px 2px 8px}
-.bt-dsc{position:fixed;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:6;height:32px;min-height:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;font:600 13px var(--body);color:var(--muted);background:var(--surface);border:1px solid var(--line-2);border-radius:9px;cursor:pointer}
+/* item 119: rola com a lista; com lista comprida para no rodape da tela */
+.bt-dsc{position:sticky;width:100%;margin-top:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:6;height:32px;min-height:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;font:600 13px var(--body);color:var(--muted);background:var(--surface);border:1px solid var(--line-2);border-radius:9px;cursor:pointer}
 .bt-dsc::after{content:'';position:absolute;inset:-6px 0}
 .bt-i+.bt-i{border-top:1px solid var(--line)}.bt-i>.es-r{min-height:52px;background:var(--surface)}.bt-i .bt-c{flex:1;min-width:0;font-weight:600;font-size:15px}
 .bat-ab{background:var(--surface);padding:2px 14px 14px;display:flex;flex-direction:column;gap:12px}.bat-ab .bt-l{margin:0;border:1px solid var(--line)}

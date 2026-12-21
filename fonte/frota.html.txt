@@ -8944,6 +8944,8 @@ const VIRADA31=true;
 const OS74_TS=new Date('2026-12-08T12:00:00-04:00').getTime();
 /* item 110: depois desta hora, edicao de OS so por admin ou mecanico responsavel (editor nao) */
 const OS110_TS=new Date('2026-12-16T13:00:00-04:00').getTime();
+/* item 121: depois desta hora, qualquer mecanico da andamento na OS em andamento (entra sozinho nos responsaveis) e a concluida pode ser reaberta pelo Editar */
+const OS121_TS=new Date('2026-12-21T14:00:00-04:00').getTime();
 const osPkDe=(p,k)=>!!p&&(p.pk===k||(p.pks||[]).includes(k));
 const TRAVA31='OS novas no oficial so depois da virada';
 S.os=[];S.ose=[];S.mecs=[];S.osComo=null;S.osF={tab:'abertas',q:'',par:false,min:false,conf:false,show:false};
@@ -8953,7 +8955,10 @@ const osAdm=()=>osEu().papel==='admin';
 const ehMec=()=>OS_ON&&osEu().papel==='mecanico';
 const osEhEnc=uid=>(S.mecs||[]).some(m=>m.uid===uid&&m.enc&&m.ativo!==false);
 /* item 110: quem edita a OS: admin (qualquer) ou mecanico responsavel; cancelada ninguem */
-const osPodeEd=v=>{if(!v||v.sit==='cancelada')return false;const u=osEu();return u.papel==='admin'||(u.papel==='mecanico'&&v.resp.includes(u.uid))};
+/* item 121: em andamento = todo mecanico ativo; concluida com equipamento parado = todo mecanico; concluida liberada = so quem abriu (e o admin) */
+const osMecAtivo=uid=>{const m=(S.mecs||[]).find(x=>x.uid===uid);return !m||m.ativo!==false};
+const osPodeEd=v=>{if(!v||v.sit==='cancelada')return false;const u=osEu();if(u.papel==='admin')return true;if(u.papel!=='mecanico'||!osMecAtivo(u.uid))return false;
+  return v.sit==='aberta'||v.estado==='parado'||v.por===u.uid};
 const osPodeCx=v=>{const u=osEu();return v.sit!=='cancelada'&&(v.resp.includes(u.uid)||osAdm()||osEhEnc(u.uid))};
 const osNomeDe=uid=>{const m=(S.mecs||[]).find(x=>x.uid===uid);if(m)return m.nome;const u=EU();return u&&u.uid===uid?u.nome:'—'};
 const OS_CAMPOS={data:'Data do servico',hor:'Horimetro',aconteceu:'O que aconteceu',feito:'O que foi feito',estado:'Equipamento'};
@@ -8976,14 +8981,18 @@ function osFold(r,evs){const o=r.o;
   addP(o.pecas,'',r.id,o.ts||r._em);
   /* item 110: depois do OS110_TS, editor (responsavel que nao e mecanico) nao edita; admin edita a OS em andamento mesmo sem ser responsavel */
   const edR=e=>v.resp.includes(e.por)&&((e.ts||0)<OS110_TS||!!e.mec||(S.mecs||[]).some(m=>m.uid===e.por)),edA=e=>(e.adm&&(e.ts||0)>=OS110_TS)||edR(e);
+  /* item 121: concluida liberada so reabre (ou e editada pelo mecanico) por quem abriu; parada, qualquer mecanico */
+  const n121=e=>(e.ts||0)>=OS121_TS,okRe=e=>!n121(e)||e.adm||v.estado==='parado'||e.por===v.por;
   evs.forEach(e=>{const nm=e.porNome||osNomeDe(e.por);
     /* item 110: edicao da OS concluida pelo mecanico = reabrir(w110) + edicoes + concluir(w110). Aqui nao aparece reabertura nem nova conclusao:
        a OS segue concluida com a mesma data. Versao antiga do app ve reabriu/concluiu, com os dados certos. */
-    if(e.w110&&(e.tipo==='reabrir'||e.tipo==='concluir')){if(e.tipo==='reabrir'&&v.sit==='fechada'&&edR(e)){v._w={concPor:v.concPor,concTs:v.concTs};v.sit='aberta'}
+    if(e.w110&&(e.tipo==='reabrir'||e.tipo==='concluir')){if(e.tipo==='reabrir'&&v.sit==='fechada'&&edR(e)&&okRe(e)){v._w={concPor:v.concPor,concTs:v.concTs};v.sit='aberta'}
       else if(e.tipo==='concluir'&&v.sit==='aberta'&&v._w){v.sit='fechada';v.concPor=v._w.concPor;v.concTs=v._w.concTs;v._w=null}return}
     if(e.tipo==='cancelar'&&v.sit!=='cancelada'&&(v.resp.includes(e.por)||e.adm||e.enc)){v.sitAnt=v.sit;v.sit='cancelada';v.cancPor=e.por;v.cancNome=nm;v.cancTs=e.ts;v.cancMot=e.motivo||'';v.hist.push({ts:e.ts,k:'cx',txt:'Cancelou a OS',d:e.motivo||'',nome:nm})}
-    else if(e.tipo==='concluir'&&v.sit==='aberta'&&v.resp.includes(e.por)){v.sit='fechada';v.concPor=e.por;v.concTs=e.ts;if(e.feito)v.feito=e.feito;if(e.estado){v.estado=e.estado;v.estTs=e.ts}addP(e.pecas,'conclusao',e.id,e.ts);if(e.kit)v.kit=e.kit;(e.fotos||[]).forEach(f=>v.fotos.push(f));v.hist.push({ts:e.ts,k:'co',txt:'Concluiu a OS',d:e.estado?(e.estado==='parado'?'Parado':'Liberado'):'',nome:nm})}
-    else if(e.tipo==='reabrir'&&v.sit==='fechada'&&v.resp.includes(e.por)){v.sit='aberta';v.hist.push({ts:e.ts,k:'re',txt:'Reabriu a OS',nome:nm,reab:1})}
+    else if(e.tipo==='concluir'&&v.sit==='aberta'&&(v.resp.includes(e.por)||(e.adm&&n121(e)))){v.sit='fechada';v.concPor=e.por;v.concTs=e.ts;if(e.feito)v.feito=e.feito;if(e.estado){v.estado=e.estado;v.estTs=e.ts}addP(e.pecas,'conclusao',e.id,e.ts);if(e.kit)v.kit=e.kit;(e.fotos||[]).forEach(f=>v.fotos.push(f));v.hist.push({ts:e.ts,k:'co',txt:'Concluiu a OS',d:e.estado?(e.estado==='parado'?'Parado':'Liberado'):'',nome:nm})}
+    else if(e.tipo==='reabrir'&&v.sit==='fechada'&&(n121(e)?(e.adm||(edR(e)&&okRe(e))):v.resp.includes(e.por))){v.sit='aberta';v.hist.push({ts:e.ts,k:'re',txt:'Reabriu a OS',nome:nm,reab:1})}
+    /* item 121: o mecanico que da andamento entra sozinho nos responsaveis (antes das edicoes do mesmo Salvar) */
+    else if(e.tipo==='resp'&&e.entra){if(n121(e)&&!v.resp.includes(e.por)&&(e.mec||(S.mecs||[]).some(m=>m.uid===e.por))&&(v.sit==='aberta'||(v.sit==='fechada'&&v.estado==='parado'))){v.resp.push(e.por);v.hist.push({ts:e.ts,txt:'Entrou na OS',nome:nm})}}
     else if(e.tipo==='resp'&&e.por===v.por&&v.sit==='aberta'){const n=[v.por,...(e.resp||[]).filter(x=>x!==v.por)];const add=n.filter(x=>!v.resp.includes(x)),tir=v.resp.filter(x=>!n.includes(x));v.resp=n;
       if(add.length)v.hist.push({ts:e.ts,txt:'Adicionou '+add.map(osNomeDe).join(', ')+' como responsavel',nome:nm});if(tir.length)v.hist.push({ts:e.ts,txt:'Tirou '+tir.map(osNomeDe).join(', ')+' dos responsaveis',nome:nm})}
     else if(e.tipo==='adendo'&&v.sit==='fechada'&&!v.resp.includes(e.por)){const n=v.ad.length+1;const corr=[];
@@ -9750,7 +9759,7 @@ function openOS(id,acao){const AC=ehMec()||!!acao;nav((AC&&!ehMec()?'osx:':'os:'
      ${v.pecas.length?`<div class="os-ws"><div class="os-lb">Pecas</div>${pcs.map(pcRow).join('')}${scH}</div>`:''}
      ${fotos?`<div class="os-ws"><div class="os-lb">Fotos</div>${fotos}</div>`:''}
      <div class="os-ws"><div class="os-lb">Responsaveis</div><div class="os-who">${v.resp.map(x=>{const n=osNomeDe(x);return `<span class="os-rp"><i>${esc(n.slice(0,2).toUpperCase())}</i>${esc(n)}</span>`}).join('')}${dono?'<button type="button" class="os-ch sm" data-resp>+ Adicionar</button>':''}</div></div></div>
-     ${!resp&&AC?'<p class="os-mut" style="margin-top:8px">Voce nao e responsavel por esta OS. Quando ela for fechada, voce pode fazer um adendo.</p>':''}
+     ${!resp&&AC&&!osPodeEd(v)?'<p class="os-mut" style="margin-top:8px">Voce nao e responsavel por esta OS. Quando ela for fechada, voce pode fazer um adendo.</p>':''}
      <div id="os-cf"></div>${ext?`<div class="os-x">${ext}</div>`:''}${hist}`}
   else{const conc=cx?v.cancTs:(v.concTs||v.ts),par=v.estado==='parado'&&!cx;
     body=`<div class="os-d"><div class="os-dh"><div><small>ORDEM DE SERVICO</small><b>${v.num?'Nº '+String(v.num).padStart(4,'0'):'Nova'}</b></div><div class="os-stp${cx?' cx':''}">${cx?'CANCELADA':'CONCLUIDA'}<em>${fdate(iso(new Date(conc)))} ${pad(new Date(conc).getHours())}:${pad(new Date(conc).getMinutes())}</em></div></div>
@@ -9823,9 +9832,9 @@ function formOSAdendo(){const d=S.osDraft,v=osById(d.osId);nav('osa',()=>formOSA
 /* ---------- editar: responsavel com a OS aberta, ou administrador com a OS fechada ---------- */
 function formOSEdit(id){const v=osById(id),u=osEu();nav('ose:'+id,()=>formOSEdit(id));
   if(!osPodeEd(v)){toast(v.sit==='cancelada'?'OS cancelada nao e editada':'Voce nao pode editar esta OS');goBack();return}
-  /* item 110: na OS em andamento o responsavel conclui por aqui (o Concluir saiu da tela da OS) */
-  const pCc=v.sit==='aberta'&&v.resp.includes(u.uid);
-  if(!S.osEd||S.osEd.id!==id)S.osEd={id,pecas:[],fotos:[],rmPk:[],rmFt:[]};const d=S.osEd;
+  /* item 110/121: a pergunta aparece sempre; em andamento comeca em Nao (Sim conclui); concluida comeca em Sim (Nao reabre) */
+  const pCc=true,fech=v.sit==='fechada';
+  if(!S.osEd||S.osEd.id!==id)S.osEd={id,pecas:[],fotos:[],rmPk:[],rmFt:[],concl:v.sit==='fechada'};const d=S.osEd;
   const atuais=v.pecas.filter(p=>!d.rmPk.includes(p.pk)),fts=v.fotos.filter(f=>!d.rmFt.includes(f));
   const tpLv=!!osTr(v);if(!d.tp)d.tp={tipo:v.tipo||'cor',arSub:v.arSub||'',arSv:v.arSv||'',pecas:[],kit:''};
   openSheet({title:'Editar '+osNum(v),sub:'O valor antigo vai para o historico',
@@ -9844,7 +9853,7 @@ function formOSEdit(id){const v=osById(id),u=osEu();nav('ose:'+id,()=>formOSEdit
     const rd=()=>{ler();const b=sh.querySelector('.sh-body'),y=b?b.scrollTop:0;formOSEdit(id);const nb=$('#sheet .sh-body');if(nb)nb.scrollTop=y};
     sh.querySelectorAll('[data-es]').forEach(b=>b.onclick=()=>{d.estado=b.dataset.es;rd()});
     sh.querySelectorAll('[data-ccl]').forEach(b=>b.onclick=()=>{ler();d.concl=b.dataset.ccl==='1';
-      if(d.concl&&!String(d.feito??v.feito??'').trim()){const t=tpLv?{tipo:v.tipo,arSub:v.arSub,arSv:v.arSv}:d.tp,x={eq:v.eq,tipo:t.tipo,arSub:t.arSub,arSv:t.arSv,modo:'concluir',concl:true,feito:''};osPrevPrep(x);if(x.feito)d.feito=x.feito}rd()});
+      if(!fech&&d.concl&&!String(d.feito??v.feito??'').trim()){const t=tpLv?{tipo:v.tipo,arSub:v.arSub,arSv:v.arSv}:d.tp,x={eq:v.eq,tipo:t.tipo,arSub:t.arSub,arSv:t.arSv,modo:'concluir',concl:true,feito:''};osPrevPrep(x);if(x.feito)d.feito=x.feito}rd()});
     if(!tpLv)osBindTipo(sh,d.tp,rd);
     sh.querySelectorAll('[data-rpk]').forEach(b=>b.onclick=()=>{d.rmPk.push(b.dataset.rpk);rd()});
     /* item 106: a linha gravada vira linha editavel (mesma troca do item 59) para dividir em compartimentos */
@@ -9853,24 +9862,24 @@ function formOSEdit(id){const v=osById(id),u=osEu();nav('ose:'+id,()=>formOSEdit
     sh.querySelectorAll('[data-rft]').forEach(b=>b.onclick=()=>{d.rmFt.push(b.dataset.rft);rd()});
     osBindPecas(sh,d,rd,{at:atuais.filter(p=>!v.conf[p.pk])});
     sh.querySelector('#oed').onsubmit=async ev=>{ev.preventDefault();ler();{const ce=osCmpErro(d.pecas);if(ce){toast(ce);return}}
-      const cc=pCc&&!!d.concl,fe=String(d.feito??v.feito??'').trim(),es=d.estado||v.estado||'';
+      const cc=!fech&&!!d.concl,ro=fech&&!d.concl,fe=String(d.feito??v.feito??'').trim(),es=d.estado||v.estado||'';
       sh.querySelectorAll('.os-in.bad').forEach(x=>x.classList.remove('bad'));
       if(cc&&!fe){const x=sh.querySelector('#ed-feito');if(x){x.classList.add('bad');x.focus()}toast('Conte o que foi feito');return}
       if(cc&&!es){toast('Diga se ficou operando ou parado');return}
       osCmpLimpa(d.pecas);const mud=[];['data','hor','aconteceu','feito'].forEach(c=>{if(cc&&c==='feito')return;const x=String(d[c]??'').trim();if(x!==String(v[c]||''))mud.push([c,x])});if(!cc&&d.estado&&d.estado!==v.estado)mud.push(['estado',d.estado]);
       let tpM=null;if(!tpLv){const t=d.tp,sub=t.tipo==='ar'?t.arSub:'',sv=t.tipo==='ar'&&sub?(t.arSv||'Troca'):'';if(t.tipo==='ar'&&!sub){toast('Escolha qual filtro de ar');return}
         if(t.tipo!==(v.tipo||'cor')||sub!==(v.tipo==='ar'?v.arSub||'':'')||sv!==(v.tipo==='ar'&&v.arSub?v.arSv||'Troca':''))tpM={para:t.tipo,...(t.tipo==='ar'?{arSub:sub,arSv:sv}:{})}}
-      if(!cc&&!mud.length&&!tpM&&!d.pecas.length&&!d.fotos.length&&!d.rmPk.length&&!d.rmFt.length){toast('Nada mudou');return}
+      if(!cc&&!ro&&!mud.length&&!tpM&&!d.pecas.length&&!d.fotos.length&&!d.rmPk.length&&!d.rmFt.length){toast('Nada mudou');return}
       /* item 110: mecanico (ou Ver o app como) editando OS concluida: envolve a edicao em reabrir/concluir marcados (w110) */
-      const wrap=v.sit==='fechada'&&!osAdm(),tpK=(tpM?tpM.para:v.tipo)==='prev'&&!tpLv&&d.tp.kit?{kit:d.tp.kit}:{};
+      const wrap=fech&&!ro&&!osAdm(),join=u.papel==='mecanico'&&!v.resp.includes(u.uid),tpK=(tpM?tpM.para:v.tipo)==='prev'&&!tpLv&&d.tp.kit?{kit:d.tp.kit}:{};
       const tpF=tpM?tpM.para:v.tipo,rmNP=osAdm()&&!ehMec()&&(tpF==='prev'||tpF==='ar')?v.pecas.filter(p=>d.rmPk.includes(p.pk)&&p.k==='est'&&stById(p.id)&&!ehPrevSt(stById(p.id))):[];
       if(rmNP.length&&!VIRADA31){toast(TRAVA31);return}
-      const ok=await safe(async()=>{if(wrap)await osEvento(id,'reabrir',{w110:1});if(tpM)await osEvento(id,'edit',{campo:'tipo',...tpM});for(const [c,x] of mud)await osEvento(id,'edit',{campo:c,para:x});
+      const ok=await safe(async()=>{if(join)await osEvento(id,'resp',{entra:1});if(ro)await osEvento(id,'reabrir',{});if(wrap)await osEvento(id,'reabrir',{w110:1});if(tpM)await osEvento(id,'edit',{campo:'tipo',...tpM});for(const [c,x] of mud)await osEvento(id,'edit',{campo:c,para:x});
         let nid='';if(rmNP.length){const r=await S.db.collection('os').add({o:{tipo:'cor',eq:v.eq,por:v.por,porNome:v.porNome,ts:Date.now(),data:v.data,hor:v.hor||'',aconteceu:`Itens retirados da ${osNum(v)}`,concl:v.sit!=='aberta',
           feito:'Troca de '+rmNP.map(p=>p.nome).join(', '),estado:v.estado||'',pecas:rmNP.map(({src,pk,...p})=>p),fotos:[],resp:v.resp.filter(x=>x!==v.por),vinc:v.id,origem:{os:v.id,por:u.uid}}});nid=r&&r.id||''}
         if(d.rmPk.length)await osEvento(id,'pcrm',{pks:d.rmPk.slice(),...(nid?{para:nid,paraPks:rmNP.map(p=>p.pk)}:{})});if(d.pecas.length)await osEvento(id,'pcadd',{pecas:d.pecas.map(p=>({...p}))});
         if(d.rmFt.length)await osEvento(id,'ftrm',{fotos:d.rmFt.slice()});if(d.fotos.length)await osEvento(id,'ftadd',{fotos:d.fotos.slice()});
-        if(wrap)await osEvento(id,'concluir',{w110:1});else if(cc)await osEvento(id,'concluir',{feito:fe,estado:es,pecas:[],fotos:[],...tpK})},cc?osNum(v)+' concluida':'OS editada');
+        if(wrap)await osEvento(id,'concluir',{w110:1});else if(cc)await osEvento(id,'concluir',{feito:fe,estado:es,pecas:[],fotos:[],...tpK})},cc?osNum(v)+' concluida':ro?osNum(v)+' reaberta':'OS editada');
       if(ok){S.osEd=null;NAV.pop();NAV.pop();openOS(id)}}}})}
 
 /* ---------- conferencia de peca (administrador): so aqui a baixa no estoque acontece ---------- */

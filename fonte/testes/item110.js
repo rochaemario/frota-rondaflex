@@ -41,7 +41,7 @@ for(const w of [390,360]){const t=w+'px ';
   await ck(p,'#sheet [data-a="informe"]');await W(p,500);R(t+'Informe abre a pre-visualizacao',0,await has(p,'canvas, .inf-pv, #sheet img, .osinf, [data-inf]')||await p.evaluate(()=>/Compartilhar|Imprimir/.test(document.body.innerText)));
   await p.evaluate(()=>__T().openOS('o302'));await W(p,400);await ck(p,'#sheet [data-a="editar"]');await W(p,500);
   const fe=await p.evaluate(()=>({salvar:!!document.querySelector('#sheet .sh-head .hd-pri'),txt:(document.querySelector('#sheet .sh-head .hd-pri')||{}).textContent,editar:!!document.querySelector('#sheet [data-a="editar"]'),q:!!document.querySelector('#sheet [data-ccl]'),xs:[...document.querySelectorAll('#sheet [data-rpk]')].map(b=>b.dataset.rpk)}));
-  R(t+'Editar abre o formulario com Salvar no mesmo lugar (sem Editar)',fe,fe.salvar&&fe.txt==='Salvar'&&!fe.editar);R(t+'concluida: sem a pergunta "ja foi concluido?"',fe.q,!fe.q);
+  R(t+'Editar abre o formulario com Salvar no mesmo lugar (sem Editar)',fe,fe.salvar&&fe.txt==='Salvar'&&!fe.editar);R(t+'concluida: pergunta presente (item 121, comeca em Sim)',fe.q,fe.q);
   R(t+'peca conferida (Mangueira) sem ×; a outra com ×',fe.xs,fe.xs.length===1&&fe.xs[0]==='o302:1');
   const v0=await V(p,'o302');await typ(p,'#ed-feito','Troca da mangueira e do filtro');await ck(p,'#sheet .sh-head .hd-pri');await W(p,800);const v1=await V(p,'o302');
   R(t+'mec edita concluida: continua concluida, mesma data',{a:v0.concTs,b:v1.concTs,sit:v1.sit},v1.sit==='fechada'&&v1.concTs===v0.concTs);
@@ -76,7 +76,7 @@ for(const w of [390,360]){const t=w+'px ';
   p=await abre(CON,w);await p.evaluate(()=>__T().openOS('o302'));await W(p,500);T=await topo(p);R(t+'consulta: so Informe',T,T.inf&&!T.ed);await p.context().close();
   // 6) admin: qualquer OS
   p=await abre(ADM,w);await p.evaluate(()=>__T().openOS('o301'));await W(p,500);T=await topo(p);R(t+'admin, OS de outro em andamento: Editar',T,T.ed&&!T.inf&&T.lk.includes('Detalhes'));
-  await ck(p,'#sheet [data-a="editar"]');await W(p,500);R(t+'admin nao resp: sem a pergunta de concluir',0,!(await has(p,'#sheet [data-ccl]')));
+  await ck(p,'#sheet [data-a="editar"]');await W(p,500);R(t+'admin nao resp: pergunta presente (item 121)',0,await has(p,'#sheet [data-ccl]'));
   await typ(p,'#ed-aconteceu','Vazamento no cilindro');await ck(p,'#sheet .sh-head .hd-pri');await W(p,800);let va=await V(p,'o301');R(t+'admin edita OS em andamento de outro',va.aconteceu,va.aconteceu==='Vazamento no cilindro'&&va.sit==='aberta');
   await p.evaluate(()=>__T().openOS('o302'));await W(p,500);T=await topo(p);R(t+'admin concluida: Informe + Editar, Detalhes',T,T.inf&&T.ed&&T.lk.includes('Detalhes'));
   await ck(p,'#sheet [data-a="editar"]');await W(p,500);await typ(p,'#ed-hor','2001');await ck(p,'#sheet .sh-head .hd-pri');await W(p,800);va=await V(p,'o302');

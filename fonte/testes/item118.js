@@ -32,7 +32,7 @@ R('Cartao Baterias',await E(()=>[...document.querySelectorAll('#app [data-acc] h
 await p.click('[data-acc="bat"]');await W();R('Titulo Baterias',await tx('.subbar h2'),'Baterias');
 await E(()=>{const {S,render}=__T();S.batV='dash';render()});await W();
 R('Titulo Baterias › Dashboard',await tx('.subbar h2'),'Baterias › Dashboard');
-R('Blocos',await E(()=>[...document.querySelectorAll('.bt-w>.fset>h3')].map(x=>x.textContent)),['Resumo','Idade pela compra','Mais tempo em uso','Aplicadas por marca','Compradas por ano']);
+R('Blocos',await E(()=>[...document.querySelectorAll('.bt-w>.fset>h3')].map(x=>x.textContent)),['Resumo','Idade pela compra','Mais tempo em uso','Equipamentos ha mais tempo sem troca','Aplicadas por marca','Compradas por ano']);
 R('Resumo',await E(()=>[...document.querySelectorAll('[data-bdr]')].map(x=>x.innerText.replace(/\s+/g,' '))),['43 Aplicadas','0 Guardadas','0 Descartadas','13 Sem local']);
 R('Faixas de idade (sem vazia)',await E(()=>[...document.querySelectorAll('.bt-id')].map(x=>x.innerText.replace(/\s+/g,' ').trim())),['1 a 2 anos 8','6 a 12 meses 22','Ate 6 meses 26']);
 R('Compradas por ano',await E(()=>[...document.querySelectorAll('.bt-bar:not(.bt-id)')].slice(-2).map(x=>x.innerText.replace(/\s+/g,' ').trim())),['2026 48','2025 8']);

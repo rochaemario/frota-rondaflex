@@ -18,7 +18,7 @@ const cards=()=>E(()=>[...document.querySelectorAll('#app [data-acc] h2')].map(x
 const tit=()=>E(()=>document.querySelector('.subbar h2').textContent.trim());
 const bts=()=>E(()=>[...document.querySelectorAll('#app [data-fr] h2')].map(x=>x.textContent));
 const med=s=>E(s=>{const e=document.querySelector(s),r=e.getBoundingClientRect(),c=getComputedStyle(e);return [Math.round(r.left),Math.round(r.width),Math.round(r.height),c.borderRadius]},s);
-R('Tela principal: Extras no lugar do Identificar, por ultimo',await cards(),['Frota','Estoque','Bateria','Extras']);await p.evaluate(()=>scrollTo(0,9999));await W();await foto('home');
+R('Tela principal: Extras no lugar do Identificar, por ultimo',await cards(),['Frota','Estoque','Baterias','Extras']);await p.evaluate(()=>scrollTo(0,9999));await W();await foto('home');
 await p.click('[data-acc="frota"]');await W();const mF=await med('[data-fr]');R('Frota igual',await bts(),['Equipamentos','Manutencoes','Combustivel','Alocacao']);await p.click('[data-a="up"]');await W();
 await p.click('[data-acc="extras"]');await W();
 R('Titulo Extras',await tit(),'Extras');R('So o botao Identificar',await bts(),['Identificar']);R('Botao igual aos da Frota',await med('[data-fr]'),mF);R('Com icone',await E(()=>!!document.querySelector('[data-fr="ident"] .ic svg')));await foto('extras');
@@ -32,8 +32,8 @@ p.once('filechooser',f=>f.setFiles({name:'a.png',mimeType:'image/png',buffer:png
 const [pop]=await Promise.all([ctx.waitForEvent('page',{timeout:15000}),p.click('[data-idf="gal"]')]);await pop.waitForLoadState().catch(()=>{});R('Galeria abre o Google Lens com a foto',pop.url().startsWith('https://lens.google.com/uploadbyurl?url=http%3A%2F%2Ffotos.test%2Ff1'));await pop.close();
 R('Continua no Identificar',await tit(),'Extras › Identificar');
 await p.click('[data-a="up"]');await W();R('Voltar leva ao Extras',await tit(),'Extras');
-await p.click('[data-a="up"]');await W();R('Voltar leva a tela principal',await cards(),['Frota','Estoque','Bateria','Extras']);
+await p.click('[data-a="up"]');await W();R('Voltar leva a tela principal',await cards(),['Frota','Estoque','Baterias','Extras']);
 await p.click('[data-acc="extras"]');await W();await p.click('[data-fr="ident"]');await W();await p.goBack().catch(()=>{});await W(400);R('Voltar do celular leva ao Extras',await tit(),'Extras');
-await p.click('[data-fr="ident"]');await W();await p.click('header');await W();R('Topo leva ao inicio',await cards(),['Frota','Estoque','Bateria','Extras']);
+await p.click('[data-fr="ident"]');await W();await p.click('header');await W();R('Topo leva ao inicio',await cards(),['Frota','Estoque','Baterias','Extras']);
 await p.click('[data-acc="frota"]');await W();await p.click('[data-fr="mnt"]');await W();R('Manutencoes igual',await bts(),['Filtros de ar','Preventivas','Ordens de servico']);R('Titulo Frota › Manutencoes',await tit(),'Frota › Manutencoes');
 R('Sem erros',errs,[]);console.log(`\n${nok} ok, ${nfa} falha(s)`);await b.close();process.exit(nfa?1:0)})();

@@ -1832,6 +1832,9 @@ body.f-bat .cartb,body.f-bat .fab{display:none!important}
 .bt-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.bt-top>div{min-width:0}.bt-top>div+div{text-align:right;flex:none}.bt-top span{font-size:13px;color:var(--muted);display:block}.bt-top b{font:700 28px var(--display);overflow-wrap:anywhere}.bt-top b.m{font-size:20px}
 .spec .r>span>small{display:block;font-size:12px}.fset .spec{padding:0}.fset .spec .r:first-child{padding-top:2px}.fset .spec .r:last-child{padding-bottom:0}
 .bt-bar{display:grid;grid-template-columns:74px 1fr 30px;gap:10px;align-items:center;font-size:14px}.bt-bar i{height:14px;border-radius:5px;background:var(--accent);min-width:3px}.bt-bar b{text-align:right}.bt-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt-rs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.bt-rs button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;padding:10px 2px;border:0;border-radius:12px;background:var(--sunk);font:inherit;color:var(--fg);cursor:pointer}.bt-rs b{font:700 24px var(--display)}.bt-rs span{font-size:12px;color:var(--muted);white-space:nowrap}
+.bt-bar.bt-id{width:100%;min-height:44px;padding:0;border:0;background:none;font-family:inherit;color:var(--fg);text-align:left;cursor:pointer;grid-template-columns:104px 1fr 30px 16px}.bt-id svg{width:16px;height:16px;color:var(--muted);transition:transform .15s}.bt-id[aria-expanded=true] svg{transform:rotate(90deg)}
+.bt-ids{display:flex;flex-direction:column}.bt-ids>.lx-b{margin:0}.bt-ids .bt-sr{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
 .bt-mes{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:end;text-align:center;font-size:12.5px;color:var(--muted)}.bt-mes b{color:var(--fg)}.bt-mes i{display:block;background:var(--accent);border-radius:5px 5px 0 0;margin:4px 0}
 .sh-head .hd-pri.bt-mv::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4'/%3E%3C/svg%3E")}
 .bt-ft img{display:block;max-width:100%;max-height:260px;margin:0 auto;border-radius:10px}.bt-ser{font-family:var(--mono)}
@@ -2008,7 +2011,7 @@ const frentesDe=a=>a===RES?[]:a==='Mina'?['Geral','UG']:FRENTES.filter(f=>f!=='U
 const hmTxt=e=>e.horimetro===''||e.horimetro==null?'—':nf(e.horimetro,2);
 const alocTxt=e=>[e.alocacao,e.alocacao==='DM1'?e.area:'',e.frente].filter(Boolean).join(' · ');
 const optList=(list,val,ph)=>`<option value="">${ph}</option>`+[...list,...(val&&!list.includes(val)?[val]:[])].map(o=>`<option${o===val?' selected':''}>${esc(o)}</option>`).join('');
-const TABS=[['painel','Painel'],['frota','Frota'],['equip','Equipamentos'],['aloc','Alocacao'],['manut','Preventivas'],['estoque','Estoque'],['bat','Bateria'],['extras','Extras'],['ident','Identificar'],['comb','Combustivel'],['os','Corretiva'],['mnt','Manutencoes'],['far','Filtros de ar']];
+const TABS=[['painel','Painel'],['frota','Frota'],['equip','Equipamentos'],['aloc','Alocacao'],['manut','Preventivas'],['estoque','Estoque'],['bat','Baterias'],['extras','Extras'],['ident','Identificar'],['comb','Combustivel'],['os','Corretiva'],['mnt','Manutencoes'],['far','Filtros de ar']];
 
 /* ---------- regras ---------- */
 /* base do equipamento: horimetro da ultima preventiva registrada (no relogio de hoje); sem nenhuma, zero.
@@ -4185,7 +4188,7 @@ function render(){
     const bb=$('#bootx-b');if(bb)bb.onclick=()=>{try{localStorage.removeItem('frota.boot')}catch(_){}location.reload()};return}
   /* item 44: fora do mini app o + volta a aparecer (Ver o app como mecanico › Voltar a admin escondia de vez) */
   {const fb=$('#fab');if(fb)fb.hidden=S.focus==='bat'}document.body.classList.toggle('f-bat',S.focus==='bat');
-  const subT=()=>{const n=(TABS.find(t=>t[0]===S.focus)||[])[1]||'';const pf=FROTA_KIDS.includes(S.focus)?'<span>Frota › </span>':MNT_KIDS.includes(S.focus)?'<span>Manutencoes › </span>':EXTRAS_KIDS.includes(S.focus)?'<span>Extras › </span>':'';if(S.focus==='bat'&&S.batV)return `<span>Bateria › </span>${BAT_VT[S.batV]}`;if(S.focus!=='aloc'||!S.alocSite)return pf+esc(n);
+  const subT=()=>{const n=(TABS.find(t=>t[0]===S.focus)||[])[1]||'';const pf=FROTA_KIDS.includes(S.focus)?'<span>Frota › </span>':MNT_KIDS.includes(S.focus)?'<span>Manutencoes › </span>':EXTRAS_KIDS.includes(S.focus)?'<span>Extras › </span>':'';if(S.focus==='bat'&&S.batV)return `<span>Baterias › </span>${BAT_VT[S.batV]}`;if(S.focus!=='aloc'||!S.alocSite)return pf+esc(n);
     const a=S.alocSel?(S.alocSel==='_'?'Sem area':S.alocSel):'';return `${esc(n)} <span>› ${esc(S.alocSite)}${a?' › '+esc(a):''}</span>`};
   document.body.classList.toggle('focus',!!S.focus);
   TB_SUB='';
@@ -5290,6 +5293,7 @@ function bindBat(app){
   const abre=r=>r.querySelectorAll('[data-bat]').forEach(b=>b.onclick=()=>{NAV.length=0;openBat(b.dataset.bat)});abre(app);
   app.querySelectorAll('[data-bdsc]').forEach(b=>b.onclick=()=>batVai('dsc'));
   const corpo=r=>{r.querySelectorAll('[data-btt]').forEach(b=>b.onclick=()=>{S.batTab=b.dataset.btt;batRend(true)});r.querySelectorAll('[data-bav]').forEach(b=>b.onclick=()=>batVai('alertas'))};corpo(app);
+  app.querySelectorAll('[data-bdr]').forEach(b=>b.onclick=()=>{const k=b.dataset.bdr;if(k==='apl'||k==='grd'){S.batTab=k;batVai('')}else batVai(k==='dsc'?'dsc':'alertas')});
   const q=app.querySelector('#bat-q');if(q){q.oninput=()=>{S.batQ=q.value;const c=app.querySelector('#bat-c');c.innerHTML=batCorpo();abre(c);corpo(c)};if(S.batFoc){q.focus({preventScroll:true});try{q.setSelectionRange(...S.batFoc)}catch(e){}}}
   const cm=app.querySelector('#bat-cam');if(cm)cm.onclick=()=>rdOpen({mode:'bat',tit:'Ler bateria',sub:'Etiqueta BAT ou serie',use:v=>{if(v.bat){NAV.length=0;openBat(v.bat.id)}else{S.batQ=v.text||'';batRend(true)}}});
   batAlBind(app)}
@@ -5344,14 +5348,19 @@ function batAlBind(app){
     b.disabled=false;if(ok){S.batAb='';S.batMex=false;setTimeout(batRend,30)}})}
 /* ---------- Dashboard ---------- */
 function vBatDash(){const ap=S.bat.filter(b=>b.sit==='apl'),cards=[];
+  /* resumo: tocar abre a lista */
+  const nS=k=>S.bat.filter(b=>(b.sit||'')===k).length,rs=(k,t,n)=>`<button type="button" data-bdr="${k}"><b class="num">${n}</b><span>${t}</span></button>`;
+  cards.push(['Resumo',`<div class="bt-rs">${rs('apl','Aplicadas',nS('apl'))}${rs('grd','Guardadas',nS('grd'))}${rs('dsc','Descartadas',nS('dsc'))}${rs('sl','Sem local',nS(''))}</div>`]);
+  /* idade pela data da compra, sem as descartadas; a mais antiga primeiro */
+  const id=b=>batDias(b.compra,today()),FX=[['Mais de 2 anos',731,1e9],['1 a 2 anos',366,730],['6 a 12 meses',184,365],['Ate 6 meses',0,183]],vv=S.bat.filter(b=>b.sit!=='dsc'&&b.compra).sort((a,b)=>String(a.compra).localeCompare(b.compra)||batOrd(a,b));
+  const fx=FX.map(([t,a,z])=>[t,vv.filter(b=>id(b)>=a&&id(b)<=z)]).filter(x=>x[1].length),fm=Math.max(1,...fx.map(x=>x[1].length));
+  if(fx.length)cards.push(['Idade pela compra','<div class="bt-ids">'+fx.map(([t,L])=>`<button type="button" class="bt-bar bt-id" data-lx aria-expanded="false"><span>${t}</span><i style="width:${L.length/fm*100}%"></i><b class="num">${L.length}</b>${I.chev}</button><div class="lx-b" hidden><div class="tsec-l bt-l" style="margin:0 0 8px">${L.map(b=>`<button type="button" class="es-r" data-bat="${esc(b.id)}">${batTag(b,b.sit==='apl'?batOnde(b):b.sit==='grd'?'Guardada':'Sem local')}<span class="es-t"><span class="es-n">${esc(batCod(b))}</span><span class="es-c bt-sr">${esc([b.marca,b.serie].filter(Boolean).join(' · '))}</span></span><span class="num bt-dias">${fdate(b.compra)}</span></button>`).join('')}</div></div>`).join('')+'</div>']);
   const top=ap.filter(b=>batUso(b)!=null).sort((a,b)=>batUso(b)-batUso(a)||batOrd(a,b)).slice(0,5);
   const bar=(L,un)=>{const m=Math.max(1,...L.map(x=>x[1]));return L.map(([n,v])=>`<div class="bt-bar"${un?' style="grid-template-columns:74px 1fr 62px"':''}><span>${esc(n)}</span><i style="width:${v/m*100}%"></i><b class="num">${nf(v)}${un||''}</b></div>`).join('')};
   cards.push(['Mais tempo em uso',top.length?`<div class="tsec-l bt-l" style="margin:0">${top.map(b=>`<button type="button" class="es-r" data-bat="${esc(b.id)}">${batTag(b,batOnde(b))}<span class="es-t"><span class="es-n">${esc(batCod(b))}</span><span class="es-c">${esc(b.serie||'')}</span></span><span class="num bt-dias">${batDT(batUso(b))}</span></button>`).join('')}</div>`:'<div class="note">Nenhuma com data de aplicacao.</div>']);
   const cont=(L,f)=>{const o={};L.forEach(x=>{const k=f(x);if(k)o[k]=(o[k]||0)+1});return Object.entries(o)};
   const ma=cont(ap,b=>b.marca||'Sem marca').sort((a,b)=>_an(a[0],b[0]));if(ma.length)cards.push(['Aplicadas por marca',bar(ma)]);
-  const M=[],h=new Date();for(let i=5;i>=0;i--){const d=new Date(h.getFullYear(),h.getMonth()-i,1,12);M.push([iso(d).slice(0,7),['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][d.getMonth()]])}
-  const c=M.map(([k,t])=>[t,S.bat.filter(b=>String(b.compra||'').slice(0,7)===k).length]),mx=Math.max(1,...c.map(x=>x[1]));
-  cards.push(['Compradas por mes',`<div class="bt-mes">${c.map(([t,n])=>`<div><b class="num">${n}</b><i style="height:${Math.round(n/mx*88)}px"></i>${t}</div>`).join('')}</div>`]);
+  const an=cont(S.bat,b=>String(b.compra||'').slice(0,4)).sort((a,b)=>b[0].localeCompare(a[0]));if(an.length)cards.push(['Compradas por ano',bar(an)]);
   const tr=cont(S.bat.flatMap(b=>(b.perc||[]).filter(p=>p.ate)),batLocN).sort((a,b)=>b[1]-a[1]||_an(a[0],b[0])).slice(0,5);if(tr.length)cards.push(['Equipamentos que mais trocam',bar(tr)]);
   const du={};S.bat.filter(b=>b.sit==='dsc'&&batUso(b)!=null).forEach(b=>{const k=b.marca||'Sem marca';(du[k]=du[k]||[]).push(batUso(b))});
   const dl=Object.entries(du).map(([k,v])=>[k,Math.round(v.reduce((a,b)=>a+b,0)/v.length)]).sort((a,b)=>_an(a[0],b[0]));if(dl.length)cards.push(['Duracao por marca',bar(dl,' dias')]);

@@ -47,8 +47,8 @@ await p.fill('#bat-q','bat1');await W(60);R('Busca acha sem local em "Outras"',[
 await E(()=>__db.doc('config/compras').set({itens:[]}));await W();R('Dado novo nao tira o foco nem o texto',await E(()=>[document.activeElement.id,document.querySelector('#bat-q').value]),['bat-q','bat1']);
 await p.fill('#bat-q','');await p.click('[data-btt="gar"]');await W();
 R('Garantias: a que vence primeiro; 3 vencidas',await E(()=>[document.querySelector('#bat-c [data-bat]').innerText.replace(/\s*\n\s*/g,'|'),document.querySelector('#bat-c .lbl').textContent]),['BAT-004|Sem local|G-02/09/25-A2-0011|11/02/2027|faltam 54 dias','Vencidas 3']);await foto('garantias');R('Nada fora nem cortado (garantias)',[await fora(),await cort()],[0,[]]);
-await p.click('[data-a="bat-dash"]');await W();R('Dashboard: cartoes sem os que nao tem dados',await E(()=>[...document.querySelectorAll('#app .fset h3')].map(x=>x.textContent)),['Resumo','Idade pela compra','Mais tempo em uso','Equipamentos ha mais tempo sem troca','Aplicadas por marca','Compradas por ano']);
-R('Mais tempo em uso',await E(()=>[...document.querySelectorAll('#app .fset')].find(f=>f.querySelector('h3').textContent==='Mais tempo em uso').querySelector('[data-bat]').innerText.replace(/\s*\n\s*/g,'|')),'CP-04|BAT-036|45/2503 1 0707|145 dias');await foto('dash');R('Nada fora (dash)',await fora(),0);
+await p.click('[data-a="bat-dash"]');await W();R('Dashboard: quadros sem os que nao tem dados',await E(()=>[...document.querySelectorAll('#app .b22-c h3')].map(x=>x.textContent)),['Idade pela compra','Compras x descartes']);
+R('Como estamos',await E(()=>/^43 Aplicadas \d+ Em garantia — Duracao media$/.test(document.querySelector('.b22-k').innerText.replace(/\s+/g,' ').trim())));await foto('dash');R('Nada fora (dash)',await fora(),0);
 await p.click('[data-a="up"]');await W();R('Voltar volta a lista',await tx('.subbar h2'),'Baterias');await p.click('[data-btt="apl"]');await W();
 // ---- alertas
 await p.click('[data-bav]');await W();await foto('alertas1');R('Titulo',await tx('.subbar h2'),'Baterias › Alertas');R('Nada fora nem cortado (alertas)',[await fora(),await cort()],[0,[]]);

@@ -1,4 +1,4 @@
-// Item 118: cartao Baterias, nome e Dashboard. Uso: node item117.js [frota.html] [largura]
+// Item 118: cartao Baterias, nome (Dashboard antigo saiu no item 122). Uso: node item117.js [frota.html] [largura]
 const {chromium}=require('playwright');const fs=require('fs');
 let html=fs.readFileSync(process.argv[2]||'/home/claude/frota.html','utf8');const fake=fs.readFileSync(__dirname+'/fakedb.js','utf8');const WD=Number(process.argv[3])||390;
 const SD=JSON.parse(fs.readFileSync(__dirname+'/item117_seed.json','utf8'));
@@ -32,17 +32,7 @@ R('Cartao Baterias',await E(()=>[...document.querySelectorAll('#app [data-acc] h
 await p.click('[data-acc="bat"]');await W();R('Titulo Baterias',await tx('.subbar h2'),'Baterias');
 await E(()=>{const {S,render}=__T();S.batV='dash';render()});await W();
 R('Titulo Baterias › Dashboard',await tx('.subbar h2'),'Baterias › Dashboard');
-R('Blocos',await E(()=>[...document.querySelectorAll('.bt-w>.fset>h3')].map(x=>x.textContent)),['Resumo','Idade pela compra','Mais tempo em uso','Equipamentos ha mais tempo sem troca','Aplicadas por marca','Compradas por ano']);
-R('Resumo',await E(()=>[...document.querySelectorAll('[data-bdr]')].map(x=>x.innerText.replace(/\s+/g,' '))),['43 Aplicadas','0 Guardadas','0 Descartadas','13 Sem local']);
-R('Faixas de idade (sem vazia)',await E(()=>[...document.querySelectorAll('.bt-id')].map(x=>x.innerText.replace(/\s+/g,' ').trim())),['1 a 2 anos 8','6 a 12 meses 22','Ate 6 meses 26']);
-R('Compradas por ano',await E(()=>[...document.querySelectorAll('.bt-bar:not(.bt-id)')].slice(-2).map(x=>x.innerText.replace(/\s+/g,' ').trim())),['2026 48','2025 8']);
-R('Faixa fechada',await E(()=>document.querySelector('.bt-id').nextElementSibling.hidden));
-await p.click('.bt-id');await W();
-R('Abre ali, mais antiga primeiro',await E(()=>[...document.querySelector('.bt-id').nextElementSibling.querySelectorAll('.es-n')].map(x=>x.textContent).slice(0,3)),['BAT-001','BAT-002','BAT-003']);
-R('Serie inteira',await E(()=>[...document.querySelectorAll('.bt-sr')].filter(e=>e.offsetParent).every(e=>e.scrollWidth<=e.clientWidth+1&&e.textContent.includes('G-26/06/25-A1-0029')||!e.textContent.includes('0029'))));
-R('Serie BAT-001 sem reticencias',await E(()=>{const e=document.querySelector('.bt-sr');return getComputedStyle(e).textOverflow!=='ellipsis'&&e.scrollWidth<=e.clientWidth+1}));
-R('Nada fora da tela',await fora(),0);await foto('dash');
-await p.click('[data-bat="bat-001"]');await W();R('Tocar abre a ficha',await E(()=>document.querySelector('#sheet h2').textContent.includes('BAT-001')));await E(()=>{__T().NAV.length=0;__T().closeSheet()});await W(400);
+await p.click('[data-bid="0"]');await W();await p.click('[data-bidl="0"] [data-bat]');await W();R('Tocar abre a ficha',await E(()=>/BAT-/.test(document.querySelector('#sheet h2').textContent)));await E(()=>{__T().NAV.length=0;__T().closeSheet()});await W(400);
 for(const [k,t,ab] of [['apl','Baterias','apl'],['grd','Baterias','grd'],['dsc','Baterias › Descartadas',''],['sl','Baterias › Alertas','']]){await E(()=>{const {S,render}=__T();S.batV='dash';render()});await W();await p.click(`[data-bdr="${k}"]`);await W();
  R('Resumo '+k,[await tx('.subbar h2'),ab?await E(()=>document.querySelector('[data-btt][aria-selected=true]').dataset.btt):''],[t,ab])}
 R('Sem erros',errs,[]);console.log(`\n${nok} ok, ${nfa} falha(s)`);await b.close();process.exit(nfa?1:0)})();

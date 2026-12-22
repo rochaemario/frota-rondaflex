@@ -34,20 +34,9 @@ const esc=async(c,v)=>{await p.click(c);await p.fill(c,v);await W(80);await p.ke
 // ---- principal
 const blk=t=>E(t=>{const f=[...document.querySelectorAll('.bt-w>.fset')].find(f=>f.querySelector('h3').textContent===t);return f?f.innerText.split('\n').map(x=>x.trim()).filter(Boolean).slice(1).join('|'):null},t);
 await p.click('[data-acc="bat"]');await W();await E(()=>{const {S,render}=__T();S.batV='dash';render()});await W();
-R('Blocos na ordem',await E(()=>[...document.querySelectorAll('.bt-w>.fset>h3')].map(x=>x.textContent)),['Resumo','Idade pela compra','Mais tempo em uso','Equipamentos ha mais tempo sem troca','Equipamentos que mais trocam','Equipamentos que menos trocam','Duracao por marca','Por que foram descartadas','Por que foram trocadas','Aplicadas por marca','Compradas por ano','Descartadas por ano']);
-R('Resumo',await E(()=>[...document.querySelectorAll('[data-bdr] b')].map(x=>x.textContent)),['43','1','2','10']);
-R('Ha mais tempo sem troca',await blk('Equipamentos ha mais tempo sem troca'),'CP-04|145 dias|PC-03|61 dias|CB-03|39 dias|TRATOR|21 dias|CB-08|19 dias');
-R('Mais trocam',await blk('Equipamentos que mais trocam'),'CB-03|1|CB-06|1|MN-02|1');
-R('Menos trocam: 0 trocas, mais tempo primeiro',(await blk('Equipamentos que menos trocam')).split('|').slice(0,6).join('|'),'CP-04|145 dias sem troca|0 trocas|PC-03|61 dias sem troca|0 trocas');
-R('Duracao por marca (1a aplicacao ao descarte)',await blk('Duracao por marca'),'Moura|2 baterias|273 dias');
-R('Por que foram descartadas',await blk('Por que foram descartadas'),'Defeito|1|Fim de vida|1');
-R('Por que foram trocadas',await blk('Por que foram trocadas'),'Defeito|1|Fim de vida|1|Rodizio|1');
-R('Descartadas por ano',await blk('Descartadas por ano'),'2026|2');
-R('Nada fora nem cortado',[await fora(),await E(()=>[...document.querySelectorAll('.bt-bar span,.bt-w .spec span')].filter(e=>e.offsetParent&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent))],[0,[]]);
-await alto('dash',2600);
 // ficha
 await E(()=>__T().openBat('bat-002'));await W(400);
-R('Ficha: topo, Dados, Por onde passou',await E(()=>[...document.querySelectorAll('#sheet .bt-w>.fset')].map(f=>(f.querySelector('h3')||{}).textContent||(f.querySelector('.bt-top')?'topo':'?'))),['topo','Dados','Por onde passou']);
+R('Ficha: topo, Garantia, Dados, Por onde passou',await E(()=>[...document.querySelectorAll('#sheet .bt-w>.fset')].map(f=>(f.querySelector('h3')||{}).textContent||(f.querySelector('.bt-top')?'topo':'?'))),['topo','Garantia','Dados','Por onde passou']);
 R('Ficha comum sem aviso de nova',await E(()=>!document.querySelector('#sheet [data-bnf]')));await foto('ficha');
 await E(()=>{__T().NAV.length=0;__T().openBat('bat-036',1)});await W(400);
 R('Nova: oferece Por etiqueta na fila',await tx('#sheet [data-bnf]'),'Por etiqueta na fila');await foto('nova');

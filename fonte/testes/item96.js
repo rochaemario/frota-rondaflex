@@ -44,7 +44,7 @@ const B=[ // nome, abrir, campo, casos
 ['Kit: equipamento','T.formKit("K2")','#k-encq',{...eq,nao:'PC-01',res:'#k-encr'}],['Kit: item','T.formKit("K2")','#k-q',{...st,res:'#k-qh',tira:/Cadastrar item.*/i}],
 ['OS › Filtrar','T.osgFiltrar()','#osgf-q',{gr:[OLEO,OLEO2],igual:1}],
 ['Equivalentes',`T.eqvBusca(${div},new Set(),()=>{})`,'.ct-c',st],['Lista de compra',`T.addPicker(${div},()=>false,()=>{},()=>{});document.querySelector("#x96 .ct-add").click()`,'.ct-c',{...st,tira:/Adicionar ".*" avulso/i}],
-['Nova entrada','T.formMovEst("in")','#mv-c',{...st,res:'#mv-hit'}],['Nova saida','T.formMovEst("out")','#mv-c',{...st,res:'#mv-hit'}],['Cadastro novo','T.formStock()','#s-idq',{...st,tira:/Cadastrar .*/i}],
+['Nova entrada','T.formMovEst("entrada")','#mv-c',{...st,res:'#mv-hit'}],['Nova saida','T.formMovEst("saida")','#mv-c',{...st,res:'#mv-hit'}],['Cadastro novo','T.formStock()','#s-idq',{...st,tira:/Cadastrar .*/i}],
 ['Mini app: Estoque','T.openMecEst()','#me-q',st],['Mini app: Nova OS','T.osNova()','#osn-q',eq],['OS: adicionar item','T.osPickPrev({eq:"CB-05"},()=>{})','#pp-q',{...st,res:'#pp-l'}],['OS: peca do estoque','T.osPickEst(()=>{})','#pe-q',{...st,res:'#pe-l'}],
 ['OS: vincular','T.S.osDraft=T.osDraftNovo("CB-05");T.formOS();setTimeout(()=>document.querySelector("[data-vadd]").click(),250)','#vk-q',{...os,res:'#vk-l'}],['OS: trocar equipamento','T.S.osDraft=T.osDraftNovo("EH-10");T.formOS();setTimeout(()=>document.querySelector("[data-troca]").click(),250)','#te-q',{...eq,nao:'PC-01',res:'#te-l'}],
 ['Aviso: anexar item','T.formAviso({para:[],anexos:[]});setTimeout(()=>{const a=document.querySelector("[data-ax=item]");a&&a.click()},200)','#avn-q',{...st,res:'#avn-h'}],

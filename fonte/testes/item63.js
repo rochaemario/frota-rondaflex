@@ -71,7 +71,7 @@ for(const w of [390,360]){
  await p.evaluate(()=>document.querySelector('#t-items').scrollIntoView({block:'start'}));await W(200);await shot('B1_preventiva');
  G=await geo(p,'#t-items .tr-h');verif(`B preventiva ${w}px`,G,2);
  const bm=await p.evaluate(()=>[...document.querySelectorAll('#t-items .tr-h .s')].map(x=>x.innerText.replace(/\n/g,' ')));R(`B preventiva ${w}px: linha de baixo igual (codigo usado, sem marca)`,bm[0],bm.length>0&&!bm.some(x=>/CAT|Fleetguard/.test(x)));
- const qx=await p.evaluate(()=>[...document.querySelectorAll('#t-items .tr-h')].map(h=>{const q=h.querySelector('.q').getBoundingClientRect();return Math.round(q.right)}));R(`B preventiva ${w}px: quantidade no mesmo lugar em todas`,qx,new Set(qx).size===1);
+ const qx=await p.evaluate(()=>[...document.querySelectorAll('#t-items .tr-h')].map(h=>{const q=h.querySelector('.qt97').getBoundingClientRect();return Math.round(q.right)}));R(`B preventiva ${w}px: quantidade no mesmo lugar em todas`,qx,new Set(qx).size===1);
  await painel(p,`B preventiva ${w}px`,'#t-items .tr-h','externo',n=>shot('B2_preventiva_'+n));
  await p.evaluate(()=>history.back());await W(500);
  // C) pecas lancadas na Nova OS

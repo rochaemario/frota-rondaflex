@@ -61,7 +61,7 @@ R('Ao abrir a lista o kit pronto nao vira itens',c.filter(x=>x.k==='s:K').length
 const rows=await p.evaluate(()=>[...document.querySelectorAll('.ct-r .ct-i')].map(e=>e.innerText.replace(/\s+/g,' ').trim()));
 R('Linhas com nome, codigo e marca (nenhum "Item")',rows.every(r=>!/^Item\b/.test(r))&&rows.some(r=>r.includes('Filtro combustivel')&&r.includes('FS1000')&&r.includes('Fleetguard')));
 R('Linha do kit pronto',rows.some(r=>r.startsWith('KIT-PC-966L-500H')));
-R('Unidades na lista',await p.evaluate(()=>[...document.querySelectorAll('.ct-v')].map(e=>e.textContent).sort().join(',')),'2un,44L,4kit,6un');
+R('Unidades na lista',await p.evaluate(()=>[...document.querySelectorAll('.ct-v')].map(e=>e.value+(e.nextElementSibling.className==='qt97-u'?e.nextElementSibling.textContent:'')).sort().join(',')),'2un,44L,4kit,6un');
 R('"Concluir" no topo, ao lado do titulo',await p.evaluate(()=>{const b=document.querySelector('.sh-head #ct-ok');return b?b.textContent.trim()+'|'+!document.querySelector('.sh-foot #ct-ok'):'nao'}),'Concluir|true');
 await p.screenshot({path:OUT+'/lista-'+WD+'.png'});
 await p.click('#ct-ok');await W(800);

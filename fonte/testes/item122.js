@@ -67,7 +67,7 @@ else R('Editor: nenhum R$ no Dashboard',await semR());
 const fi=async id=>{await E(id=>{__T().NAV.length=0;__T().openBat(id)},id);await W(400)};
 await fi('bat-036');
 R('Ficha: numeros do topo',await E(()=>[...document.querySelectorAll('#sheet .bt-top>div')].map(x=>x.innerText.replace(/\s+/g,' ').trim())),ADM?['Esta em CP-04','Tempo de uso 145 dias','Pago R$ 900']:['Esta em CP-04','Tempo de uso 145 dias']);
-R('Garantia',await E(()=>{const f=document.querySelector('#sheet .b22-gf');return [f.innerText.replace(/\s+/g,' ').trim(),getComputedStyle(f.querySelector('.b22-gh b')).color,f.querySelector('.b22-gl b.m').style.left]}),['Garantia faltam 7 m Compra 27/07/2026 Fim 27/07/2027','rgb(46, 125, 50)','39.726%']);
+R('Garantia',await E(()=>{const f=document.querySelector('#sheet .b22-gf');return [f.innerText.replace(/\s+/g,' ').trim(),getComputedStyle(f.querySelector('.b22-gh b')).color,f.querySelector('.b22-gl b.m').style.left]}),['GARANTIA faltam 7 m Compra 27/07/2026 Fim 27/07/2027','rgb(46, 125, 50)','39.726%']);
 R('Garantia nao repete em Dados',await E(()=>!/Garantia/.test([...document.querySelectorAll('#sheet .fset')].find(f=>(f.querySelector('h3')||{}).textContent==='Dados').innerText)));
 R('Ordem: topo, Garantia, Dados, Por onde passou',await E(()=>[...document.querySelectorAll('#sheet .bt-w>.fset')].map(f=>f.querySelector('.bt-top')?'topo':f.classList.contains('b22-gf')?'Garantia':(f.querySelector('h3')||{}).textContent)),['topo','Garantia','Dados','Por onde passou']);
 R('Barra fina e fixa',await E(()=>{const g=document.querySelector('#sheet .b22-gl'),m=g.querySelector('.m').getBoundingClientRect();return [Math.round(g.getBoundingClientRect().height),Math.round(m.width),Math.round(m.height)]}),[4,2,10]);

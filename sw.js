@@ -1,7 +1,7 @@
 /* Controle de Frota · funcionamento com internet ruim
    Páginas e bibliotecas ficam guardadas no aparelho; os dados sempre vêm do servidor. */
-const PFX='frota-',VER=PFX+'53e04ec6c1';
-const SHELL=['./','index.html','shim.js','config.js','shim.js?v=53e04ec6c1','config.js?v=53e04ec6c1','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
+const PFX='frota-',VER=PFX+'f321a87cbb';
+const SHELL=['./','index.html','shim.js','config.js','shim.js?v=f321a87cbb','config.js?v=f321a87cbb','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 /* item 87: biblioteca do banco guardada no proprio app (nada de site de fora para abrir); fica entre versoes (o nome tem a versao) */
 const LIBS=['lib/supabase-2.45.4.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(Promise.all([caches.open(VER).then(c=>c.addAll(SHELL)),

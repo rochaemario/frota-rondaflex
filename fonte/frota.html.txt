@@ -1471,13 +1471,16 @@ textarea.os-in{resize:none;line-height:1.4}.os-in:focus{border-color:var(--accen
 .os-qb{width:44px;height:44px;border-radius:12px;border:1px solid #cdd5e1;background:var(--bg);font:600 20px var(--body);color:#0f1b33;flex-shrink:0;cursor:pointer}
 .os-qn{font-size:17px;font-weight:700;min-width:24px;text-align:center}.os-qty{display:flex;align-items:center;gap:12px}
 /* item 129: numero digitavel com a mesma aparencia; × pequeno no canto da linha (mesmo do Registrar filtro de ar e dos itens do kit) */
-input.os-qn.os-qi{width:56px;height:44px;box-sizing:border-box;border:0;border-radius:10px;background:none;padding:0;font:700 17px var(--body);color:#0f1b33;text-align:center;-moz-appearance:textfield;appearance:textfield;touch-action:manipulation}
+input.os-qn.os-qi{width:calc(var(--qw,2) * 1ch + 12px);min-width:32px;max-width:72px;height:44px;box-sizing:border-box;border:0;border-radius:10px;background:none;padding:0;font:700 17px var(--body);color:#0f1b33;text-align:center;-moz-appearance:textfield;appearance:textfield;touch-action:manipulation}
 input.os-qn.os-qi:focus{outline:2px solid var(--accent);outline-offset:-2px;background:var(--bg)}
 input.os-qn.os-qi::-webkit-outer-spin-button,input.os-qn.os-qi::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .os-qb:disabled{opacity:.4;cursor:default}
-.os-pc.q129r{flex-wrap:wrap;gap:8px 10px;position:relative}.os-pc.q129r>.t{flex:1 1 calc(100% - 46px)}
-.os-pc.q129r>.x129{order:1;flex:none;align-self:flex-start;width:32px;height:32px;margin:-4px -4px 0 0;border-radius:50%;border:0;background:var(--bg);color:var(--muted);font:700 18px/1 var(--body);cursor:pointer}
-.os-pc.q129r>.q129,.os-pc.q129r>.cmp6-t{order:2;margin-left:auto;gap:8px}.os-pc.q129r>.cmp6-w{order:3}.os-pc.q129r.sc>.t{flex-basis:calc(100% - 104px)}
+/* item 130: visual da v508 numa linha so (nome | − numero +); × pequeno preso no canto de cima, fora do fluxo */
+.os-pc.q129r{position:relative;overflow:visible;margin-top:6px;padding-right:16px}.os-pc.q129r>.t{flex:1 1 0;min-width:0}
+.os-pc.q129r>.q129,.os-pc.q129r>.cmp6-t{gap:10px;flex:none}
+.os-pc.q129r.cmp6p{flex-wrap:wrap}.os-pc.q129r.cmp6p>.cmp6-w{flex:1 0 100%}
+.os-pc.q129r>.x129{position:absolute;top:-10px;right:-10px;width:24px;height:24px;margin:0;padding:0;border-radius:50%;background:var(--surface);border:1px solid var(--line-2,#d7dde7);box-shadow:0 1px 3px rgba(15,27,51,.15);color:var(--muted);font:700 14px/1 var(--body);cursor:pointer;z-index:1}
+.os-pc.q129r>.x129::after{content:'';position:absolute;inset:-8px 0 -10px -12px}
 .os-ft{width:48px;height:48px;border-radius:10px;background:#e8d5aa;color:#6b4e12;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}.os-ft img{width:100%;height:100%;object-fit:cover}
 .os-ftg img{width:100%;max-height:200px;object-fit:cover;border-radius:14px}
 .os-ad{min-height:50px;border-radius:14px;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);font:600 15px var(--body);padding:0 8px;cursor:pointer;width:100%}
@@ -9655,7 +9658,7 @@ function osCmpEd(p,i){const un=(stById(p.id)||{}).un||p.un||'L',P=Array.isArray(
 /* item 129: quantidade da linha de peca da OS: mesma aparencia (− numero +, de 1 em 1, minimo 1); tocar no numero abre o teclado numerico
    com o valor selecionado; litros, metros e kg aceitam decimal, por unidade so inteiro. A linha sai so pelo × */
 const osPcUn=p=>((p&&p.id&&stById(p.id))||{}).un||(p&&p.un)||'';
-const osQIn=(p,i)=>{const d=qtDec(osPcUn(p));return `<input class="os-qn os-qi num" type="number" min="1" step="any" inputmode="${d?'decimal':'numeric'}"${d?' data-dec':''} value="${esc(String(Math.round((Number(p.qtd)||1)*100)/100))}" data-pqi="${i}" aria-label="Quantidade">`};
+const osQIn=(p,i)=>{const d=qtDec(osPcUn(p)),v=String(Math.round((Number(p.qtd)||1)*100)/100);return `<input class="os-qn os-qi num" type="number" min="1" step="any" inputmode="${d?'decimal':'numeric'}"${d?' data-dec':''} value="${esc(v)}" style="--qw:${Math.max(1,v.length)}" data-pqi="${i}" aria-label="Quantidade">`};
 const osQVal=(v,dec)=>{v=Number(String(v).replace(',','.'));if(!(v>0))return 1;return dec?Math.round(v*100)/100:Math.max(1,Math.floor(v))};
 function osPecasHTML(arr,opt){opt=opt||{};const mec=ehMec();return `${arr.map((p,i)=>{const sx=p.k==='est'?stById(p.id):null,eE=e62Tem(sx);return `<div class="os-pc q129r${p.k==='sc'?' sc':''}${opt.cmp&&osCmpPode(p)?' cmp6p':''}"${eE?` data-e61r="${esc(sx.id)}" data-e61so`:''}>${p.k==='sc'?(p.foto?`<span class="os-ft">${imgTag(p.foto)}</span>`:'<span class="os-ft">SEM FOTO</span>'):''}<div class="t">${(()=>{const pn=esc(p.k==='est'&&sx?i76L(sx,'',p.nome):p.k==='pl'?i76N(p.nome,p.cod):p.nome);return eE?`<span class="e61-l"><span class="e62-n">${pn}</span>${E61}</span>`:pn})()}${p.k==='est'&&sx?i75L(sx):p.k==='pl'?(i75L(null,p.cod)+'<small>Do plano</small>'):`<small>${p.k==='sc'?'Sem cadastro':esc(p.cod||'')}</small>`}${opt.prev&&p.k!=='sc'?`<button type="button" class="os-sw" data-psub="${i}">Trocar por outro</button>`:''}</div>
     ${opt.cmp&&osCmpPode(p)&&Array.isArray(p.cmp)&&p.cmp.length?`<span class="os-qn cmp6-t" data-ct="${i}">${nf(p.qtd,2)}</span>`:`<span class="os-qty q129"><button type="button" class="os-qb" data-pq="${i}:-1" aria-label="Diminuir"${Number(p.qtd)>1?'':' disabled'}>−</button>${osQIn(p,i)}<button type="button" class="os-qb" data-pq="${i}:1" aria-label="Aumentar">+</button></span>`}<button type="button" class="x129" data-prm="${i}" aria-label="Tirar">×</button>${opt.cmp&&osCmpPode(p)?`<div class="cmp6-w">${osCmpEd(p,i)}</div>`:''}</div>`}).join('')}${opt.cmp?`<datalist id="cmp6-dl">${CMP_L.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>`:''}
@@ -9681,8 +9684,8 @@ function osBindPecas(sh,d,redraw,opt){opt=opt||{};
   /* item 129: − para no 1; a linha sai so pelo ×; o numero e digitavel (sem redesenhar enquanto digita) */
   sh.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{const [i,n]=b.dataset.pq.split(':').map(Number);const p=d.pecas[i];if(!p)return;const dec=qtDec(osPcUn(p));let v=(Number(p.qtd)||1)+n;if(!dec)v=Math.floor(v);p.qtd=Math.max(1,Math.round(v*100)/100);redraw()});
   sh.querySelectorAll('[data-pqi]').forEach(f=>{const i=Number(f.dataset.pqi),dec=f.hasAttribute('data-dec'),mn=()=>f.parentNode.querySelector('[data-pq$=":-1"]');
-    const poe=fim=>{const p=d.pecas[i];if(!p)return;const raw=String(f.value).trim();if(raw===''&&!fim)return;const v=osQVal(raw,dec);p.qtd=v;if(fim&&String(f.value)!==String(v))f.value=v;const m=mn();if(m)m.disabled=!(v>1);if(fim&&typeof osrGuarda==='function')osrGuarda()};
-    f.onfocus=()=>{try{f.select()}catch(_){}};f.oninput=()=>poe(false);f.onchange=()=>poe(true);f.onblur=()=>poe(true);
+    const poe=fim=>{const p=d.pecas[i];if(!p)return;const raw=String(f.value).trim();if(raw===''&&!fim)return;const v=osQVal(raw,dec);p.qtd=v;if(fim&&String(f.value)!==String(v)){f.value=v;f.style.setProperty('--qw',String(v).length)}const m=mn();if(m)m.disabled=!(v>1);if(fim&&typeof osrGuarda==='function')osrGuarda()};
+    f.onfocus=()=>{try{f.select()}catch(_){}};f.oninput=()=>{f.style.setProperty('--qw',Math.max(1,String(f.value).length));poe(false)};f.onchange=()=>poe(true);f.onblur=()=>poe(true);
     f.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();f.blur()}else if(!dec&&(e.key===','||e.key==='.'))e.preventDefault()}});
   sh.querySelectorAll('[data-prm]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.prm);if(!d.pecas[i])return;d.pecas.splice(i,1);redraw()});
   const pe=sh.querySelector('[data-pest]');if(pe)pe.onclick=()=>osPickEst(st=>{if(st)jaAdd({k:'est',id:st.id,nome:st.desc,cod:stCod(st),un:st.un||'',qtd:1},1)});
@@ -9858,14 +9861,14 @@ let osScT=null,osScR=null;
 function osPickSc(cb){const p={k:'sc',nome:'',qtd:1,foto:'',...(osScR||{})};osScR=null;
   osModal(`<h2>Peca sem cadastro</h2><label class="os-f"><span>Nome da peca (do jeito que voce conhece)</span><input class="os-in" id="sc-n" placeholder="Ex.: abracadeira do mangote" autocomplete="off" value="${esc(p.nome)}"></label>
     <div id="sc-ph"></div><button type="button" class="os-dash" id="sc-f">${I.cam||''}Tirar foto da peca</button>
-    <div class="os-f"><span>Quantidade</span><div class="os-qty"><button type="button" class="os-qb" data-q="-1" aria-label="Diminuir">−</button><input class="os-qn os-qi num" id="sc-q" type="number" min="1" step="1" inputmode="numeric" value="${p.qtd}" aria-label="Quantidade"><button type="button" class="os-qb" data-q="1" aria-label="Aumentar">+</button></div></div>
+    <div class="os-f"><span>Quantidade</span><div class="os-qty"><button type="button" class="os-qb" data-q="-1" aria-label="Diminuir">−</button><input class="os-qn os-qi num" id="sc-q" type="number" min="1" step="1" inputmode="numeric" value="${p.qtd}" style="--qw:${String(p.qtd).length}" aria-label="Quantidade"><button type="button" class="os-qb" data-q="1" aria-label="Aumentar">+</button></div></div>
     <div class="os-g2"><button type="button" class="os-op" data-x>Cancelar</button><button type="button" class="os-op on" id="sc-ok">Adicionar</button></div>`,(o,close0)=>{const close=()=>{osScT=null;close0()};osScT=p;
     const n=o.querySelector('#sc-n');setTimeout(()=>n.focus(),60);n.oninput=()=>{p.nome=n.value};o.addEventListener('click',e=>{if(e.target===o)osScT=null});
     const fv=()=>{o.querySelector('#sc-ph').innerHTML=`<span class="os-ftg">${imgTag(p.foto)}</span>`;o.querySelector('#sc-f').lastChild.textContent='Trocar foto'};if(p.foto)fv();o.querySelector('[data-x]').onclick=close;
     /* item 129: quantidade digitavel (por unidade, so inteiro, minimo 1) */
-    const sq=o.querySelector('#sc-q'),sm=o.querySelector('[data-q="-1"]'),sp=v=>{p.qtd=v;sq.value=v;sm.disabled=!(v>1)};sm.disabled=!(p.qtd>1);
+    const sq=o.querySelector('#sc-q'),sm=o.querySelector('[data-q="-1"]'),sp=v=>{p.qtd=v;sq.value=v;sq.style.setProperty('--qw',String(v).length);sm.disabled=!(v>1)};sm.disabled=!(p.qtd>1);
     o.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>sp(Math.max(1,(Number(p.qtd)||1)+Number(b.dataset.q))));
-    sq.onfocus=()=>{try{sq.select()}catch(_){}};sq.oninput=()=>{if(String(sq.value).trim()!==''){p.qtd=osQVal(sq.value,false);sm.disabled=!(p.qtd>1)}};sq.onchange=sq.onblur=()=>sp(osQVal(sq.value,false));
+    sq.onfocus=()=>{try{sq.select()}catch(_){}};sq.oninput=()=>{sq.style.setProperty('--qw',Math.max(1,String(sq.value).length));if(String(sq.value).trim()!==''){p.qtd=osQVal(sq.value,false);sm.disabled=!(p.qtd>1)}};sq.onchange=sq.onblur=()=>sp(osQVal(sq.value,false));
     sq.onkeydown=e=>{if(e.key===','||e.key==='.')e.preventDefault();if(e.key==='Enter'){e.preventDefault();sq.blur()}};
     o.querySelector('#sc-f').onclick=async()=>{const id=await osFoto();if(id){p.foto=id;fv();osrGuarda()}};
     o.querySelector('#sc-ok').onclick=()=>{p.qtd=osQVal(sq.value,false);p.nome=n.value.trim();if(!p.nome){n.classList.add('bad');n.focus();toast('Escreva o nome da peca');return}close();cb(p)}})}

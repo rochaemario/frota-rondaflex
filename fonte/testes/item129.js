@@ -1,4 +1,4 @@
-// Item 129: OS com × de excluir e quantidade digitavel em toda linha de peca (Nova, Concluir e Editar OS, adendo, app e mini app, Peca sem cadastro).
+// Itens 129 e 130 (visual da v508 numa linha so, × no canto): OS com × de excluir e quantidade digitavel em toda linha de peca (Nova, Concluir e Editar OS, adendo, app e mini app, Peca sem cadastro).
 // Uso: node item129.js [frota.html]
 const {chromium}=require('playwright');const fs=require('fs');
 let html=fs.readFileSync(process.argv[2]||'/home/claude/frota.html','utf8');const fake=fs.readFileSync(__dirname+'/fakedb.js','utf8');
@@ -23,10 +23,11 @@ const col=(p,c)=>p.evaluate(async c=>(await window.__db.collection(c).get()).doc
 const draft=pecas=>p=>p.evaluate(pecas=>{const T=__T();T.S.osDraft={...T.osDraftNovo('MT-01'),tipo:'cor',hor:'2010',aconteceu:'Teste 129',concl:true,feito:'Troca',estado:'operando',pecas};T.formOS()},pecas);
 const linhas=p=>p.evaluate(()=>[...document.querySelectorAll('#sheet .os-pc.q129r')].map(r=>{const i=r.querySelector('[data-pqi]'),m=r.querySelector('[data-pq$=":-1"]');return {v:i?i.value:null,im:i?i.inputMode:null,menos:m?m.disabled:null,x:!!r.querySelector('[data-prm]'),tot:(r.querySelector('.cmp6-t')||{}).textContent||null}}));
 // enquadramento: nada sai da linha, × dentro do cartao, nome sem cortar a marca
-const enq=p=>p.evaluate(()=>{const out=[];document.querySelectorAll('#sheet .os-pc.q129r').forEach((r,k)=>{const R=r.getBoundingClientRect();r.querySelectorAll('.x129,.os-qb,.os-qi,.t').forEach(e=>{const E=e.getBoundingClientRect();if(E.left<R.left-0.5||E.right>R.right+0.5||E.top<R.top-0.5||E.bottom>R.bottom+0.5)out.push(k+':'+e.className)});
+const enq=p=>p.evaluate(()=>{const out=[];document.querySelectorAll('#sheet .os-pc.q129r').forEach((r,k)=>{const R=r.getBoundingClientRect();r.querySelectorAll('.os-qb,.os-qi,.t').forEach(e=>{const E=e.getBoundingClientRect();if(E.left<R.left-0.5||E.right>R.right+0.5||E.top<R.top-0.5||E.bottom>R.bottom+0.5)out.push(k+':'+e.className)});
   const x=r.querySelector('.x129'),q=r.querySelector('.q129,.cmp6-t'),t=r.querySelector('.t');if(x&&t){const X=x.getBoundingClientRect(),T=t.getBoundingClientRect();if(X.left<T.right-0.5&&X.top<T.bottom-0.5&&X.bottom>T.top)out.push(k+':x sobre o nome')}
-  if(x&&q){const X=x.getBoundingClientRect(),Q=q.getBoundingClientRect();if(!(X.bottom<=Q.top+0.5||X.right<=Q.left+0.5))out.push(k+':x sobre a quantidade')}
-  if(x&&x.getBoundingClientRect().width>34)out.push(k+':x grande')});const sb=document.querySelector('#sheet .sh-body');if(sb&&sb.scrollWidth>sb.clientWidth+1)out.push('rolagem lateral');return out});
+  if(x&&q){const X=x.getBoundingClientRect(),Q=q.getBoundingClientRect();if(X.left<Q.right-0.5&&X.right>Q.left+0.5&&X.top<Q.bottom-0.5&&X.bottom>Q.top+0.5)out.push(k+':x sobre a quantidade')}
+  if(x&&x.getBoundingClientRect().width>34)out.push(k+':x grande');if(x){const X=x.getBoundingClientRect();if(X.right>innerWidth-1||X.top>R.top+4||X.right<R.right-4)out.push(k+':x fora do canto')}
+  if(q&&t&&!r.classList.contains('cmp6p')){const Q=q.getBoundingClientRect(),T=t.getBoundingClientRect();if(Q.top>T.top+40)out.push(k+':quantidade fora da linha do nome')}});const sb=document.querySelector('#sheet .sh-body');if(sb&&sb.scrollWidth>sb.clientWidth+1)out.push('rolagem lateral');return out});
 for(const w of [390,360]){const t=w+'px ';
  for(const [eu,qm] of [[ADM,'app'],[MEC,'mini app']]){const k=t+qm+': ';let p=await abre(eu,w);
   await draft([pc('W30','Oleo 10W30','LUB-0011','L',1),pc('FIL','Filtro do oleo do motor lado direito','FIL-0010','un',1)])(p);await W(p,600);

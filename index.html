@@ -1837,8 +1837,8 @@ body.f-bat .cartb,body.f-bat .fab{display:none!important}
 .bt-e{flex:none;text-align:right;font-size:12px;color:var(--muted)}.bt-e b{display:block;font-weight:600;font-size:14px;color:var(--fg)}.bt-e .av{color:var(--warn)}.bt-e .ve{color:var(--bad)}
 .bt-dias{flex:none;font-weight:600;font-size:14px;white-space:nowrap}
 .bt-h{margin:4px 2px 8px}
-/* item 119: rola com a lista; com lista comprida para no rodape da tela */
-.bt-dsc{position:sticky;width:100%;margin-top:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:6;height:32px;min-height:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;font:600 13px var(--body);color:var(--muted);background:var(--surface);border:1px solid var(--line-2);border-radius:9px;cursor:pointer}
+/* item 123: so no fim da lista, rola junto (nunca grudado no rodape) */
+.bt-dsc{position:relative;width:100%;margin:14px 0 6px;height:32px;min-height:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;font:600 13px var(--body);color:var(--muted);background:var(--surface);border:1px solid var(--line-2);border-radius:9px;cursor:pointer}
 .bt-dsc::after{content:'';position:absolute;inset:-6px 0}
 .bt-i+.bt-i{border-top:1px solid var(--line)}.bt-i>.es-r{min-height:52px;background:var(--surface)}.bt-i .bt-c{flex:1;min-width:0;font-weight:600;font-size:15px}
 .bat-ab{background:var(--surface);padding:2px 14px 14px;display:flex;flex-direction:column;gap:12px}.bat-ab .bt-l{margin:0;border:1px solid var(--line)}
@@ -1902,7 +1902,7 @@ body.f-bat .cartb,body.f-bat .fab{display:none!important}
 .bootx{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
 .bootx img{width:176px;height:auto;opacity:.92}.bootx-b{min-height:48px;padding:0 28px;font-size:16px}
 </style>
-<script>window.__APPV='v502';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
+<script>window.__APPV='v503';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 window.__bootErr=function(a){F.push(a)};
@@ -1914,8 +1914,8 @@ var d=rd(D)||[];d.push({arq:q.join(' | '),v:window.__APPV||'',rede:cn.type||'',e
 if(b.n<2){wr(K,{n:b.n+1,t:Date.now()});try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()}).catch(function(){})}catch(e){}
 setTimeout(function(){location.reload()},b.n?2500:1200);return R='tenta'}return R='botao'};})();</script>
 <script src="lib/supabase-2.45.4.min.js" onerror="__bootErr('supabase')"></script>
-<script src="config.js?v=4552d0a714" onerror="__bootErr('config')"></script>
-<script src="shim.js?v=4552d0a714" onerror="__bootErr('shim')"></script>
+<script src="config.js?v=d17beb0dd7" onerror="__bootErr('config')"></script>
+<script src="shim.js?v=d17beb0dd7" onerror="__bootErr('shim')"></script>
 </head>
 <body>
 

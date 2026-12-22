@@ -1,4 +1,4 @@
-// Item 119: botao Descartadas rola com a lista. Uso: node item117.js [frota.html] [largura]
+// Item 123: botao Descartadas so no fim da lista. Uso: node item117.js [frota.html] [largura]
 const {chromium}=require('playwright');const fs=require('fs');
 let html=fs.readFileSync(process.argv[2]||'/home/claude/frota.html','utf8');const fake=fs.readFileSync('/home/claude/frota-rondaflex/fonte/testes'+'/fakedb.js','utf8');const WD=Number(process.argv[3])||390;
 const SD=JSON.parse(fs.readFileSync('/home/claude/frota-rondaflex/fonte/testes'+'/item117_seed.json','utf8'));
@@ -12,7 +12,7 @@ const page=q=>`<!doctype html><html><head><meta charset=utf8><meta name=viewport
 let sq=58;setInterval(()=>{if(window.__srv)Object.entries(__store).forEach(([p,d])=>{if(/^baterias\\//.test(p)&&!d.cod){__db.doc(p).update({cod:'BAT-'+String(++sq).padStart(3,'0')});__db.doc('config/batSeq').set({n:sq})}})},150);
 window.claude={use:async n=>n==="db"?window.__db:n==="assets"?{upload:async()=>({id:'f'+(++window.__nf)}),delete:async()=>{}}:null};window.__nf=0;window.__frotaEu={uid:'adm',papel:'${PAP}',nome:'Mario'}</script></head><body>${html}</body></html>`;
 let nok=0,nfa=0;const R=(k,v,exp)=>{const ok=exp===undefined?v===true:JSON.stringify(v)===JSON.stringify(exp);ok?nok++:nfa++;console.log((ok?'ok   ':'FALHA ')+k.padEnd(66),ok?'':JSON.stringify(v)+'  esperado '+JSON.stringify(exp))};
-const OUT='/tmp/t119';fs.mkdirSync(OUT,{recursive:true});
+const OUT='/tmp/t123';fs.mkdirSync(OUT,{recursive:true});
 const FIX=new Date('2026-12-19T14:00:00-04:00').getTime();
 const qrjs=(()=>{for(const p of ['/tmp/qrcode.js'])try{return fs.readFileSync(p,'utf8')}catch(e){}return ''})();
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});const errs=[];
@@ -31,10 +31,11 @@ const esc=async(c,v)=>{await p.click(c);await p.fill(c,v);await W(80);await p.ke
 
 const B=()=>E(()=>{const b=document.querySelector('.bt-dsc').getBoundingClientRect(),l=[...document.querySelectorAll('#bat-c [data-bat]')].pop(),r=l?l.getBoundingClientRect().bottom:null;return {top:Math.round(b.top),bot:Math.round(b.bottom),vh:innerHeight,ult:r&&Math.round(r),pos:getComputedStyle(document.querySelector('.bt-dsc')).position,w:Math.round(b.width),left:Math.round(b.left)}});
 await p.click('[data-acc="bat"]');await W();
-const a=await B();R('Lista longa: no rodape da tela',a.bot<=a.vh&&a.bot>=a.vh-40&&a.pos==='sticky',true);console.log(JSON.stringify(a));await foto('longa-topo');
+const a=await B();R('Area de toque so no botao',await E(()=>{const r=document.querySelector('.bt-dsc').getBoundingClientRect(),c=getComputedStyle(document.querySelector('.bt-dsc'),'::after');return getComputedStyle(document.querySelector('.bt-dsc')).position}),'relative');R('Lista longa no topo: botao fora da tela (so no fim)',a.top>a.vh&&a.pos==='relative',true);console.log(JSON.stringify(a));await foto('longa-topo');
 await E(()=>[...document.querySelectorAll('#bat-c [data-bat]')].pop().scrollIntoView({block:'end'}));await E(()=>{const e=document.querySelector('.bt-dsc');let n=e.parentElement;while(n){if(n.scrollHeight>n.clientHeight+5&&/auto|scroll/.test(getComputedStyle(n).overflowY)){n.scrollTop=n.scrollHeight;break}n=n.parentElement}scrollTo(0,1e6)});await W(300);const c=await B();R('Fim da lista: logo abaixo da ultima linha',c.top>=c.ult&&c.top-c.ult<=30&&c.bot<=c.vh,true);console.log(JSON.stringify(c));await foto('longa-fim');
-await E(()=>document.querySelectorAll('#bat-c [data-bat]')[12].scrollIntoView({block:'start'}));await W(300);const m=await B();R('Meio: nunca acima do rodape',m.bot<=m.vh&&m.bot>=m.vh-40,true);
-await p.click('[data-btt="grd"]');await W();const g=await B();R('Lista curta: logo abaixo da lista, nao no rodape',g.bot<g.vh-100,true);console.log(JSON.stringify(g));await foto('curta');
+await E(()=>document.querySelectorAll('#bat-c [data-bat]')[12].scrollIntoView({block:'start'}));await W(300);const m=await B();R('Meio: botao ainda nao aparece',m.top>m.vh,true);
+const tapa=await E(()=>{const out=[];for(const s of ['[data-btt="grd"]','[data-btt="apl"]','#bat-q']){const e=document.querySelector(s);e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);out.push(!!h&&(h===e||e.contains(h)))}return out});R('Nada por cima das abas e da busca',tapa,[true,true,true]);
+await p.click('[data-btt="grd"]');await W();const g=await B();R('Aba vazia/curta: logo abaixo, nao no rodape',g.bot<g.vh-100,true);console.log(JSON.stringify(g));await foto('curta');
 R('Largura igual a lista',a.left>=10&&a.left<=20,true);
 await p.click('.bt-dsc');await W();R('Abre Descartadas',await tx('.subbar h2'),'Baterias › Descartadas');
 R('Sem erros',errs,[]);console.log(nok+' ok, '+nfa+' falha(s)');await b.close();process.exit(nfa?1:0)})();

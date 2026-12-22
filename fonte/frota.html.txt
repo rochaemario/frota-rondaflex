@@ -1826,8 +1826,8 @@ body.f-bat .cartb,body.f-bat .fab{display:none!important}
 .bt-e{flex:none;text-align:right;font-size:12px;color:var(--muted)}.bt-e b{display:block;font-weight:600;font-size:14px;color:var(--fg)}.bt-e .av{color:var(--warn)}.bt-e .ve{color:var(--bad)}
 .bt-dias{flex:none;font-weight:600;font-size:14px;white-space:nowrap}
 .bt-h{margin:4px 2px 8px}
-/* item 119: rola com a lista; com lista comprida para no rodape da tela */
-.bt-dsc{position:sticky;width:100%;margin-top:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:6;height:32px;min-height:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;font:600 13px var(--body);color:var(--muted);background:var(--surface);border:1px solid var(--line-2);border-radius:9px;cursor:pointer}
+/* item 123: so no fim da lista, rola junto (nunca grudado no rodape) */
+.bt-dsc{position:relative;width:100%;margin:14px 0 6px;height:32px;min-height:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;font:600 13px var(--body);color:var(--muted);background:var(--surface);border:1px solid var(--line-2);border-radius:9px;cursor:pointer}
 .bt-dsc::after{content:'';position:absolute;inset:-6px 0}
 .bt-i+.bt-i{border-top:1px solid var(--line)}.bt-i>.es-r{min-height:52px;background:var(--surface)}.bt-i .bt-c{flex:1;min-width:0;font-weight:600;font-size:15px}
 .bat-ab{background:var(--surface);padding:2px 14px 14px;display:flex;flex-direction:column;gap:12px}.bat-ab .bt-l{margin:0;border:1px solid var(--line)}

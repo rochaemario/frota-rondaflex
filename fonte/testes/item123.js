@@ -30,7 +30,7 @@ const esc=async(c,v)=>{await p.click(c);await p.fill(c,v);await W(80);await p.ke
 // ---- principal
 
 const B=()=>E(()=>{const b=document.querySelector('.bt-dsc').getBoundingClientRect(),l=[...document.querySelectorAll('#bat-c [data-bat]')].pop(),r=l?l.getBoundingClientRect().bottom:null;return {top:Math.round(b.top),bot:Math.round(b.bottom),vh:innerHeight,ult:r&&Math.round(r),pos:getComputedStyle(document.querySelector('.bt-dsc')).position,w:Math.round(b.width),left:Math.round(b.left)}});
-await p.click('[data-acc="bat"]');await W();
+await p.click('[data-acc="extras"]');await p.waitForTimeout(250);await p.click('[data-fr="bat"]');await W();
 const a=await B();R('Area de toque so no botao',await E(()=>{const r=document.querySelector('.bt-dsc').getBoundingClientRect(),c=getComputedStyle(document.querySelector('.bt-dsc'),'::after');return getComputedStyle(document.querySelector('.bt-dsc')).position}),'relative');R('Lista longa no topo: botao fora da tela (so no fim)',a.top>a.vh&&a.pos==='relative',true);console.log(JSON.stringify(a));await foto('longa-topo');
 await E(()=>[...document.querySelectorAll('#bat-c [data-bat]')].pop().scrollIntoView({block:'end'}));await E(()=>{const e=document.querySelector('.bt-dsc');let n=e.parentElement;while(n){if(n.scrollHeight>n.clientHeight+5&&/auto|scroll/.test(getComputedStyle(n).overflowY)){n.scrollTop=n.scrollHeight;break}n=n.parentElement}scrollTo(0,1e6)});await W(300);const c=await B();R('Fim da lista: logo abaixo da ultima linha',c.top>=c.ult&&c.top-c.ult<=30&&c.bot<=c.vh,true);console.log(JSON.stringify(c));await foto('longa-fim');
 await E(()=>document.querySelectorAll('#bat-c [data-bat]')[12].scrollIntoView({block:'start'}));await W(300);const m=await B();R('Meio: botao ainda nao aparece',m.top>m.vh,true);

@@ -33,7 +33,7 @@ const doc=id=>E(id=>__store['baterias/'+id],id);
 const esc=async(c,v)=>{await p.click(c);await p.fill(c,v);await W(80);await p.keyboard.press('Tab');await W(80)};
 // ---- principal
 const blk=t=>E(t=>{const f=[...document.querySelectorAll('.bt-w>.fset')].find(f=>f.querySelector('h3').textContent===t);return f?f.innerText.split('\n').map(x=>x.trim()).filter(Boolean).slice(1).join('|'):null},t);
-await p.click('[data-acc="bat"]');await W();await E(()=>{const {S,render}=__T();S.batV='dash';render()});await W();
+await p.click('[data-acc="extras"]');await p.waitForTimeout(250);await p.click('[data-fr="bat"]');await W();await E(()=>{const {S,render}=__T();S.batV='dash';render()});await W();
 // ficha
 await E(()=>__T().openBat('bat-002'));await W(400);
 R('Ficha: topo, Garantia, Dados, Por onde passou',await E(()=>[...document.querySelectorAll('#sheet .bt-w>.fset')].map(f=>(f.querySelector('h3')||{}).textContent||(f.querySelector('.bt-top')?'topo':'?'))),['topo','Garantia','Dados','Por onde passou']);

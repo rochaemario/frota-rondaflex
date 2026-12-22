@@ -36,7 +36,7 @@ const esc=async(c,v)=>{await p.click(c);await p.fill(c,v);await W(80);await p.ke
 const ADM=PAP==='admin';
 const blk=t=>E(t=>{const f=[...document.querySelectorAll('.b22-c')].find(f=>f.querySelector('h3').textContent===t);return f?f.innerText.split('\n').map(x=>x.trim()).filter(Boolean).slice(1).join('|'):null},t);
 const semR=()=>E(()=>!/R\$/.test(document.body.innerText));
-await p.click('[data-acc="bat"]');await W();await E(()=>{const {S,render}=__T();S.batV='dash';render()});await W();
+await p.click('[data-acc="extras"]');await p.waitForTimeout(250);await p.click('[data-fr="bat"]');await W();await E(()=>{const {S,render}=__T();S.batV='dash';render()});await W();
 R('Chave Quantidade | Valores so para o admin',await E(()=>!!document.querySelector('#b22-sg')),ADM);
 R('Quadros (Quantidade)',await E(()=>[...document.querySelectorAll('.b22-c h3')].map(x=>x.textContent)),['Quanto duram','Por que saem','Onde mais troca','Idade pela compra','Compras x descartes']);
 const gar=await E(()=>{const {S,batVence}=__T();return S.bat.filter(b=>b.sit!=='dsc'&&batVence(b)>='2026-12-19').length});

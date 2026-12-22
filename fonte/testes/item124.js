@@ -35,7 +35,7 @@ const doc=id=>E(id=>__store['baterias/'+id],id);
 const esc=async(c,v)=>{await p.click(c);await p.fill(c,v);await W(80);await p.keyboard.press('Tab');await W(80)};
 
 const fi=async id=>{await E(id=>{__T().NAV.length=0;__T().openBat(id)},id);await W(400)};
-await p.click('[data-acc="bat"]');await W();
+await p.click('[data-acc="extras"]');await p.waitForTimeout(250);await p.click('[data-fr="bat"]');await W();
 await fi('bat-001');
 if(PAP==='admin')R('Ficha: 3 numeros do mesmo tamanho',await E(()=>[...new Set([...document.querySelectorAll('#sheet .bt-top>div>b')].map(b=>getComputedStyle(b).fontSize))].length),1);
 await fi('bat-036');

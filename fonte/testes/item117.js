@@ -28,8 +28,8 @@ const cort=()=>E(()=>[...document.querySelectorAll('#app .es-n,#app .es-c,#app .
 const doc=id=>E(id=>__store['baterias/'+id],id);
 const esc=async(c,v)=>{await p.click(c);await p.fill(c,v);await W(80);await p.keyboard.press('Tab');await W(80)};
 // ---- principal
-R('Ordem dos cartoes',await E(()=>[...document.querySelectorAll('#app [data-acc] h2')].map(x=>x.textContent)),['Frota','Estoque','Baterias','Extras']);await foto('home');
-await p.click('[data-acc="bat"]');await W();
+R('Ordem dos cartoes',await E(()=>[...document.querySelectorAll('#app [data-acc] h2')].map(x=>x.textContent)),['Frota','Estoque','Ficha tecnica','Extras']);await foto('home');
+await p.click('[data-acc="extras"]');await p.waitForTimeout(250);await p.click('[data-fr="bat"]');await W();
 if(PAP==='consulta'){R('Consulta: so Dashboard, sem Alertas',await E(()=>[[...document.querySelectorAll('.sb-rel-t')].map(x=>x.textContent),!!document.querySelector('[data-bav]')]),[['Dashboard'],false]);
  await p.click('[data-bat="bat-003"]');await W();R('Consulta: ficha sem Editar/Mover',await E(()=>document.querySelectorAll('#sheet .sh-head button').length),1);R('Sem erros',errs,[]);console.log(`\n${nok} ok, ${nfa} falha(s)`);await b.close();process.exit(nfa?1:0)}
 R('Circulos do topo',await E(()=>[...document.querySelectorAll('.sb-rel-t')].map(x=>x.textContent)),['Etiquetas','Dashboard','Nova']);
@@ -49,7 +49,7 @@ await p.fill('#bat-q','');await p.click('[data-btt="gar"]');await W();
 R('Garantias: a que vence primeiro; 3 vencidas',await E(()=>[document.querySelector('#bat-c [data-bat]').innerText.replace(/\s*\n\s*/g,'|'),document.querySelector('#bat-c .lbl').textContent]),['BAT-004|Sem local|G-02/09/25-A2-0011|11/02/2027|faltam 54 dias','Vencidas 3']);await foto('garantias');R('Nada fora nem cortado (garantias)',[await fora(),await cort()],[0,[]]);
 await p.click('[data-a="bat-dash"]');await W();R('Dashboard: quadros sem os que nao tem dados',await E(()=>[...document.querySelectorAll('#app .b22-c h3')].map(x=>x.textContent)),['Idade pela compra','Compras x descartes']);
 R('Como estamos',await E(()=>/^43 Aplicadas \d+ Em garantia — Duracao media$/.test(document.querySelector('.b22-k').innerText.replace(/\s+/g,' ').trim())));await foto('dash');R('Nada fora (dash)',await fora(),0);
-await p.click('[data-a="up"]');await W();R('Voltar volta a lista',await tx('.subbar h2'),'Baterias');await p.click('[data-btt="apl"]');await W();
+await p.click('[data-a="up"]');await W();R('Voltar volta a lista',await tx('.subbar h2'),'Extras › Baterias');await p.click('[data-btt="apl"]');await W();
 // ---- alertas
 await p.click('[data-bav]');await W();await foto('alertas1');R('Titulo',await tx('.subbar h2'),'Baterias › Alertas');R('Nada fora nem cortado (alertas)',[await fora(),await cort()],[0,[]]);
 const linha=k=>`[data-bal="${k}"]`;

@@ -1,0 +1,47 @@
+// Item 139: tema claro sempre. Compara cada tela no tema claro com o celular no tema escuro e com o navegador escurecendo a pagina sozinho: tem de ficar igual.
+// Usa o app gerado (pwa/dist) com o sbmock. Uso: node item139.js [largura]   DIST=pasta  BASE=pasta de outra versao (compara o tema claro das duas)  SAIDA=pasta
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');const WD=Number(process.argv[2])||390,D=process.env.DIST||'/home/claude/pwa/dist/',OUT=process.env.SAIDA||'/tmp/t139';fs.mkdirSync(OUT,{recursive:true});
+const src131=fs.readFileSync(__dirname+'/item131.js','utf8'),px=src131.match(/^const PX=.*$/m)[0],inv=src131.slice(src131.indexOf('const inv='),src131.indexOf('const PK='));
+const PK=process.env.FICHA?JSON.parse(fs.readFileSync(process.env.FICHA,'utf8')):new Function(px+inv+';return inv')();fs.writeFileSync(OUT+'/ficha.json',JSON.stringify(PK));
+const mock=fs.readFileSync(__dirname+'/sbmock.js','utf8').replace("storage:{from:(bk)=>({","storage:{from:(bk)=>({download:async id=>{const b=(window.__upb||{})[id];return b?{data:b,error:null}:{data:null,error:{message:'x'}}},");
+const DT=new Date(Date.now()-3*864e5).toISOString().slice(0,10),ts=Date.now()-3*864e5,E=(c,t,h,x)=>['equipamentos/'+c,{codigo:c,tipo:t,marca:'CAT',modelo:'320',status:'ativo',intervaloPrev:500,horimetro:h,horimetroData:DT,alocacao:'DM1',area:'Mina',frente:'Geral',itens:[],...x}];
+const seed=Object.fromEntries([['config/categorias',{}],['config/listas',{}],['config/mecanicos',{lista:[{uid:'u1',nome:'Mario',funcao:'Mecanico',mat:'1',ativo:true}]}],
+ E('EH-07','Escavadeira hidraulica',1400,{itens:[{pid:'p1',estoqueId:'F1',desc:'Filtro do oleo',espec:'FIL-0001',tipo:'filtro',qtd:1,un:'un',ivSel:500,ultimaH:800,ultimaData:DT}]}),E('CB-05','Caminhao basculante',900,{itens:[{pid:'p2',estoqueId:'O1',desc:'Oleo 15W-40',espec:'LUB-0001',tipo:'oleo',qtd:20,un:'l',ivSel:500,ultimaH:450,ultimaData:DT}]}),
+ ['estoque/F1',{alm:'FIL-0001',codigo:'FIL-0001',ref:'P55',desc:'Filtro do oleo',marca:'Tecfil',tipo:'filtro',un:'un',qtd:0,minimo:2,encaixe:['EH-07']}],['estoque/O1',{alm:'LUB-0001',codigo:'LUB-0001',ref:'DELVAC',desc:'Oleo 15W-40',marca:'Mobil',tipo:'oleo',un:'l',qtd:90,minimo:10,encaixe:[]}],
+ ['trocas/t1',{equipId:'EH-07',tipo:'preventiva',data:DT,horimetro:800,itens:[],ts}],
+ ['os/a1',{num:41,o:{tipo:'cor',eq:'CB-05',hor:'900',ts,data:DT,fotos:[],resp:[],vinc:'',estado:'operando',concl:true,aconteceu:'Vazamento',feito:'Reparo',pecas:[{k:'est',pk:'k1',id:'O1',nome:'Oleo 15W-40',qtd:2,un:'l'}],por:'u1',porNome:'Mario'}}]]);
+let nok=0,nfa=0;const R=(k,v)=>{v===true?nok++:nfa++;console.log((v===true?'ok    ':'FALHA ')+k,v===true?'':JSON.stringify(v))};
+const errs=[],FN='S,abreCard,goHome,render,formOS,osDraftNovo,openOS,osNova,openEq,formStock,formMovEst,formEq,formTroca,openMecEst,openKits,eqFiltrar,osInforme:typeof osInforme==="function"?osInforme:null';
+// nome, papel, codigo
+const H='T.goHome();',TELAS=[...['equip','manut','far','comb','estoque','os','bat','extras','ident','ftec'].map(k=>['cartao '+k,'admin',`T.abreCard('${k}')`]),
+ ['OS aberta','admin','T.openOS("a1")'],['Nova OS','admin','T.S.osDraft=T.osDraftNovo("CB-05");T.formOS()'],['Ficha do equipamento','admin','T.openEq("EH-07")'],['Novo item','admin','T.formStock()'],['Nova entrada','admin','T.formMovEst("entrada")'],['Editar equipamento','admin','T.formEq("EH-07",1)'],['Registrar preventiva (data)','admin','T.formTroca("EH-07")'],['Kits','admin','T.openKits()'],['Relatorio de preventivas','admin','T.abreCard("manut");setTimeout(()=>document.querySelector("[data-a=rel-pv]").click(),150)'],['Editar item (listas de escolha)','admin','T.formStock("F1")'],['Filtrar','admin','T.eqFiltrar()'],
+ ['mini app: inicio','mecanico',''],['mini app: Nova OS','mecanico','T.osNova()'],['mini app: formulario da OS','mecanico','T.S.osDraft=T.osDraftNovo("CB-05");T.formOS()'],['mini app: Estoque','mecanico','T.openMecEst()'],['mini app: OS aberta','mecanico','T.openOS("a1")']];
+async function roda(dist,cs,forca,nome){const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:forca?['--enable-features=WebContentsForceDark']:[]});const F={};
+ const novo=async(papel,log=true)=>{const ctx=await b.newContext({viewport:{width:WD,height:844},colorScheme:cs,hasTouch:true,serviceWorkers:'block',timezoneId:'America/Manaus',locale:'pt-BR'});
+  await ctx.addInitScript(([s,pp,l])=>{window.__SEED=s;window.__PAPEL=pp;window.__LOGGED=l;if(pp==='mecanico')try{localStorage.setItem('frota.pinVia','"1"');localStorage.setItem('frota.pinOk','"u1"')}catch(e){}},[seed,papel,log]);
+  await ctx.route('**/*',r=>{const u=new URL(r.request().url());if(/lib\/supabase/.test(u.pathname))return r.fulfill({contentType:'text/javascript',body:mock});if(u.hostname!=='frota.test')return r.abort();
+   const f=u.pathname.replace(/^\//,'')||'index.html',fp=path.join(dist,f.endsWith('/')?f+'index.html':f);if(!fs.existsSync(fp))return r.fulfill({status:404});let body=fs.readFileSync(fp);if(f==='index.html')body=body.toString().replace('const OS_ON=true;',`window.__T=()=>({${FN}});const OS_ON=true;`);
+   return r.fulfill({body,contentType:/html$|\/$/.test(f)?'text/html; charset=utf-8':/\.js$/.test(f)?'text/javascript':/png$/.test(f)?'image/png':'application/octet-stream'})});
+  const p=await ctx.newPage();p.on('pageerror',e=>errs.push(nome+' '+papel+': '+e.message));return p};
+ const foto=async(p,k)=>{await p.waitForTimeout(450);await p.evaluate(()=>{document.querySelectorAll('.toast').forEach(x=>x.remove());document.activeElement&&document.activeElement.blur()});F[k]=await p.screenshot({animations:'disabled',caret:'hide'});if(process.env.FOTOS)fs.writeFileSync(`${OUT}/${nome}-${k.replace(/\W+/g,'_')}.png`,F[k])};
+ const limpa=async p=>{await p.goto('http://frota.test/icons/icon-192.png');await p.evaluate(()=>{localStorage.clear();sessionStorage.clear()});await p.goto('http://frota.test/')};
+ for(const papel of ['admin','mecanico']){const p=await novo(papel);
+  for(const [k,pp,a] of TELAS){if(pp!==papel)continue;await limpa(p);await p.waitForFunction(()=>window.__T&&(__T().S.equips||[]).length>1,null,{timeout:8000}).catch(()=>{});await p.waitForTimeout(500);
+   try{await p.evaluate(a=>{const T=__T();return (async()=>{eval(a)})()},a)}catch(e){errs.push(nome+' '+k+': '+e.message.slice(0,120))}await foto(p,k)}
+  if(papel==='admin'){await limpa(p);await p.waitForTimeout(1200);await foto(p,'tela principal');await p.click('#fab');await foto(p,'menu +');
+   await p.click('[data-m="aj"]');await foto(p,'Ajustes do app');await p.click('[data-m="ftc"]');await p.waitForTimeout(400);const [fc]=await Promise.all([p.waitForEvent('filechooser'),p.click('#ftc-e')]);await fc.setFiles(OUT+'/ficha.json');await p.waitForTimeout(500);await p.click('#ftc-a [data-yes]');await p.waitForTimeout(1200);
+   for(let i=0;i<4;i++){if(await p.evaluate(()=>document.querySelector('#scrim').hidden))break;await p.click('[data-back]');await p.waitForTimeout(300)}
+   await p.evaluate(()=>{const T=__T();T.goHome();T.abreCard('ftec')});await p.waitForTimeout(600);await p.click('button.ft-c');await foto(p,'Ficha tecnica aberta')}}
+ {const p=await novo('admin',false);await p.goto('http://frota.test/');await p.waitForTimeout(1500);await foto(p,'login');F.__login=await p.evaluate(()=>document.body.innerText.slice(0,80));}
+ {const p=await novo('admin');await p.goto('http://frota.test/leitor.html');await p.waitForTimeout(700);await foto(p,'leitor');await p.goto('http://frota.test/teste/');await foto(p,'aviso do app de teste')}
+ await b.close();return F}
+// parecido = mesma imagem, com folga de arredondamento
+async function dif(pg,a,b){return pg.evaluate(async([a,b])=>{const L=async s=>{const i=new Image();i.src='data:image/png;base64,'+s;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);return x.getImageData(0,0,c.width,c.height).data};const A=await L(a),B=await L(b);if(A.length!==B.length)return 1;let n=0;for(let i=0;i<A.length;i+=4)if(Math.abs(A[i]-B[i])+Math.abs(A[i+1]-B[i+1])+Math.abs(A[i+2]-B[i+2])>24)n++;return n/(A.length/4)},[a.toString('base64'),b.toString('base64')])}
+(async()=>{const claro=await roda(D,'light',false,'claro'),mods=[['celular no tema escuro',await roda(D,'dark',false,'escuro')],['navegador escurecendo sozinho',await roda(D,'dark',true,'forcado')]];
+ if(process.env.BASE)mods.push(['tema claro igual ao da outra versao',await roda(process.env.BASE,'light',false,'base')]);
+ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'}),pg=await b.newPage();
+ const telas=Object.keys(claro).filter(k=>!k.startsWith('__'));console.log('login mostra:',JSON.stringify(claro.__login),'telas:',telas.length);
+ for(const [n,F] of mods){const ruins=[];for(const k of telas){const d=await dif(pg,claro[k],F[k]);if(d>0.002)ruins.push([k,+(d*100).toFixed(1)+'%'])}R(`${n}: ${telas.length} telas iguais ao claro`,ruins.length?ruins:true)}
+ R('telas diferentes entre si (o teste abriu mesmo cada uma)',new Set(telas.map(k=>claro[k].toString('base64'))).size>=telas.length-1||new Set(telas.map(k=>claro[k].toString('base64'))).size);
+ const h=fs.readFileSync(D+'index.html','utf8');R('nenhuma regra de tema escuro no app',!/prefers-color-scheme|data-theme/.test(h)&&/name="color-scheme" content="only light"/.test(h));
+ R('sem erros de JavaScript',errs.length?errs.slice(0,6):true);console.log(`\n${nok} ok, ${nfa} falhas`);await b.close()})();

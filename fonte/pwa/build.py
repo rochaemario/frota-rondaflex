@@ -43,7 +43,7 @@ def versao_app():
             return 'v%d' % (max(ns) + 1)
     sys.exit('Sem numero de versao: rode com FROTA_V=vNNN ou FROTA_REPO=<pasta do repositorio>')
 
-TESTE_FIM_HTML = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Frota TESTE descontinuado</title>
+TESTE_FIM_HTML = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light"><title>Frota TESTE descontinuado</title>
 <style>body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f4f6fb;color:#0f1b33;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}a{display:inline-block;margin-top:16px;background:#0033a0;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:14px}</style></head>
 <body><div><h2>App de teste descontinuado</h2><p>Use o app oficial.</p><a href="../">Abrir o app oficial</a></div>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>{if(r.scope.endsWith('/teste/'))r.unregister()}));if(window.caches)caches.keys().then(ks=>ks.forEach(k=>{if(k.startsWith('frota-teste-'))caches.delete(k)}));</script></body></html>
@@ -76,13 +76,14 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="color-scheme" content="only light">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Frota">
-<style>:root{{color-scheme:light}}body{{margin:0}}[hidden]{{display:none!important}}img{{max-width:100%}}</style>
+<style>:root{{color-scheme:only light}}body{{margin:0}}[hidden]{{display:none!important}}img{{max-width:100%}}</style>
 {head}
 <script>window.__APPV='{appv}';{BOOT_JS}</script>
 <script src="{SB_JS}" onerror="__bootErr('supabase')"></script>

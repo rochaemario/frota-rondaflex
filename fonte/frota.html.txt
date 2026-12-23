@@ -18,21 +18,8 @@
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --navh:64px;
+  color-scheme:only light; /* item 139: sempre claro; "only" impede o navegador de escurecer sozinho */
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0b0f1a; --surface:#141a28; --sunk:#0f1422; --line:#232b3d; --line-2:#30394d;
-  --fg:#e6eaf3; --muted:#a2abbe; --faint:#858fa4;
-  --ink:#0e2263; --ink-fg:#f0f4fd; --ink-muted:#93a4d6; --ink-acc:#9cbcff; --brand-red:#ff2b36;
-  --accent:#3566e0; --accent-tx:#9cbcff; --accent-ink:#ffffff; --accent-soft:#18265a;
-  --st-bg:#18202b; --st-fg:#9db8ea; --ok:#5cc184; --ok-bg:#16291e; --warn:#f0a83a; --warn-bg:#33260f; --bad:#f07565; --bad-bg:#371c18;
-  --shadow:0 1px 2px rgba(0,0,0,.3); --c1:#5b86f0; --c2:#4fb39b; --c3:#e0a83a; --c4:#c193c5; --c5:#a8977a; --c0:#36403a; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0b0f1a; --surface:#141a28; --sunk:#0f1422; --line:#232b3d; --line-2:#30394d;
-  --fg:#e6eaf3; --muted:#a2abbe; --faint:#858fa4;
-  --ink:#0e2263; --ink-fg:#f0f4fd; --ink-muted:#93a4d6; --ink-acc:#9cbcff; --brand-red:#ff2b36;
-  --accent:#3566e0; --accent-tx:#9cbcff; --accent-ink:#ffffff; --accent-soft:#18265a;
-  --st-bg:#18202b; --st-fg:#9db8ea; --ok:#5cc184; --ok-bg:#16291e; --warn:#f0a83a; --warn-bg:#33260f; --bad:#f07565; --bad-bg:#371c18;
-  --shadow:0 1px 2px rgba(0,0,0,.3); --c1:#5b86f0; --c2:#4fb39b; --c3:#e0a83a; --c4:#c193c5; --c5:#a8977a; --c0:#36403a; color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45}
@@ -196,8 +183,6 @@ body.aj-on .sync.on::before{background:#1d7440;box-shadow:0 0 0 3px rgba(29,116,
 .aj-b b{color:#2b1c00}
 .aj-b .btn{flex:none;background:#2b1c00;border-color:#2b1c00;color:#ffc21a}
 .toast.aj{background:#ffc21a;color:#2b1c00;border:1px solid #e0a400;box-shadow:0 6px 20px rgba(255,194,26,.35)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .aj-b{background:#3a2e08;color:#ffe9a8}:root:not([data-theme=light]) .aj-b b{color:#ffd24d}}
-:root[data-theme=dark] .aj-b{background:#3a2e08;color:#ffe9a8}:root[data-theme=dark] .aj-b b{color:#ffd24d}
 .stab .sh-n{font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--accent-ink);background:var(--accent);border-radius:6px;padding:2px 3px;line-height:1.2;writing-mode:vertical-rl;transform:rotate(180deg)}
 .stab .sh-n{background:#fff;color:var(--ink)}.stab .sh-n.zero{background:#c62828;color:#fff}.stab .sh-n.all{background:#1b7a3a;color:#fff}
 .stab:active{transform:scale(.96)}
@@ -851,7 +836,6 @@ button.cb-c .u::after{content:' ›';color:var(--ink-muted)}
 /* linha sutil entre um item e outro */
 .pn-list .ia+.ia>.ia-h{box-shadow:inset 0 1px 0 rgba(24,32,28,.09)}
 .es-r+.es-r{box-shadow:inset 0 1px 0 rgba(24,32,28,.08)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pn-list .ia+.ia>.ia-h,:root:not([data-theme="light"]) .es-r+.es-r{box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}}
 .es-b small{white-space:nowrap}
 .es-b.wide{width:58px}
 .es-b b{white-space:nowrap}.es-b b i{font-style:normal;font-size:11px;font-weight:600;margin-left:2px}
@@ -875,8 +859,6 @@ button.cb-c .u::after{content:' ›';color:var(--ink-muted)}
 .ph-full{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:20px}
 .ph-full button{display:flex;justify-content:center;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .ph-full img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px);object-fit:contain;mix-blend-mode:multiply}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ph-full img{mix-blend-mode:normal;border-radius:12px}}
-:root[data-theme="dark"] .ph-full img{mix-blend-mode:normal;border-radius:12px}
 .ph-miss{display:grid;place-items:center;min-height:90px;font-size:12.5px;color:var(--muted);padding:10px}
 .ph-ed{position:relative;display:flex;flex-direction:column;gap:6px}
 .ph-ed .ph-rm{width:100%}

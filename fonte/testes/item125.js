@@ -20,8 +20,8 @@ const bts=()=>E(()=>[...document.querySelectorAll('#app [data-fr] h2')].map(x=>x
 const fora=()=>E(()=>[...document.querySelectorAll('#app *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>innerWidth+1||r.left<-1)}).length);
 R('Tela principal: Ficha tecnica no lugar de Baterias',await cards(),['Frota','Estoque','Ficha tecnica','Extras']);
 R('Ficha tecnica com o mesmo tamanho dos outros cartoes',await E(()=>{const h=s=>Math.round(document.querySelector(s).getBoundingClientRect().height);return h('[data-acc="ftec"]')===h('[data-acc="estoque"]')}));await foto('home');
-await p.click('[data-acc="ftec"]');await W();R('Ficha tecnica: titulo e so "Em construcao"',[await tit(),await E(()=>document.querySelector('#app .empty')?.textContent),await E(()=>document.querySelectorAll('#app button:not(.homebar)').length)],['Ficha tecnica','Em construcao',0]);
-R('+ grande continua na Ficha tecnica como nas outras telas',await E(()=>!document.querySelector('#fab').hidden));R('Nada fora',await fora(),0);await foto('ftec');
+await p.click('[data-acc="ftec"]');await W();/* item 131: a lista da frota entrou no lugar do "Em construcao"; sem + */
+R('Ficha tecnica: titulo e lista',[await tit(),await E(()=>document.querySelectorAll('.ft-c').length)],['Ficha tecnica',1]);R('Sem + na Ficha tecnica',await E(()=>document.querySelector('#fab').hidden));R('Nada fora',await fora(),0);await foto('ftec');
 await p.click('[data-a="up"]');await W();R('Voltar volta ao inicio',await cards(),['Frota','Estoque','Ficha tecnica','Extras']);
 await p.click('[data-acc="extras"]');await W();R('Extras: Baterias e Identificar',await bts(),['Baterias','Identificar']);await foto('extras');
 R('Botoes iguais aos da Frota',await E(()=>{const a=[...document.querySelectorAll('#app [data-fr]')].map(e=>Math.round(e.getBoundingClientRect().height));return a[0]===a[1]&&!!document.querySelector('[data-fr="bat"] .ic svg')}));

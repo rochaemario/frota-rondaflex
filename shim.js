@@ -44,6 +44,19 @@
         try{const r=await fetch(data.signedUrl);if(r.ok){const b=await r.blob();await idbPut('blobs','doc:'+id,{blob:b,type:b.type});const u=URL.createObjectURL(b);LOCALBLOB.set(id,u);return u}}catch(e){}
         return data.signedUrl}}catch(e){}
     return remoteUrl(id)};
+  /* item 131: arquivo privado (ficha tecnica e PDF) guardado inteiro no aparelho; sem internet e ainda nao guardado, falha na hora */
+  window.__docTem=async id=>{const a=await idbGet('blobs','doc:'+id)||await idbGet('blobs',id);return !!(a&&a.blob)};
+  window.__docBlob=async id=>{const a=await idbGet('blobs','doc:'+id)||await idbGet('blobs',id);if(a&&a.blob)return a.blob;if(!navigator.onLine)throw new Error('offline');
+    const {data,error}=await Promise.race([sb.storage.from(BUCKET_DOC).download(id),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),90000))]);if(error||!data)throw error||new Error('vazio');
+    await idbPut('blobs','doc:'+id,{blob:data,type:data.type});return data};
+  window.__docSolta=id=>idbDel('blobs','doc:'+id);
+  /* foto pequena do equipamento para a lista (leve e guardada no aparelho): uma de cada vez */
+  const MINI=new Map();let miniF=Promise.resolve();
+  window.__fotoMini=id=>{if(!MINI.has(id)){const p=miniF.then(()=>fazMini(id));miniF=p.catch(()=>{});p.catch(()=>MINI.delete(id));MINI.set(id,p)}return MINI.get(id)};
+  async function fazMini(id){const k='doc:mini:'+id,g=await idbGet('blobs',k);if(g&&g.blob)return URL.createObjectURL(g.blob);
+    const r=await fetch(window.__blobUrl(id));if(!r.ok)throw new Error('foto');const u=URL.createObjectURL(await r.blob());
+    try{const i=new Image();await new Promise((ok,no)=>{i.onload=ok;i.onerror=no;i.src=u});const z=Math.min(1,480/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*z));c.height=Math.max(1,Math.round(i.naturalHeight*z));
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.82));if(!b)throw new Error('foto');await idbPut('blobs',k,{blob:b,type:b.type});return URL.createObjectURL(b)}finally{URL.revokeObjectURL(u)}}
   let IDBH=null;
   const idbOpen=()=>new Promise((ok,no)=>{if(!('indexedDB' in window)){ok(null);return}const r=indexedDB.open(NS?'frota-teste':'frota',1);
     r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('docs');d.createObjectStore('meta');d.createObjectStore('outbox',{keyPath:'k',autoIncrement:true});d.createObjectStore('blobs')};

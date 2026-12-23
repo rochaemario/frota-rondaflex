@@ -1921,8 +1921,68 @@ body.f-bat .cartb,body.f-bat .fab{display:none!important}
 /* item 87: tela de abertura quando um arquivo do app nao carregou (so a logo; botao unico no fim das tentativas) */
 .bootx{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
 .bootx img{width:176px;height:auto;opacity:.92}.bootx-b{min-height:48px;padding:0 28px;font-size:16px}
+/* ===== item 131: Ficha tecnica (lista; ficha isolada em .dc) ===== */
+.ft-l{padding:4px 0 24px}.ft-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ft-c{display:flex;flex-direction:column;min-width:0;margin:0;padding:0 0 11px;border:0;border-radius:16px;background:#fff;box-shadow:0 1px 2px #10204a0d,0 4px 14px #10204a0d;overflow:hidden;text-align:left;font:inherit;color:var(--fg)}
+button.ft-c{cursor:pointer;transition:transform .12s}button.ft-c:active{transform:scale(.98)}button.ft-c:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ft-ph{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#f3f6fb;margin-bottom:9px;overflow:hidden}.ft-ph.f{background:#fff}.ft-ph img{width:100%;height:100%;object-fit:contain}.ft-ph img.c{object-fit:cover}.ft-fg{width:84%;height:auto}
+.ft-c b{padding:0 12px;font:700 22px/1.1 var(--display);color:#164194}.ft-c small{padding:2px 12px 0;font-size:13px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+.ft-c.off b,.ft-c.off small{color:#8b93a3}.ft-c.off .ft-ph{filter:grayscale(1);opacity:.42}.ft-c.off{background:#f8f9fb;box-shadow:0 1px 2px #10204a0a}
+.ft-er{display:flex;justify-content:center;padding:64px 0}.ft-ro{width:26px;height:26px;border-radius:50%;border:3px solid #c9d3e6;border-top-color:#164194;animation:ftro 1s linear infinite}@keyframes ftro{to{transform:rotate(360deg)}}
+.ftc-r{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 12px}.ftc-r+.ftc-r{border-top:1px solid var(--line)}.ftc-r .tq-m{flex:1;min-width:0}
+body.f-ft .cartb,body.f-ft .fab{display:none!important}body.focus #sec-ftec>.acc-b:is(:has(.dc),:has(.pdv)){padding-top:0}
+.dc{overflow-anchor:none;--bg:#edf0f5;--az:#164194;--ve:#c1121f;--l:#edf0f5;--s:#f3f6fb;margin:0 -14px;padding:14px 14px 36px;font-size:15px;line-height:1.45}
+.dc p,.dc dl,.dc dd,.dc h3,.dc ol,.dc ul{margin:0}.dc small{display:block;font-size:13px;line-height:1.4;color:var(--muted);font-weight:400}.dc i{font-style:normal;color:var(--az);font-weight:600}.dc em{font-style:normal;color:var(--ve);font-weight:600}.dc img{object-fit:contain}:where(.dc) .nw{white-space:nowrap}
+:where(.dc) .cd{background:#fff;border-radius:16px;padding:14px 16px;margin:0 0 12px;box-shadow:0 1px 2px #10204a0d,0 4px 14px #10204a0d}
+:where(.dc) .id{display:flex;align-items:center;gap:16px}:where(.dc) .id img{flex:none;width:132px;height:100px;margin-left:-6px;mix-blend-mode:multiply}:where(.dc) .id>div{flex:1;min-width:0}:where(.dc) .id b{white-space:nowrap;font:700 23px/1.1 var(--display);color:var(--az)}:where(.dc) .id dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin-top:7px;font-size:13.5px;line-height:1.35}:where(.dc) .id dt{color:var(--muted)}:where(.dc) .id dd{font-weight:600;text-align:right}
+:where(.dc) .ng{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}:where(.dc) .ng button{display:flex;align-items:center;justify-content:flex-start;gap:7px;min-height:50px;padding:6px 4px 6px 9px;white-space:nowrap;border:0;border-radius:14px;background:#fff;color:var(--fg);font:600 13.5px/1.2 var(--body);box-shadow:0 1px 2px #10204a0d,0 4px 14px #10204a0d;cursor:pointer;transition:background .18s,color .18s,transform .12s}:where(.dc) .ng svg{flex:none;width:22px;height:22px;color:var(--az);transition:color .18s}.dc nav button[aria-pressed=true]{background:var(--az);color:#fff}.dc nav button[aria-pressed=true] svg{color:#fff}.dc nav button:active{transform:scale(.96)}.dc nav button:focus-visible{outline:2px solid var(--az);outline-offset:2px}
+:where(.dc) .fx{position:sticky;top:calc(var(--hdr,52px) + var(--subh,47px));z-index:4;height:0;margin:0 -14px}:where(.dc) .fxi{position:absolute;left:0;right:0;top:-14px;background:var(--bg);box-shadow:0 6px 12px -8px #10204a40;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .18s,transform .18s,visibility .18s}:where(.dc) .fx.vis .fxi{top:0;opacity:1;visibility:visible;transform:none}:where(.dc) .np{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 14px}:where(.dc) .np button{flex:none;min-height:40px;padding:0 15px;border:0;border-radius:999px;background:#fff;color:var(--fg);font:600 14px var(--body);cursor:pointer;transition:background .18s,color .18s}
+:where(.dc) #ft-pt{min-height:calc(100dvh - var(--hdr,52px) - (var(--subh,47px) + 56px))}:where(.dc) #ft-pt.in{animation:ftpt .22s ease-out}@keyframes ftpt{from{opacity:0;transform:translateY(6px)}}
+.dc h3{display:flex;align-items:baseline;gap:10px;margin:22px 4px 9px;font:700 20px/1.15 var(--display);color:var(--az)}:where(.dc) #ft-pt>h3:first-child{margin-top:0}
+:where(.dc) .ot{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;padding-bottom:11px;border-bottom:1px solid var(--l)}:where(.dc) .ot b{font:700 21px/1.15 var(--display)}:where(.dc) .ot strong{font:700 24px/1.1 var(--display);text-align:right}:where(.dc) .ot i{font-size:13.5px}:where(.dc) .ot em{text-align:right}
+:where(.dc) .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding-top:11px;font-size:14px}:where(.dc) .kv dt{color:var(--muted);width:78px;white-space:nowrap}
+:where(.dc) .cpz{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}:where(.dc) .cpz dt{font-size:13px;color:var(--muted)}:where(.dc) .cpz dd{font:700 21px/1.2 var(--display)}
+:where(.dc) .hh{display:flex;align-items:center;justify-content:space-between;gap:12px}:where(.dc) .hh b{font:700 20px/1.2 var(--display)}:where(.dc) .tg2{flex:none;background:#fdecee;border-radius:999px;padding:3px 11px;font-size:13px}
+.dc ol{list-style:none;padding:12px 0 0;counter-reset:n;display:grid;gap:9px}.dc ol li{counter-increment:n;position:relative;padding-left:34px}.dc ol li:before{content:counter(n);position:absolute;left:0;top:-1px;width:23px;height:23px;border-radius:50%;background:#e8eef9;color:var(--az);font-weight:700;font-size:13px;display:grid;place-items:center}
+:where(.dc) .cu,:where(.dc) .av,:where(.dc) .ap{border-radius:11px;padding:9px 13px;font-size:14px;line-height:1.42}:where(.dc) .cu{background:#fdecee;color:#9d0f1b;margin-top:11px!important}:where(.dc) .cu b,:where(.dc) .ap b,:where(.dc) .sv b,:where(.dc) .arv b{display:block;font-size:13px}:where(.dc) .ap{background:var(--s);margin-top:12px!important}:where(.dc) .av{background:#fdecee;color:#9d0f1b;font-weight:500;margin:0 0 12px!important;border-radius:14px;padding:12px 16px}:where(.dc) .arv{background:var(--ve);color:#fff;margin:-14px -16px 4px!important;padding:11px 16px;border-radius:16px 16px 0 0;font-size:13.5px}:where(.dc) .arv b{font:700 19px/1.25 var(--display)}
+:where(.dc) .fi{display:flex;align-items:center;gap:14px;padding:11px 0}:where(.dc) .fi+.fi,:where(.dc) .fi+.ln,:where(.dc) .ln+.ln{border-top:1px solid var(--l)}:where(.dc) .cd>.fi:first-child,:where(.dc) .cd>.ln:first-child{padding-top:0}:where(.dc) .cd>.fi:last-child,:where(.dc) .cd>.ln:last-child{padding-bottom:0}:where(.dc) .fi img{flex:none;width:56px;height:52px}:where(.dc) .sf{flex:none;width:56px}:where(.dc) .fi>div{flex:1;min-width:0}:where(.dc) .fi b{display:block;font-weight:600;line-height:1.3;margin-bottom:1px}:where(.dc) .fi em{flex:none;text-align:right;line-height:1.3}:where(.dc) .bt .fi{padding-bottom:12px}:where(.dc) .bt .fi img{width:84px;height:68px}:where(.dc) .bt .kv{border-top:1px solid var(--l)}
+:where(.dc) .ln{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;line-height:1.35}:where(.dc) .ln>i{text-align:right;flex:none;max-width:48%}:where(.dc) .ln p{min-width:0}:where(.dc) .ln>em{flex:none}.dc u{text-decoration:none;color:#8a5a00;font-weight:500}:where(.dc) .ln.k p{font-weight:500}
+:where(.dc) .kh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:9px;border-bottom:1px solid var(--l)}:where(.dc) .kh b{font:700 25px/1.1 var(--display);color:var(--az);white-space:nowrap}:where(.dc) .kh span{font-size:13px;color:var(--muted);text-align:right}:where(.dc) .mais{padding-top:10px;font-size:13.5px;font-weight:600;color:var(--muted)}:where(.dc) .sv{background:var(--s);border-radius:11px;padding:9px 13px;font-size:13.5px;margin-top:6px!important}:where(.dc) .kh+.sv{background:none;padding:10px 0 0;margin:0!important;font-size:14.5px}
+:where(.dc) .dz svg,:where(.dc) .d2 svg{display:block;width:100%;height:auto;overflow:visible}.dc .bo{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--az);color:#fff;font-weight:700;font-size:14px}
+:where(.dc) .gh,:where(.dc) .gr{display:grid;grid-template-columns:1fr 48px 62px;gap:9px;align-items:center}:where(.dc) .gh{font-size:13px;color:var(--muted);text-align:right;padding-bottom:7px}:where(.dc) .gh span:first-child{text-align:left}:where(.dc) .gr{grid-template-columns:28px 1fr 48px 62px;padding:9px 0;border-top:1px solid var(--l);line-height:1.3}:where(.dc) .gr:last-child{padding-bottom:0}:where(.dc) .gr>span,:where(.dc) .gr>em{text-align:right;white-space:nowrap;font-size:14.5px}:where(.dc) .gr>span{color:var(--muted)}
+:where(.dc) .bl{display:flex;gap:10px;padding:10px 0 8px}:where(.dc) .d2{display:grid;grid-template-columns:1fr 1fr;gap:12px}:where(.dc) .d2 .cd{display:flex;flex-direction:column;gap:9px;padding:13px;margin:0}:where(.dc) .d2 b{font:700 18px/1.2 var(--display)}:where(.dc) .d2 svg{flex:1;min-height:0}.dc ul{list-style:none;padding:0;display:grid;gap:9px}.dc ul li{position:relative;padding-left:18px}.dc ul li:before{content:"";position:absolute;left:1px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--az)}
+.dc .rp{width:100%;border-collapse:collapse}:where(.dc) .rp th,:where(.dc) .rp td{padding:12px 3px;text-align:center;border-top:1px solid var(--l);line-height:1.3}:where(.dc) .rp thead th{font-size:13px;font-weight:500;color:var(--muted);border:0;padding-top:0;padding-bottom:9px}:where(.dc) .rp th:first-child{text-align:left;padding-left:0}:where(.dc) .rp tbody th{font-weight:500}:where(.dc) .rp td{font-weight:600;color:var(--ve);white-space:nowrap}:where(.dc) .rp tr:last-child>*{padding-bottom:0}:where(.dc) .rp th:last-child,:where(.dc) .rp td:last-child{text-align:right;padding-right:0}
+@media(prefers-reduced-motion:reduce){.dc *{animation:none!important;transition:none!important}}.pdb{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:4px;height:27px;padding:0 10px 0 8px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:600 12.5px/1 var(--body);cursor:pointer;position:relative}
+.pdb::after{content:"";position:absolute;inset:-9px -8px}.pdb svg{width:14px;height:14px}.pdb:active{transform:scale(.97)}
+.pdv{display:flex;flex-direction:column;gap:12px;padding-top:14px}
+.pdv button{display:block;width:100%;padding:0;border:0;background:#fff;border-radius:6px;box-shadow:var(--shadow);overflow-x:auto;overflow-y:hidden;cursor:zoom-in}
+.pdv img{display:block;width:100%;height:auto}.pdv .g{cursor:zoom-out}.pdv .g img{width:230%;max-width:none}
+:where(.dc) .cd.id{gap:10px;padding:12px 16px 12px 8px}
+:where(.dc) .id .fo{flex:1;min-width:0;align-self:stretch;position:relative;overflow:hidden}
+:where(.dc) .id .fo img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover;object-position:42% 30%;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 6%,#000 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent) intersect,linear-gradient(transparent,#000 6%,#000 88%,transparent)}
+:where(.dc) .id>div.tx{flex:none}:where(.dc) .id .tx b{display:block;text-align:right;font-size:21.6px}
+:where(.dc) .id .tx dl{gap:4px 7px;width:max-content;margin:8px 0 0 auto}
+.dc p,.dc li,.dc small,.dc dd{text-wrap:pretty}:where(.dc) .hh b{text-wrap:balance}:where(.dc) .arv>span{display:block;margin-top:4px}:where(.dc) .sv ul{gap:5px;margin-top:4px}.dc .sv ul li:before{top:7px;width:6px;height:6px}
+.dc .nw{display:inline;margin:0;padding:0;font-size:inherit;color:inherit}
+:where(.dc) .oh,:where(.dc) .ol{display:grid;grid-template-columns:minmax(0,1fr) 74px 74px;column-gap:8px}
+:where(.dc) .oh{font-size:12.5px;color:var(--muted);padding-bottom:9px}:where(.dc) .oh span+span{text-align:right}
+:where(.dc) .ol{padding:11px 0;border-top:1px solid var(--l);align-items:start}:where(.dc) .ol:last-child{padding-bottom:0}
+:where(.dc) .ol p{margin:0;min-width:0}:where(.dc) .ol p small{display:block;font-size:13px;line-height:1.3;color:var(--muted)}
+:where(.dc) .ol b{display:block;font:700 20px/1.2 var(--display);white-space:nowrap}
+:where(.dc) .ol i{font-size:13px;line-height:1.35}:where(.dc) .ol i.sc{color:var(--muted);font-weight:400}
+:where(.dc) .ol>strong,:where(.dc) .ol>em{text-align:right;padding-top:17px;font:700 20px/1.2 var(--display);font-style:normal}
+:where(.dc) .ol>strong small,:where(.dc) .ol>em small{display:block;font:400 12.5px/1.45 var(--body);color:var(--muted);white-space:nowrap}
+:where(.dc) .ox{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:7px;font-size:13.5px;line-height:1.3;color:var(--muted)}
+:where(.dc) .ox em{font-weight:600}:where(.dc) .ox em{white-space:nowrap;text-align:right}:where(.dc) .ox em small{display:inline;font-size:12.5px;font-weight:400;color:var(--muted)}
+:where(.dc) .on{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--l);font-size:13.5px;line-height:1.4;color:var(--muted)}
+:where(.dc) .bt .fi:last-child{padding-bottom:0}
+:where(.dc) .cd.lk{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;border:0;cursor:pointer;font:inherit}
+:where(.dc) .lk b{display:block;font:700 19px/1.2 var(--display)}:where(.dc) .lk small{font-size:13px;color:var(--muted)}:where(.dc) .lk svg{width:18px;height:18px;color:var(--muted);flex:none}
+:where(.dc) .bk{display:flex;align-items:center;gap:11px;padding:4px 0}
+:where(.dc) .rx{padding:0 0 11px 70px;margin-top:-5px}:where(.dc) .rx+.fi{border-top:1px solid var(--l)}:where(.dc) .cd>.rx:last-child{padding-bottom:0}:where(.dc) .fi+.rx{border:0}
+.dc .cd.lk{flex-direction:row;gap:0;margin:0 0 12px;text-align:left}
 </style>
-<script>window.__APPV='v510';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
+<script>window.__APPV='v511';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 window.__bootErr=function(a){F.push(a)};
@@ -1934,8 +1994,8 @@ var d=rd(D)||[];d.push({arq:q.join(' | '),v:window.__APPV||'',rede:cn.type||'',e
 if(b.n<2){wr(K,{n:b.n+1,t:Date.now()});try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()}).catch(function(){})}catch(e){}
 setTimeout(function(){location.reload()},b.n?2500:1200);return R='tenta'}return R='botao'};})();</script>
 <script src="lib/supabase-2.45.4.min.js" onerror="__bootErr('supabase')"></script>
-<script src="config.js?v=121e881cbc" onerror="__bootErr('config')"></script>
-<script src="shim.js?v=121e881cbc" onerror="__bootErr('shim')"></script>
+<script src="config.js?v=9cc8ae14ce" onerror="__bootErr('config')"></script>
+<script src="shim.js?v=9cc8ae14ce" onerror="__bootErr('shim')"></script>
 </head>
 <body>
 
@@ -4291,19 +4351,20 @@ function render(){
   if(S.db&&!(S.loaded.e&&S.loaded.t&&S.loaded.s&&S.loaded.c)) return;
   if(S.db&&ehMec()){document.body.classList.add('mec');$('#app').innerHTML=osTesteBar()+vMec();bindMec();const fb=$('#fab');if(fb)fb.hidden=true;return}
   document.body.classList.remove('mec');
+  if(S.db&&ftIgual())return;
   /* item 87: sem a camada de dados (arquivo que nao carregou): so a logo enquanto tenta de novo sozinho; esgotadas as tentativas, um unico botao */
   if(!S.db){const r=window.__bootFalha?window.__bootFalha():'botao';$('#app').innerHTML=`<div class="bootx"><img src="${LOGO}" alt="Rondaflex" width="176" height="23">${r==='botao'?'<button type="button" class="btn pri bootx-b" id="bootx-b">Tentar de novo</button>':''}</div>`;
     const bb=$('#bootx-b');if(bb)bb.onclick=()=>{try{localStorage.removeItem('frota.boot')}catch(_){}location.reload()};return}
   /* item 44: fora do mini app o + volta a aparecer (Ver o app como mecanico › Voltar a admin escondia de vez) */
-  {const fb=$('#fab');if(fb)fb.hidden=S.focus==='bat'}document.body.classList.toggle('f-bat',S.focus==='bat');
-  const subT=()=>{const n=(TABS.find(t=>t[0]===S.focus)||[])[1]||'';const pf=FROTA_KIDS.includes(S.focus)?'<span>Frota › </span>':MNT_KIDS.includes(S.focus)?'<span>Manutencoes › </span>':EXTRAS_KIDS.includes(S.focus)?'<span>Extras › </span>':'';if(S.focus==='bat'&&S.batV)return `<span>Baterias › </span>${BAT_VT[S.batV]}`;if(S.focus!=='aloc'||!S.alocSite)return pf+esc(n);
+  {const fb=$('#fab');if(fb)fb.hidden=S.focus==='bat'||S.focus==='ftec'}document.body.classList.toggle('f-bat',S.focus==='bat');document.body.classList.toggle('f-ft',S.focus==='ftec');
+  const subT=()=>{const n=(TABS.find(t=>t[0]===S.focus)||[])[1]||'';const pf=FROTA_KIDS.includes(S.focus)?'<span>Frota › </span>':MNT_KIDS.includes(S.focus)?'<span>Manutencoes › </span>':EXTRAS_KIDS.includes(S.focus)?'<span>Extras › </span>':'';if(S.focus==='ftec')return ftSubT();if(S.focus==='bat'&&S.batV)return `<span>Baterias › </span>${BAT_VT[S.batV]}`;if(S.focus!=='aloc'||!S.alocSite)return pf+esc(n);
     const a=S.alocSel?(S.alocSel==='_'?'Sem area':S.alocSel):'';return `${esc(n)} <span>› ${esc(S.alocSite)}${a?' › '+esc(a):''}</span>`};
   document.body.classList.toggle('focus',!!S.focus);
   TB_SUB='';
   const cards=[['frota',vFrota],['equip',vEquip],['mnt',vMnt],['far',vFar],['manut',vManut],['estoque',vEstoque],['ftec',vFtec],['bat',vBat],['comb',vComb],['aloc',vAloc],['ident',vIdent],...(OS_ON?[['os',vOSFocus]]:[]),['extras',vExtras]].filter(([k])=>S.focus?S.focus===k:!FROTA_KIDS.includes(k)&&!MNT_KIDS.includes(k)&&!EXTRAS_KIDS.includes(k)).map(([k,f])=>{const o=S.focus===k,n=TABS.find(t=>t[0]===k)[1];
       return `<section class="card acc${o?' open':''}" id="sec-${k}">${o?'':`<button class="acc-h" data-acc="${k}" aria-expanded="${o}" aria-controls="b-${k}"><span class="ic">${k==='bat'?BAT_IC:k==='extras'?EXT_IC:k==='ftec'?FTEC_IC:I[k]}</span><h2>${n}</h2><span class="tg">${I.chev}</span></button>`}
       <div class="acc-b" id="b-${k}"${o?'':' hidden'}>${o?f():''}</div></section>`}).join('');
-  $('#app').innerHTML=(S.focus?`<div class="subbar"><button class="homebar" data-a="up" aria-label="Voltar" title="Voltar">${I.back}</button><h2>${subT()}</h2>${TB_SUB?`<span class="sb-sub">${TB_SUB}</span>`:''}${SB_REL[S.focus]?`<button type="button" class="sb-rel" data-a="${SB_REL[S.focus]}" aria-label="Relatorio" title="Relatorio"><span class="sb-rel-c">${RG_IC}</span><span class="sb-rel-t">Relatorio</span></button>`:''}${S.focus==='bat'?batSb():''}</div>`:osTesteBar()+exBanner()+`<section class="card" id="sec-painel" aria-label="Painel">${vPainel()}</section>`)+cards+(S.focus?'':`<div class="brandmark"><img src="${LOGO}" alt="Rondaflex" width="132" height="17"></div>`);
+  $('#app').innerHTML=(S.focus?`<div class="subbar"><button class="homebar" data-a="up" aria-label="Voltar" title="Voltar">${I.back}</button><h2>${subT()}</h2>${TB_SUB?`<span class="sb-sub">${TB_SUB}</span>`:''}${SB_REL[S.focus]?`<button type="button" class="sb-rel" data-a="${SB_REL[S.focus]}" aria-label="Relatorio" title="Relatorio"><span class="sb-rel-c">${RG_IC}</span><span class="sb-rel-t">Relatorio</span></button>`:''}${S.focus==='bat'?batSb():S.focus==='ftec'?ftSb():''}</div>`:osTesteBar()+exBanner()+`<section class="card" id="sec-painel" aria-label="Painel">${vPainel()}</section>`)+cards+(S.focus?'':`<div class="brandmark"><img src="${LOGO}" alt="Rondaflex" width="132" height="17"></div>`);
   const sb=document.querySelector('.subbar');document.documentElement.style.setProperty('--subh',(sb?sb.offsetHeight:0)+'px');
   bindView();quickHm();if(S.focus==='os')bindOSFocus();
 }
@@ -4808,11 +4869,11 @@ function vEstoque(){S.esAll=false;S.esFil=false;
 }
 function bindView(){
   const app=$('#app');
-  app.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const k=b.dataset.acc;Object.assign(S,{batV:'',batQ:'',batTab:'apl',batAb:'',batMex:false});S.focus=S.focus===k?'':k;S.esQ='';S.farQ='';S.esFoc=false;S.esAll=false;S.esFil=false;S.alocSite='';S.alocSel='';S.mf.equip='';S.showAllSched=false;S.showAllHist=false;S.pv={};
+  app.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const k=b.dataset.acc;Object.assign(S,{ft:FT0(),batV:'',batQ:'',batTab:'apl',batAb:'',batMex:false});S.focus=S.focus===k?'':k;S.esQ='';S.farQ='';S.esFoc=false;S.esAll=false;S.esFil=false;S.alocSite='';S.alocSel='';S.mf.equip='';S.showAllSched=false;S.showAllHist=false;S.pv={};
     try{localStorage.setItem('frota.focus',S.focus)}catch(e){}
     render();SCR().scrollTo(0,0);const h=document.querySelector(`[data-acc="${k}"]`);h&&h.focus({preventScroll:true})});
   const topAloc=()=>{const h=document.querySelector('[data-acc="aloc"]');h&&h.scrollIntoView({block:'start'})};
-  bindIdent(app);if(S.focus==='bat')bindBat(app);
+  bindIdent(app);if(S.focus==='bat')bindBat(app);if(S.focus==='ftec')bindFtec(app);
   app.querySelectorAll('[data-cbe]').forEach(b=>b.onclick=()=>{NAV.length=0;openCombEq(b.dataset.cbe)});
   cbxBind(app);
   app.querySelectorAll('[data-site]').forEach(b=>b.onclick=()=>{S.alocSite=b.dataset.site;S.alocSel='';render();topAloc()});
@@ -4881,6 +4942,7 @@ function bindView(){
     if(S.focus==='aloc'&&S.alocSite){S.alocSite='';render();SCR().scrollTo(0,0);return}
     /* dentro da Frota: volta para a Frota */
     if(S.focus==='bat'&&S.batV){batVai('');return}
+    if(S.focus==='ftec'&&ftVolta())return;
     if(MNT_KIDS.includes(S.focus)){abreCard('mnt');return}
     if(FROTA_KIDS.includes(S.focus)){abreCard('frota');return}
     if(EXTRAS_KIDS.includes(S.focus)){abreCard('extras');return}
@@ -5002,7 +5064,7 @@ function openMenu(mode){
       +mi('x:st',I.estoque,'Itens do estoque','Novo, editar ou excluir')+mi('x:kit',KIT_IC,'Kits','Novo, editar ou excluir')+(podeEscrever()?mi('eqv',EQV_IC,'Equivalentes','Ligar itens que se substituem'):'')+mi('cart',CART_IC,'Listas de compra','Listas concluidas: compartilhar, excluir ou mesclar')+(podeEscrever()?mi('etq',ETQ_IC,'Etiquetas','Fila de etiquetas: juntar itens e imprimir'):'')+g('Conferencia')+mi('cfe',I.estoque,'Conferencia de estoque','Ajusta o saldo pelo que foi contado')},
     comb:{title:'Combustivel',sub:'Abastecimentos',body:mi('cbx-lt',I.comb,'Abastecer frota','Lancamento de todos os equipamentos de uma vez')+mi('cbx-en',MV_IN,'Entrada de diesel','Litros que entraram no comboio')+g('Correcoes')+mi('dl-ab',DEL,'Abastecimentos','Editar ou excluir um abastecimento')+mi('cbx-de',DEL,'Entradas de diesel','Editar ou excluir uma entrada')},
     aj:{title:'Ajustes do app',sub:'Listas e copia de seguranca',body:g('Listas')+mi('l:donos',ICON_USER,'Proprietarios','Donos dos equipamentos da frota')+mi('l:tipos',ICON_TAG,'Tipos de equipamento','Categorias da frota')+mi('acat',ICON_TAG,'Categorias do estoque','Nome e sigla do codigo')+mi('l:locais',I.aloc,'Locais de alocacao','Ex.: DM1, PQ')+mi('l:areas',I.aloc,'Areas do DM1','Ex.: Planta, Mina')+mi('l:frentes',ICON_FLAG,'Frentes de trabalho','Ex.: Britador, Geral')
-      +g('Combustivel')+mi('cbx-aj',I.comb,'Combustivel','Centros de custo, UG e comboios')+((EU()||{}).papel==='admin'&&!S.osComo?g('Equipe')+mi('mecs',ICON_USER,'Mecanicos','Cadastro, QR de acesso e ativos')+mi('usrs',ICON_USER,'Usuarios','Acessos e papeis')+(!OS_TESTE&&(v31L1().length||v31L2().length)?mi('vir31',ICON_USER,'Conferencia da virada',(n=>n?n+' a decidir':'Tudo decidido')(v31Pend())):''):'')+g('Dados')+mi('backup',BK_IC,'Copia de seguranca','Baixa um arquivo com todos os dados do app')+(iplAdm()?mi('ipl',I.manut,'Importar plano','Plano de preventiva por planilha'):'')}};
+      +g('Combustivel')+mi('cbx-aj',I.comb,'Combustivel','Centros de custo, UG e comboios')+((EU()||{}).papel==='admin'&&!S.osComo?g('Equipe')+mi('mecs',ICON_USER,'Mecanicos','Cadastro, QR de acesso e ativos')+mi('usrs',ICON_USER,'Usuarios','Acessos e papeis')+(!OS_TESTE&&(v31L1().length||v31L2().length)?mi('vir31',ICON_USER,'Conferencia da virada',(n=>n?n+' a decidir':'Tudo decidido')(v31Pend())):''):'')+g('Dados')+mi('backup',BK_IC,'Copia de seguranca','Baixa um arquivo com todos os dados do app')+(iplAdm()?mi('ftc',FTEC_IC,'Fichas tecnicas','Poe a ficha pronta no app')+mi('ipl',I.manut,'Importar plano','Plano de preventiva por planilha'):'')}};
   /* tela limpa: Novo · Editar · Excluir */
   const X=(t,k,n)=>({title:t,sub:'O que voce quer fazer?',body:mi('eq'===k?'eq':k==='st'?'st':'kit',I.plus,'Novo','Cadastrar '+n)+mi('ed-'+k,EDI,'Editar','Alterar um cadastro existente')+mi('dl-'+k,DEL,'Excluir','Apagar um cadastro')});
   T['x:eq']=X('Equipamentos','eq','equipamento');T['x:st']=X('Itens do estoque','st','item do estoque');T['x:kit']=X('Kits','kit','kit');
@@ -5013,7 +5075,7 @@ function openMenu(mode){
       if(m.startsWith('l:'))return formLista(m.slice(2),'tudo');
       if(m.startsWith('g:'))return formGerir(m.slice(2));
       if(m.startsWith('mv-')){formMovEst.done=null;formMovEst.d&&(formMovEst.d.cur=null,formMovEst.d.q='');return formMovEst(m.slice(3))}
-      const A={catp:()=>formPickEdit('cat'),mecs:()=>openMecs(),usrs:()=>{window.__frotaEquipe&&window.__frotaEquipe()},vir31:()=>openVir31(),'os-nova':()=>osNova(),'os-ed':()=>osMenuPick('ed'),'os-ad':()=>osMenuPick('ad'),'os-cf':()=>osMenuPick('cf'),'os-cx':()=>osMenuPick('cx'),'os-ab':()=>osMenuPick('ab'),cfe:()=>{confEst.d=null;confEst()},acat:()=>formACats(),backup:()=>backupAll(b),ipl:()=>iplAbrir(),abast:formAbast,'cbx-lt':()=>cbxLote(),'cbx-en':()=>cbxEntrada(),'cbx-de':()=>cbxDelEnt(),'cbx-aj':()=>cbxAjustes(),cart:openListas,etq:()=>openEtq(),eqv:()=>openEqv(),far:()=>formFiltroAr(''),prev:()=>formTroca(''),'ed-tr':()=>formPickTr(),'dl-ab':openDelAbast,eq:()=>formEq(),thm:()=>formTrocaHm(),'thm-x':openDesfazHm,'ed-tr':formPickTr,st:()=>formStock(),kit:()=>formKit(),
+      const A={catp:()=>formPickEdit('cat'),mecs:()=>openMecs(),usrs:()=>{window.__frotaEquipe&&window.__frotaEquipe()},vir31:()=>openVir31(),'os-nova':()=>osNova(),'os-ed':()=>osMenuPick('ed'),'os-ad':()=>osMenuPick('ad'),'os-cf':()=>osMenuPick('cf'),'os-cx':()=>osMenuPick('cx'),'os-ab':()=>osMenuPick('ab'),cfe:()=>{confEst.d=null;confEst()},acat:()=>formACats(),backup:()=>backupAll(b),ipl:()=>iplAbrir(),ftc:()=>formFichas(),abast:formAbast,'cbx-lt':()=>cbxLote(),'cbx-en':()=>cbxEntrada(),'cbx-de':()=>cbxDelEnt(),'cbx-aj':()=>cbxAjustes(),cart:openListas,etq:()=>openEtq(),eqv:()=>openEqv(),far:()=>formFiltroAr(''),prev:()=>formTroca(''),'ed-tr':()=>formPickTr(),'dl-ab':openDelAbast,eq:()=>formEq(),thm:()=>formTrocaHm(),'thm-x':openDesfazHm,'ed-tr':formPickTr,st:()=>formStock(),kit:()=>formKit(),
         'ed-eq':()=>formPickEdit('eq'),'ed-st':()=>formPickEdit('st'),'ed-kit':()=>formPickEdit('kit'),'dl-eq':()=>formPickDel('eq'),'dl-st':()=>formPickDel('st'),'dl-kit':()=>formPickDel('kit')};
       A[m]&&A[m]()})});
 }
@@ -5187,7 +5249,7 @@ paintAj();
 (()=>{let mx=innerHeight;const chk=()=>{if(innerHeight>mx)mx=innerHeight;document.body.classList.toggle('kb',innerHeight<mx*0.8)};
   addEventListener('resize',chk);addEventListener('orientationchange',()=>{mx=0;setTimeout(chk,300)})})();
 /* barra do topo com o nome do app = inicio */
-function goHome(){S.batV='';S.batQ='';S.batAb='';S.batMex=false;S.esQ='';S.farQ='';S.esFoc=false;S.esAll=false;S.esFil=false;if(sheetOpen){NAV.length=0;closeSheet()}S.focus='';S.alocSite='';S.alocSel='';S.mf.equip='';S.showAllSched=false;S.showAllHist=false;S.pv={};try{localStorage.setItem('frota.focus','')}catch(e){}render();SCR().scrollTo(0,0)}
+function goHome(){S.ft=FT0();S.batV='';S.batQ='';S.batAb='';S.batMex=false;S.esQ='';S.farQ='';S.esFoc=false;S.esAll=false;S.esFil=false;if(sheetOpen){NAV.length=0;closeSheet()}S.focus='';S.alocSite='';S.alocSel='';S.mf.equip='';S.showAllSched=false;S.showAllHist=false;S.pv={};try{localStorage.setItem('frota.focus','')}catch(e){}render();SCR().scrollTo(0,0)}
 document.querySelector('header').onclick=goHome;
 /* as telas que sobem de baixo param logo abaixo da barra do topo, que continua visivel e tocavel */
 const setHdr=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hdr',h.getBoundingClientRect().bottom+'px')};setHdr();addEventListener('resize',setHdr);
@@ -5304,7 +5366,7 @@ const FROTA_KIDS=['equip','mnt','comb','aloc'],MNT_KIDS=['far','manut','os'];
 const AIR_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg>';
 const frB=(k,ic,t)=>`<section class="card acc fr-c"><button type="button" class="acc-h" data-fr="${k}"><span class="ic">${ic}</span><h2>${t}</h2><span class="tg">${I.chev}</span></button></section>`;
 function vMnt(){return `<div class="fr-g">${frB('far',AIR_IC,'Filtros de ar')}${frB('manut',I.manut,'Preventivas')}${OS_ON?frB('os',I.os,'Ordens de servico'):''}</div>`}
-function abreCard(k){if(k==='bat')Object.assign(S,{batV:'',batQ:'',batTab:'apl',batAb:'',batMex:false});S.focus=k;S.esQ='';S.farQ='';S.esFoc=false;S.esAll=false;S.esFil=false;S.alocSite='';S.alocSel='';S.mf.equip='';S.showAllSched=false;S.showAllHist=false;S.pv={};
+function abreCard(k){S.ft=FT0();if(k==='bat')Object.assign(S,{batV:'',batQ:'',batTab:'apl',batAb:'',batMex:false});S.focus=k;S.esQ='';S.farQ='';S.esFoc=false;S.esAll=false;S.esFil=false;S.alocSite='';S.alocSel='';S.mf.equip='';S.showAllSched=false;S.showAllHist=false;S.pv={};
   try{localStorage.setItem('frota.focus',k)}catch(e){}render();SCR().scrollTo(0,0)}
 function vFrota(){
   const b=frB;
@@ -5666,9 +5728,119 @@ function batFichaEq(e){if(ehImpl(e)||ehMec())return '';const k='e:'+e.id,L=batNo
    So ferramenta de uso esporadico; nunca cadastro (fica no +) nem relatorio (fica na tela do assunto).
    Sempre o ultimo cartao da tela principal; botoes em ordem alfabetica. */
 const EXTRAS_KIDS=['bat','ident'];
-/* item 125: Ficha tecnica, por enquanto so "Em construcao" (lugar do futuro dossie de cada equipamento, I59) */
 const FTEC_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h2"/></svg>';
-function vFtec(){return '<div class="empty" style="margin-top:24px">Em construcao</div>'}
+/* ===================== Cartao Ficha tecnica (itens 125 e 131) =====================
+   Lista da frota (2 colunas); so abre quem tem ficha. fichas/<TAG> {tag, rev, em, foto (pequena, para a lista), arq, pdf, ant}: so o indice.
+   Pronto = foto de verdade (a do cadastro; sem ela, a da ficha); os demais = figura do tipo em cinza (Mario, 22/12).
+   A ficha (textos e fotos) e o PDF sao dois arquivos no armazenamento privado "documentos" (admin, editor e consulta leem; mecanico nao).
+   Nada disso vai no app nem no repositorio. A ficha desce depois da abertura e fica no celular; o PDF, no primeiro toque.
+   Arquivo da ficha: {tag, rev, id: html, partes:[{k,t,h}], fotos:{chave:dataURI}}; do PDF: {nome, pdf: base64, pgs:[webp base64]}. */
+const FT0=()=>({tag:'',pdf:false,ab:'',q:'',yL:0,yF:0,ir:null,foc:false});
+Object.assign(S,{fichas:[],fichasL:0,ft:FT0()});
+const ftN=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const ftDe=t=>S.fichas.find(f=>nzCod(f.tag)===nzCod(t));
+const ftLista=()=>S.equips.filter(e=>!ehVL(e)&&!/prancha/.test(ftN(e.tipo))).sort((a,b)=>_an(a.codigo,b.codigo));
+const FTC=new Map(),FTE=new Set();   /* arquivos ja lidos e os que falharam: id do arquivo */
+const ftY=y=>{const s=SCR();if(y==null)return s===window?scrollY:s.scrollTop;s===window?scrollTo(0,y):s.scrollTop=y};
+async function ftLe(id){if(FTC.has(id))return FTC.get(id);const o=JSON.parse(await (await window.__docBlob(id)).text());FTC.set(id,o);return o}
+function ftPede(id){if(FTC.has(id)||FTE.has(id)||ftPede.p===id)return;ftPede.p=id;
+  ftLe(id).catch(e=>{console.warn('ficha',e);FTE.add(id)}).finally(()=>{if(ftPede.p===id)ftPede.p='';if(!sheetOpen&&S.focus==='ftec')render()})}
+/* a ficha vem de arquivo: entra so o desenho e o texto, nunca codigo */
+function ftLimpa(h){const t=document.createElement('template');t.innerHTML=String(h||'');t.content.querySelectorAll('script,style,iframe,object,embed,link,meta,base,form').forEach(x=>x.remove());
+  t.content.querySelectorAll('*').forEach(x=>[...x.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^(src|srcset|href|xlink:href|action|formaction)$/i.test(a.name))x.removeAttribute(a.name)}));return t.innerHTML}
+const ftFotos=(r,F)=>r.querySelectorAll('img[data-ft]').forEach(i=>{const u=(F.fotos||{})[i.dataset.ft];if(/^data:image\/(jpeg|png|webp);/.test(u||''))i.src=u});
+const FT_S=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const FT_IC={concha:'<path d="M5 5h11c4 6 3 11-2 14L4 20c3-3 3-6 1-15zM4 20l-1.500 1M8 5V3h5v2"/>',oleos:'<path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"/>',filtros:'<rect x="6" y="3" width="12" height="4" rx="1"/><path d="M7 7v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V7M10 10v8M14 10v8"/>',kits:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',graxa:'<path d="M9 3h6M12 3v4M7 7h10v5a5 5 0 0 1-10 0zM12 17v1.500M12 21.500v.010"/>',dia:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 12l2 2 4-4M8.5 17.5h7"/>',motor:'<path d="M7 8h8l2.500 2.500H20v7h-3L15 20H8l-2-2.500V8.500zM11 8V5M8.500 5h5M3 10.500v5.500M3 13.200h3"/>',chassi:'<rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="7" cy="12" r="1.800"/><circle cx="12" cy="12" r="1.200"/><circle cx="17" cy="12" r="1.800"/>',bat:'<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V4.5M17 7V4.5M6.5 13h4M13.5 13h4M15.5 11v4"/>',romp:'<path d="M8 3h8v8H8zM10 11h4v5l-2 5-2-5zM8 6.500h8"/>',_:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'};
+/* figura do tipo: usada quando o cadastro nao tem foto. Desenho proprio, 160 x 104, chao em y=92 */
+const FTF=(()=>{const A='#164194',B='#0b2470',C='#c9d8f2',D='#2b3345',E='#8fa0bd',Y='#c1121f';
+  const r=(x,y,w,h,f,q=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,p=(d,f)=>`<path d="${d}" fill="${f}"/>`,l=(d,f,w)=>`<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,
+    c=(x,y,q,f)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}"/>`,w=(x,q)=>c(x,92-q,q,D)+c(x,92-q,q*.5,E)+c(x,92-q,q*.18,D),
+    est=(x,y,L,h)=>r(x,y,L,h,D,h/2)+r(x+4,y+4,L-8,h-8,E,(h-8)/2)+[0,1,2,3].map(i=>c(x+h/2+i*(L-h)/3,y+h/2,h*.24,D)).join(''),
+    cam=r(12,72,136,6,B,1)+p('M8 76V52l9-17q1-2 4-2h18v43z',A)+p('M14 52l7-13h11v13z',C)+r(8,66,6,4,Y,1)+w(27,10)+w(108,10)+w(131,10);
+  const F={
+  'caminhao basculante':p('M42 28h104l-8 40H52z',A)+p('M34 22h20l-4 8H34z',A)+l('M66 32l3 32M86 32l1 32M106 32l-1 32M125 32l-3 32',B,2.500)+cam,
+  'caminhao pipa':r(44,30,102,38,A,17)+l('M70 31v36M95 31v36M120 31v36',B,2.500)+r(84,25,18,6,B,2)+r(140,60,10,5,Y,1)+cam,
+  'caminhao comboio':r(44,28,102,42,A,3)+[50,74].map(x=>r(x,34,20,30,B,2)).join('')+c(119,49,13,B)+c(119,49,6,C)+cam,
+  'pa carregadeira':p('M84 48h50q8 0 10 8l3 16H84z',A)+p('M74 20h28l5 32H72z',A)+p('M79 26h18l3 18H78z',C)+l('M84 62L52 50 30 68',B,8)+p('M6 58l22-2 10 28H14q-10-10-8-26z',D)+w(66,19)+w(124,19),
+  'escavadeira hidraulica':est(60,74,80,18)+p('M66 46h72q9 0 9 9v15H66z',A)+r(88,68,26,7,B,1)+p('M68 24h22l6 22v18H66z',A)+p('M72 29h15l4 16H71z',C)+l('M66 58L46 16 20 34',A,9)+l('M20 34l-2 30',B,7)+p('M10 62l17 1 4 13q-7 12-19 8-7-9-2-22z',D),
+  motoniveladora:p('M94 48h46q8 0 9 9l1 14H90z',A)+p('M72 20h24l3 48H70z',A)+p('M76 26h16l2 20H75z',C)+l('M74 50L30 46 18 74',A,7)+l('M50 50l-4 26',B,5)+p('M38 70l22 4-3 15-22-3z',D)+w(20,14)+w(102,14)+w(134,14),
+  retroescavadeira:p('M34 52h38v20H30q-1-14 4-20z',A)+p('M66 18h34l4 54H64z',A)+p('M71 24h24l2 22H70z',C)+l('M50 66L26 62',B,6)+p('M4 58l18-2 8 22H10q-8-8-6-20z',D)+l('M100 66l14-42 26 14',A,7)+l('M140 38l2 24',B,6)+p('M133 60l16-1q5 12-3 21-12 2-16-9z',D)+w(42,12)+w(86,18),
+  'rolo compactador':p('M84 46h52q9 0 10 9l1 17H80z',A)+p('M70 18h32l3 50H68z',A)+p('M75 24h22l2 21H74z',C)+l('M74 62H38',B,8)+c(37,68,24,D)+c(37,68,18,E)+c(37,68,5,D)+w(120,19),
+  'trator de esteira':est(46,66,92,26)+p('M42 42h48v22H40z',A)+p('M82 18h34l4 46H80z',A)+p('M87 24h24l2 18H86z',C)+r(52,30,5,13,B,2)+l('M60 78L24 74',B,6)+p('M10 50q10 18 4 40l12 2q6-24-4-44z',D)+l('M134 62l16 2-3 24',B,6),
+  'manipulador telescopico':p('M34 60h104q8 0 8 8v8H30z',A)+p('M74 34h28l4 30H72z',A)+p('M78 39h20l2 15H77z',C)+l('M138 54L52 24',B,10)+l('M58 26L26 15',A,6)+l('M26 14v22H8',D,4)+w(50,16)+w(122,16),
+  'rompedor hidraulico':r(62,8,36,12,B,3)+p('M58 18h44l-4 42H62z',A)+l('M71 26v26M80 26v26M89 26v26',B,3)+r(66,58,28,10,B,2)+p('M74 67h12v14l-6 11-6-11z',D)};
+  F['']=p('M40 48h72q10 0 12 10l3 16H36z',A)+p('M62 22h30l5 28H60z',A)+p('M67 28h20l3 16H66z',C)+w(56,16)+w(108,16);return F})();
+const ftFig=e=>`<svg class="ft-fg" viewBox="0 0 160 104" aria-hidden="true">${FTF[ftN(e.tipo)]||FTF['']}</svg>`;
+function ftGrade(){const q=S.ft.q,L=ftLista().filter(e=>bAcha(q,[e.codigo,e.marca,e.modelo]));if(!L.length)return `<div class="empty">${S.equips.length?'Nenhum equipamento encontrado.':'Nenhum equipamento.'}</div>`;
+  return `<div class="ft-g">${L.map(e=>{const f=ftDe(e.codigo),on=!!f,m=[e.marca,e.modelo].filter(Boolean).join(' '),ph=on&&/^data:image\/(jpeg|png|webp);/.test(f.foto||'')?`<img class="c" src="${esc(f.foto)}" alt="">`:ftFig(e),h=`<span class="ft-ph${on?' f':''}"${on&&e.foto?` data-fm="${esc(e.foto)}"`:''}>${ph}</span><b>${esc(e.codigo)}</b><small>${esc(m)}</small>`;
+    return on?`<button type="button" class="ft-c" data-fte="${esc(e.codigo)}">${h}</button>`:`<div class="ft-c off" aria-disabled="true">${h}</div>`}).join('')}</div>`}
+const ftFalta=id=>FTE.has(id)?`<div class="ft-er"><button type="button" class="btn pri" data-ftn="${esc(id)}">Tentar de novo</button></div>`:'<div class="ft-er" aria-busy="true"><i class="ft-ro"></i></div>';
+const ftNav=(F,c,ic)=>`<nav class="${c}" aria-label="Partes da ficha">${F.partes.map(p=>`<button type="button" data-fts="${esc(p.k)}" aria-pressed="${p.k===S.ft.ab}">${ic?FT_S(FT_IC[p.k]||FT_IC._):''}<span>${esc(p.t)}</span></button>`).join('')}</nav>`;
+const ftParte=F=>ftLimpa((F.partes.find(p=>p.k===S.ft.ab)||{}).h);
+function vFtec(){const T=S.ft,f=T.tag&&ftDe(T.tag);
+  if(T.tag&&!f){if(!S.fichasL)return '';S.ft=FT0()}
+  if(!f)return `<div class="ft-l"><div class="search">${I.search}<input id="ft-q" type="search" data-nodeb placeholder="TAG ou modelo" autocomplete="off" enterkeyhint="search" aria-label="Buscar equipamento" value="${esc(S.ft.q)}"></div><div id="ft-r">${ftGrade()}</div></div>`;
+  const id=T.pdf?f.pdf:f.arq,F=FTC.get(id);if(!F){ftPede(id);return ftFalta(id)}
+  if(T.pdf)return `<div class="pdv">${F.pgs.map((x,i)=>`<button type="button" data-ftz aria-label="Pagina ${i+1}, ampliar"><img src="data:image/webp;base64,${esc(x)}" alt="Pagina ${i+1}" width="1075" height="1520"></button>`).join('')}</div>`;
+  if(!F.partes.some(p=>p.k===T.ab))T.ab=(F.partes[0]||{}).k||'';
+  return `<div class="dc"><div class="fx"><div class="fxi">${ftNav(F,'np')}</div></div>${ftLimpa(F.id)}${ftNav(F,'ng',1)}<div id="ft-pt">${ftParte(F)}</div></div>`}
+const ftSubT=()=>S.ft.tag?S.ft.pdf?`<span>${esc(S.ft.tag)} › </span>PDF`:`<span>Ficha tecnica › </span>${esc(S.ft.tag)}`:'Ficha tecnica';
+function ftSb(){const T=S.ft,f=T.tag&&ftDe(T.tag);if(!f||!f.pdf)return '';
+  if(T.pdf)return FTC.has(f.pdf)?`<button type="button" class="pdb" data-ftsv>${FT_S('<path d="M5 12.5l4.500 4.500L19 7.500"/>')}Salvar</button>`:'';
+  return `<button type="button" class="pdb" data-ftpdf>${FT_S('<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>')}PDF</button>`}
+/* dado novo chegando de outro celular nao redesenha a ficha aberta nem a lista igual (nada pula) */
+let ftK='';const ftChave=()=>{const T=S.ft,f=T.tag&&ftDe(T.tag);if(!f)return 'L|'+S.fichasL+vFtec();const id=T.pdf?f.pdf:f.arq;return [T.tag,T.pdf,id,T.pdf?'':T.ab,FTC.has(id)?1:FTE.has(id)?2:0].join('|')};
+const ftIgual=()=>S.focus==='ftec'&&!!document.querySelector('#app #b-ftec')&&ftK===ftChave();
+const ftTopo=()=>{const s=document.querySelector('.subbar');return s?s.getBoundingClientRect().bottom:0};
+function ftFixa(){const f=document.querySelector('#app .dc .fx');if(f)f.classList.toggle('vis',document.querySelector('#app .dc .ng').getBoundingClientRect().bottom<ftTopo()+f.firstElementChild.offsetHeight)}
+document.addEventListener('scroll',()=>{if(S.focus==='ftec'&&S.ft.tag)ftFixa()},{capture:true,passive:true});
+function ftAbre(k,alvo){const f=ftDe(S.ft.tag),F=f&&FTC.get(f.arq),d=document.querySelector('#app .dc');if(!F||!d||!F.partes.some(p=>p.k===k))return;const fx=d.querySelector('.fx'),on=fx.classList.contains('vis'),pt=d.querySelector('#ft-pt');
+  if(k!==S.ft.ab){S.ft.ab=k;d.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fts===k)));pt.innerHTML=ftParte(F);ftFotos(pt,F);pt.classList.remove('in');void pt.offsetWidth;pt.classList.add('in');ftK=ftChave()}
+  const x=alvo&&[...pt.querySelectorAll('.hh b')].find(b=>b.textContent===alvo);if(on||alvo!=null)ftY(ftY()+((x&&x.closest('.cd'))||pt).getBoundingClientRect().top-ftTopo()-fx.firstElementChild.offsetHeight-14);
+  const n=d.querySelector('.np'),b=n.querySelector('[aria-pressed=true]');if(b)n.scrollTo({left:b.offsetLeft-n.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});ftFixa()}
+/* as fotos acabam de entrar um instante depois e mexem na altura: acerta de novo */
+function ftIr(y){ftY(y);ftFixa();const d=document.querySelector('#app .dc');if(d)Promise.all([...d.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>{if(d.isConnected&&Math.abs(ftY()-y)<120){ftY(y);ftFixa()}})}
+/* Voltar: PDF > ficha (mesma parte e altura) > lista (mesma altura) */
+function ftVolta(){const T=S.ft;if(!T.tag)return false;if(T.pdf){T.pdf=false;render();ftIr(T.yF);return true}const y=T.yL,q=T.q;S.ft=FT0();S.ft.q=q;render();ftY(y);return true}
+async function ftSalva(){const f=ftDe(S.ft.tag),P=f&&FTC.get(f.pdf);if(!P)return;
+  try{const s=atob(P.pdf),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const nome=P.nome||`Ficha ${f.tag}.pdf`,b=new Blob([u],{type:'application/pdf'});
+    /* iPhone: guardar arquivo e pela janela de compartilhar (Salvar em Arquivos) */
+    if(/iPhone|iPad|iPod/.test(navigator.userAgent)){const a=new File([b],nome,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[a]})){try{await navigator.share({files:[a]});return}catch(e){if(e&&e.name==='AbortError')return}}}
+    const dl=await window.claude.use('downloads');await dl.save({filename:nome,data:b});toast('PDF salvo')}catch(e){if(e&&e.code==='declined')return;console.error(e);toast('Nao salvou. Tente de novo.')}}
+function ftMinis(r){r.querySelectorAll('[data-fm]').forEach(async s=>{try{const u=await (window.__fotoMini?window.__fotoMini(s.dataset.fm):blobUrl(s.dataset.fm));if(!u||!s.isConnected)return;const i=new Image();i.alt='';i.onload=()=>{if(s.isConnected)s.replaceChildren(i)};i.src=u}catch(e){}})}
+function bindFtec(app){ftK=ftChave();const T=S.ft,f=T.tag&&ftDe(T.tag);
+  if(!f){const g=app.querySelector('#ft-r'),q=app.querySelector('#ft-q');if(!g)return;
+    const li=()=>{g.querySelectorAll('[data-fte]').forEach(b=>b.onclick=()=>{const y=ftY();Object.assign(S.ft,{tag:b.dataset.fte,pdf:false,ab:'',yL:y,yF:0,foc:false});render();ftY(0)});ftMinis(g)};li();
+    q.oninput=()=>{S.ft.q=q.value;g.innerHTML=ftGrade();li();ftK=ftChave()};q.onfocus=()=>{S.ft.foc=true};q.onblur=()=>setTimeout(()=>{if(q.isConnected)S.ft.foc=false},0);
+    if(T.foc){q.focus({preventScroll:true});const n=q.value.length;try{q.setSelectionRange(n,n)}catch(e){}}
+    if(T.ir!=null&&S.fichasL&&S.equips.length){const y=T.ir;T.ir=null;requestAnimationFrame(()=>ftY(y))}return}
+  app.querySelectorAll('[data-ftn]').forEach(b=>b.onclick=()=>{FTE.delete(b.dataset.ftn);render()});
+  app.querySelectorAll('[data-ftpdf]').forEach(b=>b.onclick=()=>{T.yF=ftY();T.pdf=true;FTE.delete(f.pdf);render();ftY(0)});
+  app.querySelectorAll('[data-ftsv]').forEach(b=>b.onclick=ftSalva);
+  app.querySelectorAll('[data-ftz]').forEach(b=>b.onclick=e=>{const g=b.classList.toggle('g'),r=b.getBoundingClientRect();if(g)b.scrollLeft=(e.clientX-r.left)/r.width*b.scrollWidth-b.clientWidth/2});
+  const d=app.querySelector('.dc');if(d){const F=FTC.get(f.arq);ftFotos(d,F);d.onclick=e=>{const b=e.target.closest('[data-fts]');if(b)ftAbre(b.dataset.fts,b.classList.contains('lk')?b.dataset.p||'':null)};ftFixa()}
+  if((d||app.querySelector('.pdv'))&&T.ir!=null){const y=T.ir;T.ir=null;requestAnimationFrame(()=>ftIr(y))}}
+/* depois da abertura, com calma: guarda no celular as fichas e as fotos da lista, para abrirem sem internet (o PDF nao) */
+let ftGT=0;function ftGuarda(ms){clearTimeout(ftGT);if(!window.__docBlob||ehMec())return;ftGT=setTimeout(async()=>{if(!navigator.onLine)return;if(window.__frotaLenta&&window.__frotaLenta()){ftGuarda(60000);return}
+  try{for(const f of S.fichas)if(f.arq&&!await window.__docTem(f.arq))await window.__docBlob(f.arq);if(window.__fotoMini)for(const e of ftLista())if(e.foto&&ftDe(e.codigo))await window.__fotoMini(e.foto)}catch(e){console.warn('fichas',e)}},ms||9000)}
+addEventListener('online',()=>{FTE.clear();ftGuarda()});
+/* ---------- + › Ajustes do app › Dados › Fichas tecnicas (so admin): poe a ficha pronta no app; Desfazer volta a anterior ---------- */
+function formFichas(){nav('ftc',()=>formFichas());if(!iplAdm()){NAV.pop();toast('So o administrador.');return}
+  const L=S.fichas.slice().sort((a,b)=>_an(a.tag,b.tag));
+  openSheet({title:'Fichas tecnicas',body:`<button type="button" class="btn pri block" id="ftc-e">Escolher arquivo</button><div id="ftc-a" style="margin-top:12px"></div>${L.length?`<div class="tsec-l ftc-l">${L.map(f=>`<div class="ftc-r"><span class="tq-c">${esc(f.tag)}</span><span class="tq-m">Revisao ${esc(f.rev)} · ${fdate(f.em)}</span><button type="button" class="btn sm" data-ftd="${esc(f.id)}">Desfazer</button></div>`).join('')}</div>`:''}`,
+    mount:sh=>{const box=sh.querySelector('#ftc-a');sh.querySelector('#ftc-e').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{const a=i.files&&i.files[0];if(!a)return;let o=null;try{o=JSON.parse(await a.text())}catch(e){}ftcConfere(box,o)};i.click()};
+      sh.querySelectorAll('[data-ftd]').forEach(b=>b.onclick=()=>{const f=S.fichas.find(x=>x.id===b.dataset.ftd);if(!f)return;const an=f.ant;
+        askConfirm(box,'Desfazer',an?`${esc(f.tag)}: voltar para a revisao ${esc(an.rev)}?`:`${esc(f.tag)}: tirar a ficha do app?`,async()=>{box.innerHTML='';const r=S.db.doc('fichas/'+f.id);
+          if(await safe(()=>an?r.set({...an,ant:null}):r.delete(),an?`${f.tag} na revisao ${an.rev}`:`Ficha da ${f.tag} retirada`)){[f.arq,f.pdf].forEach(ftcSolta);formFichas()}})})}})}
+const ftcSolta=id=>{if(!id)return;FTC.delete(id);window.__docSolta&&window.__docSolta(id);S.assets&&S.assets.delete(id).catch(()=>{})};
+const ftcOk=o=>!!o&&o.frotaFicha===1&&o.ficha&&o.ficha.tag&&Array.isArray(o.ficha.partes)&&o.ficha.partes.length>0&&o.ficha.partes.every(p=>p.k&&p.t&&typeof p.h==='string')&&(!o.pdf||(typeof o.pdf.pdf==='string'&&Array.isArray(o.pdf.pgs)));
+function ftcConfere(box,o){const av=t=>{box.innerHTML=`<div class="bt-av bad">${esc(t)}</div>`};
+  if(!ftcOk(o))return av('Este arquivo nao e uma ficha tecnica.');const F=o.ficha,e=S.equips.find(x=>nzCod(x.codigo)===nzCod(F.tag));if(!e)return av(`${F.tag} nao esta na frota.`);const f=ftDe(F.tag);
+  askConfirm(box,'Gravar',`${esc(e.codigo)}, revisao ${esc(F.rev)}: ${F.partes.length} partes${o.pdf?` e PDF de ${o.pdf.pgs.length} paginas`:''}.${f?` Troca a revisao ${esc(f.rev)}.`:''}`,async()=>{box.querySelectorAll('button').forEach(b=>b.disabled=true);
+    const sobe=x=>S.assets.upload(new Blob([JSON.stringify(x)],{type:'application/json'}),{type:'application/json',priv:true}).then(r=>r.id);
+    const ok=await safe(async()=>{if(!S.assets)throw new Error('sem armazenamento');const arq=await sobe(F),pdf=o.pdf?await sobe(o.pdf):'';const k=(/data-ft="([^"]+)"/.exec(F.id||'')||[])[1],ft=(F.fotos||{})[k]||'',d={tag:e.codigo,rev:String(F.rev||''),em:today(),foto:ft.length<60000?ft:'',arq,pdf};
+      const ant=f?{tag:f.tag,rev:f.rev,em:f.em,foto:f.foto||'',arq:f.arq,pdf:f.pdf||''}:null,velho=f&&f.ant;await S.db.doc('fichas/'+(f?f.id:e.codigo.replace(/[^\w-]+/g,'_'))).set({...d,ant});if(velho)[velho.arq,velho.pdf].forEach(ftcSolta)},`Ficha da ${e.codigo} gravada`);
+    box.innerHTML='';if(ok)setTimeout(()=>{if((NAV[NAV.length-1]||{}).key==='ftc')formFichas()},80)})}
 const EXT_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75h6.5"/></svg>';
 function vExtras(){return `<div class="fr-g">${EXTRAS_KIDS.map(k=>[k,TABS.find(t=>t[0]===k)[1]]).sort((a,b)=>_an(a[1],b[1])).map(([k,n])=>frB(k,k==='bat'?BAT_IC:I[k],n)).join('')}</div>`}
 /* ===================== Cartao Identificar (dentro do Extras) =====================
@@ -10408,6 +10580,7 @@ function abrirCopia(){
     db.collection('os').onSnapshot(sn=>{S.os=sn.docs.map(d=>({id:d.id,...d.data()}));S.osL1=1;osRd()},err=>console.error(err));
     db.collection('ose').onSnapshot(sn=>{S.ose=sn.docs.map(d=>({id:d.id,...d.data()}));S.osL2=1;osRd()},err=>console.error(err));
     db.doc('config/mecanicos').onSnapshot(d=>{S.mecs=(d.exists&&d.data().lista)||[];if(!sheetOpen)render()},err=>console.error(err))}
+  if(!ehMec())db.collection('fichas').onSnapshot(sn=>{S.fichas=sn.docs.map(d=>({id:d.id,...d.data()}));S.fichasL=1;if(!sheetOpen)render();ftGuarda()},err=>console.error(err));
   if(!ehMec()){db.collection('baterias').onSnapshot(sn=>{S.bat=sn.docs.map(d=>({id:d.id,...d.data()}));if(!sheetOpen)render();else refreshSheet()},err=>console.error(err));
     db.doc('config/baterias').onSnapshot(d=>{S.batCfg=(d.exists&&d.data())||{};if(!sheetOpen)render()},err=>console.error(err));db.doc('config/batSeq').onSnapshot(d=>{S.batSeq=(d.exists&&Number(d.data().n))||0},err=>console.error(err));db.doc('config/batEtq').onSnapshot(d=>{S.batEtqF=((d.exists&&d.data())||{}).itens||[]},err=>console.error(err))}
   sub('equipamentos','equips','e');sub('trocas','trocas','t');sub('estoque','estoque','s');sub('listas','listas','l');
@@ -10421,7 +10594,7 @@ function abrirCopia(){
    Se o celular encerrar o app em segundo plano, ao reabrir em ate 30 min ele volta exatamente ali. Nada e salvo no sistema: so os campos voltam preenchidos.
    Sair (menu da conta) apaga. */
 const EST_K='frota.estado',EST_MAX=30*60000;
-const NAV_RE={bat:p=>openBat(p[0]),fbt:p=>formBat(p[0]==='novo'?undefined:p[0]),btm:p=>batMover(p[0]),bte:()=>batEtq(),ab:()=>formAbast(),alocar:p=>formAlocar(p[0],p[1],p[2]==='~'?null:p[2]),alq:p=>openAlocEq(p[0]),ar:p=>p[0]==='esc'?formFiltroAr():formFiltroAr(undefined,p.join(':')),
+const NAV_RE={ftc:()=>formFichas(),bat:p=>openBat(p[0]),fbt:p=>formBat(p[0]==='novo'?undefined:p[0]),btm:p=>batMover(p[0]),bte:()=>batEtq(),ab:()=>formAbast(),alocar:p=>formAlocar(p[0],p[1],p[2]==='~'?null:p[2]),alq:p=>openAlocEq(p[0]),ar:p=>p[0]==='esc'?formFiltroAr():formFiltroAr(undefined,p.join(':')),
   av:p=>openAviso(p.join(':')),avs:p=>openAvisos(p[0]||'r'),card:p=>openCartao(p.join(':')),cart:()=>openCart(),cbq:p=>openCombEq(p[0]),cr:p=>openPend(p[0],true),pd:p=>openPend(p[0]),
   del:p=>openDelete(p[0],p.slice(1).join(':')),dl:()=>openDelAbast(),edtr:p=>formEditTroca(p[0]),eq:p=>openEq(p[0]),eqv:p=>openEquiv(p[0]||undefined),esf:()=>esFilSheet(),
   fe:p=>formEq(p[0]==='novo'?undefined:p[0],1),fk:p=>formKit(p[0]==='novo'?undefined:p[0]),kits:()=>openKits(),mest:()=>openMecEst(),mit:p=>openMecItem(p[0]),osdet:p=>openOSDet(p[0]),osinf:p=>openOSInf(p[0],p[1]),osl:()=>openOSLista(),os:p=>openOS(p[0]),osx:p=>openOS(p[0],true),kmeq:p=>openKitEq(p[0]),mecs:()=>openMecs(),mecf:p=>openMecFicha(p[0]),mecfe:p=>openMecForm(p[0]),kmod:p=>openKitGrupo(p.join(':')),kconv:()=>openKitConv(),fp:()=>formTroca(),fs:p=>formStock(p[0]==='novo'?undefined:p[0]),gr:p=>formGerir(p[0]),
@@ -10431,12 +10604,12 @@ const NAV_RE={bat:p=>openBat(p[0]),fbt:p=>formBat(p[0]==='novo'?undefined:p[0]),
 const estCampos=()=>{const sh=$('#sheet');if(!sheetOpen||!sh)return [];return [...sh.querySelectorAll('input,textarea,select')].map((el,i)=>{if(el.type==='file'||el.type==='password'||el.type==='hidden')return null;
   return {k:el.id?'#'+el.id:'i'+i,v:el.type==='checkbox'||el.type==='radio'?(el.checked?'1':''):el.value,c:el.type==='checkbox'||el.type==='radio'}}).filter(Boolean)};
 function estGuarda(){try{if(!S.db||window.__frotaSemEstado)return;const sb=document.querySelector('#sheet .sh-body');
-  localStorage.setItem(EST_K,JSON.stringify({t:Date.now(),focus:S.focus,ui:{alocSite:S.alocSite,alocSel:S.alocSel,esQ:S.esQ,esAll:S.esAll,esFil:S.esFil,esSel:S.esSel,bat:[S.batV,S.batTab,S.batQ],pnTab:S.pnTab,pv:S.pv,mfEquip:S.mf&&S.mf.equip,showAllSched:S.showAllSched,showAllHist:S.showAllHist},
+  localStorage.setItem(EST_K,JSON.stringify({t:Date.now(),focus:S.focus,ui:{alocSite:S.alocSite,alocSel:S.alocSel,esQ:S.esQ,esAll:S.esAll,esFil:S.esFil,esSel:S.esSel,bat:[S.batV,S.batTab,S.batQ],ft:[S.ft.tag,S.ft.pdf,S.ft.ab,S.ft.q,S.ft.yL,S.ft.yF],pnTab:S.pnTab,pv:S.pv,mfEquip:S.mf&&S.mf.equip,showAllSched:S.showAllSched,showAllHist:S.showAllHist},
     scroll:(SCR()===window?scrollY:SCR().scrollTop)||0,nav:sheetOpen?NAV.map(n=>n.key):[],sheetScroll:sb?sb.scrollTop:0,campos:estCampos()}))}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)estGuarda()});addEventListener('pagehide',estGuarda);
 function estRestaura(){let E=null;try{E=JSON.parse(localStorage.getItem(EST_K)||'null');localStorage.removeItem(EST_K)}catch(e){}
   if(!E||!E.t||Date.now()-E.t>EST_MAX)return;
-  try{S.focus=E.focus||'';const u=E.ui||{};Object.assign(S,{alocSite:u.alocSite||'',alocSel:u.alocSel||'',esQ:u.esQ||'',esAll:!!u.esAll,esFil:!!u.esFil,esSel:u.esSel||S.esSel,pnTab:u.pnTab||S.pnTab,pv:u.pv||{},showAllSched:!!u.showAllSched,showAllHist:!!u.showAllHist});if(Array.isArray(u.bat))[S.batV,S.batTab,S.batQ]=u.bat;if(S.mf)S.mf.equip=u.mfEquip||'';
+  try{S.focus=E.focus||'';const u=E.ui||{};Object.assign(S,{alocSite:u.alocSite||'',alocSel:u.alocSel||'',esQ:u.esQ||'',esAll:!!u.esAll,esFil:!!u.esFil,esSel:u.esSel||S.esSel,pnTab:u.pnTab||S.pnTab,pv:u.pv||{},showAllSched:!!u.showAllSched,showAllHist:!!u.showAllHist});if(Array.isArray(u.bat))[S.batV,S.batTab,S.batQ]=u.bat;if(Array.isArray(u.ft)&&S.focus==='ftec'){const [tag,pdf,ab,q,yL,yF]=u.ft;S.ft={...FT0(),tag:tag||'',pdf:!!pdf,ab:ab||'',q:q||'',yL:yL||0,yF:yF||0,ir:E.scroll||0}}if(S.mf)S.mf.equip=u.mfEquip||'';
     render();requestAnimationFrame(()=>{const sc=SCR();sc===window?scrollTo(0,E.scroll||0):sc.scrollTop=E.scroll||0})}catch(e){console.error(e)}
   if(!(E.nav||[]).length)return;
   try{NAV.length=0;for(const k of E.nav){const p=k.split(':'),f=NAV_RE[p[0]];if(!f)break;f(p.slice(1));const top=NAV[NAV.length-1];if(!top||top.key!==k)break}}catch(e){console.error(e)}

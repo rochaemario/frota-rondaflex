@@ -709,6 +709,7 @@ button.cb-c .u::after{content:' ›';color:var(--ink-muted)}
 .eqv-ask{margin-top:14px;padding:12px;border-radius:16px;background:var(--warn-bg);display:flex;flex-direction:column;gap:10px}
 .eqv-ask>b{color:var(--warn)}
 .eqv-f{display:flex;gap:8px}.eqv-f .btn{flex:1}
+/* item 137 */.hm137{margin-top:8px}.hm137-t{margin:0;font-weight:600;color:var(--warn,#8a5a00);line-height:1.35}.os-hmc{display:inline-block;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:var(--warn-bg);color:var(--warn,#8a5a00);font-weight:700;font-size:13px}
 .chk .main .cd{display:block;margin-top:6px;min-height:34px;font-family:var(--mono);font-size:13.5px;padding:0 10px;background:var(--surface);width:100%;max-width:220px}
 .eqv{background:var(--surface);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .eqv+.eqv{margin-top:10px}
@@ -9330,7 +9331,7 @@ const osPodeEd=v=>{if(!v||v.sit==='cancelada')return false;const u=osEu();if(u.p
 const osPodeCx=v=>{const u=osEu();return v.sit!=='cancelada'&&(v.resp.includes(u.uid)||osAdm()||osEhEnc(u.uid))};
 const osNomeDe=uid=>{const m=(S.mecs||[]).find(x=>x.uid===uid);if(m)return m.nome;const u=EU();return u&&u.uid===uid?u.nome:'—'};
 const OS_CAMPOS={data:'Data do servico',hor:'Horimetro',aconteceu:'O que aconteceu',feito:'O que foi feito',estado:'Equipamento'};
-const osVal=(c,v)=>c==='data'?fdate(v):c==='estado'?(v==='parado'?'Parado':v==='operando'?'Liberado':''):String(v??'');
+const osVal=(c,v)=>c==='eq'?((eqById(v)||{}).codigo||String(v??'')):c==='data'?fdate(v):c==='estado'?(v==='parado'?'Parado':v==='operando'?'Liberado':''):String(v??'');
 const osNum=v=>v.num?'OS '+String(v.num).padStart(4,'0'):'Nova';
 const osNumId=id=>{const r=(S.os||[]).find(o=>o.id===id);return r&&r.num?osNum(r):'nova OS'};
 const osHora=t=>{const d=new Date(t),h=pad(d.getHours())+':'+pad(d.getMinutes()),k=iso(d),hj=today(),on=iso(new Date(Date.now()-864e5));return (k===hj?'hoje':k===on?'ontem':sdate(k))+' '+h};
@@ -9340,7 +9341,7 @@ function osTodas(){const k=S.os.length+':'+S.ose.length+':'+(S.os[0]&&S.os[0].nu
   const ev=new Map();S.ose.slice().sort((a,b)=>(a.ts||0)-(b.ts||0)||String(a.id).localeCompare(String(b.id))).forEach(e=>{if(!ev.has(e.os))ev.set(e.os,[]);ev.get(e.os).push(e)});
   const m=new Map();S.os.forEach(r=>{if(r.o)m.set(r.id,osFold(r,ev.get(r.id)||[]))});m.forEach(v=>{const pai=v.vinc&&m.get(v.vinc);if(pai){pai.filhas.push(v);pai.hist.push({ts:v.ts,k:'vi',txt:`Vinculou a ${osNum(v)}`,d:v.aconteceu,nome:v.porNome})}});m.forEach(v=>v.filhas.sort((a,b)=>a.ts-b.ts));_osC.os=S.os;_osC.ose=S.ose;_osC.mecs=S.mecs;_osC.m=m;return m}
 function osFold(r,evs){const o=r.o;
-  const v={id:r.id,num:r.num||null,tipo:o.tipo||'cor',arSub:o.arSub||'',arSv:o.arSv||'',kit:o.kit||'',eq:o.eq,por:o.por,porNome:o.porNome||osNomeDe(o.por),ts:o.ts||r._em||0,o,data:o.data,hor:o.hor||'',aconteceu:o.aconteceu||'',feito:o.feito||'',estado:o.estado||'',
+  const v={id:r.id,num:r.num||null,tipo:o.tipo||'cor',hmChk:o.hmChk?1:0,arSub:o.arSub||'',arSv:o.arSv||'',kit:o.kit||'',eq:o.eq,por:o.por,porNome:o.porNome||osNomeDe(o.por),ts:o.ts||r._em||0,o,data:o.data,hor:o.hor||'',aconteceu:o.aconteceu||'',feito:o.feito||'',estado:o.estado||'',
     sit:o.concl?'fechada':'aberta',concPor:o.concl?o.por:'',concTs:o.concl?o.ts:0,resp:[o.por,...(o.resp||[]).filter(x=>x&&x!==o.por)],vinc:o.vinc||'',filhas:[],ad:[],hist:[{ts:o.ts,k:o.concl?'co':'ab',txt:o.concl?'Abriu e concluiu a OS':'Abriu a OS',d:[o.hor?'Horimetro '+o.hor+' h':'',o.estado?(o.estado==='parado'?'Parado':'Liberado'):''].filter(Boolean).join(' · '),nome:o.porNome||'—'}],marc:{},pecas:[],fotos:(o.fotos||[]).slice(),conf:{},vir:null,estTs:o.estado?o.ts:0,evs};
   /* item 74: a partir da v460, peca ja lancada na OS (abertura, conclusao, adendo) nao vira outra linha: soma na linha existente (pks guarda as origens).
      Linha ja conferida pelo admin ou sem cadastro nunca junta. OS antigas ficam como estavam. */
@@ -9366,7 +9367,7 @@ function osFold(r,evs){const o=r.o;
     else if(e.tipo==='adendo'&&v.sit==='fechada'&&!v.resp.includes(e.por)){const n=v.ad.length+1;const corr=[];
       v.ad.push({n,id:e.id,por:e.por,nome:nm,ts:e.ts,obs:e.obs||'',corr,pecas:e.pecas||[],fotos:e.fotos||[]});addP(e.pecas,'adendo '+n,e.id,e.ts);(e.fotos||[]).forEach(f=>v.fotos.push(f));v.hist.push({ts:e.ts,k:'ad',txt:`Fez o adendo ${n}`,d:e.obs||'',nome:nm})}
     else if(e.tipo==='edit'&&e.campo==='tipo'&&((v.sit==='fechada'&&e.adm)||(v.sit==='aberta'&&edA(e)))){const de=osTpTx(v);v.tipo=OS_TP[e.para]?e.para:'cor';v.arSub=v.tipo==='ar'?(e.arSub||''):'';v.arSv=v.tipo==='ar'?(e.arSv||''):'';v.hist.push({ts:e.ts,k:'ed',txt:'Editou tipo de servico',d:`${de} → ${osTpTx(v)}`,nome:nm})}
-    else if(e.tipo==='edit'&&((v.sit==='fechada'&&e.adm)||(v.sit==='aberta'&&edA(e)))){const de=v[e.campo];v[e.campo]=e.para;v.marc[e.campo]={t:'ed',nome:nm,ts:e.ts,de};if(e.campo==='estado')v.estTs=e.ts;v.hist.push({ts:e.ts,k:'ed',txt:`Editou ${(OS_CAMPOS[e.campo]||e.campo).toLowerCase()}`,d:`${osVal(e.campo,de)||'vazio'} → ${osVal(e.campo,e.para)||'vazio'}`,nome:nm})}
+    else if(e.tipo==='edit'&&(e.campo!=='eq'||e.adm)&&((v.sit==='fechada'&&e.adm)||(v.sit==='aberta'&&edA(e)))){const de=v[e.campo];v[e.campo]=e.para;v.marc[e.campo]={t:'ed',nome:nm,ts:e.ts,de};if(e.campo==='estado')v.estTs=e.ts;if('hmChk' in e)v.hmChk=e.hmChk?1:0;v.hist.push({ts:e.ts,k:'ed',txt:`Editou ${e.campo==='eq'?'equipamento':(OS_CAMPOS[e.campo]||e.campo).toLowerCase()}`,d:`${osVal(e.campo,de)||'vazio'} → ${osVal(e.campo,e.para)||'vazio'}`,nome:nm})}
     else if(e.tipo==='pcliga'&&e.adm&&v.sit!=='cancelada'){const j=v.pecas.findIndex(p=>p.pk===e.pk&&p.k==='sc');if(j>=0&&e.para){const p0=v.pecas[j];v.pecas[j]={...e.para,pk:p0.pk,src:p0.src,orig:p0.nome,ligNome:nm,ligTs:e.ts};v.hist.push({ts:e.ts,k:'ed',txt:e.novo?'Cadastrou e ligou peca sem cadastro':'Ligou peca sem cadastro',d:`${p0.nome} → ${osPcTx(e.para)}${e.novo&&e.ent?' · entrada de '+nf(e.ent,2)+' (compra direta)':''}`,nome:nm})}}
     else if(e.tipo==='pctroca'&&v.sit==='fechada'&&(e.adm||e.reg)){const j=v.pecas.findIndex(p=>osPkDe(p,e.pk));if(j>=0&&e.para){const p0=v.pecas[j];v.pecas[j]={...e.para,pk:p0.pk,src:p0.src};v.hist.push({ts:e.ts,k:'ed',txt:'Item corrigido no registro',d:`${osPcTx(p0)} → ${osPcTx(e.para)}`,nome:nm})}}
     else if(/^(pcadd|pcrm|ftadd|ftrm)$/.test(e.tipo)&&((v.sit==='aberta'&&edA(e))||(v.sit==='fechada'&&(e.adm||(e.reg&&e.tipo==='pcrm'))))){
@@ -9520,7 +9521,15 @@ function openMecItem(id){nav('mit:'+id,()=>openMecItem(id));const s=stById(id);i
         await safe(()=>S.db.collection('avisos').add({de:u.uid,deNome:u.nome,para:adm,texto:`Falta: ${s.desc}${obs?' · '+obs:''}`,anexos:[{t:'item',id}],ts:Date.now(),estado:{},resp:[]}),'Aviso enviado ao administrador')}})}})}
 /* ---------- nova OS: 1a tela so escolhe o equipamento ---------- */
 const osEqs=()=>S.equips.filter(e=>e.status!=='inativo').slice().sort(byCode);
-function osEqLista(q){const k=nzM(q||''),L=bOrdEq(osEqs().filter(e=>bAcha(q,bTxEq(e))),q||'');
+/* item 137: horimetro da OS que nao confere com as leituras do equipamento (pega TAG errada na hora).
+   Mesmas regras do resto do app: menor que a ultima leitura (hmRecua), mais de 24 h por dia desde ela (hmSalto) ou maior que uma leitura de data mais nova (hmAtras).
+   Sem leitura anterior e implemento: nao confere. Funciona com o que esta no celular. */
+const osHmFalha=(eqId,hor,dt)=>{const e=eqById(eqId);if(!e||ehImpl(e)||e.horimetro===''||e.horimetro==null)return false;const h0=osHmNum(hor);if(h0==null)return false;
+  const h=Math.round((h0+hmDeltaApos(e.id,dt))*10)/10;return !!(hmRecua(e,h,dt)||hmSalto(e,h,dt)||hmAtras(e,h,dt))};
+const osHmK=(eq,hor,dt)=>[eq||'',String(hor??'').trim(),dt||''].join('|');
+const osHmAviso=e=>`<div class="eqv-ask hm137" id="hm137" role="alert"><p class="hm137-t">O horimetro nao confere com a ${esc(e.codigo||'')}. Confira o equipamento e o horimetro.</p><div class="eqv-f"><button type="button" class="btn" data-hmr>Revisar</button><button type="button" class="btn pri" data-hms>Salvar assim</button></div></div>`;
+const osHmVer=sh=>{const b=sh&&sh.querySelector('#hm137');if(b)try{b.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}};
+function osEqLista(q,o){const k=nzM(q||''),L=bOrdEq(osEqs().filter(e=>(!o||!o.noImp||!ehImpl(e))&&bAcha(q,bTxEq(e))),q||'');
   return L.length?L.map(e=>`<button type="button" class="os-lk" data-eqp="${esc(e.id)}"><b>${esc(e.codigo)}</b><span>${esc(eqL2(e))}</span>${osParado(e.id)?'<span class="os-par">PARADO</span>':''}</button>`).join(''):'<div class="os-vz">Nenhum equipamento encontrado</div>'}
 function osNova(){if(!VIRADA31){toast(TRAVA31);return}nav('osn',()=>osNova());
   openSheet({title:'Qual equipamento?',sub:'Nova OS',body:`<input class="os-in os-busca" id="osn-q" type="search" placeholder="Digite TAG ou nome" autocomplete="off" aria-label="Buscar equipamento"><div class="os-ls" id="osn-l">${osEqLista('')}</div>`,
@@ -10077,7 +10086,7 @@ function formOS(){const d=S.osDraft;if(!d){closeSheet();return}osPrevPrep(d);if(
   body:`<form id="osf" class="os-frm" novalidate>
    <div class="os-eq"><b>${esc(e.codigo||d.eq)}</b><span>${esc(eqL2(e))}</span>${conc?'':'<button type="button" data-troca>Trocar</button>'}</div>
    ${conc?`<div class="os-lock"><small>${v.tipo!=='cor'?esc(OS_TP[v.tipo])+' · ':''}Aberta por ${esc(v.porNome)} · ${fdate(v.data)}${v.hor?' · horimetro '+esc(v.hor):''}</small>${esc(v.aconteceu)}</div><p class="os-mut">O que foi lancado na abertura nao muda. Para corrigir, use um adendo.</p>`
-   :`${osTipoHTML(d,imp)}<label class="os-f"${imp?' hidden':''}><span>Horimetro</span><input class="os-in" id="of-hor" inputmode="decimal" placeholder="Ex.: 4512,3" value="${esc(d.hor)}"></label>
+   :`${osTipoHTML(d,imp)}<label class="os-f"${imp?' hidden':''}><span>Horimetro</span><input class="os-in" id="of-hor" inputmode="decimal" placeholder="Ex.: 4512,3" value="${esc(d.hor)}"></label>${!imp&&d.hmShow&&d.hmShow===osHmK(d.eq,d.hor,dsel)?osHmAviso(e):''}
    <div class="os-f"><span>Data do servico</span><div class="os-g3">${dB('hoje','Hoje')}${dB('ontem','Ontem')}${dB('outra','Outra data')}</div>${d.dia==='outra'?`<input class="os-in" type="date" id="of-out" max="${today()}" value="${esc(d.outra)}">`:''}<small class="os-mut" id="of-dl">${dsel?fdate(dsel):'Escolha o dia'}</small></div>
    <label class="os-f"><span>O que aconteceu</span><textarea class="os-in" id="of-aco" rows="2" placeholder="Ex.: vazamento no cilindro">${esc(d.aconteceu)}</textarea></label>
    <div class="os-f"><span>O servico ja foi concluido?</span><div class="os-g2"><button type="button" class="os-op${d.concl?' on':''}" data-cc="1">Sim, ja fiz</button><button type="button" class="os-op${d.concl?'':' on'}" data-cc="0">Nao, deixar aberta</button></div></div>`}
@@ -10097,21 +10106,29 @@ function formOS(){const d=S.osDraft;if(!d){closeSheet();return}osPrevPrep(d);if(
     sh.querySelectorAll('[data-es]').forEach(b=>b.onclick=()=>{d.estado=d.estado===b.dataset.es&&!d.concl?'':b.dataset.es;rd()});
     const o=g('#of-out');if(o)o.onchange=()=>{d.outra=o.value;g('#of-dl').textContent=o.value?fdate(o.value):'Escolha o dia'};
     const tr=sh.querySelector('[data-troca]');if(tr)tr.onclick=()=>{ler();osModal(`<h2>Trocar equipamento</h2><input class="os-in os-busca" id="te-q" type="search" placeholder="Digite TAG ou nome" autocomplete="off"><div class="os-ls" id="te-l">${osEqLista('')}</div><button type="button" class="os-op" data-x>Cancelar</button>`,(m,close)=>{
-      const q=m.querySelector('#te-q'),l=m.querySelector('#te-l'),bd=()=>l.querySelectorAll('[data-eqp]').forEach(b=>b.onclick=()=>{close();d.eq=b.dataset.eqp;formOS()});q.oninput=()=>{l.innerHTML=osEqLista(q.value);bd()};bd();m.querySelector('[data-x]').onclick=close;setTimeout(()=>q.focus(),60)})};
+      const q=m.querySelector('#te-q'),l=m.querySelector('#te-l'),bd=()=>l.querySelectorAll('[data-eqp]').forEach(b=>b.onclick=()=>{close();d.eq=b.dataset.eqp;d.hmShow='';formOS()});q.oninput=()=>{l.innerHTML=osEqLista(q.value);bd()};bd();m.querySelector('[data-x]').onclick=close;setTimeout(()=>q.focus(),60)})};
     osBindPecas(sh,d,rd,conc&&v?{ant:v.pecas.filter(p=>!v.conf[p.pk])}:{});osBindResp(sh,d,conc?v.por:osEu().uid,rd);osBindVinc(sh,d,rd);
+    /* item 137: mudou o horimetro depois do aviso = confere de novo no Salvar */
+    {const hi=g('#of-hor');if(hi)hi.addEventListener('input',()=>{if(d.hmShow){d.hmShow='';const b=g('#hm137');if(b)b.remove()}})}
+    {const r=g('[data-hmr]');if(r)r.onclick=()=>{d.hmShow='';const b=g('#hm137');if(b)b.remove();const hi=g('#of-hor');if(hi)hi.focus()};
+     const s2=g('[data-hms]');if(s2)s2.onclick=()=>{ler();d.hmOk=d.hmShow;const f=g('#osf');if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true}))}}
     g('#osf').onsubmit=async ev=>{ev.preventDefault();ler();
       const falta=[];{const ce=osCmpErro(d.pecas);if(ce)falta.push([null,ce])}if(!conc&&!d.tipo)falta.push([null,'Escolha o tipo de servico']);if(!conc&&d.tipo==='ar'&&!d.arSub)falta.push([null,'Escolha qual filtro de ar']);if(!conc&&!imp&&osHmNum(d.hor)==null)falta.push(['#of-hor','Informe o horimetro']);if(!conc&&!d.aconteceu.trim())falta.push(['#of-aco','Conte o que aconteceu']);if(d.concl&&!d.feito.trim())falta.push(['#of-fei','Conte o que foi feito']);if(d.concl&&!d.estado)falta.push([null,'Diga se ficou operando ou parado']);
       if(!conc&&d.dia==='outra'&&!d.outra)falta.push(['#of-out','Escolha a data do servico']);
       sh.querySelectorAll('.os-in.bad').forEach(x=>x.classList.remove('bad'));
       if(falta.length){falta.forEach(([s])=>{const x=s&&g(s);if(x)x.classList.add('bad')});toast(falta[0][1]);const x=falta[0][0]&&g(falta[0][0]);if(x)x.focus();return}
+      let hmChk=0;if(!conc&&!imp){const dt=d.dia==='hoje'?today():d.dia==='ontem'?iso(new Date(Date.now()-864e5)):d.outra,k=osHmK(d.eq,d.hor,dt);
+        if(osHmFalha(d.eq,d.hor,dt)){if(d.hmOk!==k){d.hmShow=k;rd();osHmVer($('#sheet'));return}hmChk=1}}
       osCmpLimpa(d.pecas);const u=osEu(),ts=Date.now(),pecas=d.concl?d.pecas.map(p=>{const {__ar,...r}=p;return r}):[],kit=d.concl&&d.tipo==='prev'&&d.kit?{kit:d.kit}:{};
       if(!conc&&!VIRADA31){toast(TRAVA31);return}
       if(!conc){const data=d.dia==='hoje'?today():d.dia==='ontem'?iso(new Date(ts-864e5)):d.outra;
-        const ok=await safe(()=>S.db.collection('os').add({o:{tipo:d.tipo,...(d.tipo==='ar'?{arSub:d.arSub,arSv:d.arSv||'Troca'}:{}),...kit,eq:d.eq,por:u.uid,porNome:u.nome,ts,data,hor:d.hor.trim(),aconteceu:d.aconteceu.trim(),concl:d.concl,feito:d.concl?d.feito.trim():'',estado:d.estado,pecas,fotos:d.fotos.slice(),resp:d.resp.slice(),vinc:d.vinc||''}}));
+        const ok=await safe(()=>S.db.collection('os').add({o:{tipo:d.tipo,...(d.tipo==='ar'?{arSub:d.arSub,arSv:d.arSv||'Troca'}:{}),...kit,eq:d.eq,por:u.uid,porNome:u.nome,ts,data,hor:d.hor.trim(),aconteceu:d.aconteceu.trim(),concl:d.concl,feito:d.concl?d.feito.trim():'',estado:d.estado,pecas,fotos:d.fotos.slice(),resp:d.resp.slice(),vinc:d.vinc||'',...(hmChk?{hmChk:1}:{})}}));
         if(!ok)return;S.osDraft=null;S.osF.tab=d.concl?'fechadas':'abertas';toast(navigator.onLine?'OS salva':'OS salva no aparelho. Recebe o numero quando tiver sinal.');osVolta()}
       else{const r0=v.resp.filter(x=>x!==v.por);if(v.por===u.uid&&(r0.length!==d.resp.length||r0.some(x=>!d.resp.includes(x))))await safe(()=>osEvento(d.osId,'resp',{resp:d.resp.slice()}));
         const ok=await safe(()=>osEvento(d.osId,'concluir',{feito:d.feito.trim(),estado:d.estado,pecas,fotos:d.fotos.slice(),...kit}));if(!ok)return;S.osDraft=null;toast(osNum(v)+' concluida');NAV.pop();NAV.pop();openOS(d.osId)}}}})}
 /* depois de salvar volta para a lista (mecanico: tela inicial) */
+/* item 137: OS salva com "Salvar assim" mostra "Conferir horimetro" so ao admin, ate corrigir, registrar ou cancelar */
+const osHmMarca=v=>osAdm()&&!ehMec()&&v.hmChk&&v.sit!=='cancelada'&&!osTr(v)?'<div class="os-hmc">Conferir horimetro</div>':'';
 function osVolta(){if(ehMec()){closeSheet();return}const i=NAV.findIndex(n=>n.key==='osl');if(i>=0){NAV.length=i;openOSLista()}else closeSheet()}
 
 /* ---------- a OS registrada ---------- */
@@ -10136,7 +10153,7 @@ function openOS(id,acao){const AC=ehMec()||!!acao;nav((AC&&!ehMec()?'osx:':'os:'
   if(!fech){
     body=`<div class="os-w"><div class="os-wt"><span class="os-wn">Nº <b>${v.num?String(v.num).padStart(4,'0'):'nova'}</b></span><span class="os-wc">${v.estado==='parado'?'<span class="os-pl par">PARADO</span>':''}<span class="os-pl and">EM ANDAMENTO</span></span></div>
      <div class="os-we"><b>${esc(e.codigo||v.eq)}</b><span>${esc(eqL2(e))}</span></div>${v.tipo!=='cor'?osTpBox(v):''}
-     <div class="os-wtl"><div><small>Aberta em</small><b>${sdate(v.data)||'—'}</b></div><div class="nv"><small>Horimetro</small><b>${v.hor?esc(v.hor)+' h':'—'}</b></div><div><small>Ha</small><b>${tempo()}</b></div></div>
+     ${osHmMarca(v)}<div class="os-wtl"><div><small>Aberta em</small><b>${sdate(v.data)||'—'}</b></div><div class="nv"><small>Horimetro</small><b>${v.hor?esc(v.hor)+' h':'—'}</b></div><div><small>Ha</small><b>${tempo()}</b></div></div>
      <div class="os-ws"><div class="os-lb">Ocorrencia</div><div class="os-tx">${esc(v.aconteceu)}${marca('aconteceu')}</div></div>
      <div class="os-ws"><div class="os-lb">Servico executado</div>${v.feito?`<div class="os-tx">${esc(v.feito)}${marca('feito')}</div>`:'<div class="os-vz2">Preencha ao concluir</div>'}</div>
      ${v.pecas.length?`<div class="os-ws"><div class="os-lb">Pecas</div>${pcs.map(pcRow).join('')}${scH}</div>`:''}
@@ -10148,7 +10165,7 @@ function openOS(id,acao){const AC=ehMec()||!!acao;nav((AC&&!ehMec()?'osx:':'os:'
     body=`<div class="os-d"><div class="os-dh"><div><small>ORDEM DE SERVICO</small><b>${v.num?'Nº '+String(v.num).padStart(4,'0'):'Nova'}</b></div><div class="os-stp${cx?' cx':''}">${cx?'CANCELADA':'CONCLUIDA'}<em>${fdate(iso(new Date(conc)))} ${pad(new Date(conc).getHours())}:${pad(new Date(conc).getMinutes())}</em></div></div>
      <div class="os-de"><b>${esc(e.codigo||v.eq)}</b><span>${esc(e.desc||e.tipo||'')}${mm?'<br>'+esc(mm):''}</span></div>${v.tipo!=='cor'&&!cx?osTpBox(v):''}
      ${cx?`<div class="os-cxb"><b>OS cancelada</b><span>Em ${fdate(iso(new Date(v.cancTs)))} por ${esc(v.cancNome)}${v.sitAnt==='fechada'?' (estava concluida)':''}</span><span><i>Motivo:</i> ${esc(v.cancMot)}</span><small>O numero ${osNum(v).replace('OS ','')} nao sera reutilizado. Tudo o que foi registrado continua guardado.</small></div>`:''}
-     <div class="os-dg g4"><div><small>Aberta</small><b>${sdate(v.data)}</b>${marca('data')}</div><div><small>${cx?'Cancelada':'Concluida'}</small><b>${sdate(iso(new Date(conc)))}</b></div><div><small>Horimetro</small><b>${v.hor?esc(v.hor)+' h':'—'}</b>${marca('hor')}</div><div><small>Situacao</small><b class="${par?'bad':cx?'':'ok'}">${cx?'—':par?'Parado':v.estado==='operando'?'Liberado':'—'}</b>${marca('estado')}</div></div>
+     ${osHmMarca(v)}<div class="os-dg g4"><div><small>Aberta</small><b>${sdate(v.data)}</b>${marca('data')}</div><div><small>${cx?'Cancelada':'Concluida'}</small><b>${sdate(iso(new Date(conc)))}</b></div><div><small>Horimetro</small><b>${v.hor?esc(v.hor)+' h':'—'}</b>${marca('hor')}</div><div><small>Situacao</small><b class="${par?'bad':cx?'':'ok'}">${cx?'—':par?'Parado':v.estado==='operando'?'Liberado':'—'}</b>${marca('estado')}</div></div>
      <div class="os-ds"><div class="os-lb">Ocorrencia</div><div class="os-tx">${esc(v.aconteceu)}${marca('aconteceu')}</div></div>
      <div class="os-ds"><div class="os-lb">Servico executado</div><div class="os-tx">${esc(v.feito)||'<i class="os-mut">nao informado</i>'}${marca('feito')}</div></div>
      ${v.pecas.length?`<div class="os-ds">${pcs.length?`<div class="os-th"><span>Qtd</span><span>Peca ou material</span><span>Estoque</span></div>${pcs.map(pcRow).join('')}`:''}${scH}</div>`:''}
@@ -10220,11 +10237,14 @@ function formOSEdit(id){const v=osById(id),u=osEu();nav('ose:'+id,()=>formOSEdit
   if(!S.osEd||S.osEd.id!==id)S.osEd={id,pecas:[],fotos:[],rmPk:[],rmFt:[],concl:v.sit==='fechada'};const d=S.osEd;
   const atuais=v.pecas.filter(p=>!d.rmPk.includes(p.pk)),fts=v.fotos.filter(f=>!d.rmFt.includes(f));
   const tpLv=!!osTr(v);if(!d.tp)d.tp={tipo:v.tipo||'cor',arSub:v.arSub||'',arSv:v.arSv||'',pecas:[],kit:''};
+  /* item 138: so o admin troca o equipamento (a escolha da Nova OS); item 137: o horimetro confere com o equipamento da OS */
+  const eqC=d.eq||v.eq,eC=eqById(eqC)||{},impC=ehImpl(eC),admE=osAdm()&&!ehMec(),kH=osHmK(eqC,d.hor??v.hor,d.data??v.data);
   openSheet({title:'Editar '+osNum(v),sub:'O valor antigo vai para o historico',
   body:`<form id="oed" class="os-frm" novalidate>
-   ${tpLv?'':osTipoHTML(d.tp,ehImpl(eqById(v.eq)))}
+   <div class="os-eq"><b>${esc(eC.codigo||eqC)}</b><span>${esc(eqL2(eC))}</span>${admE?'<button type="button" data-troca>Trocar</button>':''}</div>
+   ${tpLv?'':osTipoHTML(d.tp,impC)}
    <label class="os-f"><span>Data do servico</span><input class="os-in" type="date" id="ed-data" max="${today()}" value="${esc(d.data??v.data)}"></label>
-   <label class="os-f"${ehImpl(eqById(v.eq))?' hidden':''}><span>Horimetro</span><input class="os-in" id="ed-hor" inputmode="decimal" value="${esc(d.hor??v.hor)}"></label>
+   <label class="os-f"${impC?' hidden':''}><span>Horimetro</span><input class="os-in" id="ed-hor" inputmode="decimal" value="${esc(d.hor??v.hor)}"></label>${!impC&&d.hmShow&&d.hmShow===kH?osHmAviso(eC):''}
    <label class="os-f"><span>O que aconteceu</span><textarea class="os-in" id="ed-aconteceu" rows="2">${esc(d.aconteceu??v.aconteceu)}</textarea></label>
    ${pCc?`<div class="os-f"><span>O servico ja foi concluido?</span><div class="os-g2"><button type="button" class="os-op${d.concl?' on':''}" data-ccl="1">Sim, ja fiz</button><button type="button" class="os-op${d.concl?'':' on'}" data-ccl="0">Nao, deixar aberta</button></div></div>`:''}
    <label class="os-f"><span>O que foi feito</span><textarea class="os-in" id="ed-feito" rows="2">${esc(d.feito??v.feito)}</textarea></label>
@@ -10238,6 +10258,20 @@ function formOSEdit(id){const v=osById(id),u=osEu();nav('ose:'+id,()=>formOSEdit
     sh.querySelectorAll('[data-ccl]').forEach(b=>b.onclick=()=>{ler();d.concl=b.dataset.ccl==='1';
       if(!fech&&d.concl&&!String(d.feito??v.feito??'').trim()){const t=tpLv?{tipo:v.tipo,arSub:v.arSub,arSv:v.arSv}:d.tp,x={eq:v.eq,tipo:t.tipo,arSub:t.arSub,arSv:t.arSv,modo:'concluir',concl:true,feito:''};osPrevPrep(x);if(x.feito)d.feito=x.feito}rd()});
     if(!tpLv)osBindTipo(sh,d.tp,rd);
+    /* item 137: mudou horimetro ou data depois do aviso = confere de novo */
+    ['#ed-hor','#ed-data'].forEach(q=>{const x=sh.querySelector(q);if(x)x.addEventListener('input',()=>{if(d.hmShow){d.hmShow='';const b=sh.querySelector('#hm137');if(b)b.remove()}})});
+    {const r=sh.querySelector('[data-hmr]');if(r)r.onclick=()=>{d.hmShow='';const b=sh.querySelector('#hm137');if(b)b.remove();const hi=sh.querySelector('#ed-hor');if(hi)hi.focus()};
+     const s2=sh.querySelector('[data-hms]');if(s2)s2.onclick=()=>{ler();d.hmOk=d.hmShow;const f=sh.querySelector('#oed');if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true}))}}
+    /* item 138: trocar o equipamento (so admin); bloqueios com alerta curto na hora */
+    {const tr=sh.querySelector('[data-troca]');if(tr)tr.onclick=()=>{ler();
+      if(osTr(v)){toast('OS ja registrada · exclua a preventiva antes');return}
+      if((v.tipo||'cor')==='cor'&&Object.keys(v.conf||{}).length){toast('Peca ja conferida · nao da para trocar');return}
+      if(v.vinc||(v.filhas||[]).length){toast('OS vinculada · tire o vinculo antes');return}
+      const tpA=tpLv?v.tipo:d.tp.tipo,noImp=tpA==='prev'||tpA==='ar';
+      osModal(`<h2>Trocar equipamento</h2><input class="os-in os-busca" id="te-q" type="search" placeholder="Digite TAG ou nome" autocomplete="off"><div class="os-ls" id="te-l">${osEqLista('',{noImp})}</div><button type="button" class="os-op" data-x>Cancelar</button>`,(m,close)=>{
+        const q=m.querySelector('#te-q'),l=m.querySelector('#te-l'),bd=()=>l.querySelectorAll('[data-eqp]').forEach(b=>b.onclick=()=>{close();d.eq=b.dataset.eqp===v.eq?'':b.dataset.eqp;
+          const ne=d.eq||v.eq,k=osHmK(ne,d.hor??v.hor,d.data??v.data);d.hmShow=osHmFalha(ne,d.hor??v.hor,d.data??v.data)?k:'';rd();if(d.hmShow)osHmVer($('#sheet'))});
+        q.oninput=()=>{l.innerHTML=osEqLista(q.value,{noImp});bd()};bd();m.querySelector('[data-x]').onclick=close;setTimeout(()=>q.focus(),60)})}}
     sh.querySelectorAll('[data-rpk]').forEach(b=>b.onclick=()=>{d.rmPk.push(b.dataset.rpk);rd()});
     /* item 106: a linha gravada vira linha editavel (mesma troca do item 59) para dividir em compartimentos */
     sh.querySelectorAll('[data-cedit]').forEach(b=>b.onclick=()=>{const a=atuais.find(x=>x.pk===b.dataset.cedit);if(!a)return;const {pk,src,pks,...r}=a;d.rmPk.push(pk);
@@ -10249,7 +10283,12 @@ function formOSEdit(id){const v=osById(id),u=osEu();nav('ose:'+id,()=>formOSEdit
       sh.querySelectorAll('.os-in.bad').forEach(x=>x.classList.remove('bad'));
       if(cc&&!fe){const x=sh.querySelector('#ed-feito');if(x){x.classList.add('bad');x.focus()}toast('Conte o que foi feito');return}
       if(cc&&!es){toast('Diga se ficou operando ou parado');return}
-      osCmpLimpa(d.pecas);const mud=[];['data','hor','aconteceu','feito'].forEach(c=>{if(cc&&c==='feito')return;const x=String(d[c]??'').trim();if(x!==String(v[c]||''))mud.push([c,x])});if(!cc&&d.estado&&d.estado!==v.estado)mud.push(['estado',d.estado]);
+      const mud=[];if(d.eq&&d.eq!==v.eq)mud.push(['eq',d.eq]);['data','hor','aconteceu','feito'].forEach(c=>{if(cc&&c==='feito')return;const x=String(d[c]??'').trim();if(x!==String(v[c]||''))mud.push([c,x])});if(!cc&&d.estado&&d.estado!==v.estado)mud.push(['estado',d.estado]);
+      /* item 137: so confere se mudou horimetro, data ou equipamento */
+      const mHm=mud.filter(([c])=>c==='eq'||c==='hor'||c==='data');let hmE=null;
+      if(mHm.length){const ne=d.eq||v.eq,nh=String(d.hor??v.hor??'').trim(),nd=String(d.data??v.data??'').trim(),k=osHmK(ne,nh,nd),f=osHmFalha(ne,nh,nd);
+        if(f&&d.hmOk!==k){d.hmShow=k;rd();osHmVer($('#sheet'));return}hmE={ev:mHm[mHm.length-1][0],chk:f?1:0}}
+      osCmpLimpa(d.pecas);
       let tpM=null;if(!tpLv){const t=d.tp,sub=t.tipo==='ar'?t.arSub:'',sv=t.tipo==='ar'&&sub?(t.arSv||'Troca'):'';if(t.tipo==='ar'&&!sub){toast('Escolha qual filtro de ar');return}
         if(t.tipo!==(v.tipo||'cor')||sub!==(v.tipo==='ar'?v.arSub||'':'')||sv!==(v.tipo==='ar'&&v.arSub?v.arSv||'Troca':''))tpM={para:t.tipo,...(t.tipo==='ar'?{arSub:sub,arSv:sv}:{})}}
       if(!cc&&!ro&&!mud.length&&!tpM&&!d.pecas.length&&!d.fotos.length&&!d.rmPk.length&&!d.rmFt.length){toast('Nada mudou');return}
@@ -10257,7 +10296,7 @@ function formOSEdit(id){const v=osById(id),u=osEu();nav('ose:'+id,()=>formOSEdit
       const wrap=fech&&!ro&&!osAdm(),join=u.papel==='mecanico'&&!v.resp.includes(u.uid),tpK=(tpM?tpM.para:v.tipo)==='prev'&&!tpLv&&d.tp.kit?{kit:d.tp.kit}:{};
       const tpF=tpM?tpM.para:v.tipo,rmNP=osAdm()&&!ehMec()&&(tpF==='prev'||tpF==='ar')?v.pecas.filter(p=>d.rmPk.includes(p.pk)&&p.k==='est'&&stById(p.id)&&!ehPrevSt(stById(p.id))):[];
       if(rmNP.length&&!VIRADA31){toast(TRAVA31);return}
-      const ok=await safe(async()=>{if(join)await osEvento(id,'resp',{entra:1});if(ro)await osEvento(id,'reabrir',{});if(wrap)await osEvento(id,'reabrir',{w110:1});if(tpM)await osEvento(id,'edit',{campo:'tipo',...tpM});for(const [c,x] of mud)await osEvento(id,'edit',{campo:c,para:x});
+      const ok=await safe(async()=>{if(join)await osEvento(id,'resp',{entra:1});if(ro)await osEvento(id,'reabrir',{});if(wrap)await osEvento(id,'reabrir',{w110:1});if(tpM)await osEvento(id,'edit',{campo:'tipo',...tpM});for(const [c,x] of mud)await osEvento(id,'edit',{campo:c,para:x,...(hmE&&hmE.ev===c?{hmChk:hmE.chk}:{})});
         let nid='';if(rmNP.length){const r=await S.db.collection('os').add({o:{tipo:'cor',eq:v.eq,por:v.por,porNome:v.porNome,ts:Date.now(),data:v.data,hor:v.hor||'',aconteceu:`Itens retirados da ${osNum(v)}`,concl:v.sit!=='aberta',
           feito:'Troca de '+rmNP.map(p=>p.nome).join(', '),estado:v.estado||'',pecas:rmNP.map(({src,pk,...p})=>p),fotos:[],resp:v.resp.filter(x=>x!==v.por),vinc:v.id,origem:{os:v.id,por:u.uid}}});nid=r&&r.id||''}
         if(d.rmPk.length)await osEvento(id,'pcrm',{pks:d.rmPk.slice(),...(nid?{para:nid,paraPks:rmNP.map(p=>p.pk)}:{})});if(d.pecas.length)await osEvento(id,'pcadd',{pecas:d.pecas.map(p=>({...p}))});

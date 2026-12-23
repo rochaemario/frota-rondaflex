@@ -1922,11 +1922,11 @@ body.f-bat .cartb,body.f-bat .fab{display:none!important}
 .bootx{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
 .bootx img{width:176px;height:auto;opacity:.92}.bootx-b{min-height:48px;padding:0 28px;font-size:16px}
 /* ===== item 131: Ficha tecnica (lista; ficha isolada em .dc) ===== */
-.ft-l{padding:4px 0 24px}.ft-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.ft-c{display:flex;flex-direction:column;min-width:0;margin:0;padding:0 0 11px;border:0;border-radius:16px;background:#fff;box-shadow:0 1px 2px #10204a0d,0 4px 14px #10204a0d;overflow:hidden;text-align:left;font:inherit;color:var(--fg)}
+.ft-l{padding:4px 0 24px}.ft-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ft-c{display:flex;flex-direction:column;min-width:0;margin:0;padding:0 0 7px;border:0;border-radius:12px;background:#fff;box-shadow:0 1px 2px #10204a0d,0 4px 14px #10204a0d;overflow:hidden;text-align:left;font:inherit;color:var(--fg)}
 button.ft-c{cursor:pointer;transition:transform .12s}button.ft-c:active{transform:scale(.98)}button.ft-c:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.ft-ph{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#f3f6fb;margin-bottom:9px;overflow:hidden}.ft-ph.f{background:#fff}.ft-ph img{width:100%;height:100%;object-fit:contain}.ft-ph img.c{object-fit:cover}.ft-fg{width:84%;height:auto}
-.ft-c b{padding:0 12px;font:700 22px/1.1 var(--display);color:#164194}.ft-c small{padding:2px 12px 0;font-size:13px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+.ft-ph{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#f3f6fb;margin-bottom:5px;overflow:hidden}.ft-ph.f{background:#fff}.ft-ph img{width:100%;height:100%;object-fit:contain}.ft-ph img.c{object-fit:cover}.ft-fg{width:84%;height:auto}
+.ft-c b{padding:0 8px;font:700 18px/1.1 var(--display);color:#164194}.ft-c small{padding:1px 8px 0;font-size:11.5px;line-height:1.25;color:var(--muted);overflow-wrap:anywhere}
 .ft-c.off b,.ft-c.off small{color:#8b93a3}.ft-c.off .ft-ph{filter:grayscale(1);opacity:.42}.ft-c.off{background:#f8f9fb;box-shadow:0 1px 2px #10204a0a}
 .ft-er{display:flex;justify-content:center;padding:64px 0}.ft-ro{width:26px;height:26px;border-radius:50%;border:3px solid #c9d3e6;border-top-color:#164194;animation:ftro 1s linear infinite}@keyframes ftro{to{transform:rotate(360deg)}}
 .ftc-r{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 12px}.ftc-r+.ftc-r{border-top:1px solid var(--line)}.ftc-r .tq-m{flex:1;min-width:0}
@@ -1982,7 +1982,7 @@ body.f-ft .cartb,body.f-ft .fab{display:none!important}body.focus #sec-ftec>.acc
 :where(.dc) .rx{padding:0 0 11px 70px;margin-top:-5px}:where(.dc) .rx+.fi{border-top:1px solid var(--l)}:where(.dc) .cd>.rx:last-child{padding-bottom:0}:where(.dc) .fi+.rx{border:0}
 .dc .cd.lk{flex-direction:row;gap:0;margin:0 0 12px;text-align:left}
 </style>
-<script>window.__APPV='v511';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
+<script>window.__APPV='v512';(function(){var K='frota.boot',D='frota.diag',F=[],R=null;
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 window.__bootErr=function(a){F.push(a)};
@@ -1994,8 +1994,8 @@ var d=rd(D)||[];d.push({arq:q.join(' | '),v:window.__APPV||'',rede:cn.type||'',e
 if(b.n<2){wr(K,{n:b.n+1,t:Date.now()});try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()}).catch(function(){})}catch(e){}
 setTimeout(function(){location.reload()},b.n?2500:1200);return R='tenta'}return R='botao'};})();</script>
 <script src="lib/supabase-2.45.4.min.js" onerror="__bootErr('supabase')"></script>
-<script src="config.js?v=9cc8ae14ce" onerror="__bootErr('config')"></script>
-<script src="shim.js?v=9cc8ae14ce" onerror="__bootErr('shim')"></script>
+<script src="config.js?v=9c04ace4dd" onerror="__bootErr('config')"></script>
+<script src="shim.js?v=9c04ace4dd" onerror="__bootErr('shim')"></script>
 </head>
 <body>
 
@@ -5730,7 +5730,7 @@ function batFichaEq(e){if(ehImpl(e)||ehMec())return '';const k='e:'+e.id,L=batNo
 const EXTRAS_KIDS=['bat','ident'];
 const FTEC_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h2"/></svg>';
 /* ===================== Cartao Ficha tecnica (itens 125 e 131) =====================
-   Lista da frota (2 colunas); so abre quem tem ficha. fichas/<TAG> {tag, rev, em, foto (pequena, para a lista), arq, pdf, ant}: so o indice.
+   Lista da frota (3 colunas: TAG e modelo, item 132); so abre quem tem ficha. fichas/<TAG> {tag, rev, em, foto (pequena, para a lista), arq, pdf, ant}: so o indice.
    Pronto = foto de verdade (a do cadastro; sem ela, a da ficha); os demais = figura do tipo em cinza (Mario, 22/12).
    A ficha (textos e fotos) e o PDF sao dois arquivos no armazenamento privado "documentos" (admin, editor e consulta leem; mecanico nao).
    Nada disso vai no app nem no repositorio. A ficha desce depois da abertura e fica no celular; o PDF, no primeiro toque.
@@ -5742,7 +5742,9 @@ const ftDe=t=>S.fichas.find(f=>nzCod(f.tag)===nzCod(t));
 const ftLista=()=>S.equips.filter(e=>!ehVL(e)&&!/prancha/.test(ftN(e.tipo))).sort((a,b)=>_an(a.codigo,b.codigo));
 const FTC=new Map(),FTE=new Set();   /* arquivos ja lidos e os que falharam: id do arquivo */
 const ftY=y=>{const s=SCR();if(y==null)return s===window?scrollY:s.scrollTop;s===window?scrollTo(0,y):s.scrollTop=y};
-async function ftLe(id){if(FTC.has(id))return FTC.get(id);const o=JSON.parse(await (await window.__docBlob(id)).text());FTC.set(id,o);return o}
+/* item 132: ordem dos botoes em todas as fichas: Dia a dia, Kits e depois a do arquivo */
+const FT_1=['dia','kits'],ftOrd=L=>[...FT_1.map(k=>L.find(p=>p.k===k)).filter(Boolean),...L.filter(p=>!FT_1.includes(p.k))];
+async function ftLe(id){if(FTC.has(id))return FTC.get(id);const o=JSON.parse(await (await window.__docBlob(id)).text());if(Array.isArray(o.partes))o.partes=ftOrd(o.partes);FTC.set(id,o);return o}
 function ftPede(id){if(FTC.has(id)||FTE.has(id)||ftPede.p===id)return;ftPede.p=id;
   ftLe(id).catch(e=>{console.warn('ficha',e);FTE.add(id)}).finally(()=>{if(ftPede.p===id)ftPede.p='';if(!sheetOpen&&S.focus==='ftec')render()})}
 /* a ficha vem de arquivo: entra so o desenho e o texto, nunca codigo */
@@ -5772,7 +5774,7 @@ const FTF=(()=>{const A='#164194',B='#0b2470',C='#c9d8f2',D='#2b3345',E='#8fa0bd
   F['']=p('M40 48h72q10 0 12 10l3 16H36z',A)+p('M62 22h30l5 28H60z',A)+p('M67 28h20l3 16H66z',C)+w(56,16)+w(108,16);return F})();
 const ftFig=e=>`<svg class="ft-fg" viewBox="0 0 160 104" aria-hidden="true">${FTF[ftN(e.tipo)]||FTF['']}</svg>`;
 function ftGrade(){const q=S.ft.q,L=ftLista().filter(e=>bAcha(q,[e.codigo,e.marca,e.modelo]));if(!L.length)return `<div class="empty">${S.equips.length?'Nenhum equipamento encontrado.':'Nenhum equipamento.'}</div>`;
-  return `<div class="ft-g">${L.map(e=>{const f=ftDe(e.codigo),on=!!f,m=[e.marca,e.modelo].filter(Boolean).join(' '),ph=on&&/^data:image\/(jpeg|png|webp);/.test(f.foto||'')?`<img class="c" src="${esc(f.foto)}" alt="">`:ftFig(e),h=`<span class="ft-ph${on?' f':''}"${on&&e.foto?` data-fm="${esc(e.foto)}"`:''}>${ph}</span><b>${esc(e.codigo)}</b><small>${esc(m)}</small>`;
+  return `<div class="ft-g">${L.map(e=>{const f=ftDe(e.codigo),on=!!f,m=e.modelo||'',ph=on&&/^data:image\/(jpeg|png|webp);/.test(f.foto||'')?`<img class="c" src="${esc(f.foto)}" alt="">`:ftFig(e),h=`<span class="ft-ph${on?' f':''}"${on&&e.foto?` data-fm="${esc(e.foto)}"`:''}>${ph}</span><b>${esc(e.codigo)}</b><small>${esc(m)}</small>`;
     return on?`<button type="button" class="ft-c" data-fte="${esc(e.codigo)}">${h}</button>`:`<div class="ft-c off" aria-disabled="true">${h}</div>`}).join('')}</div>`}
 const ftFalta=id=>FTE.has(id)?`<div class="ft-er"><button type="button" class="btn pri" data-ftn="${esc(id)}">Tentar de novo</button></div>`:'<div class="ft-er" aria-busy="true"><i class="ft-ro"></i></div>';
 const ftNav=(F,c,ic)=>`<nav class="${c}" aria-label="Partes da ficha">${F.partes.map(p=>`<button type="button" data-fts="${esc(p.k)}" aria-pressed="${p.k===S.ft.ab}">${ic?FT_S(FT_IC[p.k]||FT_IC._):''}<span>${esc(p.t)}</span></button>`).join('')}</nav>`;

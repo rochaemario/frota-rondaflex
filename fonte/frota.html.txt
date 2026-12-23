@@ -169,7 +169,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .ti-more{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 14px;background:none;border:0;border-top:1px solid var(--line);color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 .ti-more svg{width:16px;height:16px;transition:transform .2s}.ti-more[aria-expanded=true] svg{transform:rotate(90deg)}
 .ti-ok>.chk:first-child{box-shadow:inset 0 1px 0 var(--line)}
-.sit-l{display:block!important;padding:4px 0 10px!important}.sit-l .es-l{background:var(--sunk);border-radius:12px}.sit-e .sl li>b.sit-bad{color:#d6002e}.sit-e .sl li>b.sit-warn{color:#8a6400}
+.sit-l{display:block!important;padding:4px 0 10px!important}
+/* item 135 */
+.spec .r.sit-h{width:100%;align-items:center;background:none;border:0;border-radius:0;font:inherit;color:inherit;text-align:left;min-height:48px;cursor:default}button.r.sit-h{cursor:pointer}.sit-hr{display:flex;align-items:center;gap:6px;flex:none}.sit-hr svg{width:18px;height:18px;color:var(--muted);transition:transform .15s}.sit-h[aria-expanded=true] .sit-hr svg{transform:rotate(90deg)}
+.sit-b{padding:0 0 10px}.sit-b .sit-l{padding:0!important}.sit-fl{flex:none;margin-left:auto;padding-left:8px;font-size:12.5px;font-weight:700;white-space:nowrap}.sit-fl.bad{color:#d6002e}.sit-fl.warn{color:#8a6400}
+.sit-st{margin:12px 2px 6px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.sit-fa{background:var(--sunk);border-radius:12px}.sit-fa .es-r{min-height:52px}.sit-l .es-l{background:var(--sunk);border-radius:12px}.sit-e .sl li>b.sit-bad{color:#d6002e}.sit-e .sl li>b.sit-warn{color:#8a6400}
 .sit-m{font-size:12px;color:var(--muted);font-weight:400;margin-top:6px;line-height:1.4}
 
 /* leitura rapida */
@@ -2251,7 +2255,7 @@ const semLeit=e=>!!e&&(e.horimetro===''||e.horimetro==null);
 const stVis=(e,st)=>semLeit(e)&&st&&st.cls!=='mut'?{...st,cls:'bad',label:'Sem leitura',sl:true}:st;
 function eqSituacao(e){
   if(!eqItens(e).length)return {cls:'mut',label:'Sem plano',mot:[],its:[],est:[]};
-  if(semLeit(e)){const r=eqSit0(e);return {...r,cls:'bad',label:'Sem leitura',mot:r.mot.filter(m=>/estoque/.test(m)),its:[]}}
+  if(semLeit(e)){const r=eqSit0(e),f=[...(r.its.falta||[])];r.its.forEach(x=>{if(x.fl&&!f.some(y=>y.s.id===x.it.estoqueId)){const sk=stById(x.it.estoqueId);if(sk)f.push({s:sk,t:x.fl})}});f.sort((a,b)=>_an(a.s.desc,b.s.desc));const v=[];v.falta=f;return {...r,cls:'bad',label:'Sem leitura',mot:r.mot.filter(m=>/estoque/.test(m)),its:v,sl:true}}
   return eqSit0(e)}
 function eqSit0(e){
   const crit=[],aten=[],its=[],est=[];
@@ -2265,6 +2269,12 @@ function eqSit0(e){
       else if(stockCls(sk)!=='ok'){aten.push(`${sk.desc}: estoque ${stockCls(sk)==='bad'?'zerado':'abaixo do minimo'}`);est.push({s:sk,t:stockCls(sk)==='bad'?'Zerado':'Abaixo do minimo',c:stockCls(sk)})}
     }});
   its.sort((a,b)=>(Number(a.st.rest)||0)-(Number(b.st.rest)||0));
+  /* item 135: so para mostrar na ficha. Vencendo: Zerado (saldo 0) ou Insuficiente (menos que a Qtd). Falta sem vencer: um por item do estoque */
+  its.forEach(x=>{const sk=x.it.estoqueId&&stById(x.it.estoqueId);if(!sk)return;const q=stQtd(sk);x.fl=q<=0?'Zerado':q<(Number(x.it.qtd)||0)?'Insuficiente':''});
+  const jaV=new Set(its.map(x=>x.it.estoqueId).filter(Boolean)),fm=new Map();
+  eqItens(e).forEach(it=>{const sk=it.estoqueId&&stById(it.estoqueId);if(!sk||jaV.has(sk.id))return;const o=fm.get(sk.id)||{s:sk,need:0};o.need+=Number(it.qtd)||0;fm.set(sk.id,o)});
+  const falta=[...fm.values()].map(o=>{const q=stQtd(o.s);return {s:o.s,t:q<=0?'Zerado':q<o.need?'Insuficiente':stockCls(o.s)==='warn'?'Abaixo do minimo':''}}).filter(x=>x.t).sort((a,b)=>_an(a.s.desc,b.s.desc));
+  its.falta=falta;
   if(crit.length)return {cls:'bad',label:'Critico',mot:[...crit,...aten],its,est};
   if(aten.length)return {cls:'warn',label:'Atencao',mot:aten,its,est};
   return {cls:'ok',label:'Regular',mot:[],its,est};
@@ -4648,6 +4658,14 @@ function pvtBind(root){const sg=root.querySelector('.seg.pvt');if(!sg)return;pvt
     const w=root.querySelector('.pvt-w');w.style.minHeight=Math.max(0,innerHeight-sg.getBoundingClientRect().bottom)+'px';
     w.querySelectorAll('[data-pvp]').forEach(p=>p.hidden=p.dataset.pvp!==k)})}
 /* item de plano (troca) no mesmo padrao: horas em destaque, nome e codigo ao lado */
+/* item 135: Situacao e Estoque numa linha so na ficha; aberta mostra vencidos/perto de vencer e o que falta no estoque */
+const SIT_AB={};
+const sitFl=t=>t?`<b class="sit-fl ${t==='Abaixo do minimo'?'warn':'bad'}">${t}</b>`:'';
+function sitFicha(e){const si=eqSituacao(e),f=(si.its&&si.its.falta)||[],tem=si.its.length||f.length,ab=tem&&!!SIT_AB[e.id];
+  const hd=`<span class="sit-ht">Situacao</span><span class="sit-hr"><span class="sit ${si.cls}">${si.label}</span>${tem?I.chev:''}</span>`;
+  if(!tem)return `<div class="r sit-h">${hd}</div>`;
+  return `<button type="button" class="r sit-h" data-lx data-sith="${esc(e.id)}" aria-expanded="${ab}">${hd}</button><div class="sit-b"${ab?'':' hidden'}>${si.its.length?`<div class="sit-l"><div class="es-l">${si.its.map(x=>itRow(x).replace(/<\/div>$/,sitFl(x.fl)+'</div>')).join('')}</div></div>`:''}${f.length?`<div class="sit-st">${si.sl||!si.its.length&&si.label==='Sem leitura'?'Falta no estoque':'Falta no estoque, sem vencer'}</div><div class="es-l sit-fa">${f.map(x=>`<div class="es-r st"><span class="es-t"><span class="es-n">${esc(i76L(x.s,undefined,x.s.desc))}</span>${i75L(x.s)}</span>${sitFl(x.t)}</div>`).join('')}</div>`:''}</div>`}
+document.addEventListener('click',ev=>{const h=ev.target.closest&&ev.target.closest('[data-sith]');if(h)SIT_AB[h.dataset.sith]=h.getAttribute('aria-expanded')!=='true'},true);
 function itRow({it,st}){const v=Math.abs(Number(st.rest)||0),ol=plOleo(it),cod=itCod(it);
   return `<div class="es-r st"><span class="es-b wide ${st.cls}"><b>${nf(v)}<i>h</i></b></span><span class="es-t"><span class="es-n">${esc(plNome(it))}</span>${ol?plL2(it):cod?`<span class="es-c">${esc(cod)}</span>`:''}</span></div>`}
 /* PADRAO DE LISTA DE ITENS (vale para todo o app): saldo em destaque a esquerda, nome e codigo ao lado */
@@ -5244,7 +5262,7 @@ function openEq(id){
     ${f('Horimetro',`${e.horimetro===''||e.horimetro==null?'<span style="color:var(--faint)">sem leitura</span>':`<span class="hm">${hmTxt(e)}<small>H</small></span>`}${e.horimetroData?`<div class="note" style="margin-top:3px">leitura de ${fdate(e.horimetroData)}</div>`:''}${(e.hmCorr||[]).length?(()=>{const c=e.hmCorr[e.hmCorr.length-1];return `<div class="note" style="margin-top:3px">corrigido de ${nf(c.de)} h em ${fdate(c.data)}${c.por?' por '+esc(c.por):''}</div>`})():''}`)}
     ${f('Intervalo preventivas',e.intervaloPrev?`<span class="num">${nf(e.intervaloPrev)} h</span>`:'')}${f('Oleos e filtros no plano',String((e.itens||[]).length))}${f('Trocas registradas',String(hist.length))}${f('Observacoes',esc(e.obs))}</div>
 
-  <div class="spec" style="margin-top:12px">${(()=>{const si=eqSituacao(e);return f('Situacao',`<span class="sit ${si.cls}">${si.label}</span>`)+(si.its.length?`<div class="r sit-l"><div class="es-l">${si.its.map(x=>itRow(x)).join('')}</div></div>`:'')+(si.est.length?`<div class="r ls sit-e"><span>Estoque</span><ul class="sl">${si.est.map(x=>`<li><span class="sl-n">${esc(i76L(x.s,undefined,x.s.desc))}${i75L(x.s)}</span><b class="${x.c==='bad'?'sit-bad':'sit-warn'}">${x.t}</b></li>`).join('')}</ul></div>`:'')})()}</div>
+  <div class="spec" style="margin-top:12px">${sitFicha(e)}</div>
   ${docsHTML(e)}
   <button type="button" class="lbl lbl-x" data-lx aria-expanded="false">Oleos e filtros <span class="c">${(e.itens||[]).length}</span>${I.chev}</button>
   <div class="lx-b" hidden>${itemList(e,eqItens(e).map(it=>({it,st:itemStatus(e,it)})),'<div class="empty">Sem oleos e filtros. Monte o plano pelo + › Editar cadastro.</div>','ficha')}</div>

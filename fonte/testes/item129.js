@@ -62,17 +62,17 @@ for(const w of [390,360]){const t=w+'px ';
  // Concluir (OS em andamento do mecanico) e Editar OS (linha gravada x linha nova, oleo dividido)
  {let p=await abre(MEC,w);const k=t+'mini app: ';
   await p.evaluate(()=>{__T().S.osDraft=null;__T().formOSEdit('o280')});await W(p,700);
-  const g=await p.evaluate(()=>({rpk:document.querySelectorAll('#sheet [data-rpk]').length,ce:!!document.querySelector('#sheet [data-cedit]')}));R(k+'Editar OS: linhas gravadas com × (como antes)',g,g.rpk===2);
+  const g=await p.evaluate(()=>({rpk:document.querySelectorAll('#sheet [data-rpk]').length,ce:!!document.querySelector('#sheet [data-cedit]')}));R(k+'Editar OS: linha gravada com × (o oleo vira linha editavel, item 109)',g,g.rpk===1&&!g.ce);
   await ck(p,'#sheet [data-pest]');await W(p,500);await p.evaluate(()=>{const b=document.querySelector('[data-st="FIL"]');b&&b.click()});await W(p,500);
-  let L=await linhas(p);R(k+'Editar OS: mesmo filtro vira uma linha so com a soma (2+1), digitavel',L,L.length===1&&L[0].v==='3'&&L[0].x);
-  await p.fill('#sheet [data-pqi="0"]','5');await p.evaluate(()=>document.querySelector('#sheet [data-pqi="0"]').blur());await W(p);
+  let L=await linhas(p);R(k+'Editar OS: mesmo filtro vira uma linha so com a soma (2+1), digitavel',L,L.length===2&&L[0].v==='12'&&L[1].v==='3'&&L[1].x);
+  await p.fill('#sheet [data-pqi="1"]','5');await p.evaluate(()=>document.querySelector('#sheet [data-pqi="1"]').blur());await W(p);
   let E=await enq(p);R(k+'Editar OS: enquadramento',E,E.length===0);await p.screenshot({path:`/tmp/i129_editar_${w}.png`});
   await ck(p,'#sheet .hd-pri');await W(p,1200);const v=await p.evaluate(()=>__T().osById('o280').pecas.map(x=>[x.id,x.qtd]));
   R(k+'Editar OS salvo: filtro 5, oleo dividido igual',v,v.some(x=>x[0]==='FIL'&&x[1]===5)&&v.some(x=>x[0]==='W30'&&x[1]===12)&&v.filter(x=>x[0]==='FIL').length===1);
   await p.context().close()}
  {let p=await abre(ADM,w);const k=t+'app: ';
-  await p.evaluate(()=>{__T().S.osDraft=null;__T().formOSEdit('o280')});await W(p,700);await ck(p,'#sheet [data-cedit]');await W(p,500);
-  let L=await linhas(p);R(k+'Editar OS: oleo dividido mostra o total, sem digitar, com ×',L,L.length===1&&L[0].v===null&&L[0].tot==='12'&&L[0].x);
+  await p.evaluate(()=>{__T().S.osDraft=null;__T().formOSEdit('o280')});await W(p,700);
+  let L=await linhas(p);R(k+'Editar OS: oleo dividido vira linha por compartimento, digitavel, com × (item 109)',L,L.length===1&&L[0].v==='12'&&L[0].x);
   let E=await enq(p);R(k+'Editar OS (compartimentos): enquadramento',E,E.length===0);await p.screenshot({path:`/tmp/i129_cmp_${w}.png`});
   // adendo
   await p.evaluate(()=>{const T=__T();T.S.osDraft={modo:'adendo',osId:'o280',obs:'',corr:[],pecas:[{k:'est',id:'FIL',nome:'Filtro',cod:'FIL-0010',un:'un',qtd:1}],fotos:[]};T.formOSAdendo()});await W(p,600);

@@ -1,4 +1,4 @@
-// Item 106: oleo dividido por compartimento na OS (caso real OS 0274 MT-01, 10W30 LUB-0011: eixo traseiro 18, eixo dianteiro 16, cubos 4 x 1,5, transmissao 12 = 52 L).
+// Item 106 (a partir da v517 so a parte que continua: OS aberta, informe e Registrar; a tela de lancar e o item 109): oleo dividido por compartimento na OS (caso real OS 0274 MT-01, 10W30 LUB-0011: eixo traseiro 18, eixo dianteiro 16, cubos 4 x 1,5, transmissao 12 = 52 L).
 // Uso: node item106.js [frota.html]
 const {chromium}=require('playwright');const fs=require('fs');
 let html=fs.readFileSync(process.argv[2]||'/home/claude/frota.html','utf8');const fake=fs.readFileSync(__dirname+'/fakedb.js','utf8');
@@ -27,36 +27,12 @@ const typ=async(p,s,v)=>{await p.evaluate(([s,v])=>{const x=document.querySelect
 const chg=async(p,s,v)=>{await p.evaluate(([s,v])=>{const x=document.querySelector(s);x.value=v;x.dispatchEvent(new Event('input',{bubbles:true}));x.dispatchEvent(new Event('change',{bubbles:true}))},[s,v])};
 const col=(p,c)=>p.evaluate(async c=>(await window.__db.collection(c).get()).docs.map(d=>({id:d.id,...d.data()})),c);
 const doc=(p,x)=>p.evaluate(async x=>{const d=await window.__db.doc(x).get();return d.exists?JSON.parse(JSON.stringify(d.data())):null},x);
-for(const w of [390,360]){const t=w+'px';let p=await abre(ADM,w);
-  await p.evaluate(()=>{const T=__T();T.S.osDraft={...T.osDraftNovo('MT-01'),tipo:'prev',hor:'2010',aconteceu:'Preventiva 2000',concl:true,feito:'Troca de oleos',estado:'operando',pecas:[{k:'est',id:'W30',nome:'Oleo 10W30',cod:'LUB-0011',un:'L',qtd:1},{k:'est',id:'FIL',nome:'Filtro do oleo',cod:'FIL-0010',un:'un',qtd:1}]};T.formOS()});await W(p,600);
-  const btns=await p.evaluate(()=>[...document.querySelectorAll('#sheet [data-ca]')].map(b=>b.dataset.ca));R(t+': "+ Compartimento" so no oleo',btns,btns.length===1&&btns[0]==='0');
-  await ck(p,'#sheet [data-ca="0"]');await W(p);await chg(p,'#sheet [data-cc="0:0"]','eixo traseiro');await W(p);await typ(p,'#sheet [data-cq="0:0"]','18');
-  for(const [c,q] of [['Eixo dianteiro','16'],['cubos','4 x 1,5'],['Transmissao','12']]){await ck(p,'#sheet [data-ca="0"]');await W(p);const j=await p.evaluate(()=>document.querySelectorAll('#sheet [data-cc^="0:"]').length-1);await chg(p,`#sheet [data-cc="0:${j}"]`,c);await W(p);await typ(p,`#sheet [data-cq="0:${j}"]`,q);await W(p,150)}
-  let tot=await p.evaluate(()=>document.querySelector('#sheet [data-ct="0"]').textContent);R(t+': total = soma das partes (52), sem − e +',tot,tot==='52'&&!(await p.evaluate(()=>!!document.querySelector('#sheet [data-pq="0:1"]'))));
-  const nomes=await p.evaluate(()=>[...document.querySelectorAll('#sheet [data-cc^="0:"]')].map(i=>i.value));R(t+': compartimentos da lista (Cubos com maiuscula)',nomes,JSON.stringify(nomes)==='["Eixo traseiro","Eixo dianteiro","Cubos","Transmissao"]');
-  // repetido
-  await ck(p,'#sheet [data-ca="0"]');await W(p);await chg(p,'#sheet [data-cc="0:4"]','Cubos');await W(p);await typ(p,'#sheet [data-cq="0:4"]','2');
-  const rep=await p.evaluate(()=>!!document.querySelector('#sheet .cmp6-e'));R(t+': mesmo compartimento avisa',rep,rep);
-  await ck(p,'#sheet .hd-pri');await W(p,500);let tt=await p.evaluate(()=>[...document.querySelectorAll('.toast')].map(x=>x.innerText).join('|'));R(t+': nao salva com repetido',tt,/repetido/.test(tt));
-  await ck(p,'#sheet [data-cx="0:4"]');await W(p);tot=await p.evaluate(()=>document.querySelector('#sheet [data-ct="0"]').textContent);R(t+': tirar parte volta o total',tot,tot==='52');
-  await p.screenshot({path:`/tmp/i106_form_${w}.png`,fullPage:false});
-  if(w!==390){await p.context().close();continue}
-  await ck(p,'#sheet .hd-pri');await W(p,1200);
-  const os=(await col(p,'os')).find(x=>x.o&&x.o.hor==='2010');const pw=os&&os.o.pecas.find(x=>x.id==='W30');
-  R('OS salva: uma linha do 10W30 com 52 L e 4 compartimentos',pw,!!pw&&pw.qtd===52&&pw.cmp.length===4&&pw.cmp[2].n===4&&pw.cmp[2].u===1.5&&pw.cmp[2].q===6&&!pw.cmp.some(c=>'t' in c));
-  await p.context().close()}
-// mini app: nada muda
-{let p=await abre(MEC,390);await p.evaluate(()=>{const T=__T();T.S.osDraft={...T.osDraftNovo('MT-01'),tipo:'prev',hor:'2010',concl:true,pecas:[{k:'est',id:'W30',nome:'Oleo 10W30',cod:'LUB-0011',un:'L',qtd:1}]};T.formOS()});await W(p,600);
-  const n=await p.evaluate(()=>document.querySelectorAll('#sheet [data-ca]').length);R('Mini app: sem "+ Compartimento"',n,n===0);await p.context().close()}
+// (item 109, v517: a divisao na tela virou uma linha por compartimento; formulario testado em item109.js)
 // OS aberta e informe
 {let p=await abre(ADM,360);await p.evaluate(()=>__T().openOS('o274'));await W(p,700);
   const tx=await p.evaluate(()=>[...document.querySelectorAll('#sheet .cmp6-v')].map(x=>x.innerText));R('OS aberta mostra a divisao embaixo do item',tx,tx.length===1&&tx[0]==='Eixo traseiro 18 L · Eixo dianteiro 16 L · Cubos 4 × 1,5 = 6 L · Transmissao 12 L');
   await p.screenshot({path:'/tmp/i106_os.png'});
   const e0=errs.length;await p.evaluate(()=>__T().openOSInf('o274','share'));await W(p,2500);R('Informe da OS abre sem erro (divisao embaixo do item)',errs.slice(e0),errs.length===e0);await p.screenshot({path:'/tmp/i106_inf.png'});await p.evaluate(()=>{const b=document.querySelector('#sheet [data-back]')||document.querySelector('.os-mx');if(b)b.click()});await W(p,300);
-  // Editar OS: linha gravada vira editavel
-  await p.evaluate(()=>{__T().S.osDraft=null;__T().formOSEdit('o275')});await W(p,700);const eb=await p.evaluate(()=>[...document.querySelectorAll('#sheet [data-cedit]')].map(b=>b.innerText));
-  R('Editar OS: "+ Compartimento" na linha gravada do oleo',eb,eb.length===1&&eb[0]==='+ Compartimento');
-  await ck(p,'#sheet [data-cedit]');await W(p,500);const q0=await p.evaluate(()=>({n:document.querySelectorAll('#sheet [data-cc]').length,q:document.querySelector('#sheet [data-cq="0:0"]').value}));R('Editar OS: abre a divisao com os 10 L na 1a parte',q0,q0.n===1&&q0.q==='10');
   await p.context().close()}
 // Registrar / conciliacao
 {let p=await abre(ADM,390);await p.evaluate(()=>__T().osRegistrar('o274'));await W(p,900);
